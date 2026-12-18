@@ -20,7 +20,9 @@ export default function ProjectExtras({ name }) {
         <a href={projectEnquiry(name)} target="_blank" rel="noopener" aria-label="WhatsApp">
           <Ico d="M4 20l1.200-4A8.200 8.200 0 1 1 8 18.900zM9 8.600c.2 2.600 3.600 6 6.300 6.400l1-1.400-1.900-1-.9.800a5 5 0 0 1-2.400-2.400l.8-.9-1-1.900z" />
         </a>
-        <Link href="/#enquire">Book a visit</Link>
+        <Link href="/#enquire" data-project={name}>
+          Book a visit
+        </Link>
       </nav>
     </>
   );
