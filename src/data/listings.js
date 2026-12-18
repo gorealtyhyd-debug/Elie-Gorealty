@@ -118,7 +118,7 @@ export const listings = {
       photo: null,
       by: 'Raichandani Constructions · Kokapet',
       reraNo: 'P02400005161',
-      slug: null,
+      slug: 'eka-one',
     },
     {
       name: 'DSR Skymarq',

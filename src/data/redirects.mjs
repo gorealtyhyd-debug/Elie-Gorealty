@@ -10,6 +10,7 @@ export const redirects = [
   { source: '/aparna-one.html', destination: '/projects/aparna-one', permanent: true },
   { source: '/candeur-skyline.html', destination: '/projects/candeur-skyline', permanent: true },
   { source: '/capital.html', destination: '/projects/capital-45', permanent: true },
+  { source: '/eka-one-by-raichandanis.html', destination: '/projects/eka-one', permanent: true },
   { source: '/cinq-by-raghava.html', destination: '/projects/raghava-cinq', permanent: true },
   { source: '/dsr-skymarq.html', destination: '/projects/dsr-skymarq', permanent: true },
   { source: '/dsr-valar.html', destination: '/projects/dsr-valar', permanent: true },

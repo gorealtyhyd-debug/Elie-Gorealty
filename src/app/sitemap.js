@@ -7,7 +7,7 @@ import { absolute } from '@/lib/seo';
  */
 export const dynamic = 'force-static';
 
-const pages = ['/', '/apartments', '/villas', '/open-plots', '/services', '/about', '/faqs'];
+const pages = ['/', '/apartments', '/villas', '/open-plots', '/services', '/about', '/faqs', '/projects/eka-one'];
 
 function projectImages(p) {
   const P = p.project || {};
