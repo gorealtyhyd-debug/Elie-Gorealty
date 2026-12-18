@@ -1,0 +1,148 @@
+/* Sai Raghavendra’s B R Icon: everything its page shows. Paths are under public/. */
+const project = {
+  oldSlug: 'sai-raghavendras-b-r-icon',
+  title: 'Sai Raghavendra’s B R Icon: 3 & 4 BHK Apartments, sizes and price',
+  description:
+    'Sai Raghavendra’s B R Icon is a residential project by Sai Raghavendra Constructions and Developers in Hyderabad, with 3 & 4 BHK Apartments of 1,477 – 5,440 sft. The completion date on record is Nov 2025. RERA number P02500002074.',
+  project: {
+    name: 'Sai Raghavendra’s B R Icon',
+    sample: true,
+    gst: 5,
+    cfg: '3 & 4 BHK Apartments',
+    units: [
+      {
+        sft: 1477,
+        label: 'Smallest home',
+        bhk: '3 & 4 BHK Apartments',
+      },
+      {
+        sft: 5440,
+        label: 'Largest home',
+        bhk: '3 & 4 BHK Apartments',
+      },
+    ],
+    bands: [],
+  },
+  mainClass: ['pj', 'gen'],
+  hero: {
+    img: '/assets/img/stock/37125479.jpg',
+    alt: '',
+    pos: null,
+    h1: 'Sai Raghavendra’s B R Icon',
+    fs: 'clamp(46px,6.400vw,92px)',
+    by: 'by Sai Raghavendra Constructions and Developers · Hyderabad',
+    kind: 'apartments',
+    facts: [
+      ['Homes', '3 & 4 BHK'],
+      ['Size', '1,477 – 5,440 sft'],
+      ['Completion', 'Nov 2025'],
+      ['Price', 'On request'],
+    ],
+    h1Style: 'font-size:clamp(46px,6.400vw,92px)',
+    rep: 'Representative image',
+    crumb: ['Apartments', '/apartments'],
+    crumbName: 'Sai Raghavendra’s B R Icon',
+    badge: {
+      href: '#gallery',
+      img: '/assets/img/stock/33529500.jpg',
+      label: 'See photos',
+      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+    },
+    actions: [
+      {
+        href: '/#enquire',
+        label: 'Book a visit',
+        cls: 'bt',
+        icon: null,
+        up: null,
+        target: null,
+      },
+      {
+        href: '#price',
+        label: 'Price',
+        cls: 'bt o',
+        icon: 'M6 3h12v18H6zM9 7h6M9 12h0M12 12h0M15 12h0M9 16h0M12 16h0M15 16h0',
+        up: null,
+        target: null,
+      },
+    ],
+  },
+  overview: {
+    cls: 'ov',
+    type: 'brief',
+    img: '/assets/img/stock/38197605.jpg',
+    imgRep: 'Representative image',
+    h2: 'Sai Raghavendra’s B R Icon, <em>in brief.</em>',
+    p: 'Sai Raghavendra’s B R Icon is a residential project by Sai Raghavendra Constructions and Developers in Hyderabad, with 3 & 4 BHK Apartments of 1,477 – 5,440 sft. The completion date on record is Nov 2025. RERA number P02500002074.',
+    facts: [
+      ['Configuration', '3 & 4 BHK Apartments'],
+      ['Home sizes', '1,477 – 5,440 sft'],
+      ['Completion', 'Nov 2025'],
+      ['Developer', 'Sai Raghavendra Constructions and Developers'],
+      ['RERA', 'P02500002074'],
+    ],
+    plans: {
+      title: 'Floor plans',
+      text: '2D and 3D plans with sizes, sent on request.',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20floor%20plans%20for%20Sai%20Raghavendra%E2%80%99s%20B%20R%20Icon.',
+      label: 'Get the plans',
+    },
+    brochure: {
+      img: '/assets/img/stock/37125479.jpg',
+      pos: null,
+      name: 'Sai Raghavendra’s B R Icon',
+      fs: '25px',
+      bstyle: 'font-size:25px;right:8%;line-height:1.05',
+      top: 'The brochure',
+      bottom: 'Sai Raghavendra Constructions and Developers',
+      tstyle: 'top:8%',
+      bottomStyle: 'bottom:6%;right:6%',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20Sai%20Raghavendra%E2%80%99s%20B%20R%20Icon.',
+      download: null,
+      target: '_blank',
+    },
+  },
+  price: {
+    rows: [['Smallest home'], ['Largest home']],
+    gstOn: true,
+    wrapSection: true,
+    sizeChoice: true,
+    defaults: {
+      cRate: '10000',
+      cOther: '0',
+      cReg: '7.5',
+      cDown: '20',
+      cInt: '8.5',
+      cYrs: '20',
+    },
+  },
+  gallery: [
+    {
+      src: '/assets/img/stock/37125479.jpg',
+      cap: 'Representative image',
+      alt: '',
+    },
+    {
+      src: '/assets/img/stock/33529500.jpg',
+      cap: 'Representative image',
+      alt: '',
+    },
+    {
+      src: '/assets/img/stock/38197605.jpg',
+      cap: 'Representative image',
+      alt: '',
+    },
+  ],
+  similar: {
+    h2: 'You may <em>also like.</em>',
+  },
+  order: ['hx h7x', 'overview', 'price', 'gallery', 'sm', 'rl'],
+  similarCfg: {
+    me: 'Sai Raghavendra’s B R Icon',
+    loc: '',
+    type: 'apartments',
+  },
+  slug: 'sai-raghavendra-br-icon',
+};
+
+export default project;

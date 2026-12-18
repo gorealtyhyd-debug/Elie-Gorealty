@@ -1,0 +1,15 @@
+/* Styles for the home page. Same setup as site.css: Tailwind utilities and theme, design styles in the components layer. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import './theme.css';
+
+@import './home/home-base.css' layer(components);
+@import './site/gcard.css' layer(components);
+@import './site/menu.css' layer(components);
+@import './site/glass.css' layer(components);
+@import './home/home.css' layer(components);
+@import './site/footer.css' layer(components);
+@import './shared.css' layer(components);
+
+@source '../';

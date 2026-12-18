@@ -1,0 +1,167 @@
+import EarlyAccessForm from '@/components/forms/EarlyAccessForm';
+
+/* Open plots: coming soon, the four checks every layout must clear, and the early access form. */
+export default function OpenPlotsContent() {
+  return (
+    <>
+      <section className="op-hero" data-dark>
+        <img src="/assets/img/stock/28054849.jpg" alt="Landscaped plot at dusk" />
+        <div className="op-in">
+          <div>
+            <span className="op-badge">
+              <i></i>Coming soon
+            </span>
+            <h1 className="op-d">
+              {'Open plots, '}
+              <em>coming soon.</em>
+            </h1>
+            <p className="op-lead">
+              We are verifying approved plot layouts around Hyderabad before we list a single one. Join the early access
+              list and you will see them first, with titles and approvals already checked.
+            </p>
+            <nav className="op-crumb" aria-label="Breadcrumb">
+              <a href="/">Home</a>
+              {' · Projects · Open plots'}
+            </nav>
+          </div>
+          <EarlyAccessForm />
+        </div>
+      </section>
+      <section className="op-sec">
+        <div className="op-hd">
+          <div>
+            <span className="op-k">Why the wait</span>
+            <h2 className="op-d">
+              {'Every plot is checked '}
+              <em>before</em>
+              {' you see it.'}
+            </h2>
+          </div>
+          <p>
+            Land is where buyers lose the most money to shortcuts. So we are doing the slow part first. A layout reaches
+            this page only after it clears all four checks.
+          </p>
+        </div>
+        <div className="op-chk">
+          <article className="op-c">
+            <i>01</i>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z" />
+              <path d="m9 12 2.2 2.2L15.5 10" />
+            </svg>
+            <b>Approved layout</b>
+            <p>
+              HMDA or DTCP layout approval and, where it applies, RERA registration, checked against the official
+              records.
+            </p>
+          </article>
+          <article className="op-c">
+            <i>02</i>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 3.5h7l4 4v13H7z" />
+              <path d="M14 3.5v4h4M10 12h5M10 15.5h5" />
+            </svg>
+            <b>Clear title</b>
+            <p>
+              Link documents and encumbrance history read end to end, so the land you buy has a clean chain of
+              ownership.
+            </p>
+          </article>
+          <article className="op-c">
+            <i>03</i>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 17l5-10 8 3 5 7z" />
+              <path d="M8 7v10M16 10v7" />
+            </svg>
+            <b>Ready on the ground</b>
+            <p>Roads, drainage, water and power lines visited and photographed on site, not taken from a brochure.</p>
+          </article>
+          <article className="op-c">
+            <i>04</i>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20.5s-6-5.4-6-10.5a6 6 0 1 1 12 0c0 5.1-6 10.5-6 10.5z" />
+              <circle cx="12" cy="10" r="2.2" />
+            </svg>
+            <b>Location that grows</b>
+            <p>
+              Distance to the ORR, upcoming RRR, jobs and schools measured, with registry price trends for the area.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section className="op-tl" data-dark>
+        <div className="op-sec">
+          <div className="op-hd">
+            <div>
+              <span className="op-k" style={{ color: 'var(--brass-lt)' }}>
+                What happens next
+              </span>
+              <h2 className="op-d">
+                {'From waiting list to '}
+                <em>site visit.</em>
+              </h2>
+            </div>
+            <p>
+              No spam and no pressure. You hear from us only when there is a verified plot that matches what you asked
+              for.
+            </p>
+          </div>
+          <div className="op-steps">
+            <div className="op-st now">
+              <span>01</span>
+              <b>Join the list</b>
+              <p>Share your area, plot size and budget. It takes under a minute.</p>
+              <em>Open now</em>
+            </div>
+            <div className="op-st">
+              <span>02</span>
+              <b>Get a verified shortlist</b>
+              <p>We send matching layouts with approvals, title notes and price per square yard.</p>
+              <em>On launch</em>
+            </div>
+            <div className="op-st">
+              <span>03</span>
+              <b>Visit with an advisor</b>
+              <p>Walk the plot with us, or join on video if you are abroad.</p>
+              <em>On launch</em>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="op-sec">
+        <div className="op-hd">
+          <div>
+            <span className="op-k">In the meantime</span>
+            <h2 className="op-d">
+              {'Homes that are '}
+              <em>ready to explore.</em>
+            </h2>
+          </div>
+          <p>Our apartments and villas are verified the same way and available to view today.</p>
+        </div>
+        <div className="op-alt">
+          <a className="op-a" href="/apartments">
+            <img src="/assets/img/stock/39135603.jpg" alt="" loading="lazy" />
+            <div>
+              <span style={{ all: 'unset' }}>
+                <b>Apartments</b>
+                <small>Sky homes and high-rise living</small>
+              </span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>{' '}
+          <a className="op-a" href="/villas">
+            <img src="/assets/img/stock/10647324.jpg" alt="" loading="lazy" />
+            <div>
+              <span style={{ all: 'unset' }}>
+                <b>Villas</b>
+                <small>Gated communities and triplex homes</small>
+              </span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </>
+  );
+}

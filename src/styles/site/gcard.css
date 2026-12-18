@@ -1,0 +1,56 @@
+/* GoRealty project card (design B3 "paper and sand"): the full photo carousel on top, nothing over it;
+   below, the details on a soft blur of paper, sand and brass. Used on the home rows and the Apartments and Villas pages. */
+.gc{position:relative;container-type:inline-size;min-width:0;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;isolation:isolate;background:var(--paper,#FBF8F2);color:var(--ink,#15233D);border:1px solid var(--line,rgba(21,35,61,.14));box-shadow:0 30px 60px -44px rgba(12,22,40,.55);transition:transform .6s var(--ease,cubic-bezier(.2,.7,.2,1)),box-shadow .6s,opacity .6s}
+.gc:hover{transform:translateY(-4px);box-shadow:0 40px 70px -40px rgba(12,22,40,.6)}
+.gc.pre{opacity:0;transform:translateY(22px)}
+/* photo */
+.gc-ph{position:relative;flex:none;aspect-ratio:4/3.45;overflow:hidden;background:var(--sand,#E8DECD)}
+.gc-car{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:-3px}
+.gc-track{display:flex;height:100%;transition:transform .6s var(--ease,cubic-bezier(.2,.7,.2,1));transform:translateX(calc(var(--i,0) * -100%))}
+.gc-sl{flex:none;width:100%;height:100%}
+.gc-sl img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+.gc-rep{position:absolute;left:12px;top:12px;z-index:4;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(12,22,40,.55);padding:4px 8px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap}
+.gc-dots{position:absolute;right:12px;top:14px;z-index:4;display:flex;gap:6px;align-items:center}
+.gc-dots button{width:6px;height:6px;border-radius:6px;background:rgba(255,255,255,.6);box-shadow:0 0 6px rgba(0,0,0,.35);border:0;padding:0;cursor:pointer;transition:width .35s var(--ease,ease),background .3s}
+.gc-dots button.on{width:18px;background:#fff}
+.gc-arr{position:absolute;top:50%;z-index:4;width:30px;height:30px;margin-top:-15px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(251,248,242,.92);color:#15233D;font-size:16px;line-height:1;cursor:pointer;box-shadow:0 8px 18px -10px rgba(12,22,40,.6);opacity:0;transition:opacity .3s,transform .3s}
+.gc-arr.pv{left:10px}.gc-arr.nx{right:10px}
+.gc:hover .gc-arr,.gc-car:focus-visible~.gc-arr{opacity:1}
+.gc-arr:hover{transform:scale(1.08)}
+@media (hover:none){.gc-arr{opacity:1}}
+/* details on a soft paper, sand and brass blur */
+.gc-info{position:relative;flex:1;display:flex;flex-direction:column;padding:16px 18px 16px;z-index:1}
+.gc-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--paper,#FBF8F2)}
+.gc-bg::before,.gc-bg::after{content:"";position:absolute;border-radius:50%;filter:blur(34px)}
+.gc-bg::before{width:80%;height:120%;left:-25%;top:-40%;background:rgba(232,222,205,.95)}
+.gc-bg::after{width:70%;height:110%;right:-25%;bottom:-50%;background:rgba(201,168,119,.35)}
+.gc-nm{font-family:var(--display,"Cormorant Garamond",serif);font-weight:400;font-size:25px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-by{margin-top:4px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mid,#5B6476);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-cf{margin-top:9px;font-size:12.5px;line-height:1.35}
+.gc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.gc-chips span{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(21,35,61,.25);white-space:nowrap}
+.gc-ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line,rgba(21,35,61,.14))}
+.gc-chips+.gc-ft,.gc-cf+.gc-ft{margin-top:12px}
+.gc-rg{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mid,#5B6476);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gc-rg::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#3E9B6B;margin-right:6px;vertical-align:middle}
+.gc-enq{flex:none;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 5px 0 14px;border-radius:999px;background:var(--ink,#15233D);color:var(--paper,#FBF8F2);font-size:10px;letter-spacing:.18em;text-transform:uppercase;transition:background .3s}
+.gc-enq i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--paper,#FBF8F2);color:var(--ink,#15233D)}
+.gc-enq:hover{background:var(--ink-deep,#0C1628)}
+@container (max-width:300px){
+ .gc-nm{font-size:21px}
+ .gc-info{padding:13px}
+ .gc-cf{font-size:11.5px}
+ .gc-chips span{font-size:10px;padding:2px 7px}
+ .gc-enq{height:28px;padding:0 4px 0 11px;font-size:9px}
+ .gc-enq i{width:20px;height:20px}
+}
+@container (max-width:240px){.gc-enq{padding:0;width:28px;justify-content:center;font-size:0;gap:0}}
+@media (prefers-reduced-motion:reduce){.gc,.gc-track{transition:none}.gc.pre{opacity:1;transform:none}}
+
+/* rows: four cards per row, fewer as the screen narrows */
+.gc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+@media (max-width:1180px){.gc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:999px){.gc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.gc-grid{grid-template-columns:1fr}}
+/* cards with a project page */
+.gc.go{cursor:pointer}.gc-nm{padding-bottom:.16em;margin-bottom:-.16em}.gc-nm a,.gc-nm a:hover{color:inherit;text-decoration:none}

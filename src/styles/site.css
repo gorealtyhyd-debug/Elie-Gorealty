@@ -1,0 +1,22 @@
+/* Styles for every page except the home page.
+   Tailwind gives the utility classes and the brand theme; the hand-tuned design styles live in the
+   components layer, so a Tailwind class on an element always wins over them. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import './theme.css';
+
+@import './site/pages.css' layer(components);
+@import './site/gcard.css' layer(components);
+@import './site/project.css' layer(components);
+@import './site/menu.css' layer(components);
+@import './site/hero-project.css' layer(components);
+@import './site/about.css' layer(components);
+@import './site/glass.css' layer(components);
+@import './site/faqs.css' layer(components);
+@import './site/plots.css' layer(components);
+@import './site/services.css' layer(components);
+@import './site/footer.css' layer(components);
+@import './shared.css' layer(components);
+
+@source '../';

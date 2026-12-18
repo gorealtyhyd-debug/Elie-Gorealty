@@ -1,0 +1,38 @@
+/* phone menu M3: paper rows with sand icon chips, Projects opens into Apartments and Villas, navy contact block */
+.sheet{--m-paper:#FBF8F2;--m-paper2:#F3EEE5;--m-sand:#E8DECD;--m-ink:#15233D;--m-mid:#5B6476;--m-soft:#8A919E;--m-brass:#A98B5D;--m-brass-lt:#C9A877;--m-line:rgba(21,35,61,.12);
+  position:fixed;inset:0;z-index:60;background:var(--m-paper);color:var(--m-ink);display:flex;flex-direction:column;
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .5s}
+.sheet.open{visibility:visible;opacity:1;transform:none;transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.sheet svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.sheet .mn-top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 0;min-height:68px;flex:none}
+.sheet .mn-top img{height:22px;display:block}
+.sheet .mn-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--m-line);background:#fff;color:var(--m-ink);cursor:pointer;padding:0}
+.sheet .mn-x svg.i{width:16px;height:16px}
+.sheet .mn-bd{flex:1;display:flex;flex-direction:column;padding:14px 22px 0}
+.sheet .mn-k{font-family:Jost,sans-serif;font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--m-mid);margin:4px 0 8px}
+.sheet .mn-row{display:flex;align-items:center;gap:14px;width:calc(100% + 20px);padding:13px 10px;margin:0 -10px;border:0;border-bottom:1px solid var(--m-line);background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;transition:background .3s}
+.sheet .mn-row:active{background:var(--m-paper2)}
+.sheet .mn-ic{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--m-sand);color:var(--m-ink);flex:none;transition:background .3s,color .3s}
+.sheet .mn-row b{flex:1;font-family:"Cormorant Garamond",serif;font-weight:400;font-size:24px;line-height:1}
+.sheet .mn-row .cv{color:var(--m-soft);transition:transform .35s}
+.sheet .mn-row.on{background:var(--m-paper2);box-shadow:inset 3px 0 0 var(--m-brass)}
+.sheet .mn-row.on .mn-ic{background:var(--m-ink);color:var(--m-paper)}
+.sheet .mn-pj[aria-expanded="false"] .cv{transform:rotate(-90deg)}
+.sheet .mn-subs{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1)}
+.sheet .mn-pj[aria-expanded="false"]+.mn-subs{grid-template-rows:0fr}
+.sheet .mn-subs>div{overflow:hidden}
+.sheet .mn-sub{display:flex;align-items:center;gap:10px;padding:11px 0 11px 52px;font-family:Jost,sans-serif;font-size:14px;color:var(--m-mid);border-bottom:1px solid var(--m-line)}
+.sheet .mn-sub svg.i{width:16px;height:16px;color:var(--m-brass)}
+.sheet .mn-sub em{font-style:normal;color:var(--m-soft)}
+.sheet .mn-sub.on{color:var(--m-ink);font-weight:500}
+.sheet .mn-blk{margin:auto -22px 0;padding:22px 22px calc(24px + env(safe-area-inset-bottom));background:var(--m-ink);color:var(--m-paper)}
+.sheet .mn-bd>a.mn-row:nth-last-of-type(1){margin-bottom:28px}
+.sheet .mn-blk h3{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:26px;line-height:1.1;margin:0}
+.sheet .mn-blk h3 em{color:var(--m-brass-lt)}
+.sheet .mn-bt{display:flex;gap:10px;margin-top:16px}
+.sheet .mn-bt a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:999px;font-family:Jost,sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;background:var(--m-paper);color:var(--m-ink)}
+.sheet .mn-bt a+a{background:none;color:var(--m-paper);border:1px solid rgba(251,248,242,.35)}
+.sheet .mn-bt svg.i{width:16px;height:16px}
+@media (min-width:600px){.sheet .mn-top,.sheet .mn-bd{padding-left:40px;padding-right:40px}.sheet .mn-blk{margin-left:-40px;margin-right:-40px;padding-left:40px;padding-right:40px}}
+@media (prefers-reduced-motion:reduce){.sheet,.sheet.open{transform:none;transition:none}}

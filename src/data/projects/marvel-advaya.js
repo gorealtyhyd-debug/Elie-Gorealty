@@ -1,0 +1,143 @@
+/* Marvel Advaya: everything its page shows. Paths are under public/. */
+const project = {
+  oldSlug: 'marvel-advaya',
+  title: 'Marvel Advaya: 4 BHK Apartments, sizes and price',
+  description:
+    'Marvel Advaya is a residential project by Marvel Infra in Hyderabad, with 4 BHK Apartments of 4,370 sft. The completion date on record is May 2026. RERA number P02500008225.',
+  project: {
+    name: 'Marvel Advaya',
+    sample: true,
+    gst: 5,
+    cfg: '4 BHK Apartments',
+    units: [
+      {
+        sft: 4370,
+        label: 'Home',
+        bhk: '4 BHK Apartments',
+      },
+    ],
+    bands: [],
+  },
+  mainClass: ['pj', 'gen'],
+  hero: {
+    img: '/assets/img/stock/11631278.jpg',
+    alt: '',
+    pos: null,
+    h1: 'Marvel Advaya',
+    fs: 'clamp(68px,10.500vw,156px)',
+    by: 'by Marvel Infra · Hyderabad',
+    kind: 'apartments',
+    facts: [
+      ['Homes', '4 BHK'],
+      ['Size', '4,370 sft'],
+      ['Completion', 'May 2026'],
+      ['Price', 'On request'],
+    ],
+    h1Style: 'font-size:clamp(68px,10.500vw,156px)',
+    rep: 'Representative image',
+    crumb: ['Apartments', '/apartments'],
+    crumbName: 'Marvel Advaya',
+    badge: {
+      href: '#gallery',
+      img: '/assets/img/stock/7534561.jpg',
+      label: 'See photos',
+      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+    },
+    actions: [
+      {
+        href: '/#enquire',
+        label: 'Book a visit',
+        cls: 'bt',
+        icon: null,
+        up: null,
+        target: null,
+      },
+      {
+        href: '#price',
+        label: 'Price',
+        cls: 'bt o',
+        icon: 'M6 3h12v18H6zM9 7h6M9 12h0M12 12h0M15 12h0M9 16h0M12 16h0M15 16h0',
+        up: null,
+        target: null,
+      },
+    ],
+  },
+  overview: {
+    cls: 'ov',
+    type: 'brief',
+    img: '/assets/img/stock/39485845.jpg',
+    imgRep: 'Representative image',
+    h2: 'Marvel Advaya, <em>in brief.</em>',
+    p: 'Marvel Advaya is a residential project by Marvel Infra in Hyderabad, with 4 BHK Apartments of 4,370 sft. The completion date on record is May 2026. RERA number P02500008225.',
+    facts: [
+      ['Configuration', '4 BHK Apartments'],
+      ['Home sizes', '4,370 sft'],
+      ['Completion', 'May 2026'],
+      ['Developer', 'Marvel Infra'],
+      ['RERA', 'P02500008225'],
+    ],
+    plans: {
+      title: 'Floor plans',
+      text: '2D and 3D plans with sizes, sent on request.',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20floor%20plans%20for%20Marvel%20Advaya.',
+      label: 'Get the plans',
+    },
+    brochure: {
+      img: '/assets/img/stock/11631278.jpg',
+      pos: null,
+      name: 'Marvel Advaya',
+      fs: '32px',
+      bstyle: 'font-size:32px;right:8%;line-height:1.05',
+      top: 'The brochure',
+      bottom: 'Marvel Infra',
+      tstyle: 'top:8%',
+      bottomStyle: 'bottom:6%;right:6%',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20Marvel%20Advaya.',
+      download: null,
+      target: '_blank',
+    },
+  },
+  price: {
+    rows: [['Home']],
+    gstOn: true,
+    wrapSection: true,
+    sizeChoice: false,
+    defaults: {
+      cRate: '10000',
+      cOther: '0',
+      cReg: '7.5',
+      cDown: '20',
+      cInt: '8.5',
+      cYrs: '20',
+    },
+  },
+  gallery: [
+    {
+      src: '/assets/img/stock/11631278.jpg',
+      cap: 'Representative image',
+      alt: '',
+    },
+    {
+      src: '/assets/img/stock/7534561.jpg',
+      cap: 'Representative image',
+      alt: '',
+    },
+    {
+      src: '/assets/img/stock/39485845.jpg',
+      cap: 'Representative image',
+      alt: '',
+    },
+  ],
+  similar: {
+    h2: 'You may <em>also like.</em>',
+  },
+  order: ['hx h7x', 'overview', 'price', 'gallery', 'sm', 'rl'],
+  similarCfg: {
+    me: 'Marvel Advaya',
+    loc: '',
+    type: 'apartments',
+  },
+  slug: 'marvel-advaya',
+};
+
+export default project;

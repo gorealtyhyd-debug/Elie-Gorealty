@@ -1,0 +1,143 @@
+/* Myscape Isle of Sky: everything its page shows. Paths are under public/. */
+const project = {
+  oldSlug: 'myscape-isle-of-sky',
+  title: 'Myscape Isle of Sky: 4 BHK Apartments, sizes and price',
+  description:
+    'Myscape Isle of Sky is a residential project by Myscape Properties in Hyderabad, with 4 BHK Apartments of 7,718 sft. The completion date on record is Jun 2021. RERA number P02400000466.',
+  project: {
+    name: 'Myscape Isle of Sky',
+    sample: true,
+    gst: 5,
+    cfg: '4 BHK Apartments',
+    units: [
+      {
+        sft: 7718,
+        label: 'Home',
+        bhk: '4 BHK Apartments',
+      },
+    ],
+    bands: [],
+  },
+  mainClass: ['pj', 'gen'],
+  hero: {
+    img: '/assets/img/stock/11576307.jpg',
+    alt: '',
+    pos: null,
+    h1: 'Myscape Isle of Sky',
+    fs: 'clamp(56px,8.200vw,118px)',
+    by: 'by Myscape Properties · Hyderabad',
+    kind: 'apartments',
+    facts: [
+      ['Homes', '4 BHK'],
+      ['Size', '7,718 sft'],
+      ['Completion', 'Jun 2021'],
+      ['Price', 'On request'],
+    ],
+    h1Style: 'font-size:clamp(56px,8.200vw,118px)',
+    rep: 'Representative image',
+    crumb: ['Apartments', '/apartments'],
+    crumbName: 'Myscape Isle of Sky',
+    badge: {
+      href: '#gallery',
+      img: '/assets/img/stock/33529500.jpg',
+      label: 'See photos',
+      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+    },
+    actions: [
+      {
+        href: '/#enquire',
+        label: 'Book a visit',
+        cls: 'bt',
+        icon: null,
+        up: null,
+        target: null,
+      },
+      {
+        href: '#price',
+        label: 'Price',
+        cls: 'bt o',
+        icon: 'M6 3h12v18H6zM9 7h6M9 12h0M12 12h0M15 12h0M9 16h0M12 16h0M15 16h0',
+        up: null,
+        target: null,
+      },
+    ],
+  },
+  overview: {
+    cls: 'ov',
+    type: 'brief',
+    img: '/assets/img/stock/5186362.jpg',
+    imgRep: 'Representative image',
+    h2: 'Myscape Isle of Sky, <em>in brief.</em>',
+    p: 'Myscape Isle of Sky is a residential project by Myscape Properties in Hyderabad, with 4 BHK Apartments of 7,718 sft. The completion date on record is Jun 2021. RERA number P02400000466.',
+    facts: [
+      ['Configuration', '4 BHK Apartments'],
+      ['Home sizes', '7,718 sft'],
+      ['Completion', 'Jun 2021'],
+      ['Developer', 'Myscape Properties'],
+      ['RERA', 'P02400000466'],
+    ],
+    plans: {
+      title: 'Floor plans',
+      text: '2D and 3D plans with sizes, sent on request.',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20floor%20plans%20for%20Myscape%20Isle%20of%20Sky.',
+      label: 'Get the plans',
+    },
+    brochure: {
+      img: '/assets/img/stock/11576307.jpg',
+      pos: null,
+      name: 'Myscape Isle of Sky',
+      fs: '25px',
+      bstyle: 'font-size:25px;right:8%;line-height:1.05',
+      top: 'The brochure',
+      bottom: 'Myscape Properties',
+      tstyle: 'top:8%',
+      bottomStyle: 'bottom:6%;right:6%',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20Myscape%20Isle%20of%20Sky.',
+      download: null,
+      target: '_blank',
+    },
+  },
+  price: {
+    rows: [['Home']],
+    gstOn: true,
+    wrapSection: true,
+    sizeChoice: false,
+    defaults: {
+      cRate: '10000',
+      cOther: '0',
+      cReg: '7.5',
+      cDown: '20',
+      cInt: '8.5',
+      cYrs: '20',
+    },
+  },
+  gallery: [
+    {
+      src: '/assets/img/stock/11576307.jpg',
+      cap: 'Representative image',
+      alt: '',
+    },
+    {
+      src: '/assets/img/stock/33529500.jpg',
+      cap: 'Representative image',
+      alt: '',
+    },
+    {
+      src: '/assets/img/stock/5186362.jpg',
+      cap: 'Representative image',
+      alt: '',
+    },
+  ],
+  similar: {
+    h2: 'You may <em>also like.</em>',
+  },
+  order: ['hx h7x', 'overview', 'price', 'gallery', 'sm', 'rl'],
+  similarCfg: {
+    me: 'Myscape Isle of Sky',
+    loc: '',
+    type: 'apartments',
+  },
+  slug: 'myscape-isle-of-sky',
+};
+
+export default project;

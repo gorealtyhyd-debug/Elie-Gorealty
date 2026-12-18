@@ -1,0 +1,25 @@
+/* Desktop glass on phones and tablets (the header loses its centre capsule below 1240px, so the whole header becomes the capsule). Loaded last. */
+@media (max-width:1240px){
+ .hdr{transition:color .4s,left .5s var(--ease),right .5s var(--ease),top .5s var(--ease),height .5s var(--ease),border-radius .5s var(--ease),padding .5s var(--ease),background .45s,border-color .45s,box-shadow .45s}
+ .hdr:not(.scr){left:clamp(10px,2.4vw,28px);right:clamp(10px,2.4vw,28px);top:clamp(10px,1.8vw,18px);height:66px;padding:0 9px 0 24px;border-radius:999px;background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-sh);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+ .hdr.lt:not(.scr){--g-bg:rgba(251,248,242,.6);--g-bd:rgba(255,255,255,.75);--g-sh:inset 0 1px 0 rgba(255,255,255,.9),0 22px 44px -28px rgba(12,22,40,.45)}
+ .hdr.scr{height:68px;padding:0 max(14px,calc(var(--gx) - 10px)) 0 var(--gx);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+ .hdr.scr.lt{--g-bg:rgba(251,248,242,.56);--g-bd:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 18px 40px -26px rgba(12,22,40,.45)}
+ .hdr.scr:not(.lt){--g-bg:rgba(12,22,40,.42);--g-bd:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 18px 40px -26px rgba(0,0,0,.7)}
+ /* one sheet of glass: the pieces on it are lighter chips, not panels of their own */
+ .hdr .brand,.hdr.lt .brand,.hdr.scr .brand,.hdr.scr.lt .brand{margin-left:0;padding:0;background:none;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .hdr .hdr-ico,.hdr .menu-btn{width:46px;height:46px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);-webkit-backdrop-filter:none;backdrop-filter:none}
+ .hdr.lt .hdr-ico,.hdr.lt .menu-btn{background:rgba(255,255,255,.55);border-color:rgba(21,35,61,.12);box-shadow:inset 0 1px 0 #fff}
+ .hdr-rt{gap:8px}
+}
+@media (max-width:560px){.hdr:not(.scr){height:60px;padding:0 6px 0 18px}.hdr.scr{height:62px}}
+/* phone action bar */
+.mbar{background:rgba(12,22,40,.46)!important;border-color:rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 46px -20px rgba(6,12,24,.7);-webkit-backdrop-filter:blur(20px) saturate(170%)!important;backdrop-filter:blur(20px) saturate(170%)!important}
+.mbar a:not(:last-child){background:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+/* walkthrough controls: real glass whenever the picture rests, a lighter version of it while walking so the movement stays smooth */
+.wk-s .wk-tl button,.wk-s .wk-ch button:not([aria-current=true]),.wk-s .wk-go button,.wk-s .wk-map,.wk-s .wk-hint{background-color:rgba(12,22,40,.34);background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 30px -16px rgba(0,0,0,.6)}
+.wk-s .wk-go button:active,.wk-s.walking .wk-go button:first-child{background-color:transparent;background-image:linear-gradient(120deg,#C9A877,#E9D3A8)}
+.wk-s .wk-ch button[aria-current=true]{box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+.wk-s:not(.mv) .wk-tl button,.wk-s:not(.mv) .wk-ch button:not([aria-current=true]),.wk-s:not(.mv) .wk-go button,.wk-s:not(.mv) .wk-map,.wk-s:not(.mv) .wk-hint{-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.wk-s.mv .wk-tl button,.wk-s.mv .wk-ch button:not([aria-current=true]),.wk-s.mv .wk-go button:not(:active),.wk-s.mv .wk-map{background-color:rgba(12,22,40,.5)}
+.wk-s.mv.walking .wk-go button:first-child{background-color:transparent}

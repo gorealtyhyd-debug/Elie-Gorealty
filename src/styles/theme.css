@@ -1,0 +1,16 @@
+/* GoRealty design tokens for Tailwind. Use them as classes: bg-paper, text-ink, text-brass, font-display, font-sans ... */
+@theme {
+  --color-paper: #fbf8f2;
+  --color-paper-2: #f3eee5;
+  --color-sand: #e8decd;
+  --color-ink: #15233d;
+  --color-ink-deep: #0c1628;
+  --color-ink-mid: #5b6476;
+  --color-ink-soft: #8a919e;
+  --color-brass: #a98b5d;
+  --color-brass-lt: #c9a877;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --spacing-gx: clamp(20px, 5vw, 72px);
+}
