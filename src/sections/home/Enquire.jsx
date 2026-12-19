@@ -35,7 +35,7 @@ export default function Enquire() {
             </div>
             <div>
               <dt>Hours</dt>
-              <dd>{site.hours} · Sunday by appointment</dd>
+              <dd>{site.hours}</dd>
             </div>
           </dl>
         </div>

@@ -15,7 +15,7 @@ export const site = {
   // Every website form sends its lead here (Privyr generic webhook), from the visitor's browser.
   leadWebhook: 'https://www.privyr.com/api/v1/incoming-leads/0vZfjMQw/bKY9JFdX',
   address: { street: 'Nanakramguda', city: 'Hyderabad', region: 'Telangana', postalCode: '500032', country: 'IN' },
-  hours: 'Mon – Sat, 10 am – 7 pm',
+  hours: 'Every day, 10 am – 10 pm',
   social: {
     instagram: 'https://www.instagram.com/gorealtyhub',
     youtube: 'https://youtube.com/@gorealtyhyderabad',

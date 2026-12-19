@@ -108,7 +108,7 @@ export default function Footer({ home = false }) {
                 {site.address.street}, {site.address.city} <span className="nf">{site.address.postalCode}</span>
               </span>
               <span>
-                Mon – Sat, <span className="nf">10</span> am – <span className="nf">7</span> pm
+                Every day, <span className="nf">10</span> am – <span className="nf">10</span> pm
               </span>
             </div>
           </div>
