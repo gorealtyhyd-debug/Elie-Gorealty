@@ -3,14 +3,14 @@ import { useEffect, useRef, useState } from 'react';
 import { site } from '@/data/site';
 import { interests } from '@/data/home';
 import { whatsapp } from '@/lib/whatsapp';
+import { sendLead } from '@/lib/leads';
 import { PREFILL_EVENT } from '@/lib/enquiry';
 
 /**
  * The Enquire now popup: a full-screen paper overlay with a short form.
  * Any link to #enquire (or /#enquire) on any page opens it instead of scrolling. A link can name a project with
  * data-project="Western Marina" to pre-select it. Sending opens WhatsApp with the details filled in, and the same
- * details are posted to /api/enquiry (which emails the team when an email key is set up, and is skipped quietly
- * where there is no server).
+ * details go to the CRM (Privyr) with the lead source and UTM parameters.
  */
 export default function EnquiryPopup() {
   const ref = useRef(null);
@@ -80,12 +80,7 @@ export default function EnquiryPopup() {
     const d = { name: n, phone: p, interest: f.interest.value, message: f.msg.value.trim(), page: location.pathname };
     const text = `Hi GoRealty, I'm ${d.name} (${d.phone}). I'm interested in: ${d.interest}.${d.message ? ' ' + d.message : ''}`;
     window.open(whatsapp(text), '_blank', 'noopener');
-    fetch('/api/enquiry', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(d),
-      keepalive: true,
-    }).catch(() => {});
+    sendLead({ ...d, form: 'Enquire now popup' });
     setSent(true);
   };
 

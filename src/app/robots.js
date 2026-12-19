@@ -1,11 +1,11 @@
 import { absolute } from '@/lib/seo';
 
-/** robots.txt: everything may be crawled except the enquiry endpoint; points crawlers at the sitemap. */
+/** robots.txt: everything may be crawled; points crawlers at the sitemap. */
 export const dynamic = 'force-static';
 
 export default function robots() {
   return {
-    rules: [{ userAgent: '*', allow: '/', disallow: '/api/' }],
+    rules: [{ userAgent: '*', allow: '/' }],
     sitemap: absolute('/sitemap.xml'),
   };
 }

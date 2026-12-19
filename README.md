@@ -1,7 +1,7 @@
 # GoRealty site (Next.js + Tailwind, plain JavaScript)
 
-The GoRealty Property Hub website: 7 main pages and 34 project pages, built as static HTML ahead of time.
-The only server code is the enquiry form endpoint.
+The GoRealty Property Hub website: 7 main pages and 34 project pages, built as a plain static site (HTML, CSS, JS and
+images) with no server code, ready for Hostinger or any web host.
 
 ## Run it
 
@@ -9,7 +9,8 @@ The only server code is the enquiry form endpoint.
 npm install
 cp .env.example .env.local   # fill in the values you have
 npm run dev                  # http://localhost:3000
-npm run build && npm start   # production build
+npm run build                # writes dist/, ready to upload
+npm start                    # preview dist/ locally
 ```
 
 Needs Node 20 or newer.
@@ -20,10 +21,34 @@ Needs Node 20 or newer.
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | The live address, e.g. `https://www.yourdomain.com`. Used for canonical links, the sitemap and social cards. |
 | `NEXT_PUBLIC_MEDIA_URL` | Where the background films (`*-hd.mp4`, `*-uhd.mp4`) are hosted. Leave empty to serve them from `public/assets/video`. |
-| `RESEND_API_KEY`, `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL` | Optional. With these, enquiries are emailed. Without them the form falls back to WhatsApp. |
 
 The films were too large to copy into this codebase: upload them to a media store (for example Vercel Blob,
 Cloudflare R2 or Bunny) and set `NEXT_PUBLIC_MEDIA_URL`. The posters are included, so pages still look right without them.
+
+## Leads (Privyr CRM)
+
+Every form (Enquire now popup, home page enquiry, open plots early access, coming-soon project alerts) opens
+WhatsApp with the visitor's details and also posts the lead straight from the browser to the Privyr webhook set in
+`src/data/site.js` (`leadWebhook`). Each lead carries:
+
+- **Lead Source**: Google Ads, Meta Ads, Organic search (Google), Organic social (Instagram), Referral (site), Direct, ...
+- **UTM Source / Medium / Campaign / Term / Content / ID**, **GCLID**, **FBCLID**, **Referrer** and **Landing Page**
+- **Interested In**, **Message**, **Form**, **Page URL** and **Submitted At**
+
+The source is remembered for 90 days (`src/lib/leads.js`), so a visitor who clicks an ad and enquires later is still
+counted for that ad. Tag every ad link with UTM parameters; for Meta ads use for example
+`utm_source=facebook&utm_medium=paid&utm_campaign={{campaign.name}}&utm_content={{ad.name}}`. Google Ads adds `gclid`
+by itself when auto-tagging is on.
+
+## Deploy on Hostinger
+
+1. `npm run build`. It writes `dist/`: one HTML file per page, `_next/` (scripts and styles), `assets/`,
+   `sitemap.xml`, `robots.txt`, `404.html` and `.htaccess`.
+2. Upload everything inside `dist/` (including the hidden `.htaccess`) to `public_html`.
+
+The `.htaccess` (made by `scripts/hostinger.mjs`) serves clean addresses (`/about` from `about.html`), forwards every
+old address in `src/data/redirects.mjs` with a 301, sends visitors to `https://www.` + your domain (from
+`NEXT_PUBLIC_SITE_URL`), shows `404.html` for missing pages and sets caching.
 
 ## Where things live
 
@@ -32,7 +57,6 @@ src/
   app/            pages; each folder is a web address (app/about -> /about)
     (home)/       the home page, with its own layout
     (site)/       every other page: apartments, villas, open-plots, services, about, faqs, projects/[slug]
-    api/enquiry/  the enquiry form endpoint (the only server code)
     sitemap.js    sitemap.xml with every page and every project photo and floor plan
     robots.js     robots.txt
   components/     reusable pieces: header, menus, footer, buttons, cards, forms, JSON-LD
@@ -69,9 +93,5 @@ The page, its listing card, its structured data and its sitemap entry all appear
 
 ## Old links
 
-Every old page address (`cinq-by-raghava.html`, `apartments.html` and so on) forwards to its new address.
-The list is in `src/data/redirects.mjs`.
-
-## Deploy
-
-Push to GitHub, import the repository in Vercel, set the settings above and add your domain.
+Every old page address (`cinq-by-raghava.html`, `apartments.html` and so on) forwards to its new address through
+the `.htaccess`. The list is in `src/data/redirects.mjs`.
