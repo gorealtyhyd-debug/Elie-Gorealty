@@ -64,7 +64,7 @@ export default function MobileMenu({ open, onClose, home = false, active }) {
                   {projectMenu.map((p) => (
                     <Link key={p.label} className="mn-sub" href={home && p.home ? p.home : p.href} onClick={onClose}>
                       <Icon name={p.icon} />
-                      {p.label} <em>{p.mobileNote}</em>
+                      {p.label}
                     </Link>
                   ))}
                 </div>

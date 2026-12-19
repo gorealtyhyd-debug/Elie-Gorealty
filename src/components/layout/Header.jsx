@@ -140,18 +140,11 @@ export default function Header({ home = false, active, onOpenMenu }) {
                     href={home && p.home ? p.home : p.href}
                     onClick={() => setOpen(false)}
                   >
-                    <Picture sizes="320px" src={p.img} alt="" loading="lazy" />
-                    <span>
-                      <b>{p.label}</b>
-                      <small>{p.note}</small>
-                    </span>
+                    <Picture sizes="128px" src={p.img} alt="" loading="lazy" />
+                    <b>{p.label}</b>
                     <i aria-hidden="true">→</i>
                   </Link>
                 ))}
-                <div className="dd-foot">
-                  <span>Commercial</span>
-                  <em>Coming soon</em>
-                </div>
               </div>
             </div>
           ) : (
