@@ -14,7 +14,7 @@ const project = {
         sft: 3500,
         label: 'Unit K, Tower 2',
         bhk: '4 BHK',
-        img3d: '/assets/projects/prestige-clairemont/floor-plans/prestige-clairemont-4-bhk-3500-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/prestige-clairemont/floor-plans/prestige-clairemont-apartments-neopolis-4-bhk-3500-sft-3d-floor-plan.webp',
       },
       {
         sft: 1989,
@@ -67,7 +67,7 @@ const project = {
         at: [240, 165],
       },
     ],
-    plan2d: '/assets/projects/prestige-clairemont/floor-plans/prestige-clairemont-2d-floor-plan.webp',
+    plan2d: '/assets/projects/prestige-clairemont/floor-plans/prestige-clairemont-apartments-neopolis-2d-floor-plan.webp',
     walk: {
       three: '/walkthrough/three.min.js',
       scene: '/walkthrough/home3d.js',
@@ -277,7 +277,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-neopolis-kokapet-hyderabad-hero.jpg',
+    img: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-hero.webp',
     alt: '',
     pos: '50% 40%',
     h1: 'Prestige Clairemont',
@@ -296,7 +296,7 @@ const project = {
     crumbName: 'Prestige Clairemont',
     badge: {
       href: '#walk',
-      img: '/assets/projects/prestige-clairemont/walkthrough/prestige-clairemont-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/prestige-clairemont/walkthrough/prestige-clairemont-apartments-neopolis-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -323,12 +323,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-tower-elevation-neopolis-kokapet-hyderabad.webp',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-tower-elevation.webp',
       alt: 'The Prestige Clairemont towers',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/prestige-clairemont/floor-plans/prestige-clairemont-4-bhk-3500-sft-3d-floor-plan.webp',
+      src: '/assets/projects/prestige-clairemont/floor-plans/prestige-clairemont-apartments-neopolis-4-bhk-3500-sft-3d-floor-plan.webp',
       w: '1600',
       h: '1110',
       alt: '3D view of the 4 BHK, 3,500 sft Unit K home in Tower 2 at Prestige Clairemont',
@@ -350,7 +350,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-neopolis-kokapet-hyderabad-photo.jpg',
+      img: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-photo.webp',
       pos: '30% 40%',
       name: 'Prestige Clairemont',
       fs: '36px',
@@ -389,7 +389,7 @@ const project = {
   master: {
     h2: 'Four towers, <em>one podium.</em>',
     p: 'Choose a tower to see the home types it holds and their sizes. Towers 1 and 4 hold the 3 BHK homes; Towers 2 and 3 add the larger 3 BHK and the 4 BHK homes.',
-    img: '/assets/projects/prestige-clairemont/master-plan/prestige-clairemont-master-plan-neopolis-kokapet-hyderabad.jpg',
+    img: '/assets/projects/prestige-clairemont/master-plan/prestige-clairemont-apartments-neopolis-master-plan.webp',
     w: '1370',
     h: '670',
     alt: 'Prestige Clairemont master plan: four towers around a central clubhouse and pool, courts along the north edge and the entrance on the west road',
@@ -554,79 +554,79 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/prestige-clairemont/walkthrough/prestige-clairemont-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/prestige-clairemont/walkthrough/prestige-clairemont-apartments-neopolis-3d-walkthrough-poster.webp',
     first: 'Living and dining',
     note: 'Unit K in Tower 2, 3,500 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-neopolis-kokapet-hyderabad-hero.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-hero.webp',
       cap: 'The towers at night',
       alt: 'The towers at night',
     },
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-four-towers-in-neopolis.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-four-towers-in.webp',
       cap: 'Four towers in Neopolis',
       alt: 'Four towers in Neopolis',
     },
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-from-the-road.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-from-the-road.webp',
       cap: 'From the road',
       alt: 'From the road',
     },
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-tower-base.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-tower-base.webp',
       cap: 'The tower base',
       alt: 'The tower base',
     },
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-podium.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-podium.webp',
       cap: 'The podium',
       alt: 'The podium',
     },
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-entrance-lobby.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-entrance-lobby.webp',
       cap: 'Entrance lobby',
       alt: 'Entrance lobby',
     },
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-inside-the-lobby.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-inside-the-lobby.webp',
       cap: 'Inside the lobby',
       alt: 'Inside the lobby',
     },
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-pool.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-pool.webp',
       cap: 'The pool',
       alt: 'The pool',
     },
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-living-and-dining.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-living-and-dining.webp',
       cap: 'Living and dining',
       alt: 'Living and dining',
     },
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-dining.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-dining.webp',
       cap: 'Dining',
       alt: 'Dining',
     },
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-bedroom.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-bedroom.webp',
       cap: 'Bedroom',
       alt: 'Bedroom',
     },
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-kitchen.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-kitchen.webp',
       cap: 'Kitchen',
       alt: 'Kitchen',
     },
     {
-      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-view.jpg',
+      src: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-view.webp',
       cap: 'The view',
       alt: 'The view',
     },
   ],
   amenities: {
-    img: '/assets/projects/prestige-clairemont/master-plan/prestige-clairemont-master-plan-neopolis-kokapet-hyderabad.jpg',
+    img: '/assets/projects/prestige-clairemont/master-plan/prestige-clairemont-apartments-neopolis-master-plan.webp',
     alt: 'The Prestige Clairemont site from above',
     pins: [
       {
@@ -667,12 +667,12 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-pool.jpg',
-      '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-inside-the-lobby.jpg',
-      '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-podium.jpg',
-      '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-four-towers-in-neopolis.jpg',
-      '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-from-the-road.jpg',
-      '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-entrance-lobby.jpg',
+      '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-pool.webp',
+      '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-inside-the-lobby.webp',
+      '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-podium.webp',
+      '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-four-towers-in.webp',
+      '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-from-the-road.webp',
+      '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-entrance-lobby.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

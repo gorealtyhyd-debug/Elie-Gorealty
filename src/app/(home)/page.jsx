@@ -17,7 +17,8 @@ export const metadata = {
     description:
       "GoRealty Property Hub — Hyderabad's leading real estate investment destination. Curated premium apartments, villas and land parcels for families, NRIs and investors.",
     path: '/',
-    image: '/assets/video/project-poster.jpg',
+    keywords: ['real estate in Hyderabad', 'luxury homes in Hyderabad', 'new launch projects in Hyderabad', 'apartments in Kokapet', 'apartments in Financial District Hyderabad', 'villas in Hyderabad', 'NRI investment Hyderabad', 'best real estate advisor Hyderabad'],
+    image: '/assets/video/gorealty-hyderabad-high-rise-skyline-at-dusk.webp',
   }),
   title: { absolute: 'GoRealty Property Hub — Premium Real Estate Advisory, Hyderabad' },
 };

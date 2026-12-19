@@ -6,7 +6,7 @@ const project = {
     'Prestige Beverly Hills by Prestige Group on the ORR service road in Kokapet, Hyderabad. 816 homes of 1,796 to 2,708 sft in three G+35 towers on 5.85 acres. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Prestige Beverly Hills',
-    plan2d: '/assets/projects/prestige-beverly-hills/floor-plans/prestige-beverly-hills-2d-floor-plan.webp',
+    plan2d: '/assets/projects/prestige-beverly-hills/floor-plans/prestige-beverly-hills-apartments-kokapet-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '3 and 4 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 1796,
         label: 'Type A, in all three towers',
         bhk: '3 BHK',
-        img3d: '/assets/projects/prestige-beverly-hills/floor-plans/prestige-beverly-hills-3-bhk-1796-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/prestige-beverly-hills/floor-plans/prestige-beverly-hills-apartments-kokapet-3-bhk-1796-sft-3d-floor-plan.webp',
       },
       {
         sft: 1874,
@@ -254,7 +254,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-kokapet-hyderabad-hero.jpg',
+    img: '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-hero.webp',
     alt: '',
     pos: '50% 40%',
     h1: 'Prestige Beverly Hills',
@@ -273,7 +273,7 @@ const project = {
     crumbName: 'Prestige Beverly Hills',
     badge: {
       href: '#walk',
-      img: '/assets/projects/prestige-beverly-hills/walkthrough/prestige-beverly-hills-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/prestige-beverly-hills/walkthrough/prestige-beverly-hills-apartments-kokapet-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -300,12 +300,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-tower-elevation-kokapet-hyderabad.webp',
+      src: '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-tower-elevation.webp',
       alt: 'The Prestige Beverly Hills towers',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/prestige-beverly-hills/floor-plans/prestige-beverly-hills-3-bhk-1796-sft-3d-floor-plan.webp',
+      src: '/assets/projects/prestige-beverly-hills/floor-plans/prestige-beverly-hills-apartments-kokapet-3-bhk-1796-sft-3d-floor-plan.webp',
       w: '1600',
       h: '1469',
       alt: '3D view of the 3 BHK Type A home, 1,796 sft at Prestige Beverly Hills',
@@ -328,7 +328,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-kokapet-hyderabad-photo.jpg',
+      img: '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-photo.webp',
       pos: '50% 50%',
       name: 'Prestige Beverly Hills',
       fs: '30px',
@@ -366,7 +366,7 @@ const project = {
   master: {
     h2: 'Three towers, <em>one garden.</em>',
     p: 'Choose a tower to see its homes. The three towers stand around a central garden, with the clubhouse and pool to the north-west and the gate on the road to the east.',
-    img: '/assets/projects/prestige-beverly-hills/master-plan/prestige-beverly-hills-master-plan-kokapet-hyderabad.jpg',
+    img: '/assets/projects/prestige-beverly-hills/master-plan/prestige-beverly-hills-apartments-kokapet-master-plan.webp',
     w: '800',
     h: '895',
     alt: 'Prestige Beverly Hills master plan: Tower 1 to the north-east, Towers 2 and 3 to the south, the clubhouse and pool to the north-west and the entry on the east road',
@@ -539,29 +539,29 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/prestige-beverly-hills/walkthrough/prestige-beverly-hills-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/prestige-beverly-hills/walkthrough/prestige-beverly-hills-apartments-kokapet-3d-walkthrough-poster.webp',
     first: 'Living and dining',
     note: 'The 3 BHK Type A, 1,796 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-kokapet-hyderabad-hero.jpg',
+      src: '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-hero.webp',
       cap: 'Prestige Beverly Hills',
       alt: 'Prestige Beverly Hills',
     },
     {
-      src: '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-towers-from-the-road.jpg',
+      src: '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-towers-from-the-road.webp',
       cap: 'The towers from the road',
       alt: 'The towers from the road',
     },
     {
-      src: '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-kokapet-hyderabad-photo.jpg',
+      src: '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-photo.webp',
       cap: 'The entrance gate',
       alt: 'The entrance gate',
     },
   ],
   amenities: {
-    img: '/assets/projects/prestige-beverly-hills/master-plan/prestige-beverly-hills-master-plan-kokapet-hyderabad.jpg',
+    img: '/assets/projects/prestige-beverly-hills/master-plan/prestige-beverly-hills-apartments-kokapet-master-plan.webp',
     alt: 'Prestige Beverly Hills site from above',
     pins: [
       {
@@ -584,9 +584,9 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-kokapet-hyderabad-hero.jpg',
-      '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-towers-from-the-road.jpg',
-      '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-kokapet-hyderabad-photo.jpg',
+      '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-hero.webp',
+      '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-towers-from-the-road.webp',
+      '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-photo.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

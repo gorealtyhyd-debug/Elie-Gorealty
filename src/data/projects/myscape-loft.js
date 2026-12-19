@@ -6,7 +6,7 @@ const project = {
     'Myscape Loft by Myscape Properties in Puppalaguda, by the Financial District, Hyderabad. One tower of 36 four bedroom homes, two a floor: 5,100 sft east facing and 5,200 sft west facing. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Myscape Loft',
-    plan2d: '/assets/projects/myscape-loft/floor-plans/myscape-loft-2d-floor-plan.webp',
+    plan2d: '/assets/projects/myscape-loft/floor-plans/myscape-loft-apartments-puppalaguda-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 5100,
         label: 'East facing, units 2 to 20 (even)',
         bhk: '4 BHK',
-        img3d: '/assets/projects/myscape-loft/floor-plans/myscape-loft-4-bhk-5100-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/myscape-loft/floor-plans/myscape-loft-apartments-puppalaguda-4-bhk-5100-sft-3d-floor-plan.webp',
       },
       {
         sft: 5200,
@@ -226,7 +226,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/myscape-loft/gallery/myscape-loft-puppalaguda-hyderabad-hero.jpg',
+    img: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-hero.webp',
     alt: '',
     pos: '50% 35%',
     h1: 'Myscape Loft',
@@ -245,7 +245,7 @@ const project = {
     crumbName: 'Myscape Loft',
     badge: {
       href: '#walk',
-      img: '/assets/projects/myscape-loft/gallery/myscape-loft-puppalaguda-hyderabad-photo.jpg',
+      img: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-photo.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -272,12 +272,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/myscape-loft/gallery/myscape-loft-tower.webp',
+      src: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-tower.webp',
       alt: 'The Myscape Loft tower',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/myscape-loft/gallery/myscape-loft-3d-view-of-the-east-facing-4-bhk.webp',
+      src: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-3d-view-of-the-east-facing-4-bhk.webp',
       w: '1600',
       h: '949',
       alt: '3D view of the east facing 4 BHK, 5,100 sft at Myscape Loft',
@@ -300,7 +300,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/myscape-loft/gallery/myscape-loft-puppalaguda-hyderabad-photo-2.jpg',
+      img: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-photo-2.webp',
       pos: '50% 50%',
       name: 'Myscape Loft',
       fs: '36px',
@@ -334,7 +334,7 @@ const project = {
   master: {
     h2: 'One tower, <em>two homes a floor.</em>',
     p: 'Choose a wing to see its home. The tower splits around a central lift core, with the west facing home on one side and the east facing home on the other, and a fire drive running all round.',
-    img: '/assets/projects/myscape-loft/gallery/myscape-loft-puppalaguda-hyderabad-photo-3.jpg',
+    img: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-photo-3.webp',
     w: '820',
     h: '1100',
     alt: 'Myscape Loft master plan: one tower split into a west and an east wing around a lift core and a children’s play lawn, with the entrance from the road on the north side',
@@ -444,44 +444,44 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/myscape-loft/gallery/myscape-loft-foyer.jpg',
+    poster: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-foyer.webp',
     first: 'Foyer',
     note: 'The east facing 4 BHK, 5,100 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/myscape-loft/gallery/myscape-loft-at-dusk.jpg',
+      src: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-at-dusk.webp',
       cap: 'Myscape Loft at dusk',
       alt: 'Myscape Loft at dusk',
     },
     {
-      src: '/assets/projects/myscape-loft/gallery/myscape-loft-tower-from-the-road.jpg',
+      src: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-tower-from-the-road.webp',
       cap: 'The tower from the road',
       alt: 'The tower from the road',
     },
     {
-      src: '/assets/projects/myscape-loft/gallery/myscape-loft-verandah-open-to-the-city.jpg',
+      src: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-verandah-open-to-the-city.webp',
       cap: 'The verandah, open to the city',
       alt: 'The verandah, open to the city',
     },
     {
-      src: '/assets/projects/myscape-loft/gallery/myscape-loft-living-room.jpg',
+      src: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-living-room.webp',
       cap: 'The living room',
       alt: 'The living room',
     },
     {
-      src: '/assets/projects/myscape-loft/gallery/myscape-loft-bedroom.jpg',
+      src: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-bedroom.webp',
       cap: 'A bedroom',
       alt: 'A bedroom',
     },
     {
-      src: '/assets/projects/myscape-loft/gallery/myscape-loft-pool.jpg',
+      src: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-pool.webp',
       cap: 'The pool',
       alt: 'The pool',
     },
   ],
   amenities: {
-    img: '/assets/projects/myscape-loft/gallery/myscape-loft-site-from-above.jpg',
+    img: '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-site-from-above.webp',
     alt: 'Myscape Loft site from above',
     pins: [
       {
@@ -510,10 +510,10 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/myscape-loft/gallery/myscape-loft-puppalaguda-hyderabad-photo-4.jpg',
-      '/assets/projects/myscape-loft/gallery/myscape-loft-puppalaguda-hyderabad-photo-5.jpg',
-      '/assets/projects/myscape-loft/gallery/myscape-loft-puppalaguda-hyderabad-photo-6.jpg',
-      '/assets/projects/myscape-loft/gallery/myscape-loft-puppalaguda-hyderabad-photo-7.jpg',
+      '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-photo-4.webp',
+      '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-photo-5.webp',
+      '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-photo-6.webp',
+      '/assets/projects/myscape-loft/gallery/myscape-loft-apartments-puppalaguda-photo-7.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

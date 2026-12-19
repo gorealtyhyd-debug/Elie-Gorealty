@@ -1,0 +1,92 @@
+import { faqTopics } from '@/data/faqs';
+import { listings } from '@/data/listings';
+import { projects } from '@/data/projects';
+import { offices, seo, site } from '@/data/site';
+import { projectPlace } from '@/lib/projectSeo';
+import { absolute } from '@/lib/seo';
+
+/**
+ * llms.txt and llms-full.txt (https://llmstxt.org): a plain-text guide to the site for AI answer engines
+ * (ChatGPT, Claude, Perplexity, Gemini, Copilot), so they can describe GoRealty and its projects accurately and
+ * link to the right page. Built from the same data as the pages, so it never goes out of date.
+ */
+
+const text = (html = '') =>
+  html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const listed = Object.fromEntries([...listings.apartments, ...listings.villas].filter((l) => l.slug).map((l) => [l.slug, l]));
+
+function projectLine(p) {
+  const { name, by, place } = projectPlace(p);
+  const l = listed[p.slug] || {};
+  const bits = [
+    p.project?.cfg || l.config,
+    l.size && `${l.size} sft`,
+    by && `by ${by}`,
+    place,
+    (l.reraNo || l.rera) && `TS RERA ${l.reraNo || 'registered'}`,
+    l.completion && `completion ${l.completion}`,
+  ].filter(Boolean);
+  return `- [${name}](${absolute(`/projects/${p.slug}`)}): ${bits.join(' · ')}`;
+}
+
+const header = () => `# ${site.name}
+
+> ${site.description} Advisory office in ${site.address.street}, ${site.address.city}, ${site.address.region}, India. Call ${site.phoneLabel} or WhatsApp; email ${site.email}. Open ${site.hours}.
+
+GoRealty Property Hub is a real estate advisory in Hyderabad, Telangana, India. It shortlists TS RERA registered luxury apartments, villas and (soon) open plots in West Hyderabad, mainly ${seo.localities.slice(0, 10).join(', ')}. Buyers, NRIs and investors get verified cost sheets, 2D and 3D floor plans, price and EMI calculators, 3D walkthroughs, site visits, home loan and legal help at no extra fee on primary bookings. Offices: ${offices.map(([a, b]) => `${a} (${b})`).join(', ')}.
+`;
+
+const mainPages = () => `## Main pages
+
+- [Home](${absolute('/')}): featured projects, upcoming launches, how GoRealty works, client reviews and enquiry form
+- [Apartments in Hyderabad](${absolute('/apartments')}): every shortlisted apartment project; filter by builder, locality, BHK and size
+- [Villas in Hyderabad](${absolute('/villas')}): gated villa communities
+- [Open plots in Hyderabad](${absolute('/open-plots')}): coming soon, early access list
+- [Services](${absolute('/services')}): advisory, shortlisting, site visits, negotiation, legal checks, home loans, NRI desk, after-sales
+- [About GoRealty](${absolute('/about')}): the team and its four promises
+- [FAQs](${absolute('/faqs')}): buying, selling, RERA, legal, loans, taxes and GST, NRI investment, Vastu
+`;
+
+export function llmsTxt() {
+  return `${header()}
+${mainPages()}
+## Projects
+
+${projects.map(projectLine).join('\n')}
+
+## Optional
+
+- [Full text for AI assistants](${absolute('/llms-full.txt')}): every project's facts and every FAQ answer
+- [Sitemap](${absolute('/sitemap.xml')})
+- [Image sitemap](${absolute('/image-sitemap.xml')})
+`;
+}
+
+export function llmsFullTxt() {
+  const projectBlocks = projects.map((p) => {
+    const { name } = projectPlace(p);
+    const facts = [...(p.overview?.facts || []), ...(p.hero?.facts || [])]
+      .map(([k, v]) => `- ${text(k)}: ${text(v)}`)
+      .filter((l, i, a) => a.indexOf(l) === i);
+    const about = text(p.overview?.p || '');
+    const address = p.location?.p ? `\nAddress: ${text(p.location.p)}` : '';
+    return `### ${name}\n\nPage: ${absolute(`/projects/${p.slug}`)}\n\n${text(p.description)}${about ? `\n\n${about}` : ''}${address}\n\n${facts.join('\n')}`;
+  });
+  const faqBlocks = faqTopics.map((t) => `### ${t.title}\n\n${t.questions.map((q) => `**${text(q.q)}**\n${text(q.a)}`).join('\n\n')}`);
+  return `${header()}
+${mainPages()}
+## Projects in detail
+
+${projectBlocks.join('\n\n')}
+
+## Frequently asked questions
+
+${faqBlocks.join('\n\n')}
+`;
+}

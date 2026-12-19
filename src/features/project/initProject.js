@@ -1,3 +1,5 @@
+import { pictureHtml } from '@/lib/picture';
+
 /**
  * Project page behaviour: floor buttons and the tower marker, 2D / 3D plan, the enlarged plan viewer, the price
  * table and calculator, the master plan (choose, zoom, drag, pinch), the gallery strip, the amenity pins and the
@@ -34,8 +36,8 @@ export default function initProject(env, C, PLAN) {
   const d2 = $('.ov-plan .d2'),
     img2d = (c) =>
       c === 'cover'
-        ? `<img src="${C.plan2d}" alt="${C.plan2dAlt || ''}" decoding="async" style="display:block;width:100%;aspect-ratio:1.3;object-fit:contain;border-radius:8px;filter:none;background:#5f8a43">`
-        : `<img src="${C.plan2d}" alt="${C.plan2dAlt || ''}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain">`;
+        ? pictureHtml(C.plan2d, { alt: C.plan2dAlt || '', decoding: 'async', sizes: '(max-width: 760px) 92vw, 480px', style: 'display:block;width:100%;aspect-ratio:1.3;object-fit:contain;border-radius:8px;filter:none;background:#5f8a43' })
+        : pictureHtml(C.plan2d, { alt: C.plan2dAlt || '', decoding: 'async', sizes: '(max-width: 900px) 92vw, 60vw', style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain' });
   if (d2 && C.plan2d) d2.innerHTML = img2d('contain');
   else if (d2 && PLAN) d2.innerHTML = PLAN.svg();
   const pz = $('.pz'),
@@ -79,13 +81,16 @@ export default function initProject(env, C, PLAN) {
     const p = $('.ov-pin'),
       im = $('.ov-t img'),
       b = C.bands[st.band];
-    if (!p || !im || !b || !b.at || !im.naturalWidth) return;
+    // b.at is in pixels of the original picture; the browser may have loaded a smaller copy, so use the original size
+    const nw = im && (+im.dataset.nw || im.naturalWidth),
+      nh = im && (+im.dataset.nh || im.naturalHeight);
+    if (!p || !im || !b || !b.at || !nw) return;
     const box = p.offsetParent || im.parentElement,
       ib = im.getBoundingClientRect(),
       bb = box.getBoundingClientRect(),
-      s = Math.min(ib.width / im.naturalWidth, ib.height / im.naturalHeight),
-      cw = im.naturalWidth * s,
-      ch = im.naturalHeight * s,
+      s = Math.min(ib.width / nw, ib.height / nh),
+      cw = nw * s,
+      ch = nh * s,
       x0 = ib.left + (ib.width - cw) / 2 - bb.left,
       y0 = ib.top + ib.height - ch - bb.top;
     p.style.right = 'auto';
@@ -417,7 +422,7 @@ export default function initProject(env, C, PLAN) {
       ims = $$('.am-c .im img', am),
       pts = $$('.am-p', am),
       inn = $('.am-in', am),
-      im0 = $('.am-in>img', am);
+      im0 = $('.am-in img', am);
     let a = 0,
       tm = 0,
       held = false;

@@ -6,7 +6,7 @@ const project = {
     'W by DSR by DSR Builders and Developers in Kondapur, Hyderabad. 88 large 4 BHK homes of 5,999 sft on 1.82 acres. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'W by DSR',
-    plan2d: '/assets/projects/dsr-w/floor-plans/dsr-w-2d-floor-plan.webp',
+    plan2d: '/assets/projects/dsr-w/floor-plans/dsr-w-apartments-kondapur-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 5999,
         label: 'Sky homes with wraparound balconies',
         bhk: '4 BHK',
-        img3d: '/assets/projects/dsr-w/floor-plans/dsr-w-4-bhk-5999-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/dsr-w/floor-plans/dsr-w-apartments-kondapur-4-bhk-5999-sft-3d-floor-plan.webp',
       },
     ],
     bands: [
@@ -197,7 +197,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/dsr-w/gallery/dsr-w-kondapur-hyderabad-hero.jpg',
+    img: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-hero.webp',
     alt: '',
     pos: '50% 50%',
     h1: 'W by DSR',
@@ -216,7 +216,7 @@ const project = {
     crumbName: 'W by DSR',
     badge: {
       href: '#walk',
-      img: '/assets/projects/dsr-w/gallery/dsr-w-kondapur-hyderabad-photo.jpg',
+      img: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-photo.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -243,12 +243,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/dsr-w/gallery/dsr-w-towers-on-the-kondapur-main-road.webp',
+      src: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-towers-on-the-main-road.webp',
       alt: 'The W by DSR towers on the Kondapur main road',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/dsr-w/gallery/dsr-w-3d-view-of-the-4-bhk-5-999.webp',
+      src: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-3d-view-of-the-4-bhk-5-999.webp',
       w: '1600',
       h: '1030',
       alt: '3D view of the 4 BHK, 5,999 sft at W by DSR',
@@ -270,7 +270,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/dsr-w/gallery/dsr-w-kondapur-hyderabad-photo-2.jpg',
+      img: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-photo-2.webp',
       pos: '50% 50%',
       name: 'W by DSR',
       fs: '40px',
@@ -301,7 +301,7 @@ const project = {
   master: {
     h2: 'Two wings, <em>one address.</em>',
     p: 'Choose a wing to see the homes it holds. Both wings rise from a landscaped podium on the Kondapur main road, with the play areas, a sports court and a garden along the far edge.',
-    img: '/assets/projects/dsr-w/gallery/dsr-w-kondapur-hyderabad-photo-3.jpg',
+    img: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-photo-3.webp',
     w: '1038',
     h: '500',
     alt: 'W by DSR site plan from above: the main road on the left, two tower wings with roof gardens in the middle, and a play area, sports court and garden on the right',
@@ -411,44 +411,44 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/dsr-w/gallery/dsr-w-living.jpg',
+    poster: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-living.webp',
     first: 'Living',
     note: 'The 4 BHK, 5,999 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/dsr-w/gallery/dsr-w-on-the-main-road.jpg',
+      src: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-on-the-main-road.webp',
       cap: 'W by DSR on the main road',
       alt: 'W by DSR on the main road',
     },
     {
-      src: '/assets/projects/dsr-w/gallery/dsr-w-two-wings-at-dusk.jpg',
+      src: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-two-wings-at-dusk.webp',
       cap: 'The two wings at dusk',
       alt: 'The two wings at dusk',
     },
     {
-      src: '/assets/projects/dsr-w/gallery/dsr-w-from-the-street.jpg',
+      src: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-from-the-street.webp',
       cap: 'From the street',
       alt: 'From the street',
     },
     {
-      src: '/assets/projects/dsr-w/gallery/dsr-w-towers-by-evening.jpg',
+      src: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-towers-by-evening.webp',
       cap: 'The towers by evening',
       alt: 'The towers by evening',
     },
     {
-      src: '/assets/projects/dsr-w/gallery/dsr-w-tower-in-daylight.jpg',
+      src: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-tower-in-daylight.webp',
       cap: 'The tower in daylight',
       alt: 'The tower in daylight',
     },
     {
-      src: '/assets/projects/dsr-w/gallery/dsr-w-wraparound-balconies.jpg',
+      src: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-wraparound-balconies.webp',
       cap: 'Wraparound balconies',
       alt: 'Wraparound balconies',
     },
   ],
   amenities: {
-    img: '/assets/projects/dsr-w/gallery/dsr-w-site-from-above.jpg',
+    img: '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-site-from-above.webp',
     alt: 'W by DSR site from above',
     pins: [
       {
@@ -477,10 +477,10 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/dsr-w/gallery/dsr-w-kondapur-hyderabad-photo-4.jpg',
-      '/assets/projects/dsr-w/gallery/dsr-w-kondapur-hyderabad-photo-5.jpg',
-      '/assets/projects/dsr-w/gallery/dsr-w-kondapur-hyderabad-photo-6.jpg',
-      '/assets/projects/dsr-w/gallery/dsr-w-kondapur-hyderabad-photo-7.jpg',
+      '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-photo-4.webp',
+      '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-photo-5.webp',
+      '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-photo-6.webp',
+      '/assets/projects/dsr-w/gallery/dsr-w-apartments-kondapur-photo-7.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s site rendering; images are the developer’s artist’s impressions. Amenities as listed for the project.',

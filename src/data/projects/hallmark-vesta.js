@@ -6,7 +6,7 @@ const project = {
     'Hallmark Vesta by Hallmark Builders in Pati, off Kollur, Hyderabad. 222 homes of 1,266 to 1,706 sft over G+5 floors, with a clubhouse and indoor pool. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Hallmark Vesta',
-    plan2d: '/assets/projects/hallmark-vesta/floor-plans/hallmark-vesta-2d-floor-plan.webp',
+    plan2d: '/assets/projects/hallmark-vesta/floor-plans/hallmark-vesta-apartments-pati-kollur-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '2 and 3 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 1706,
         label: 'East and west facing, Flats 01, 15, 16, 19, 20, 23, 24, 27, 28, 31, 32, 35, 36',
         bhk: '3 BHK',
-        img3d: '/assets/projects/hallmark-vesta/floor-plans/hallmark-vesta-3-bhk-1706-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/hallmark-vesta/floor-plans/hallmark-vesta-apartments-pati-kollur-3-bhk-1706-sft-3d-floor-plan.webp',
       },
       {
         sft: 1306,
@@ -196,7 +196,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-pati-off-kollur-hyderabad-hero.jpg',
+    img: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-hero.webp',
     alt: '',
     pos: '50% 50%',
     h1: 'Hallmark Vesta',
@@ -215,7 +215,7 @@ const project = {
     crumbName: 'Hallmark Vesta',
     badge: {
       href: '#walk',
-      img: '/assets/projects/hallmark-vesta/walkthrough/hallmark-vesta-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/hallmark-vesta/walkthrough/hallmark-vesta-apartments-pati-kollur-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -242,12 +242,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-tower-elevation-pati-off-kollur-hyderabad.webp',
+      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-tower-elevation.webp',
       alt: 'The Hallmark Vesta clubhouse and residential blocks',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/hallmark-vesta/floor-plans/hallmark-vesta-3-bhk-1706-sft-3d-floor-plan.webp',
+      src: '/assets/projects/hallmark-vesta/floor-plans/hallmark-vesta-apartments-pati-kollur-3-bhk-1706-sft-3d-floor-plan.webp',
       w: '1600',
       h: '1356',
       alt: '3D view of the east facing 3 BHK, 1,706 sft (Flats 15, 16 and 19) at Hallmark Vesta',
@@ -270,7 +270,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-pati-off-kollur-hyderabad-photo.jpg',
+      img: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-photo.webp',
       pos: '50% 50%',
       name: 'Hallmark Vesta',
       fs: '36px',
@@ -306,7 +306,7 @@ const project = {
   master: {
     h2: 'One block, <em>three wings.</em>',
     p: 'Choose a wing to see its homes on each floor. The wings wrap a string of courts and decks, with the clubhouse and gate on the approach road to the east.',
-    img: '/assets/projects/hallmark-vesta/master-plan/hallmark-vesta-master-plan-pati-off-kollur-hyderabad.jpg',
+    img: '/assets/projects/hallmark-vesta/master-plan/hallmark-vesta-apartments-pati-kollur-master-plan.webp',
     w: '1400',
     h: '984',
     alt: 'Hallmark Vesta master plan: a west wing, a north wing and a south row of homes around landscaped courts, with the entrance on the approach road to the east',
@@ -475,54 +475,54 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/hallmark-vesta/walkthrough/hallmark-vesta-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/hallmark-vesta/walkthrough/hallmark-vesta-apartments-pati-kollur-3d-walkthrough-poster.webp',
     first: 'Living',
     note: 'The east facing 3 BHK, 1,706 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-pati-off-kollur-hyderabad-photo.jpg',
+      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-photo.webp',
       cap: 'Hallmark Vesta from above',
       alt: 'Hallmark Vesta from above',
     },
     {
-      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-clubhouse-on-the-approach-road.jpg',
+      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-clubhouse-on-the-approach-road.webp',
       cap: 'The clubhouse on the approach road',
       alt: 'The clubhouse on the approach road',
     },
     {
-      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-pati-off-kollur-hyderabad-hero.jpg',
+      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-hero.webp',
       cap: 'The entrance',
       alt: 'The entrance',
     },
     {
-      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-play-areas-and-courts.jpg',
+      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-play-areas-and-courts.webp',
       cap: 'The play areas and courts',
       alt: 'The play areas and courts',
     },
     {
-      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-garden-walks-between-the-wings.jpg',
+      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-garden-walks-between-the-wings.webp',
       cap: 'Garden walks between the wings',
       alt: 'Garden walks between the wings',
     },
     {
-      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-residential-wing.jpg',
+      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-residential-wing.webp',
       cap: 'A residential wing',
       alt: 'A residential wing',
     },
     {
-      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-indoor-pool.jpg',
+      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-indoor-pool.webp',
       cap: 'The indoor pool',
       alt: 'The indoor pool',
     },
     {
-      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-living-room.jpg',
+      src: '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-living-room.webp',
       cap: 'A living room',
       alt: 'A living room',
     },
   ],
   amenities: {
-    img: '/assets/projects/hallmark-vesta/master-plan/hallmark-vesta-master-plan-pati-off-kollur-hyderabad.jpg',
+    img: '/assets/projects/hallmark-vesta/master-plan/hallmark-vesta-apartments-pati-kollur-master-plan.webp',
     alt: 'Hallmark Vesta site from above',
     pins: [
       {
@@ -551,10 +551,10 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-indoor-pool.jpg',
-      '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-clubhouse-on-the-approach-road.jpg',
-      '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-play-areas-and-courts.jpg',
-      '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-garden-walks-between-the-wings.jpg',
+      '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-indoor-pool.webp',
+      '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-clubhouse-on-the-approach-road.webp',
+      '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-play-areas-and-courts.webp',
+      '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-garden-walks-between-the-wings.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

@@ -6,7 +6,7 @@ const project = {
     'SAS Crown by SAS Infra in Kokapet, Hyderabad. Five towers of up to 57 levels with just 235 homes, one home a floor, of 6,565 to 8,811 sft on 4.5 acres. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'SAS Crown',
-    plan2d: '/assets/projects/sas-crown/floor-plans/sas-crown-2d-floor-plan.webp',
+    plan2d: '/assets/projects/sas-crown/floor-plans/sas-crown-apartments-kokapet-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 and 5 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 6565,
         label: 'Tower 4, east facing, one home a floor',
         bhk: '4 BHK',
-        img3d: '/assets/projects/sas-crown/floor-plans/sas-crown-4-bhk-6565-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/sas-crown/floor-plans/sas-crown-apartments-kokapet-4-bhk-6565-sft-3d-floor-plan.webp',
       },
       {
         sft: 6999,
@@ -249,7 +249,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/sas-crown/gallery/sas-crown-kokapet-hyderabad-hero.jpg',
+    img: '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-hero.webp',
     alt: '',
     pos: '50% 35%',
     h1: 'SAS Crown',
@@ -268,7 +268,7 @@ const project = {
     crumbName: 'SAS Crown',
     badge: {
       href: '#walk',
-      img: '/assets/projects/sas-crown/walkthrough/sas-crown-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/sas-crown/walkthrough/sas-crown-apartments-kokapet-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -295,12 +295,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/sas-crown/gallery/sas-crown-tower-elevation-kokapet-hyderabad.webp',
+      src: '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-tower-elevation.webp',
       alt: 'The SAS Crown towers',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/sas-crown/floor-plans/sas-crown-4-bhk-6565-sft-3d-floor-plan.webp',
+      src: '/assets/projects/sas-crown/floor-plans/sas-crown-apartments-kokapet-4-bhk-6565-sft-3d-floor-plan.webp',
       w: '1600',
       h: '1311',
       alt: '3D view of the east facing Tower 4 home, 6,565 sft at SAS Crown',
@@ -324,7 +324,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/sas-crown/gallery/sas-crown-kokapet-hyderabad-photo.jpg',
+      img: '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-photo.webp',
       pos: '50% 50%',
       name: 'SAS Crown',
       fs: '36px',
@@ -359,7 +359,7 @@ const project = {
   master: {
     h2: 'Five towers, <em>one home a floor.</em>',
     p: 'Choose a tower to see the home it holds on every floor. Towers 1, 2 and 3 hold the 8,811 sft homes, Tower 4 the 6,565 sft east facing homes and Tower 5 the 6,999 sft west facing homes, around a clubhouse of over a lakh sft.',
-    img: '/assets/projects/sas-crown/master-plan/sas-crown-master-plan-kokapet-hyderabad.jpg',
+    img: '/assets/projects/sas-crown/master-plan/sas-crown-apartments-kokapet-master-plan.webp',
     w: '745',
     h: '558',
     alt: 'SAS Crown master plan: five towers around a central roundabout garden, the pool deck to the north and the clubhouse at the north-east corner',
@@ -517,49 +517,49 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/sas-crown/walkthrough/sas-crown-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/sas-crown/walkthrough/sas-crown-apartments-kokapet-3d-walkthrough-poster.webp',
     first: 'Living',
     note: 'The east facing Tower 4 home, 6,565 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/sas-crown/gallery/sas-crown-kokapet-hyderabad-hero.jpg',
+      src: '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-hero.webp',
       cap: 'SAS Crown at dusk',
       alt: 'SAS Crown at dusk',
     },
     {
-      src: '/assets/projects/sas-crown/gallery/sas-crown-kokapet-hyderabad-photo.jpg',
+      src: '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-photo.webp',
       cap: 'The towers',
       alt: 'The towers',
     },
     {
-      src: '/assets/projects/sas-crown/gallery/sas-crown-from-above.jpg',
+      src: '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-from-above.webp',
       cap: 'From above',
       alt: 'From above',
     },
     {
-      src: '/assets/projects/sas-crown/gallery/sas-crown-double-height-living-room.jpg',
+      src: '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-double-height-living-room.webp',
       cap: 'A double height living room',
       alt: 'A double height living room',
     },
     {
-      src: '/assets/projects/sas-crown/gallery/sas-crown-clubhouse.jpg',
+      src: '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-clubhouse.webp',
       cap: 'The clubhouse',
       alt: 'The clubhouse',
     },
     {
-      src: '/assets/projects/sas-crown/gallery/sas-crown-business-lounge.jpg',
+      src: '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-business-lounge.webp',
       cap: 'The business lounge',
       alt: 'The business lounge',
     },
     {
-      src: '/assets/projects/sas-crown/gallery/sas-crown-arrival-lobby.jpg',
+      src: '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-arrival-lobby.webp',
       cap: 'Arrival lobby',
       alt: 'Arrival lobby',
     },
   ],
   amenities: {
-    img: '/assets/projects/sas-crown/master-plan/sas-crown-master-plan-kokapet-hyderabad.jpg',
+    img: '/assets/projects/sas-crown/master-plan/sas-crown-apartments-kokapet-master-plan.webp',
     alt: 'SAS Crown site from above',
     pins: [
       {
@@ -588,10 +588,10 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/sas-crown/gallery/sas-crown-clubhouse.jpg',
-      '/assets/projects/sas-crown/gallery/sas-crown-kokapet-hyderabad-photo-2.jpg',
-      '/assets/projects/sas-crown/gallery/sas-crown-kokapet-hyderabad-photo-3.jpg',
-      '/assets/projects/sas-crown/gallery/sas-crown-kokapet-hyderabad-photo-4.jpg',
+      '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-clubhouse.webp',
+      '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-photo-2.webp',
+      '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-photo-3.webp',
+      '/assets/projects/sas-crown/gallery/sas-crown-apartments-kokapet-photo-4.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master plan are approximate; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

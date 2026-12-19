@@ -3,7 +3,8 @@ import ProjectPage from '@/sections/project/ProjectPage';
 import JsonLd from '@/components/seo/JsonLd';
 import { projectBySlug, projects } from '@/data/projects';
 import { pageMeta } from '@/lib/seo';
-import { projectLd, withSeoAlts } from '@/lib/projectSeo';
+import { projectKeywords, projectLd, projectPlace, withSeoAlts } from '@/lib/projectSeo';
+import { seo } from '@/data/site';
 
 /* Every project page is built ahead of time as plain HTML (no server needed to show it). */
 export const dynamicParams = false;
@@ -15,7 +16,16 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = projectBySlug[slug];
   if (!p) return {};
-  return pageMeta({ title: p.title, description: p.description, path: `/projects/${slug}`, image: p.hero.img });
+  const { place } = projectPlace(p);
+  return pageMeta({
+    title: p.title,
+    description: p.description,
+    path: `/projects/${slug}`,
+    image: p.hero.img,
+    imageAlt: withSeoAlts(p).hero?.alt,
+    keywords: projectKeywords(p),
+    place: { ...seo.geo, placename: `${place}, Telangana`, lat: null },
+  });
 }
 
 export default async function Page({ params }) {

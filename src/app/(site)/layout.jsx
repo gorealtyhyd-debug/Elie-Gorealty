@@ -11,7 +11,7 @@ export const viewport = baseViewport;
 /* Root layout of the inner pages (About, FAQs, Apartments, Villas and every project page). */
 export default function SiteLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <FontLinks />
         <JsonLd data={organizationLd()} />

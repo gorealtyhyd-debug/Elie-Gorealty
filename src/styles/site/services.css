@@ -5,7 +5,8 @@
 .sv-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;border-radius:999px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap;padding:17px 30px;border:1px solid transparent;transition:background .35s var(--ease),color .35s,border-color .35s}
 .sv-pap{background:var(--paper);color:var(--ink)}.sv-pap:hover{background:#fff}.sv-ln{border-color:rgba(251,248,242,.6);color:var(--paper)}.sv-ln:hover{background:rgba(251,248,242,.14)}.sv-br{background:var(--brass);color:#fff}.sv-br:hover{background:var(--brass-lt)}
 .sv-hero{position:relative;min-height:78svh;display:flex;align-items:flex-end;padding:150px var(--gx) 90px;color:var(--paper);overflow:hidden;background:var(--ink-deep)}
-.sv-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sv-hero>img,
+.sv-hero>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sv-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,22,40,.55),rgba(12,22,40,.88))}
 .sv-in{position:relative;z-index:1;max-width:980px}
 .sv-hero h1{font-size:clamp(50px,7.4vw,108px);margin-top:20px}.sv-hero h1 em{color:var(--brass-lt)}

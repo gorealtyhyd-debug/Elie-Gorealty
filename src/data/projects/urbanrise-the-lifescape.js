@@ -14,7 +14,7 @@ const project = {
   },
   mainClass: ['pj', 'gen'],
   hero: {
-    img: '/assets/img/stock/10647324.jpg',
+    img: '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-modern-villa-with-pool.webp',
     alt: 'Urbanrise The Lifescape',
     pos: null,
     h1: 'Urbanrise The Lifescape',
@@ -33,7 +33,7 @@ const project = {
     crumbName: 'Urbanrise The Lifescape',
     badge: {
       href: '#gallery',
-      img: '/assets/img/stock/39135603.jpg',
+      img: '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-residential-towers-at-dusk.webp',
       label: 'See photos',
       icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
     },
@@ -59,7 +59,7 @@ const project = {
   overview: {
     cls: 'ov',
     type: 'brief',
-    img: '/assets/img/stock/28054849.jpg',
+    img: '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-villa-infinity-pool-at-dusk.webp',
     imgRep: 'Representative image',
     h2: 'The Lifescape, <em>in brief.</em>',
     p: 'Urbanrise The Lifescape is a gated community of 228 G+2 villas on 28 acres at Sathamrai, Rajendranagar, on the PVNR Expressway side of the city. The 4 and 5 BHK villas sit on plots of 267 to 650 sq yd, with 4,600 to 9,100 sft built up. Model villas of 302 and 400 sq yd are open to visit, and prices start at about ₹8 Cr.',
@@ -85,7 +85,7 @@ const project = {
       label: 'Get the plans',
     },
     brochure: {
-      img: '/assets/img/stock/10647324.jpg',
+      img: '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-modern-villa-with-pool.webp',
       pos: null,
       name: 'The Lifescape',
       fs: '40px',
@@ -101,17 +101,17 @@ const project = {
   },
   gallery: [
     {
-      src: '/assets/img/stock/10647324.jpg',
+      src: '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-modern-villa-with-pool.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/28054849.jpg',
+      src: '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-villa-infinity-pool-at-dusk.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/39135603.jpg',
+      src: '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-residential-towers-at-dusk.webp',
       cap: 'Representative image',
       alt: '',
     },

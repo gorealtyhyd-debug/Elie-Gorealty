@@ -6,7 +6,7 @@ const project = {
     'Skyven by E-Infra and Pingle in Kokapet, Hyderabad: a 63 floor, 755 ft tower of 210 four bedroom homes of 5,662 to 6,278 sft on over 2 acres, with clubhouses on floors 4 to 6 and 62 to 63. See 2D and 3D floor plans, the floor plate, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Skyven',
-    plan2d: '/assets/projects/skyven/floor-plans/skyven-2d-floor-plan.webp',
+    plan2d: '/assets/projects/skyven/floor-plans/skyven-apartments-kokapet-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 5896,
         label: 'Type I, east facing',
         bhk: '4 BHK',
-        img3d: '/assets/projects/skyven/floor-plans/skyven-4-bhk-5896-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/skyven/floor-plans/skyven-apartments-kokapet-4-bhk-5896-sft-3d-floor-plan.webp',
       },
       {
         sft: 6278,
@@ -214,7 +214,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/skyven/gallery/skyven-kokapet-hyderabad-hero.jpg',
+    img: '/assets/projects/skyven/gallery/skyven-apartments-kokapet-hero.webp',
     alt: '',
     pos: '50% 40%',
     h1: 'Skyven',
@@ -233,7 +233,7 @@ const project = {
     crumbName: 'Skyven',
     badge: {
       href: '#walk',
-      img: '/assets/projects/skyven/walkthrough/skyven-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/skyven/walkthrough/skyven-apartments-kokapet-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -260,12 +260,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/skyven/gallery/skyven-tower-elevation-kokapet-hyderabad.webp',
+      src: '/assets/projects/skyven/gallery/skyven-apartments-kokapet-tower-elevation.webp',
       alt: 'The Skyven tower, 63 floors and 755 feet tall',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/skyven/floor-plans/skyven-4-bhk-5896-sft-3d-floor-plan.webp',
+      src: '/assets/projects/skyven/floor-plans/skyven-apartments-kokapet-4-bhk-5896-sft-3d-floor-plan.webp',
       w: '1600',
       h: '1271',
       alt: '3D view of the east facing Type I 4 BHK, 5,896 sft at Skyven',
@@ -288,7 +288,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/skyven/gallery/skyven-kokapet-hyderabad-hero.jpg',
+      img: '/assets/projects/skyven/gallery/skyven-apartments-kokapet-hero.webp',
       pos: '50% 50%',
       name: 'Skyven',
       fs: '40px',
@@ -324,7 +324,7 @@ const project = {
   master: {
     h2: 'Four homes, <em>one floor.</em>',
     p: 'Skyven is a single 63 floor tower, so this is its typical floor: four 4 BHK homes around a central lift lobby, two east facing and two west facing. Choose a home type to see its size.',
-    img: '/assets/projects/skyven/master-plan/skyven-master-plan-kokapet-hyderabad.jpg',
+    img: '/assets/projects/skyven/master-plan/skyven-apartments-kokapet-master-plan.webp',
     w: '900',
     h: '1103',
     alt: 'Skyven typical floor plan: four 4 BHK homes around a central lift lobby and ventilation shafts',
@@ -408,44 +408,44 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/skyven/walkthrough/skyven-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/skyven/walkthrough/skyven-apartments-kokapet-3d-walkthrough-poster.webp',
     first: 'Drawing',
     note: 'The east facing Type I 4 BHK, 5,896 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/skyven/gallery/skyven-kokapet-hyderabad-hero.jpg',
+      src: '/assets/projects/skyven/gallery/skyven-apartments-kokapet-hero.webp',
       cap: 'The rooftop clubhouse and helipad',
       alt: 'The rooftop clubhouse and helipad',
     },
     {
-      src: '/assets/projects/skyven/gallery/skyven-clubhouse-pool.jpg',
+      src: '/assets/projects/skyven/gallery/skyven-apartments-kokapet-clubhouse-pool.webp',
       cap: 'The clubhouse pool',
       alt: 'The clubhouse pool',
     },
     {
-      src: '/assets/projects/skyven/gallery/skyven-amphitheatre-on-clubhouse-floor-two.jpg',
+      src: '/assets/projects/skyven/gallery/skyven-apartments-kokapet-amphitheatre-on-clubhouse-floor-two.webp',
       cap: 'Amphitheatre on clubhouse floor two',
       alt: 'Amphitheatre on clubhouse floor two',
     },
     {
-      src: '/assets/projects/skyven/gallery/skyven-kokapet-hyderabad-photo.jpg',
+      src: '/assets/projects/skyven/gallery/skyven-apartments-kokapet-photo.webp',
       cap: "Kids' play area",
       alt: "Kids' play area",
     },
     {
-      src: '/assets/projects/skyven/gallery/skyven-bar-and-lounge-on-floor-62.jpg',
+      src: '/assets/projects/skyven/gallery/skyven-apartments-kokapet-bar-and-lounge-on-floor-62.webp',
       cap: 'Bar and lounge on floor 62',
       alt: 'Bar and lounge on floor 62',
     },
     {
-      src: '/assets/projects/skyven/gallery/skyven-star-observatory.jpg',
+      src: '/assets/projects/skyven/gallery/skyven-apartments-kokapet-star-observatory.webp',
       cap: 'Star observatory',
       alt: 'Star observatory',
     },
   ],
   amenities: {
-    img: '/assets/projects/skyven/gallery/skyven-kokapet-hyderabad-hero.jpg',
+    img: '/assets/projects/skyven/gallery/skyven-apartments-kokapet-hero.webp',
     alt: 'The Skyven rooftop clubhouse',
     pins: [
       {
@@ -486,12 +486,12 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/skyven/gallery/skyven-kokapet-hyderabad-hero.jpg',
-      '/assets/projects/skyven/gallery/skyven-clubhouse-pool.jpg',
-      '/assets/projects/skyven/gallery/skyven-amphitheatre-on-clubhouse-floor-two.jpg',
-      '/assets/projects/skyven/gallery/skyven-kokapet-hyderabad-photo.jpg',
-      '/assets/projects/skyven/gallery/skyven-bar-and-lounge-on-floor-62.jpg',
-      '/assets/projects/skyven/gallery/skyven-star-observatory.jpg',
+      '/assets/projects/skyven/gallery/skyven-apartments-kokapet-hero.webp',
+      '/assets/projects/skyven/gallery/skyven-apartments-kokapet-clubhouse-pool.webp',
+      '/assets/projects/skyven/gallery/skyven-apartments-kokapet-amphitheatre-on-clubhouse-floor-two.webp',
+      '/assets/projects/skyven/gallery/skyven-apartments-kokapet-photo.webp',
+      '/assets/projects/skyven/gallery/skyven-apartments-kokapet-bar-and-lounge-on-floor-62.webp',
+      '/assets/projects/skyven/gallery/skyven-apartments-kokapet-star-observatory.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Amenities follow the brochure: three clubhouse floors at the base and two at the top. Photos are the developer’s artist’s impressions.',

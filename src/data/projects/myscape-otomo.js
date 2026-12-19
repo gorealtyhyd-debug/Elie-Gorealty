@@ -6,7 +6,7 @@ const project = {
     'Myscape Otomo by Myscape Properties in the Financial District, Hyderabad. 46 Japanese inspired 4 BHK homes of 4,725 to 5,550 sft in a single tower, with patio sky gardens, a rooftop infinity pool and yoga deck. See 2D and 3D floor plans, the ground floor plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Myscape Otomo',
-    plan2d: '/assets/projects/myscape-otomo/floor-plans/myscape-otomo-2d-floor-plan.webp',
+    plan2d: '/assets/projects/myscape-otomo/floor-plans/myscape-otomo-apartments-financial-district-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 5250,
         label: 'East facing, with two patio sky gardens',
         bhk: '4 BHK',
-        img3d: '/assets/projects/myscape-otomo/floor-plans/myscape-otomo-4-bhk-5250-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/myscape-otomo/floor-plans/myscape-otomo-apartments-financial-district-4-bhk-5250-sft-3d-floor-plan.webp',
       },
       {
         sft: 5550,
@@ -221,7 +221,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/myscape-otomo/gallery/myscape-otomo-financial-district-hyderabad-hero.jpg',
+    img: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-hero.webp',
     alt: '',
     pos: '50% 40%',
     h1: 'Myscape Otomo',
@@ -240,7 +240,7 @@ const project = {
     crumbName: 'Myscape Otomo',
     badge: {
       href: '#walk',
-      img: '/assets/projects/myscape-otomo/gallery/myscape-otomo-financial-district-hyderabad-photo.jpg',
+      img: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-photo.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -267,12 +267,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-tower.webp',
+      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-tower-2.webp',
       alt: 'The Myscape Otomo tower',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-3d-view-of-the-east-facing-4-bhk.webp',
+      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-3d-view-of-the-east-facing-4-bhk.webp',
       w: '1600',
       h: '1432',
       alt: '3D view of the east facing 4 BHK, 5,250 sft at Myscape Otomo',
@@ -294,7 +294,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/myscape-otomo/gallery/myscape-otomo-financial-district-hyderabad-photo-2.jpg',
+      img: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-photo-2.webp',
       pos: '50% 50%',
       name: 'Myscape Otomo',
       fs: '34px',
@@ -329,7 +329,7 @@ const project = {
   master: {
     h2: 'One tower, <em>one universe.</em>',
     p: 'Tap the tower to see its homes, or a marked place to read about it. The ground floor holds the arrival, reception, a multipurpose hall and a kids’ play garden, ringed by trees.',
-    img: '/assets/projects/myscape-otomo/gallery/myscape-otomo-financial-district-hyderabad-photo-3.jpg',
+    img: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-photo-3.webp',
     w: '900',
     h: '1303',
     alt: 'Myscape Otomo ground floor plan: the entry and drop off at the bottom right, the reception and lift lobby in the middle, the multipurpose hall above, and a kids’ play area and spill out deck at the top, all ringed by trees',
@@ -442,64 +442,64 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/myscape-otomo/gallery/myscape-otomo-foyer.jpg',
+    poster: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-foyer.webp',
     first: 'Foyer',
     note: 'The east facing 4 BHK, 5,250 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-at-night.jpg',
+      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-at-night.webp',
       cap: 'Myscape Otomo at night',
       alt: 'Myscape Otomo at night',
     },
     {
-      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-tower.jpg',
+      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-tower.webp',
       cap: 'The tower',
       alt: 'The tower',
     },
     {
-      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-lift-lobby.jpg',
+      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-lift-lobby.webp',
       cap: 'The lift lobby',
       alt: 'The lift lobby',
     },
     {
-      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-patio-sky-garden.jpg',
+      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-patio-sky-garden.webp',
       cap: 'A patio sky garden',
       alt: 'A patio sky garden',
     },
     {
-      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-bedroom.jpg',
+      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-bedroom.webp',
       cap: 'A bedroom',
       alt: 'A bedroom',
     },
     {
-      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-kitchen.jpg',
+      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-kitchen.webp',
       cap: 'The kitchen',
       alt: 'The kitchen',
     },
     {
-      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-multipurpose-hall.jpg',
+      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-multipurpose-hall.webp',
       cap: 'The multipurpose hall',
       alt: 'The multipurpose hall',
     },
     {
-      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-rooftop-infinity-pool.jpg',
+      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-rooftop-infinity-pool.webp',
       cap: 'The rooftop infinity pool',
       alt: 'The rooftop infinity pool',
     },
     {
-      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-yoga-deck.jpg',
+      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-yoga-deck.webp',
       cap: 'The yoga deck',
       alt: 'The yoga deck',
     },
     {
-      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-terrace-from-above.jpg',
+      src: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-terrace-from-above.webp',
       cap: 'The terrace from above',
       alt: 'The terrace from above',
     },
   ],
   amenities: {
-    img: '/assets/projects/myscape-otomo/gallery/myscape-otomo-site-from-above.jpg',
+    img: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-site-from-above.webp',
     alt: 'Myscape Otomo site from above',
     pins: [
       {
@@ -528,10 +528,10 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/myscape-otomo/gallery/myscape-otomo-financial-district-hyderabad-photo-4.jpg',
-      '/assets/projects/myscape-otomo/gallery/myscape-otomo-financial-district-hyderabad-photo-5.jpg',
-      '/assets/projects/myscape-otomo/gallery/myscape-otomo-financial-district-hyderabad-photo-6.jpg',
-      '/assets/projects/myscape-otomo/gallery/myscape-otomo-financial-district-hyderabad-photo-7.jpg',
+      '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-photo-4.webp',
+      '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-photo-5.webp',
+      '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-photo-6.webp',
+      '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-photo-7.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Hall and lobby are on the ground floor plan; the pool and yoga deck are on the tower’s terrace. Photos are the developer’s artist’s impressions.',

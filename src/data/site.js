@@ -12,6 +12,8 @@ export const site = {
   phone2Label: '+91 94409 12347',
   whatsapp: '919989860099',
   email: 'contact@gorealtyprophub.com',
+  // Every website form sends its lead here (Privyr generic webhook), from the visitor's browser.
+  leadWebhook: 'https://www.privyr.com/api/v1/incoming-leads/0vZfjMQw/bKY9JFdX',
   address: { street: 'Nanakramguda', city: 'Hyderabad', region: 'Telangana', postalCode: '500032', country: 'IN' },
   hours: 'Mon – Sat, 10 am – 7 pm',
   social: {
@@ -19,7 +21,27 @@ export const site = {
     youtube: 'https://youtube.com/@gorealtyhyderabad',
     facebook: 'https://www.facebook.com/gorealtyhyd',
   },
-  logo: { white: '/assets/brand/gorealty-logo-white.webp', navy: '/assets/brand/gorealty-logo-navy.webp' },
+  logo: { white: '/assets/brand/gorealty-property-hub-logo-white.webp', navy: '/assets/brand/gorealty-property-hub-logo-navy.webp' },
+};
+
+/* Search settings: the place the business serves, the words people search with, and the default social picture. */
+export const seo = {
+  geo: { region: 'IN-TG', placename: 'Nanakramguda, Hyderabad, Telangana', lat: 17.4183, lng: 78.3401 },
+  mapUrl: 'https://www.google.com/maps?q=GoRealty+Property+Hub+Nanakramguda+Hyderabad',
+  defaultImage: '/assets/video/gorealty-hyderabad-high-rise-skyline-at-dusk.webp',
+  localities: [
+    'Financial District', 'Kokapet', 'Neopolis', 'Narsingi', 'Nanakramguda', 'Puppalaguda', 'Manchirevula', 'Gachibowli',
+    'HITEC City', 'Kondapur', 'Khanamet', 'Banjara Hills', 'Jubilee Hills', 'Shaikpet', 'Kollur', 'Tellapur', 'Rajendra Nagar',
+    'Gandipet', 'Bandlaguda Jagir',
+  ],
+  topics: [
+    'Luxury apartments in Hyderabad', 'Villas in Hyderabad', 'Open plots in Hyderabad', 'TS RERA registered projects',
+    'NRI property investment in Hyderabad', 'Home loans', 'Property legal verification', 'Floor plans', 'Real estate advisory',
+  ],
+  keywords: [
+    'GoRealty', 'GoRealty Property Hub', 'real estate Hyderabad', 'luxury apartments in Hyderabad', 'villas in Hyderabad',
+    'RERA approved projects Hyderabad', 'new launch projects Hyderabad', 'property advisor Hyderabad',
+  ],
 };
 
 /* Main menu. `id` marks the active item; `home` hrefs are used on the home page itself (in-page anchors). */
@@ -33,9 +55,9 @@ export const nav = [
 ];
 
 export const projectMenu = [
-  { label: 'Apartments', note: 'Sky homes and high-rise living', mobileNote: '· 29 elite projects', href: '/apartments', img: '/assets/img/stock/39135603.jpg', icon: 'building' },
-  { label: 'Villas', note: 'Gated communities and triplex homes', mobileNote: '· gated communities', href: '/villas', img: '/assets/img/stock/10647324.jpg', icon: 'villa' },
-  { label: 'Open plots', note: 'Coming soon', mobileNote: '· coming soon', href: '/open-plots', img: '/assets/img/stock/28054849.jpg', icon: 'plot' },
+  { label: 'Apartments', note: 'Sky homes and high-rise living', mobileNote: '· 29 elite projects', href: '/apartments', img: '/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp', icon: 'building' },
+  { label: 'Villas', note: 'Gated communities and triplex homes', mobileNote: '· gated communities', href: '/villas', img: '/assets/img/gorealty-hyderabad-luxury-modern-villa-with-pool.webp', icon: 'villa' },
+  { label: 'Open plots', note: 'Coming soon', mobileNote: '· coming soon', href: '/open-plots', img: '/assets/img/gorealty-hyderabad-luxury-villa-infinity-pool-at-dusk.webp', icon: 'plot' },
 ];
 
 export const footerLinks = [

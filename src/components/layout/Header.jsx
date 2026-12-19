@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { nav, projectMenu, site } from '@/data/site';
+import Picture from '@/components/ui/Picture';
 
 /**
  * Site header: logo, main menu with the Projects dropdown, call button and Enquire.
@@ -92,8 +93,8 @@ export default function Header({ home = false, active, onOpenMenu }) {
   return (
     <header className={home ? 'hdr' : 'hdr lt'} id="hdr" ref={ref}>
       <Link className="brand" href={home ? '#top' : '/'} aria-label="GoRealty Property Hub — home">
-        <img className="lw" src={site.logo.white} alt="GoRealty" />
-        <img className="ln" src={site.logo.navy} alt="" aria-hidden="true" />
+        <Picture sizes="200px" className="lw" src={site.logo.white} alt="GoRealty" />
+        <Picture sizes="200px" className="ln" src={site.logo.navy} alt="" aria-hidden="true" />
       </Link>
       <nav className="nav hg" aria-label="Primary">
         {nav.map((item) =>
@@ -139,7 +140,7 @@ export default function Header({ home = false, active, onOpenMenu }) {
                     href={home && p.home ? p.home : p.href}
                     onClick={() => setOpen(false)}
                   >
-                    <img src={p.img} alt="" loading="lazy" />
+                    <Picture sizes="320px" src={p.img} alt="" loading="lazy" />
                     <span>
                       <b>{p.label}</b>
                       <small>{p.note}</small>

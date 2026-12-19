@@ -2,6 +2,8 @@ import Ico, { ICON } from '@/components/ui/Ico';
 import Raw from '@/components/ui/Raw';
 import Brochure from './Brochure';
 import Price from './Price';
+import Img from '@/components/ui/Img';
+import { imageSize } from '@/lib/imageSizes';
 
 const Facts = ({ facts }) =>
   facts.map(([k, v]) => (
@@ -35,7 +37,7 @@ const Controls = ({ o }) => (
 const Plan = ({ o, tag }) => (
   <div className="ov-plan">
     <div className="d3 on">
-      {o.plan3d && <img src={o.plan3d.src} width={o.plan3d.w} height={o.plan3d.h} alt={o.plan3d.alt} />}
+      {o.plan3d && <Img src={o.plan3d.src} width={o.plan3d.w} height={o.plan3d.h} alt={o.plan3d.alt} />}
     </div>
     <div className="d2" role="img" aria-label={o.plan2dLabel}></div>
     <button type="button" className="ov-big" aria-label="Enlarge the plan">
@@ -48,7 +50,13 @@ const Plan = ({ o, tag }) => (
 const Tower = ({ o, label = true }) => (
   <div className="ov-t">
     {label && <span className="k">Project overview</span>}
-    <img src={o.tower.src} alt={o.tower.alt} />
+    <Img
+      src={o.tower.src}
+      alt={o.tower.alt}
+      sizes="(max-width: 900px) 92vw, 50vw"
+      data-nw={imageSize(o.tower.src)?.[2] ?? imageSize(o.tower.src)?.[0]}
+      data-nh={imageSize(o.tower.src)?.[3] ?? imageSize(o.tower.src)?.[1]}
+    />
     <div className="ov-pin" aria-hidden="true">
       <i></i>
       <span></span>
@@ -140,7 +148,7 @@ function BriefOverview({ p }) {
       <div className="w">
         <div className="gv">
           <figure className="gv-i">
-            <img src={o.img} alt="" loading="lazy" />
+            <Img src={o.img} alt="" loading="lazy" />
             {o.imgRep && <span className="rep">{o.imgRep}</span>}
           </figure>
           <div className="gv-m">

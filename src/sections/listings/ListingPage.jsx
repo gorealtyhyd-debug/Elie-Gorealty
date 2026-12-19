@@ -4,6 +4,7 @@ import Film from '@/components/ui/Film';
 import ListingExplorer from '@/features/listings/ListingExplorer';
 import { poster } from '@/lib/media';
 import { site } from '@/data/site';
+import Img from '@/components/ui/Img';
 
 /** Copy for the two listing pages. */
 export const LISTING_COPY = {
@@ -36,7 +37,7 @@ export default function ListingPage({ type }) {
     <PageShell variant="listing" active="projects">
       <ListingExplorer type={type}>
         <div className="media" aria-hidden="true">
-          <img src={poster(c.film)} alt="" fetchPriority="high" />
+          <Img src={poster(c.film)} alt="" fetchPriority="high" />
           <Film film={c.film} />
         </div>
         <nav className="crumb" aria-label="Breadcrumb">

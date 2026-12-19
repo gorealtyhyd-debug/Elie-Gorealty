@@ -5,7 +5,20 @@
  */
 const MEDIA = (process.env.NEXT_PUBLIC_MEDIA_URL || '').replace(/\/$/, '');
 
-export const poster = (film) => `/assets/video/${film}-poster.jpg`;
+/* Each film's still, named for what it shows (image search reads the file name). */
+const POSTERS = {
+  amenities: 'podium-garden-amenities',
+  estate: 'gated-villa-community',
+  hero: 'clubhouse-entrance-at-night',
+  patio: 'villa-patio-lounge',
+  process: 'sky-garden-lounge',
+  project: 'high-rise-skyline-at-dusk',
+  skyline: 'city-skyline-at-sunset',
+  towers: 'apartment-towers',
+  villa: 'luxury-villa-aerial-view',
+};
+
+export const poster = (film) => `/assets/video/gorealty-hyderabad-${POSTERS[film] || film}.webp`;
 
 /** Ultra-HD on screens that can show it (and not in data-saver mode), HD otherwise. Browser only. */
 export function filmUrl(film) {

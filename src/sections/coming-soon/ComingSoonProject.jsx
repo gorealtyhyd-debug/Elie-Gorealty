@@ -1,4 +1,5 @@
 import ProjectAlertForm from '@/components/forms/ProjectAlertForm';
+import Img from '@/components/ui/Img';
 
 /**
  * A project page that is not ready yet: the key facts we already have, a "coming soon" badge and the early
@@ -8,7 +9,7 @@ export default function ComingSoonProject({ c }) {
   return (
     <>
       <section className="op-hero" data-dark>
-        <img src={c.img} alt={c.alt} />
+        <Img src={c.img} alt={c.alt} />
         <div className="op-in">
           <div>
             <span className="op-badge">

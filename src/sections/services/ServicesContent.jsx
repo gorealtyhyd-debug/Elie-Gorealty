@@ -1,9 +1,10 @@
+import Img from '@/components/ui/Img';
 /* Services: what we do, how it works, and a consultation band. Edit the words here. */
 export default function ServicesContent() {
   return (
     <>
       <section className="sv-hero" data-dark>
-        <img src="/assets/img/stock/39135603.jpg" alt="Residential towers in Hyderabad at dusk" />
+        <Img src="/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp" alt="Residential towers in Hyderabad at dusk" />
         <div className="sv-in">
           <span className="sv-k" style={{ color: 'var(--brass-lt)' }}>
             Our services

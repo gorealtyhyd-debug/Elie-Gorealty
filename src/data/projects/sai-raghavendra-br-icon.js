@@ -25,7 +25,7 @@ const project = {
   },
   mainClass: ['pj', 'gen'],
   hero: {
-    img: '/assets/img/stock/37125479.jpg',
+    img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-terrace-apartments-with-gardens.webp',
     alt: '',
     pos: null,
     h1: 'Sai Raghavendra’s B R Icon',
@@ -44,7 +44,7 @@ const project = {
     crumbName: 'Sai Raghavendra’s B R Icon',
     badge: {
       href: '#gallery',
-      img: '/assets/img/stock/33529500.jpg',
+      img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-double-height-living-room-interior.webp',
       label: 'See photos',
       icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
     },
@@ -70,7 +70,7 @@ const project = {
   overview: {
     cls: 'ov',
     type: 'brief',
-    img: '/assets/img/stock/38197605.jpg',
+    img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-premium-apartment-tower.webp',
     imgRep: 'Representative image',
     h2: 'Sai Raghavendra’s B R Icon, <em>in brief.</em>',
     p: 'Sai Raghavendra’s B R Icon is a residential project by Sai Raghavendra Constructions and Developers in Hyderabad, with 3 & 4 BHK Apartments of 1,477 – 5,440 sft. The completion date on record is Nov 2025. RERA number P02500002074.',
@@ -88,7 +88,7 @@ const project = {
       label: 'Get the plans',
     },
     brochure: {
-      img: '/assets/img/stock/37125479.jpg',
+      img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-terrace-apartments-with-gardens.webp',
       pos: null,
       name: 'Sai Raghavendra’s B R Icon',
       fs: '25px',
@@ -118,17 +118,17 @@ const project = {
   },
   gallery: [
     {
-      src: '/assets/img/stock/37125479.jpg',
+      src: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-terrace-apartments-with-gardens.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/33529500.jpg',
+      src: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-double-height-living-room-interior.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/38197605.jpg',
+      src: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-premium-apartment-tower.webp',
       cap: 'Representative image',
       alt: '',
     },

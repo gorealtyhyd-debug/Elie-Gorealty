@@ -1,11 +1,12 @@
 import EarlyAccessForm from '@/components/forms/EarlyAccessForm';
+import Img from '@/components/ui/Img';
 
 /* Open plots: coming soon, the four checks every layout must clear, and the early access form. */
 export default function OpenPlotsContent() {
   return (
     <>
       <section className="op-hero" data-dark>
-        <img src="/assets/img/stock/28054849.jpg" alt="Landscaped plot at dusk" />
+        <Img src="/assets/img/gorealty-hyderabad-luxury-villa-infinity-pool-at-dusk.webp" alt="Landscaped plot at dusk" />
         <div className="op-in">
           <div>
             <span className="op-badge">
@@ -141,7 +142,7 @@ export default function OpenPlotsContent() {
         </div>
         <div className="op-alt">
           <a className="op-a" href="/apartments">
-            <img src="/assets/img/stock/39135603.jpg" alt="" loading="lazy" />
+            <Img src="/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp" alt="" loading="lazy" />
             <div>
               <span style={{ all: 'unset' }}>
                 <b>Apartments</b>
@@ -151,7 +152,7 @@ export default function OpenPlotsContent() {
             </div>
           </a>{' '}
           <a className="op-a" href="/villas">
-            <img src="/assets/img/stock/10647324.jpg" alt="" loading="lazy" />
+            <Img src="/assets/img/gorealty-hyderabad-luxury-modern-villa-with-pool.webp" alt="" loading="lazy" />
             <div>
               <span style={{ all: 'unset' }}>
                 <b>Villas</b>

@@ -6,7 +6,7 @@ const project = {
     'YOO Hyderabad by Myscape Properties in Puppalaguda, Hyderabad. 99 full-floor 4 BHK homes of 8,325 sft in two 52 floor blocks, designed with YOO. See 2D and 3D floor plans, the site plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'YOO Hyderabad by Myscape',
-    plan2d: '/assets/projects/myscape-yoo-hyderabad/floor-plans/myscape-yoo-hyderabad-2d-floor-plan.webp',
+    plan2d: '/assets/projects/myscape-yoo-hyderabad/floor-plans/myscape-yoo-hyderabad-apartments-puppalaguda-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 8325,
         label: 'Full floor home, West and East blocks',
         bhk: '4 BHK',
-        img3d: '/assets/projects/myscape-yoo-hyderabad/floor-plans/myscape-yoo-hyderabad-4-bhk-8325-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/myscape-yoo-hyderabad/floor-plans/myscape-yoo-hyderabad-apartments-puppalaguda-4-bhk-8325-sft-3d-floor-plan.webp',
       },
       {
         sft: 8006,
@@ -251,7 +251,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-puppalaguda-hyderabad-hero.jpg',
+    img: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-hero.webp',
     alt: '',
     pos: '50% 35%',
     h1: 'YOO Hyderabad',
@@ -270,7 +270,7 @@ const project = {
     crumbName: 'YOO Hyderabad by Myscape',
     badge: {
       href: '#walk',
-      img: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-puppalaguda-hyderabad-photo.jpg',
+      img: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-photo.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -297,12 +297,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-yoo-hyderabad-tower.webp',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-yoo-tower.webp',
       alt: 'The YOO Hyderabad tower',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-puppalaguda-hyderabad-photo.webp',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-photo-9.webp',
       w: '1600',
       h: '1094',
       alt: '3D view of the full floor 4 BHK, 8,325 sft, West block, even floors at YOO Hyderabad by Myscape',
@@ -325,7 +325,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-puppalaguda-hyderabad-photo-2.jpg',
+      img: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-photo-2.webp',
       pos: '50% 50%',
       name: 'YOO Hyderabad',
       fs: '34px',
@@ -359,7 +359,7 @@ const project = {
   master: {
     h2: 'Two blocks, <em>one home a floor.</em>',
     p: 'Choose a block to see its home. Each floor of each block is one 8,325 sft home, with its own lift lobby. The yoohoo clubhouse sits by the entrance plaza on the east side.',
-    img: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-puppalaguda-hyderabad-photo-3.jpg',
+    img: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-photo-3.webp',
     w: '1400',
     h: '605',
     alt: 'YOO Hyderabad site plan: the west and east blocks on a long podium with a grand promenade, gardens north and south, courts and play areas to the west and the clubhouse by the entrance to the east',
@@ -491,74 +491,74 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-foyer.jpg',
+    poster: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-foyer.webp',
     first: 'Foyer',
     note: 'The West block full-floor home, 8,325 sft, built to scale from the developer’s even floor plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-yoo-hyderabad-on-the-skyline.jpg',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-yoo-on-the-skyline.webp',
       cap: 'YOO Hyderabad on the skyline',
       alt: 'YOO Hyderabad on the skyline',
     },
     {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-arrival.jpg',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-arrival.webp',
       cap: 'The arrival',
       alt: 'The arrival',
     },
     {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-landscaped-podium.jpg',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-landscaped-podium.webp',
       cap: 'Landscaped podium',
       alt: 'Landscaped podium',
     },
     {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-courtyard.jpg',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-courtyard.webp',
       cap: 'The courtyard',
       alt: 'The courtyard',
     },
     {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-entrance-lobby.jpg',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-entrance-lobby.webp',
       cap: 'Entrance lobby',
       alt: 'Entrance lobby',
     },
     {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-gym.jpg',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-gym.webp',
       cap: 'The gym',
       alt: 'The gym',
     },
     {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-lounge.jpg',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-lounge.webp',
       cap: 'A lounge',
       alt: 'A lounge',
     },
     {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-living-room.jpg',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-living-room.webp',
       cap: 'Living room',
       alt: 'Living room',
     },
     {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-bedroom.jpg',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-bedroom.webp',
       cap: 'A bedroom',
       alt: 'A bedroom',
     },
     {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-clubhouse-from-above.jpg',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-clubhouse-from-above.webp',
       cap: 'The clubhouse from above',
       alt: 'The clubhouse from above',
     },
     {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-pool.jpg',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-pool.webp',
       cap: 'The pool',
       alt: 'The pool',
     },
     {
-      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-garden-walks.jpg',
+      src: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-garden-walks.webp',
       cap: 'Garden walks',
       alt: 'Garden walks',
     },
   ],
   amenities: {
-    img: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-site-from-above.jpg',
+    img: '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-site-from-above.webp',
     alt: 'YOO Hyderabad by Myscape site from above',
     pins: [
       {
@@ -593,11 +593,11 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-puppalaguda-hyderabad-photo-4.jpg',
-      '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-puppalaguda-hyderabad-photo-5.jpg',
-      '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-puppalaguda-hyderabad-photo-6.jpg',
-      '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-puppalaguda-hyderabad-photo-7.jpg',
-      '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-puppalaguda-hyderabad-photo-8.jpg',
+      '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-photo-4.webp',
+      '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-photo-5.webp',
+      '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-photo-6.webp',
+      '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-photo-7.webp',
+      '/assets/projects/myscape-yoo-hyderabad/gallery/myscape-yoo-hyderabad-apartments-puppalaguda-photo-8.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s site plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

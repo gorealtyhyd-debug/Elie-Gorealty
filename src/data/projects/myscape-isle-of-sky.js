@@ -20,7 +20,7 @@ const project = {
   },
   mainClass: ['pj', 'gen'],
   hero: {
-    img: '/assets/img/stock/11576307.jpg',
+    img: '/assets/projects/myscape-isle-of-sky/gallery/myscape-isle-of-sky-apartments-hyderabad-glass-high-rise-towers-at-night.webp',
     alt: '',
     pos: null,
     h1: 'Myscape Isle of Sky',
@@ -39,7 +39,7 @@ const project = {
     crumbName: 'Myscape Isle of Sky',
     badge: {
       href: '#gallery',
-      img: '/assets/img/stock/33529500.jpg',
+      img: '/assets/projects/myscape-isle-of-sky/gallery/myscape-isle-of-sky-apartments-hyderabad-double-height-living-room-interior.webp',
       label: 'See photos',
       icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
     },
@@ -65,7 +65,7 @@ const project = {
   overview: {
     cls: 'ov',
     type: 'brief',
-    img: '/assets/img/stock/5186362.jpg',
+    img: '/assets/projects/myscape-isle-of-sky/gallery/myscape-isle-of-sky-apartments-hyderabad-penthouse-terrace-pool.webp',
     imgRep: 'Representative image',
     h2: 'Myscape Isle of Sky, <em>in brief.</em>',
     p: 'Myscape Isle of Sky is a residential project by Myscape Properties in Hyderabad, with 4 BHK Apartments of 7,718 sft. The completion date on record is Jun 2021. RERA number P02400000466.',
@@ -83,7 +83,7 @@ const project = {
       label: 'Get the plans',
     },
     brochure: {
-      img: '/assets/img/stock/11576307.jpg',
+      img: '/assets/projects/myscape-isle-of-sky/gallery/myscape-isle-of-sky-apartments-hyderabad-glass-high-rise-towers-at-night.webp',
       pos: null,
       name: 'Myscape Isle of Sky',
       fs: '25px',
@@ -113,17 +113,17 @@ const project = {
   },
   gallery: [
     {
-      src: '/assets/img/stock/11576307.jpg',
+      src: '/assets/projects/myscape-isle-of-sky/gallery/myscape-isle-of-sky-apartments-hyderabad-glass-high-rise-towers-at-night.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/33529500.jpg',
+      src: '/assets/projects/myscape-isle-of-sky/gallery/myscape-isle-of-sky-apartments-hyderabad-double-height-living-room-interior.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/5186362.jpg',
+      src: '/assets/projects/myscape-isle-of-sky/gallery/myscape-isle-of-sky-apartments-hyderabad-penthouse-terrace-pool.webp',
       cap: 'Representative image',
       alt: '',
     },

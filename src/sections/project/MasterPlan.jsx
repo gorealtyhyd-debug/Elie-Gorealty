@@ -1,5 +1,6 @@
 import Ico, { ICON } from '@/components/ui/Ico';
 import Raw from '@/components/ui/Raw';
+import Img from '@/components/ui/Img';
 
 /**
  * Master plan: numbered towers and marked places on the developer's plan, with zoom and drag (page script),
@@ -20,7 +21,7 @@ export default function MasterPlan({ m }) {
         <div className="mp-g">
           <div className="mp-b">
             <div className="mp-in">
-              <img src={m.img} width={m.w} height={m.h} loading="lazy" decoding="async" draggable="false" alt={m.alt} />
+              <Img src={m.img} width={m.w} height={m.h} loading="lazy" decoding="async" draggable="false" alt={m.alt} />
               {m.pins.map((pin, i) => (
                 <button
                   key={i}

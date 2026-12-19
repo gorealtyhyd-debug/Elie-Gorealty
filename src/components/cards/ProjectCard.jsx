@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
+import Picture from '@/components/ui/Picture';
 
 /**
  * Project card (design C2): a photo carousel with a glass panel of facts.
@@ -62,7 +63,7 @@ export default function ProjectCard({ card: c, pre = false, eager = false, style
           <div className="gc-track">
             {c.photos.map((src, j) => (
               <div className="gc-sl" key={src + j}>
-                <img src={src} alt={j ? '' : c.name} loading={eager && !j ? 'eager' : 'lazy'} decoding="async" />
+                <Picture sizes="(max-width: 760px) 92vw, 440px" src={src} alt={j ? '' : c.name} loading={eager && !j ? 'eager' : 'lazy'} decoding="async" />
               </div>
             ))}
           </div>

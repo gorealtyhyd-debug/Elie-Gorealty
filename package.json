@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "build": "next build && node scripts/hostinger.mjs",
+    "start": "npx serve dist",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "images": "node scripts/build-images.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
@@ -23,6 +24,7 @@
     "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   }
 }

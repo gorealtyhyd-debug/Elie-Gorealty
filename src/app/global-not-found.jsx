@@ -8,7 +8,7 @@ export const metadata = { title: 'Page not found — GoRealty Property Hub', rob
 /* Shown for any address that has no page. */
 export default function GlobalNotFound() {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <FontLinks />
       </head>

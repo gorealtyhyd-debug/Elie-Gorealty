@@ -25,7 +25,7 @@ const project = {
   },
   mainClass: ['pj', 'gen'],
   hero: {
-    img: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-photo.jpg',
+    img: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-photo-2.webp',
     alt: 'The Art',
     pos: null,
     h1: 'The Art',
@@ -44,7 +44,7 @@ const project = {
     crumbName: 'The Art',
     badge: {
       href: '#gallery',
-      img: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-bandlaguda-jagir-hyderabad-hero.jpg',
+      img: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-hero.webp',
       label: 'See photos',
       icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
     },
@@ -70,7 +70,7 @@ const project = {
   overview: {
     cls: 'ov',
     type: 'brief',
-    img: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-bandlaguda-jagir-hyderabad-photo.jpg',
+    img: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-photo.webp',
     imgRep: null,
     h2: 'The Art, <em>in brief.</em>',
     p: 'The Art is a residential project by Giridhari Homes in Bandlaguda Jagir, Hyderabad, with 2 & 3 BHK Apartments, Villaments of 1,173 – 1,862 sft. It is ready to move in. RERA number P02400000378.',
@@ -89,7 +89,7 @@ const project = {
       label: 'Get the plans',
     },
     brochure: {
-      img: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-photo.jpg',
+      img: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-photo-2.webp',
       pos: null,
       name: 'The Art',
       fs: '44px',
@@ -119,17 +119,17 @@ const project = {
   },
   gallery: [
     {
-      src: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-photo.jpg',
+      src: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-photo-2.webp',
       cap: 'The building',
       alt: '',
     },
     {
-      src: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-bandlaguda-jagir-hyderabad-hero.jpg',
+      src: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-hero.webp',
       cap: 'Arrival',
       alt: '',
     },
     {
-      src: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-bandlaguda-jagir-hyderabad-photo.jpg',
+      src: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-photo.webp',
       cap: 'Another view',
       alt: '',
     },

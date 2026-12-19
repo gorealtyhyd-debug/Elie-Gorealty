@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { site } from '@/data/site';
 import { whatsapp } from '@/lib/whatsapp';
+import { sendLead } from '@/lib/leads';
 
 const AREAS = [
   'Any area',
@@ -36,18 +37,13 @@ export default function EarlyAccessForm() {
     const msg = `Hello GoRealty, please add me to the open plots early access list.\nName: ${n}\nPhone: ${p}\nArea: ${d.get('area')}\nPlot size: ${d.get('size')}\nBudget: ${d.get('budget')}`;
     setDone(true);
     window.open(whatsapp(msg), '_blank', 'noopener');
-    fetch('/api/enquiry', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: n,
-        phone: p,
-        interest: 'Open plots early access',
-        message: `${d.get('area')} · ${d.get('size')} · ${d.get('budget')}`,
-        page: '/open-plots',
-      }),
-      keepalive: true,
-    }).catch(() => {});
+    sendLead({
+      name: n,
+      phone: p,
+      interest: 'Open plots early access',
+      message: `${d.get('area')} · ${d.get('size')} · ${d.get('budget')}`,
+      form: 'Open plots early access',
+    });
   };
   const red = (k) => (bad === k ? { borderColor: '#E5261F' } : undefined);
   const select = (name, list) => (

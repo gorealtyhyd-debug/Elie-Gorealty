@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { filmUrl } from '@/lib/media';
+import Picture from '@/components/ui/Picture';
 
 const PLAY = <path d="M7 5v14l12-7z" />;
 const PAUSE = (
@@ -49,7 +50,7 @@ export default function HeroFilm({ poster }) {
   return (
     <>
       <div className="media">
-        <img className="poster" src={poster} alt="" aria-hidden="true" fetchPriority="high" />
+        <Picture className="poster" src={poster} alt="" aria-hidden="true" fetchPriority="high" />
         <video
           id="heroVid"
           ref={ref}
