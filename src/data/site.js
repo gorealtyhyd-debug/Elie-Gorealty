@@ -12,6 +12,8 @@ export const site = {
   phone2Label: '+91 94409 12347',
   whatsapp: '919989860099',
   email: 'contact@gorealtyprophub.com',
+  // Every website form sends its lead here (Privyr generic webhook), from the visitor's browser.
+  leadWebhook: 'https://www.privyr.com/api/v1/incoming-leads/0vZfjMQw/bKY9JFdX',
   address: { street: 'Nanakramguda', city: 'Hyderabad', region: 'Telangana', postalCode: '500032', country: 'IN' },
   hours: 'Mon – Sat, 10 am – 7 pm',
   social: {

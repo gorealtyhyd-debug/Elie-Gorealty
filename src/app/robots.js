@@ -1,7 +1,7 @@
 import { absolute } from '@/lib/seo';
 
 /**
- * robots.txt: everything may be crawled except the enquiry endpoint. Search engines and AI answer engines
+ * robots.txt: everything may be crawled. Search engines and AI answer engines
  * (ChatGPT, Claude, Perplexity, Gemini, Copilot, Apple) are welcomed by name, so the projects can be found and
  * cited in AI answers too. Points crawlers at both sitemaps and at llms.txt.
  */
@@ -31,8 +31,8 @@ const AI_CRAWLERS = [
 export default function robots() {
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: '/api/' },
-      { userAgent: AI_CRAWLERS, allow: ['/', '/llms.txt', '/llms-full.txt'], disallow: '/api/' },
+      { userAgent: '*', allow: '/' },
+      { userAgent: AI_CRAWLERS, allow: ['/', '/llms.txt', '/llms-full.txt'] },
     ],
     sitemap: [absolute('/sitemap.xml'), absolute('/image-sitemap.xml')],
     host: absolute('/'),

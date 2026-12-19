@@ -1,10 +1,11 @@
 'use client';
 import { interests } from '@/data/home';
 import { whatsapp } from '@/lib/whatsapp';
+import { sendLead } from '@/lib/leads';
 
 /**
- * Enquiry form. Sending opens WhatsApp with the visitor's details filled in, and the same details are also posted
- * to /api/enquiry (which emails the team when an email key is set up). Other buttons on the page can fill in
+ * Enquiry form. Sending opens WhatsApp with the visitor's details filled in, and the same details are also sent
+ * to the CRM (Privyr) with where the visitor came from. Other buttons on the page can fill in
  * the message (#f-msg) or the project (#f-int).
  */
 export default function EnquiryForm() {
@@ -20,12 +21,7 @@ export default function EnquiryForm() {
     };
     const msg = `Hi GoRealty, I'm ${d.name} (${d.phone}). I'm interested in: ${d.interest}.${d.message ? ' ' + d.message : ''}`;
     window.open(whatsapp(msg), '_blank', 'noopener');
-    fetch('/api/enquiry', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(d),
-      keepalive: true,
-    }).catch(() => {});
+    sendLead({ ...d, form: 'Home page enquiry' });
   };
   return (
     <form className="enq r d1" id="enqForm" onSubmit={submit}>

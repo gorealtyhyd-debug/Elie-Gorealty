@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { site } from '@/data/site';
 import { whatsapp } from '@/lib/whatsapp';
+import { sendLead } from '@/lib/leads';
 
 /** "Tell me when it's ready" form for a project page that is coming soon. Opens WhatsApp with the buyer's details. */
 export default function ProjectAlertForm({ project, homes, page }) {
@@ -28,12 +29,7 @@ export default function ProjectAlertForm({ project, homes, page }) {
       '_blank',
       'noopener'
     );
-    fetch('/api/enquiry', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: n, phone: p, interest: project, message: d.get('home'), page }),
-      keepalive: true,
-    }).catch(() => {});
+    sendLead({ name: n, phone: p, interest: project, message: d.get('home'), form: `${project} early access` });
   };
   const red = (k) => (bad === k ? { borderColor: '#E5261F' } : undefined);
   return (

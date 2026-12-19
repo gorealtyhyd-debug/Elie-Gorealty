@@ -1,4 +1,4 @@
-/* Old page addresses and where they live now. Used by next.config.mjs (permanent redirects). */
+/* Old page addresses and where they live now. Turned into 301 redirects in dist/.htaccess by scripts/hostinger.mjs. */
 export const redirects = [
   { source: '/index.html', destination: '/', permanent: true },
   { source: '/about.html', destination: '/about', permanent: true },
