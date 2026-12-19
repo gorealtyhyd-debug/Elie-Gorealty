@@ -1,3 +1,4 @@
+import { withLocation } from '@/lib/projectLocation';
 /* Every project page. Add a project: create its data file in this folder and list it here. */
 import p_alekhya_rise from './alekhya-rise';
 import p_aparna_one from './aparna-one';
@@ -70,5 +71,9 @@ export const projects = [
   p_western_marina,
   p_myscape_yoo_hyderabad,
 ];
+
+/* Every project gets a location section with a live map (see lib/projectLocation). */
+const withMaps = projects.map(withLocation);
+projects.splice(0, projects.length, ...withMaps);
 
 export const projectBySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));

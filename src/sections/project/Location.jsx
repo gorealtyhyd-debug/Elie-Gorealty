@@ -1,6 +1,15 @@
 import Raw from '@/components/ui/Raw';
+import { mapOpenUrl } from '@/lib/projectLocation';
 
-/** Location: a few lines about the area and a satellite map. */
+function OpenLink({ l }) {
+  return (
+    <a className="lo-open" href={mapOpenUrl(l.map)} target="_blank" rel="noopener noreferrer">
+      Open in Google Maps <span aria-hidden="true">↗</span>
+    </a>
+  );
+}
+
+/** Location: a few lines about the area, a live Google map and a link to open it in Google Maps. */
 export default function Location({ l }) {
   if (l.variant === 'simple')
     return (
@@ -18,8 +27,10 @@ export default function Location({ l }) {
               loading="lazy"
               style={{ border: 0, width: '100%', height: '100%' }}
               referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
             ></iframe>
           </div>
+          <OpenLink l={l} />
         </div>
       </section>
     );
@@ -33,15 +44,24 @@ export default function Location({ l }) {
           </div>
           <p>{l.p}</p>
         </div>
-        <div className="lo-m">
-          <iframe
-            title={l.mapTitle}
-            src={l.map}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          ></iframe>
-        </div>
+        {l.variant === 'soon' ? (
+          <div className="lo-m lo-soon">
+            <p>Map coming soon</p>
+          </div>
+        ) : (
+          <>
+            <div className="lo-m">
+              <iframe
+                title={l.mapTitle}
+                src={l.map}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              ></iframe>
+            </div>
+            <OpenLink l={l} />
+          </>
+        )}
       </div>
     </section>
   );
