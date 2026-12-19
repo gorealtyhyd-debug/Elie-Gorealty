@@ -21,12 +21,14 @@ export default function Enquire() {
                 <a href={`tel:${site.phone2}`}>{site.phone2Label}</a>
               </dd>
             </div>
-            <div>
-              <dt>Email</dt>
-              <dd>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-              </dd>
-            </div>
+            {site.email && (
+              <div>
+                <dt>Email</dt>
+                <dd>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                </dd>
+              </div>
+            )}
             <div>
               <dt>Visit</dt>
               <dd>408, AVK Sri Harsha Icon, Nanakramguda, Hyderabad 500032</dd>

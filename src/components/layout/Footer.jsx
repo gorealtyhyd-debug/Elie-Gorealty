@@ -23,7 +23,10 @@ const SOCIAL = [
   [
     'Facebook',
     site.social.facebook,
-    <path key="f" d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .4-1.7 1.8-1.7h1.8V2.7c-.5-.1-1.5-.2-2.7-.2-2.7 0-4.3 1.6-4.3 4.5v2.5h-3V13h3v8" />,
+    <path
+      key="f"
+      d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .4-1.7 1.8-1.7h1.8V2.7c-.5-.1-1.5-.2-2.7-.2-2.7 0-4.3 1.6-4.3 4.5v2.5h-3V13h3v8"
+    />,
   ],
   [
     'WhatsApp',
@@ -100,7 +103,7 @@ export default function Footer({ home = false }) {
               <a href={`tel:${site.phone2}`}>
                 <span className="nf">{site.phone2Label}</span>
               </a>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
+              {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
               <span>
                 {site.address.street}, {site.address.city} <span className="nf">{site.address.postalCode}</span>
               </span>

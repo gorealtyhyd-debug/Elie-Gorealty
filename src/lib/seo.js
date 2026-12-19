@@ -10,14 +10,26 @@ const uniq = (list) => [...new Set(list.filter(Boolean).map((k) => k.trim().toLo
  * searches like "4 BHK apartments in Kokapet".
  */
 export function pageMeta({ title, description, path = '/', image, imageAlt, keywords = [], place }) {
-  const images = image ? [{ url: image, width: 2000, alt: imageAlt || title }] : [{ url: seo.defaultImage, alt: site.name }];
+  const images = image
+    ? [{ url: image, width: 2000, alt: imageAlt || title }]
+    : [{ url: seo.defaultImage, alt: site.name }];
   const geo = place || seo.geo;
   return {
     title,
     description,
     keywords: uniq([...keywords, ...seo.keywords]).slice(0, 30),
     alternates: { canonical: path, languages: { 'en-IN': path, 'x-default': path } },
-    robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 } },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
+    },
     openGraph: { title, description, url: path, siteName: site.name, type: 'website', locale: 'en_IN', images },
     twitter: { card: 'summary_large_image', title, description, images: images.map((i) => i.url) },
     other: {
@@ -32,7 +44,12 @@ export function pageMeta({ title, description, path = '/', image, imageAlt, keyw
 export const breadcrumbLd = (trail) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  itemListElement: trail.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absolute(path) })),
+  itemListElement: trail.map(([name, path], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: absolute(path),
+  })),
 });
 
 /** The business as structured data (shown on every page): a local real estate agency in Hyderabad. */
@@ -50,7 +67,7 @@ export const organizationLd = () => ({
       logo: absolute(site.logo.navy),
       image: absolute(seo.defaultImage),
       telephone: site.phone,
-      email: site.email,
+      ...(site.email ? { email: site.email } : {}),
       priceRange: '₹₹₹₹',
       currenciesAccepted: 'INR',
       address: {
@@ -71,11 +88,26 @@ export const organizationLd = () => ({
           closes: '19:00',
         },
       ],
-      areaServed: [{ '@type': 'City', name: 'Hyderabad', containedInPlace: { '@type': 'State', name: 'Telangana' } }, ...seo.localities.map((name) => ({ '@type': 'Place', name: `${name}, Hyderabad` }))],
+      areaServed: [
+        { '@type': 'City', name: 'Hyderabad', containedInPlace: { '@type': 'State', name: 'Telangana' } },
+        ...seo.localities.map((name) => ({ '@type': 'Place', name: `${name}, Hyderabad` })),
+      ],
       knowsAbout: seo.topics,
       contactPoint: [
-        { '@type': 'ContactPoint', telephone: site.phone, contactType: 'sales', areaServed: 'IN', availableLanguage: ['English', 'Telugu', 'Hindi'] },
-        { '@type': 'ContactPoint', telephone: site.phone2, contactType: 'customer support', areaServed: ['IN', 'AE', 'US', 'GB'], availableLanguage: ['English', 'Telugu', 'Hindi'] },
+        {
+          '@type': 'ContactPoint',
+          telephone: site.phone,
+          contactType: 'sales',
+          areaServed: 'IN',
+          availableLanguage: ['English', 'Telugu', 'Hindi'],
+        },
+        {
+          '@type': 'ContactPoint',
+          telephone: site.phone2,
+          contactType: 'customer support',
+          areaServed: ['IN', 'AE', 'US', 'GB'],
+          availableLanguage: ['English', 'Telugu', 'Hindi'],
+        },
       ],
       sameAs: Object.values(site.social),
     },
