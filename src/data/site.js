@@ -21,7 +21,10 @@ export const site = {
     youtube: 'https://youtube.com/@gorealtyhyderabad',
     facebook: 'https://www.facebook.com/gorealtyhyd',
   },
-  logo: { white: '/assets/brand/gorealty-property-hub-logo-white.webp', navy: '/assets/brand/gorealty-property-hub-logo-navy.webp' },
+  logo: {
+    white: '/assets/brand/gorealty-property-hub-logo-white.webp',
+    navy: '/assets/brand/gorealty-property-hub-logo-navy.webp',
+  },
 };
 
 /* Search settings: the place the business serves, the words people search with, and the default social picture. */
@@ -30,17 +33,46 @@ export const seo = {
   mapUrl: 'https://www.google.com/maps?q=GoRealty+Property+Hub+Nanakramguda+Hyderabad',
   defaultImage: '/assets/video/gorealty-hyderabad-high-rise-skyline-at-dusk.webp',
   localities: [
-    'Financial District', 'Kokapet', 'Neopolis', 'Narsingi', 'Nanakramguda', 'Puppalaguda', 'Manchirevula', 'Gachibowli',
-    'HITEC City', 'Kondapur', 'Khanamet', 'Banjara Hills', 'Jubilee Hills', 'Shaikpet', 'Kollur', 'Tellapur', 'Rajendra Nagar',
-    'Gandipet', 'Bandlaguda Jagir',
+    'Financial District',
+    'Kokapet',
+    'Neopolis',
+    'Narsingi',
+    'Nanakramguda',
+    'Puppalaguda',
+    'Manchirevula',
+    'Gachibowli',
+    'HITEC City',
+    'Kondapur',
+    'Khanamet',
+    'Banjara Hills',
+    'Jubilee Hills',
+    'Shaikpet',
+    'Kollur',
+    'Tellapur',
+    'Rajendra Nagar',
+    'Gandipet',
+    'Bandlaguda Jagir',
   ],
   topics: [
-    'Luxury apartments in Hyderabad', 'Villas in Hyderabad', 'Open plots in Hyderabad', 'TS RERA registered projects',
-    'NRI property investment in Hyderabad', 'Home loans', 'Property legal verification', 'Floor plans', 'Real estate advisory',
+    'Luxury apartments in Hyderabad',
+    'Villas in Hyderabad',
+    'Open plots in Hyderabad',
+    'TS RERA registered projects',
+    'NRI property investment in Hyderabad',
+    'Home loans',
+    'Property legal verification',
+    'Floor plans',
+    'Real estate advisory',
   ],
   keywords: [
-    'GoRealty', 'GoRealty Property Hub', 'real estate Hyderabad', 'luxury apartments in Hyderabad', 'villas in Hyderabad',
-    'RERA approved projects Hyderabad', 'new launch projects Hyderabad', 'property advisor Hyderabad',
+    'GoRealty',
+    'GoRealty Property Hub',
+    'real estate Hyderabad',
+    'luxury apartments in Hyderabad',
+    'villas in Hyderabad',
+    'RERA approved projects Hyderabad',
+    'new launch projects Hyderabad',
+    'property advisor Hyderabad',
   ],
 };
 
@@ -55,14 +87,54 @@ export const nav = [
 ];
 
 export const projectMenu = [
-  { label: 'Apartments', note: 'Sky homes and high-rise living', mobileNote: '· 29 elite projects', href: '/apartments', img: '/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp', icon: 'building' },
-  { label: 'Villas', note: 'Gated communities and triplex homes', mobileNote: '· gated communities', href: '/villas', img: '/assets/img/gorealty-hyderabad-luxury-modern-villa-with-pool.webp', icon: 'villa' },
-  { label: 'Open plots', note: 'Coming soon', mobileNote: '· coming soon', href: '/open-plots', img: '/assets/img/gorealty-hyderabad-luxury-villa-infinity-pool-at-dusk.webp', icon: 'plot' },
+  {
+    label: 'Apartments',
+    href: '/apartments',
+    img: '/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp',
+    icon: 'building',
+  },
+  {
+    label: 'Villas',
+    href: '/villas',
+    img: '/assets/img/gorealty-hyderabad-luxury-modern-villa-with-pool.webp',
+    icon: 'villa',
+  },
+  {
+    label: 'Open plots',
+    href: '/open-plots',
+    img: '/assets/img/gorealty-hyderabad-luxury-villa-infinity-pool-at-dusk.webp',
+    icon: 'plot',
+  },
+  {
+    label: 'Commercial',
+    href: '#enquire',
+    img: '/assets/img/gorealty-hyderabad-luxury-glass-high-rise-towers-at-night.webp',
+    icon: 'office',
+  },
 ];
 
 export const footerLinks = [
-  { title: 'Explore', links: [['Home', '/#top'], ['Apartments', '/apartments'], ['Villas', '/villas'], ['Our Journey', '/#process'], ['FAQs', '/faqs'], ['About', '/about']] },
-  { title: 'Projects', links: [['Upcoming launches', '/#upcoming'], ['Apartments', '/apartments'], ['Villas', '/villas'], ['NRI desk', '/#enquire'], ['Book a site visit', '/#enquire']] },
+  {
+    title: 'Explore',
+    links: [
+      ['Home', '/#top'],
+      ['Apartments', '/apartments'],
+      ['Villas', '/villas'],
+      ['Our Journey', '/#process'],
+      ['FAQs', '/faqs'],
+      ['About', '/about'],
+    ],
+  },
+  {
+    title: 'Projects',
+    links: [
+      ['Upcoming launches', '/#upcoming'],
+      ['Apartments', '/apartments'],
+      ['Villas', '/villas'],
+      ['NRI desk', '/#enquire'],
+      ['Book a site visit', '/#enquire'],
+    ],
+  },
 ];
 
 export const offices = [
