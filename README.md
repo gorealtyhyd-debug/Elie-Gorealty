@@ -19,7 +19,7 @@ Needs Node 20 or newer.
 
 | Name | What it is |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | The live address, e.g. `https://www.yourdomain.com`. Used for canonical links, the sitemap and social cards. |
+| `NEXT_PUBLIC_SITE_URL` | The live address, `https://gorealty.co.in` (the default). Used for canonical links, the sitemap and social cards. |
 | `NEXT_PUBLIC_MEDIA_URL` | Where the background films (`*-hd.mp4`, `*-uhd.mp4`) are hosted. Leave empty to serve them from `public/assets/video`. |
 
 The films were too large to copy into this codebase: upload them to a media store (for example Vercel Blob,
@@ -47,7 +47,7 @@ by itself when auto-tagging is on.
 2. Upload everything inside `dist/` (including the hidden `.htaccess`) to `public_html`.
 
 The `.htaccess` (made by `scripts/hostinger.mjs`) serves clean addresses (`/about` from `about.html`), forwards every
-old address in `src/data/redirects.mjs` with a 301, sends visitors to `https://www.` + your domain (from
+old address in `src/data/redirects.mjs` with a 301, sends visitors to `https://` + the exact domain (`gorealty.co.in`, from
 `NEXT_PUBLIC_SITE_URL`), shows `404.html` for missing pages and sets caching.
 
 ## Where things live

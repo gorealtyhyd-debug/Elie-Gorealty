@@ -3,7 +3,7 @@ export const site = {
   name: 'GoRealty Property Hub',
   shortName: 'GoRealty',
   legalName: 'GoRealty Property Hub LLP',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.gorealtyprophub.com',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://gorealty.co.in',
   description:
     'GoRealty Property Hub, Hyderabad: RERA-verified luxury apartments, villas and open plots with 2D and 3D floor plans, price calculators and 3D walkthroughs.',
   phone: '+919989860099',
