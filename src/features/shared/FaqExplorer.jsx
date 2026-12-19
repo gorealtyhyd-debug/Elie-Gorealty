@@ -8,8 +8,8 @@ const strip = (h) => h.replace(/<[^>]+>/g, ' ');
 const pad = (n) => String(n).padStart(2, '0');
 
 /**
- * The help centre (frozen design 11, "round photos in white cards"): a dark hero with search, one row of
- * eight white topic cards with round photos sitting over the hero's bottom edge, then the chosen topic's
+ * The help centre (frozen design: round topic photos on the hero's edge, no cards): a dark hero with search, one row of
+ * eight round topic photos sitting on the hero's bottom edge, then the chosen topic's
  * numbered questions beside a "Still have a question?" card. A topic can be linked to directly, e.g.
  * /faqs#home-loans. Every answer is in the page for search engines; the ones not shown are only hidden.
  */
