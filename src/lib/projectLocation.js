@@ -19,16 +19,28 @@ export function withLocation(p) {
   if (p.location?.map) return p.order.includes('location') ? p : { ...p, order: [...p.order, 'location'] };
   const { name, by, place, locality } = projectPlace(p);
   const known = locality && !/^hyderabad$/i.test(locality);
+  const order = p.order.includes('location') ? p.order : [...p.order, 'location'];
+  // No exact area on record yet: show a "coming soon" panel rather than a guessed pin.
+  if (!known)
+    return {
+      ...p,
+      location: {
+        variant: 'soon',
+        h2: 'Location <em>coming soon.</em>',
+        p: `${name}${by ? ` by ${by}` : ''}, Hyderabad. Ask us on WhatsApp for the exact site location.`,
+      },
+      order,
+    };
   const query = [name, by && !name.includes(by) ? by : '', place, 'Telangana'].filter(Boolean).join(', ');
   return {
     ...p,
     location: {
       variant: 'full',
-      h2: known ? `In <em>${locality}.</em>` : 'Find it on <em>the map.</em>',
+      h2: `In <em>${locality}.</em>`,
       p: `${name}${by ? ` by ${by}` : ''}, ${place}.`,
       map: mapEmbedUrl(query),
-      mapTitle: `Map showing ${name}, ${known ? locality : 'Hyderabad'}`,
+      mapTitle: `Map showing ${name}, ${locality}`,
     },
-    order: p.order.includes('location') ? p.order : [...p.order, 'location'],
+    order,
   };
 }

@@ -44,16 +44,24 @@ export default function Location({ l }) {
           </div>
           <p>{l.p}</p>
         </div>
-        <div className="lo-m">
-          <iframe
-            title={l.mapTitle}
-            src={l.map}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          ></iframe>
-        </div>
-        <OpenLink l={l} />
+        {l.variant === 'soon' ? (
+          <div className="lo-m lo-soon">
+            <p>Map coming soon</p>
+          </div>
+        ) : (
+          <>
+            <div className="lo-m">
+              <iframe
+                title={l.mapTitle}
+                src={l.map}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              ></iframe>
+            </div>
+            <OpenLink l={l} />
+          </>
+        )}
       </div>
     </section>
   );
