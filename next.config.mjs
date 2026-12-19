@@ -6,6 +6,9 @@ const nextConfig = {
   // Interactive features take over parts of the page after it loads; running them twice in development
   // (React's strict mode check) would double their effects, so the check is off.
   reactStrictMode: false,
+  // Dev server only: let preview hosts such as AI Studio's (xyz.asia-east1.run.app) load scripts and styles.
+  // `**` matches any number of subdomain levels; a single `*` matches only one.
+  allowedDevOrigins: ['**.run.app'],
   trailingSlash: false,
   images: { unoptimized: true },
   experimental: { globalNotFound: true },
