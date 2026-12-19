@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { upcoming } from '@/data/home';
 import UpcomingCard from '@/features/home/UpcomingCard';
+import Img from '@/components/ui/Img';
 
 const Arrow = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
@@ -47,12 +48,12 @@ export default function Upcoming() {
           return (
             <UpcomingCard key={u.slug} href={href} className={`up9 r d${i + 1}`}>
               <div className="up9-ph">
-                <img src={u.photo} alt={u.name} loading="lazy" />
+                <Img sizes="(max-width: 760px) 92vw, 50vw" src={u.photo} alt={u.name} loading="lazy" />
                 <span className="up9-tag">{u.tag}</span>
               </div>
               <div className="up9-th">
                 <div>
-                  <img src={u.thumbs[0]} alt="" loading="lazy" />
+                  <Img sizes="240px" src={u.thumbs[0]} alt="" loading="lazy" />
                 </div>
                 <a
                   href={u.gallery}
@@ -60,7 +61,7 @@ export default function Upcoming() {
                   rel="noopener"
                   aria-label={`See the ${u.name} gallery on the project site`}
                 >
-                  <img src={u.thumbs[1]} alt="" loading="lazy" />
+                  <Img sizes="240px" src={u.thumbs[1]} alt="" loading="lazy" />
                   <span>+ Gallery</span>
                 </a>
               </div>

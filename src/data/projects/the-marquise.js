@@ -14,7 +14,7 @@ const project = {
         sft: 5185,
         label: 'Tower B, east or west facing',
         bhk: '4 BHK + maid',
-        img3d: '/assets/projects/the-marquise/floor-plans/the-marquise-5185-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/the-marquise/floor-plans/the-marquise-apartments-neopolis-5185-sft-3d-floor-plan.webp',
       },
       {
         sft: 6750,
@@ -57,7 +57,7 @@ const project = {
         at: [352, 240],
       },
     ],
-    plan2d: '/assets/projects/the-marquise/floor-plans/the-marquise-2d-floor-plan.webp',
+    plan2d: '/assets/projects/the-marquise/floor-plans/the-marquise-apartments-neopolis-2d-floor-plan.webp',
     walk: {
       three: '/walkthrough/three.min.js',
       scene: '/walkthrough/home3d.js',
@@ -261,7 +261,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/the-marquise/gallery/the-marquise-tower-elevation-neopolis-kokapet-hyderabad.webp',
+    img: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-tower-elevation.webp',
     alt: '',
     pos: '50% 45%',
     h1: 'The Marquise',
@@ -280,7 +280,7 @@ const project = {
     crumbName: 'The Marquise',
     badge: {
       href: '#walk',
-      img: '/assets/projects/the-marquise/walkthrough/the-marquise-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/the-marquise/walkthrough/the-marquise-apartments-neopolis-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -307,12 +307,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-three-marquise-towers-over-kokapet-lake.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-three-marquise-towers-over-lake.webp',
       alt: 'The three Marquise towers over Kokapet lake',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/the-marquise/floor-plans/the-marquise-5185-sft-3d-floor-plan.webp',
+      src: '/assets/projects/the-marquise/floor-plans/the-marquise-apartments-neopolis-5185-sft-3d-floor-plan.webp',
       w: '1600',
       h: '1085',
       alt: '3D view of the east facing 4 BHK, 5,185 sft home in Tower B at The Marquise',
@@ -334,7 +334,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/the-marquise/gallery/the-marquise-neopolis-kokapet-hyderabad-hero.jpg',
+      img: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-hero.webp',
       pos: '50% 50%',
       name: 'The Marquise',
       fs: '36px',
@@ -371,7 +371,7 @@ const project = {
   master: {
     h2: 'Three towers, <em>one lake.</em>',
     p: 'Choose a tower to see the home types it holds and their sizes. Tower A has two homes a floor, Tower B has four, and Tower C holds the duplexes, with triplexes on the top floors.',
-    img: '/assets/projects/the-marquise/master-plan/the-marquise-master-plan-neopolis-kokapet-hyderabad.jpg',
+    img: '/assets/projects/the-marquise/master-plan/the-marquise-apartments-neopolis-master-plan.webp',
     w: '1400',
     h: '824',
     alt: 'The Marquise master plan, turned so the road is on the left: Towers A, B and C in a row towards the lake, a tennis court and central lawn between them, and the clubhouse at the far end',
@@ -506,79 +506,79 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/the-marquise/walkthrough/the-marquise-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/the-marquise/walkthrough/the-marquise-apartments-neopolis-3d-walkthrough-poster.webp',
     first: 'Drawing room',
     note: 'The east facing 4 BHK in Tower B, 5,185 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-three-marquise-towers-over-kokapet-lake.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-three-marquise-towers-over-lake.webp',
       cap: 'Three towers over the lake',
       alt: 'Three towers over the lake',
     },
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-neopolis-kokapet-hyderabad-hero.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-hero.webp',
       cap: 'From across Kokapet lake',
       alt: 'From across Kokapet lake',
     },
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-lake-view-balcony.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-lake-view-balcony.webp',
       cap: 'A lake view balcony',
       alt: 'A lake view balcony',
     },
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-arrival.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-arrival.webp',
       cap: 'The arrival',
       alt: 'The arrival',
     },
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-tower-base.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-tower-base.webp',
       cap: 'The tower base',
       alt: 'The tower base',
     },
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-podium-lawns.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-podium-lawns.webp',
       cap: 'Podium lawns',
       alt: 'Podium lawns',
     },
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-view-from-the-top.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-view-from-the-top.webp',
       cap: 'The view from the top',
       alt: 'The view from the top',
     },
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-entrance-lobby.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-entrance-lobby.webp',
       cap: 'Entrance lobby',
       alt: 'Entrance lobby',
     },
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-drawing-room.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-drawing-room.webp',
       cap: 'Drawing room',
       alt: 'Drawing room',
     },
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-living-room.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-living-room.webp',
       cap: 'Living room',
       alt: 'Living room',
     },
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-dining.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-dining.webp',
       cap: 'Dining',
       alt: 'Dining',
     },
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-neopolis-kokapet-hyderabad-photo.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-photo.webp',
       cap: "A child's bedroom",
       alt: "A child's bedroom",
     },
     {
-      src: '/assets/projects/the-marquise/gallery/the-marquise-terrace-pool.jpg',
+      src: '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-terrace-pool.webp',
       cap: 'The terrace pool',
       alt: 'The terrace pool',
     },
   ],
   amenities: {
-    img: '/assets/projects/the-marquise/master-plan/the-marquise-master-plan-neopolis-kokapet-hyderabad.jpg',
+    img: '/assets/projects/the-marquise/master-plan/the-marquise-apartments-neopolis-master-plan.webp',
     alt: 'The Marquise site from above',
     pins: [
       {
@@ -619,12 +619,12 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/the-marquise/gallery/the-marquise-neopolis-kokapet-hyderabad-photo-2.jpg',
-      '/assets/projects/the-marquise/gallery/the-marquise-terrace-pool.jpg',
-      '/assets/projects/the-marquise/gallery/the-marquise-neopolis-kokapet-hyderabad-photo-3.jpg',
-      '/assets/projects/the-marquise/gallery/the-marquise-neopolis-kokapet-hyderabad-photo-4.jpg',
-      '/assets/projects/the-marquise/gallery/the-marquise-neopolis-kokapet-hyderabad-photo-5.jpg',
-      '/assets/projects/the-marquise/gallery/the-marquise-neopolis-kokapet-hyderabad-photo-6.jpg',
+      '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-photo-2.webp',
+      '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-terrace-pool.webp',
+      '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-photo-3.webp',
+      '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-photo-4.webp',
+      '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-photo-5.webp',
+      '/assets/projects/the-marquise/gallery/the-marquise-apartments-neopolis-photo-6.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

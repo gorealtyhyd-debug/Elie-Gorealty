@@ -11,7 +11,7 @@ const project = {
     units: [
       {
         sft: 3584,
-        img3d: '/assets/projects/raghava-cinq/floor-plans/raghava-cinq-3584-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/raghava-cinq/floor-plans/raghava-cinq-apartments-financial-district-3584-sft-3d-floor-plan.webp',
       },
       {
         sft: 3575,
@@ -244,12 +244,12 @@ const project = {
         z: 2,
       },
     ],
-    plan2d: '/assets/projects/raghava-cinq/floor-plans/raghava-cinq-2d-floor-plan.webp',
+    plan2d: '/assets/projects/raghava-cinq/floor-plans/raghava-cinq-apartments-financial-district-2d-floor-plan.webp',
     cfg: '4 BHK Apartments',
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/raghava-cinq/gallery/raghava-cinq-financial-district-hyderabad-hero.jpg',
+    img: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-hero.webp',
     alt: '',
     pos: '50% 100%',
     h1: 'CINQ',
@@ -268,7 +268,7 @@ const project = {
     crumbName: 'CINQ',
     badge: {
       href: '#walk',
-      img: '/assets/projects/raghava-cinq/walkthrough/raghava-cinq-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/raghava-cinq/walkthrough/raghava-cinq-apartments-financial-district-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -295,12 +295,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-tower-elevation-financial-district-hyderabad.webp',
+      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-tower-elevation.webp',
       alt: 'The CINQ towers',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/raghava-cinq/floor-plans/raghava-cinq-3584-sft-3d-floor-plan.webp',
+      src: '/assets/projects/raghava-cinq/floor-plans/raghava-cinq-apartments-financial-district-3584-sft-3d-floor-plan.webp',
       w: '1569',
       h: '1475',
       alt: '3D floor plan of the 4 BHK, 3,584 sft home at CINQ',
@@ -320,7 +320,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/raghava-cinq/gallery/raghava-cinq-financial-district-hyderabad-photo.jpg',
+      img: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-photo.webp',
       pos: '20% 50%',
       name: 'CINQ',
       fs: null,
@@ -351,7 +351,7 @@ const project = {
   master: {
     h2: 'Five towers, <em>one garden.</em>',
     p: 'Choose a tower to see its four homes on each floor, with the size and the side they face.',
-    img: '/assets/projects/raghava-cinq/master-plan/raghava-cinq-master-plan-financial-district-hyderabad.webp',
+    img: '/assets/projects/raghava-cinq/master-plan/raghava-cinq-apartments-financial-district-master-plan.webp',
     w: '2400',
     h: '1806',
     alt: 'CINQ master plan: five towers around a clubhouse and central gardens, sports courts to the north and west, entry and exit on the 24 metre road to the south west',
@@ -683,59 +683,59 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/raghava-cinq/walkthrough/raghava-cinq-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/raghava-cinq/walkthrough/raghava-cinq-apartments-financial-district-3d-walkthrough-poster.webp',
     first: 'Foyer',
     note: 'Home B in Towers 3 and 5, 3,584 sft, built to scale from the developer’s plan. Furniture and finishes are a design idea; the real finishes will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-financial-district-hyderabad-photo.jpg',
+      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-photo.webp',
       cap: 'The crowns',
       alt: 'The crowns',
     },
     {
-      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-rooftop-pool.jpg',
+      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-rooftop-pool.webp',
       cap: 'The rooftop pool',
       alt: 'The rooftop pool',
     },
     {
-      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-arrival-lobby.jpg',
+      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-arrival-lobby.webp',
       cap: 'The arrival lobby',
       alt: 'The arrival lobby',
     },
     {
-      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-towers-at-night.jpg',
+      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-towers-at-night.webp',
       cap: 'The towers at night',
       alt: 'The towers at night',
     },
     {
-      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-clubhouse.jpg',
+      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-clubhouse.webp',
       cap: 'The clubhouse',
       alt: 'The clubhouse',
     },
     {
-      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-financial-district-hyderabad-hero.jpg',
+      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-hero.webp',
       cap: 'From the street',
       alt: 'From the street',
     },
     {
-      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-podium.jpg',
+      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-podium.webp',
       cap: 'The podium',
       alt: 'The podium',
     },
     {
-      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-morning-light.jpg',
+      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-morning-light.webp',
       cap: 'Morning light',
       alt: 'Morning light',
     },
     {
-      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-skyline.jpg',
+      src: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-skyline.webp',
       cap: 'The skyline',
       alt: 'The skyline',
     },
   ],
   amenities: {
-    img: '/assets/projects/raghava-cinq/gallery/raghava-cinq-clubhouse.jpg',
+    img: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-clubhouse.webp',
     alt: 'The clubhouse, pool and podium seen from above',
     pins: [
       {
@@ -776,12 +776,12 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/raghava-cinq/gallery/raghava-cinq-rooftop-pool.jpg',
-      '/assets/projects/raghava-cinq/gallery/raghava-cinq-clubhouse.jpg',
-      '/assets/projects/raghava-cinq/gallery/raghava-cinq-podium.jpg',
-      '/assets/projects/raghava-cinq/gallery/raghava-cinq-arrival-lobby.jpg',
-      '/assets/projects/raghava-cinq/gallery/raghava-cinq-morning-light.jpg',
-      '/assets/projects/raghava-cinq/gallery/raghava-cinq-financial-district-hyderabad-photo.jpg',
+      '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-rooftop-pool.webp',
+      '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-clubhouse.webp',
+      '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-podium.webp',
+      '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-arrival-lobby.webp',
+      '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-morning-light.webp',
+      '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-photo.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Amenities as seen in the developer’s images; to be confirmed against the brochure.',

@@ -6,7 +6,7 @@ const project = {
     'The Pearl by Auro Realty in Khanamet, HITEC City, Hyderabad. 414 four bedroom sky mansions of 5,300 and 5,400 sft in 7 towers on 8.54 acres, with a 62,000 sft clubhouse. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'The Pearl',
-    plan2d: '/assets/projects/auro-the-pearl/floor-plans/auro-the-pearl-2d-floor-plan.webp',
+    plan2d: '/assets/projects/auro-the-pearl/floor-plans/auro-the-pearl-apartments-khanamet-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 BHK Sky Mansions',
@@ -15,7 +15,7 @@ const project = {
         sft: 5400,
         label: 'North facing, Unit 1',
         bhk: '4 BHK',
-        img3d: '/assets/projects/auro-the-pearl/floor-plans/auro-the-pearl-4-bhk-5400-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/auro-the-pearl/floor-plans/auro-the-pearl-apartments-khanamet-4-bhk-5400-sft-3d-floor-plan.webp',
       },
       {
         sft: 5300,
@@ -252,7 +252,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-khanamet-hitec-city-hyderabad-hero.jpg',
+    img: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-hero.webp',
     alt: '',
     pos: '50% 55%',
     h1: 'The Pearl',
@@ -271,7 +271,7 @@ const project = {
     crumbName: 'The Pearl',
     badge: {
       href: '#walk',
-      img: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-khanamet-hitec-city-hyderabad-photo.jpg',
+      img: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-photo.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -298,12 +298,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-tower-of-at-dusk.webp',
+      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-tower-of-at-dusk.webp',
       alt: 'A tower of The Pearl at dusk',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-3d-view-of-the-north-facing-4-bhk.webp',
+      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-3d-view-of-the-north-facing-4-bhk.webp',
       w: '1600',
       h: '1466',
       alt: '3D view of the north facing 4 BHK, 5,400 sft (Unit 1) at The Pearl',
@@ -326,7 +326,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-khanamet-hitec-city-hyderabad-photo-2.jpg',
+      img: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-photo-2.webp',
       pos: '50% 50%',
       name: 'The Pearl',
       fs: '40px',
@@ -357,7 +357,7 @@ const project = {
   master: {
     h2: 'Seven towers, <em>one avenue.</em>',
     p: 'Choose a tower to see its homes on each floor. Seven towers stand in two rows along landscaped courts, with the clubhouse at the south end and the gate on the 150 ft road to the east.',
-    img: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-khanamet-hitec-city-hyderabad-photo-3.jpg',
+    img: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-photo-3.webp',
     w: '1000',
     h: '1549',
     alt: 'The Pearl master plan: seven towers in two rows between landscaped courts, a clubhouse at the south end and the entrance on the 150 ft road to the east',
@@ -584,54 +584,54 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-drawing-room.jpg',
+    poster: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-drawing-room.webp',
     first: 'Drawing room',
     note: 'The north facing 4 BHK, 5,400 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-towers-at-dusk.jpg',
+      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-towers-at-dusk.webp',
       cap: 'The Pearl towers at dusk',
       alt: 'The Pearl towers at dusk',
     },
     {
-      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-from-above.jpg',
+      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-from-above.webp',
       cap: 'The Pearl from above',
       alt: 'The Pearl from above',
     },
     {
-      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-clubhouse.jpg',
+      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-clubhouse.webp',
       cap: 'The clubhouse',
       alt: 'The clubhouse',
     },
     {
-      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-central-avenue-between-the-towers.jpg',
+      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-central-avenue-between-the-towers.webp',
       cap: 'The central avenue between the towers',
       alt: 'The central avenue between the towers',
     },
     {
-      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-entrance.jpg',
+      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-entrance.webp',
       cap: 'The entrance',
       alt: 'The entrance',
     },
     {
-      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-central-plaza.jpg',
+      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-central-plaza.webp',
       cap: 'The central plaza',
       alt: 'The central plaza',
     },
     {
-      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-private-foyer-with-two-lifts.jpg',
+      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-private-foyer-with-two-lifts.webp',
       cap: 'A private foyer with two lifts',
       alt: 'A private foyer with two lifts',
     },
     {
-      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-family-lounge.jpg',
+      src: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-family-lounge.webp',
       cap: 'A family lounge',
       alt: 'A family lounge',
     },
   ],
   amenities: {
-    img: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-site-from-above.jpg',
+    img: '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-site-from-above.webp',
     alt: 'The Pearl site from above',
     pins: [
       {
@@ -660,10 +660,10 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-khanamet-hitec-city-hyderabad-photo-4.jpg',
-      '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-khanamet-hitec-city-hyderabad-photo-5.jpg',
-      '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-khanamet-hitec-city-hyderabad-photo-6.jpg',
-      '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-khanamet-hitec-city-hyderabad-photo-7.jpg',
+      '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-photo-4.webp',
+      '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-photo-5.webp',
+      '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-photo-6.webp',
+      '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-photo-7.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master layout; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

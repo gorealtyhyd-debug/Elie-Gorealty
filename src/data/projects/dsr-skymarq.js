@@ -6,7 +6,7 @@ const project = {
     'DSR Skymarq by DSR SSI Builders and Developers in Puppalaguda, Hyderabad, near the Financial District. 664 homes of 3,999 to 5,454 sft in four towers of up to 43 floors on 7.11 acres. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'DSR Skymarq',
-    plan2d: '/assets/projects/dsr-skymarq/floor-plans/dsr-skymarq-2d-floor-plan.webp',
+    plan2d: '/assets/projects/dsr-skymarq/floor-plans/dsr-skymarq-apartments-puppalaguda-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 and 5 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 4999,
         label: 'Blocks C and D, four homes a floor',
         bhk: '4 BHK + maid',
-        img3d: '/assets/projects/dsr-skymarq/floor-plans/dsr-skymarq-4999-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/dsr-skymarq/floor-plans/dsr-skymarq-apartments-puppalaguda-4999-sft-3d-floor-plan.webp',
       },
       {
         sft: 3999,
@@ -207,7 +207,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-puppalaguda-hyderabad-hero.jpg',
+    img: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-hero.webp',
     alt: '',
     pos: '50% 40%',
     h1: 'DSR Skymarq',
@@ -226,7 +226,7 @@ const project = {
     crumbName: 'DSR Skymarq',
     badge: {
       href: '#walk',
-      img: '/assets/projects/dsr-skymarq/walkthrough/dsr-skymarq-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/dsr-skymarq/walkthrough/dsr-skymarq-apartments-puppalaguda-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -253,12 +253,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-tower-elevation-puppalaguda-hyderabad.webp',
+      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-tower-elevation.webp',
       alt: 'The DSR Skymarq towers',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/dsr-skymarq/floor-plans/dsr-skymarq-4999-sft-3d-floor-plan.webp',
+      src: '/assets/projects/dsr-skymarq/floor-plans/dsr-skymarq-apartments-puppalaguda-4999-sft-3d-floor-plan.webp',
       w: '1100',
       h: '1244',
       alt: 'Furnished plan of the 4 BHK, 4,999 sft home, Flat 3 in Blocks C and D at DSR Skymarq',
@@ -281,7 +281,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-puppalaguda-hyderabad-photo.jpg',
+      img: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-photo.webp',
       pos: '50% 50%',
       name: 'DSR Skymarq',
       fs: '40px',
@@ -316,7 +316,7 @@ const project = {
   master: {
     h2: 'Four towers, <em>one green.</em>',
     p: 'Choose a block to see its homes on each floor. Blocks E and F stand to the north, C and D to the south, with the central lawn between them and the clubhouse and pool at the north-west corner.',
-    img: '/assets/projects/dsr-skymarq/master-plan/dsr-skymarq-master-plan-puppalaguda-hyderabad.jpg',
+    img: '/assets/projects/dsr-skymarq/master-plan/dsr-skymarq-apartments-puppalaguda-master-plan.webp',
     w: '1100',
     h: '1142',
     alt: 'DSR Skymarq master plan: Blocks E and F to the north, Blocks D and C to the south, the clubhouse and pool at the north-west corner and the entrance portal on the south side',
@@ -474,54 +474,54 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/dsr-skymarq/walkthrough/dsr-skymarq-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/dsr-skymarq/walkthrough/dsr-skymarq-apartments-puppalaguda-3d-walkthrough-poster.webp',
     first: 'Drawing',
     note: 'Flat 3 in Blocks C and D, a 4 BHK of 4,999 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-puppalaguda-hyderabad-hero.jpg',
+      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-hero.webp',
       cap: 'The Skymarq towers from the road',
       alt: 'The Skymarq towers from the road',
     },
     {
-      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-puppalaguda-hyderabad-photo.jpg',
+      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-photo.webp',
       cap: 'Above the clouds',
       alt: 'Above the clouds',
     },
     {
-      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-tower-entrance.jpg',
+      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-tower-entrance.webp',
       cap: 'The tower entrance',
       alt: 'The tower entrance',
     },
     {
-      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-living-room-as-imagined.jpg',
+      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-living-room-as-imagined.webp',
       cap: 'A living room, as imagined',
       alt: 'A living room, as imagined',
     },
     {
-      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-central-lawn.jpg',
+      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-central-lawn.webp',
       cap: 'The central lawn',
       alt: 'The central lawn',
     },
     {
-      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-clubhouse-at-dusk.jpg',
+      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-clubhouse-at-dusk.webp',
       cap: 'The clubhouse at dusk',
       alt: 'The clubhouse at dusk',
     },
     {
-      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-courts-and-play-areas.jpg',
+      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-courts-and-play-areas.webp',
       cap: 'Courts and play areas',
       alt: 'Courts and play areas',
     },
     {
-      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-clubhouse-pool.jpg',
+      src: '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-clubhouse-pool.webp',
       cap: 'The clubhouse pool',
       alt: 'The clubhouse pool',
     },
   ],
   amenities: {
-    img: '/assets/projects/dsr-skymarq/master-plan/dsr-skymarq-master-plan-puppalaguda-hyderabad.jpg',
+    img: '/assets/projects/dsr-skymarq/master-plan/dsr-skymarq-apartments-puppalaguda-master-plan.webp',
     alt: 'DSR Skymarq site from above',
     pins: [
       {
@@ -562,12 +562,12 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-central-lawn.jpg',
-      '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-clubhouse-pool.jpg',
-      '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-clubhouse-at-dusk.jpg',
-      '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-courts-and-play-areas.jpg',
-      '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-tower-entrance.jpg',
-      '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-puppalaguda-hyderabad-photo.jpg',
+      '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-central-lawn.webp',
+      '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-clubhouse-pool.webp',
+      '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-clubhouse-at-dusk.webp',
+      '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-courts-and-play-areas.webp',
+      '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-tower-entrance.webp',
+      '/assets/projects/dsr-skymarq/gallery/dsr-skymarq-apartments-puppalaguda-photo.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

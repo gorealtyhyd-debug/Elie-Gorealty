@@ -16,7 +16,7 @@ export const listings = {
       size: '1,988 – 4,060',
       completion: 'Nov 2027',
       rera: true,
-      photo: '/assets/img/pc-1c.jpg',
+      photo: '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-twin-towers-at-twilight.webp',
       by: 'Prestige Group · Kokapet',
       reraNo: 'P02400005677',
       slug: 'prestige-clairemont',
@@ -27,7 +27,7 @@ export const listings = {
       size: '3,575 – 3,644',
       completion: 'Feb 2031',
       rera: true,
-      photo: '/assets/projects/raghava-cinq/gallery/raghava-cinq-clubhouse.jpg',
+      photo: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-clubhouse.webp',
       by: 'Raghava · Financial District',
       reraNo: 'P02400009341',
       slug: 'raghava-cinq',
@@ -38,7 +38,7 @@ export const listings = {
       size: '1,173 – 1,862',
       completion: 'Ready to move',
       rera: true,
-      photo: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-photo.jpg',
+      photo: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-photo-2.webp',
       by: 'Giridhari Homes · Bandlaguda Jagir',
       reraNo: 'P02400000378',
       slug: 'giridhari-the-art',
@@ -358,30 +358,30 @@ export const listings = {
 
 /** Representative stock photos (Pexels licence), used in rotation for projects without photos of their own. */
 export const stock = {
-  villas: ['10647324', '28054849'],
+  villas: ['gorealty-hyderabad-luxury-modern-villa-with-pool', 'gorealty-hyderabad-luxury-villa-infinity-pool-at-dusk'],
   apartments: [
-    '38197605',
-    '11576307',
-    '40651442',
-    '31656167',
-    '5186362',
-    '30506378',
-    '33528643',
-    '39135603',
-    '11631278',
-    '29560596',
-    '37125479',
-    '39485845',
-    '40415323',
+    'gorealty-hyderabad-luxury-premium-apartment-tower',
+    'gorealty-hyderabad-luxury-glass-high-rise-towers-at-night',
+    'gorealty-hyderabad-luxury-sky-garden-towers',
+    'gorealty-hyderabad-luxury-residential-apartment-block',
+    'gorealty-hyderabad-luxury-penthouse-terrace-pool',
+    'gorealty-hyderabad-luxury-apartment-tower-at-dusk',
+    'gorealty-hyderabad-luxury-glass-balcony-apartment-tower',
+    'gorealty-hyderabad-luxury-residential-towers-at-dusk',
+    'gorealty-hyderabad-luxury-apartment-balconies-facade',
+    'gorealty-hyderabad-luxury-high-rise-apartment-tower',
+    'gorealty-hyderabad-luxury-terrace-apartments-with-gardens',
+    'gorealty-hyderabad-luxury-riverside-apartments',
+    'gorealty-hyderabad-luxury-curved-balcony-apartments',
   ],
 };
 
 /** Interior stand-ins shown as the second card photo. */
-export const interiors = ['6980724', '7534561', '13722826', '33529500'];
+export const interiors = ['gorealty-hyderabad-luxury-living-room-interior', 'gorealty-hyderabad-luxury-living-room-with-rug', 'gorealty-hyderabad-luxury-lounge-at-night', 'gorealty-hyderabad-luxury-double-height-living-room-interior'];
 
 /** Developers' own photos, three per project (labels and name boards cropped out). */
 export const ownPhotos = {
-  'Prestige Clairemont': ['/assets/img/pc-1c.jpg', '/assets/img/pc-2c.jpg', '/assets/img/pc-3c.jpg'],
-  'CINQ by Raghava': ['/assets/projects/raghava-cinq/gallery/raghava-cinq-clubhouse.jpg', '/assets/projects/raghava-cinq/gallery/raghava-cinq-arrival-lobby.jpg', '/assets/projects/raghava-cinq/gallery/raghava-cinq-financial-district-hyderabad-photo.jpg'],
-  'The Art': ['/assets/projects/giridhari-the-art/gallery/giridhari-the-art-photo.jpg', '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-bandlaguda-jagir-hyderabad-hero.jpg', '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-bandlaguda-jagir-hyderabad-photo.jpg'],
+  'Prestige Clairemont': ['/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-twin-towers-at-twilight.webp', '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-gated-high-rise-community.webp', '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-double-height-lounge-interior.webp'],
+  'CINQ by Raghava': ['/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-clubhouse.webp', '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-arrival-lobby.webp', '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-photo.webp'],
+  'The Art': ['/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-photo-2.webp', '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-hero.webp', '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-photo.webp'],
 };

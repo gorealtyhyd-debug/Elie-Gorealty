@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { credits, footerLinks, offices, site } from '@/data/site';
+import Img from '@/components/ui/Img';
 
 const SOCIAL = [
   [
@@ -41,7 +42,7 @@ export default function Footer({ home = false }) {
       <div className="gft-in px">
         <div className="gft-brand">
           <Link href={h('/#top')} className="gft-logo">
-            <img src={site.logo.navy} alt="GoRealty" />
+            <Img sizes="200px" src={site.logo.navy} alt="GoRealty" />
           </Link>
           <p>
             Connecting buyers, NRIs and investors with premium projects through data-driven insight, transparent

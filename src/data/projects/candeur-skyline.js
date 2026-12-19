@@ -7,7 +7,7 @@ const project = {
     'Candeur Skyline by Candeur Constructions in Puppalaguda, near Kokapet and the Financial District, Hyderabad. Four glass towers with one home a floor in Towers A, B and C and two in Tower D, from 6,520 to 11,999 sft. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Candeur Skyline',
-    plan2d: '/assets/projects/candeur-skyline/floor-plans/candeur-skyline-2d-floor-plan.webp',
+    plan2d: '/assets/projects/candeur-skyline/floor-plans/candeur-skyline-apartments-puppalaguda-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: 'Sky homes, 6,520 to 11,999 sft',
@@ -16,7 +16,7 @@ const project = {
         sft: 7495,
         label: 'Tower B, Skylight, one home a floor',
         bhk: '5 BHK',
-        img3d: '/assets/projects/candeur-skyline/floor-plans/candeur-skyline-5-bhk-7495-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/candeur-skyline/floor-plans/candeur-skyline-apartments-puppalaguda-5-bhk-7495-sft-3d-floor-plan.webp',
       },
       {
         sft: 7495,
@@ -241,7 +241,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/candeur-skyline/gallery/candeur-skyline-puppalaguda-financial-district-hyderabad-hero.jpg',
+    img: '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-hero.webp',
     alt: '',
     pos: '50% 40%',
     h1: 'Candeur Skyline',
@@ -260,7 +260,7 @@ const project = {
     crumbName: 'Candeur Skyline',
     badge: {
       href: '#walk',
-      img: '/assets/projects/candeur-skyline/walkthrough/candeur-skyline-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/candeur-skyline/walkthrough/candeur-skyline-apartments-puppalaguda-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -287,12 +287,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-tower-elevation-puppalaguda-financial-district-hyderabad.webp',
+      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-tower-elevation.webp',
       alt: 'The Candeur Skyline towers',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/candeur-skyline/floor-plans/candeur-skyline-5-bhk-7495-sft-3d-floor-plan.webp',
+      src: '/assets/projects/candeur-skyline/floor-plans/candeur-skyline-apartments-puppalaguda-5-bhk-7495-sft-3d-floor-plan.webp',
       w: '1600',
       h: '1368',
       alt: '3D view of the Tower B Skylight home, 7,495 sft at Candeur Skyline',
@@ -314,7 +314,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/candeur-skyline/gallery/candeur-skyline-puppalaguda-financial-district-hyderabad-hero.jpg',
+      img: '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-hero.webp',
       pos: '50% 50%',
       name: 'Candeur Skyline',
       fs: '34px',
@@ -351,7 +351,7 @@ const project = {
   master: {
     h2: 'Four towers, <em>one skyline.</em>',
     p: 'Choose a tower to see its homes. Towers A, B and C hold one home a floor; Tower D holds two. Gardens, a pond, an amphitheatre and Club Atmos with its pool wrap the towers.',
-    img: '/assets/projects/candeur-skyline/master-plan/candeur-skyline-master-plan-puppalaguda-financial-district-hyderabad.jpg',
+    img: '/assets/projects/candeur-skyline/master-plan/candeur-skyline-apartments-puppalaguda-master-plan.webp',
     w: '1400',
     h: '950',
     alt: 'Candeur Skyline master plan: Tower A by the 150 ft road and entrance arch, Towers B, C and D around landscaped gardens, and Club Atmos with its pool at the far west end',
@@ -512,54 +512,54 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/candeur-skyline/walkthrough/candeur-skyline-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/candeur-skyline/walkthrough/candeur-skyline-apartments-puppalaguda-3d-walkthrough-poster.webp',
     first: 'Family living',
     note: 'The Tower B Skylight home, 7,495 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-puppalaguda-financial-district-hyderabad-hero.jpg',
+      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-hero.webp',
       cap: 'The towers at night',
       alt: 'The towers at night',
     },
     {
-      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-grand-entrance.jpg',
+      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-grand-entrance.webp',
       cap: 'The grand entrance',
       alt: 'The grand entrance',
     },
     {
-      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-landscaped-gardens.jpg',
+      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-landscaped-gardens.webp',
       cap: 'Landscaped gardens',
       alt: 'Landscaped gardens',
     },
     {
-      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-leisure-lawns.jpg',
+      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-leisure-lawns.webp',
       cap: 'Leisure lawns',
       alt: 'Leisure lawns',
     },
     {
-      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-club-atmos.jpg',
+      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-club-atmos.webp',
       cap: 'Club Atmos',
       alt: 'Club Atmos',
     },
     {
-      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-pool-deck.jpg',
+      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-pool-deck.webp',
       cap: 'The pool deck',
       alt: 'The pool deck',
     },
     {
-      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-club-vibe-lounge.jpg',
+      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-club-vibe-lounge.webp',
       cap: 'Club Vibe lounge',
       alt: 'Club Vibe lounge',
     },
     {
-      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-preview-theatre.jpg',
+      src: '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-preview-theatre.webp',
       cap: 'The preview theatre',
       alt: 'The preview theatre',
     },
   ],
   amenities: {
-    img: '/assets/projects/candeur-skyline/master-plan/candeur-skyline-master-plan-puppalaguda-financial-district-hyderabad.jpg',
+    img: '/assets/projects/candeur-skyline/master-plan/candeur-skyline-apartments-puppalaguda-master-plan.webp',
     alt: 'Candeur Skyline site from above',
     pins: [
       {
@@ -594,11 +594,11 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/candeur-skyline/gallery/candeur-skyline-club-atmos.jpg',
-      '/assets/projects/candeur-skyline/gallery/candeur-skyline-pool-deck.jpg',
-      '/assets/projects/candeur-skyline/gallery/candeur-skyline-landscaped-gardens.jpg',
-      '/assets/projects/candeur-skyline/gallery/candeur-skyline-leisure-lawns.jpg',
-      '/assets/projects/candeur-skyline/gallery/candeur-skyline-club-vibe-lounge.jpg',
+      '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-club-atmos.webp',
+      '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-pool-deck.webp',
+      '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-landscaped-gardens.webp',
+      '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-leisure-lawns.webp',
+      '/assets/projects/candeur-skyline/gallery/candeur-skyline-apartments-puppalaguda-club-vibe-lounge.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

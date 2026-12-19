@@ -1,8 +1,9 @@
 import { builders } from '@/data/home';
+import Img from '@/components/ui/Img';
 
 const Tile = ({ b, hidden }) => (
   <div className={`lg ${b.tone || ''}`} title={b.name} aria-hidden={hidden || undefined}>
-    <img src={b.logo} alt={hidden ? '' : b.name} loading="lazy" decoding="async" />
+    <Img sizes="180px" src={b.logo} alt={hidden ? '' : b.name} loading="lazy" decoding="async" />
     <small>{b.name}</small>
   </div>
 );

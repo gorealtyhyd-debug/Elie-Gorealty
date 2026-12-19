@@ -6,7 +6,7 @@ const project = {
     'Capital 45 by Sri Madhura Kamakshi Constructions in the Financial District, Hyderabad. Just 90 residences of 10,999 sft, two to a floor, with 12 ft ceilings and a 60,000 sft clubhouse. See 2D and 3D floor plans, the floor plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Capital 45',
-    plan2d: '/assets/projects/capital-45/floor-plans/capital-45-2d-floor-plan.webp',
+    plan2d: '/assets/projects/capital-45/floor-plans/capital-45-apartments-financial-district-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '5 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 10999,
         label: 'West or east residence, two homes a floor',
         bhk: '5 BHK',
-        img3d: '/assets/projects/capital-45/floor-plans/capital-45-5-bhk-10999-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/capital-45/floor-plans/capital-45-apartments-financial-district-5-bhk-10999-sft-3d-floor-plan.webp',
       },
     ],
     bands: [
@@ -262,7 +262,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/capital-45/gallery/capital-45-financial-district-hyderabad-hero.jpg',
+    img: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-hero.webp',
     alt: '',
     pos: '50% 35%',
     h1: 'Capital 45',
@@ -281,7 +281,7 @@ const project = {
     crumbName: 'Capital 45',
     badge: {
       href: '#walk',
-      img: '/assets/projects/capital-45/gallery/capital-45-financial-district-hyderabad-photo.jpg',
+      img: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-photo.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -308,12 +308,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/capital-45/gallery/capital-45-tower.webp',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-tower.webp',
       alt: 'The Capital 45 tower',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/capital-45/gallery/capital-45-3d-view-of-the-west-residence-5-bhk.webp',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-3d-view-of-the-west-residence-5-bhk.webp',
       w: '1600',
       h: '1654',
       alt: '3D view of the west residence, 5 BHK, 10,999 sft at Capital 45',
@@ -336,7 +336,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/capital-45/gallery/capital-45-financial-district-hyderabad-photo-2.jpg',
+      img: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-photo-2.webp',
       pos: '50% 50%',
       name: 'Capital 45',
       fs: '36px',
@@ -367,7 +367,7 @@ const project = {
   master: {
     h2: 'Two homes, <em>one floor.</em>',
     p: 'Every floor holds just two residences of 10,999 sft, one on each side of a shared core. Choose a home to see its rooms, or a spot for what sits there.',
-    img: '/assets/projects/capital-45/gallery/capital-45-financial-district-hyderabad-photo-3.jpg',
+    img: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-photo-3.webp',
     w: '1300',
     h: '1071',
     alt: 'Capital 45 typical floor plan: two mirrored 5 BHK residences either side of the lift and stair core',
@@ -491,74 +491,74 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/capital-45/gallery/capital-45-drawing.jpg',
+    poster: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-drawing.webp',
     first: 'Drawing',
     note: 'The west 5 BHK residence, 10,999 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/capital-45/gallery/capital-45-at-dusk.jpg',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-at-dusk.webp',
       cap: 'Capital 45 at dusk',
       alt: 'Capital 45 at dusk',
     },
     {
-      src: '/assets/projects/capital-45/gallery/capital-45-tower-from-above.jpg',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-tower-from-above.webp',
       cap: 'The tower from above',
       alt: 'The tower from above',
     },
     {
-      src: '/assets/projects/capital-45/gallery/capital-45-arrival.jpg',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-arrival.webp',
       cap: 'The arrival',
       alt: 'The arrival',
     },
     {
-      src: '/assets/projects/capital-45/gallery/capital-45-lobby.jpg',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-lobby.webp',
       cap: 'The lobby',
       alt: 'The lobby',
     },
     {
-      src: '/assets/projects/capital-45/gallery/capital-45-pool-deck.jpg',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-pool-deck.webp',
       cap: 'The pool deck',
       alt: 'The pool deck',
     },
     {
-      src: '/assets/projects/capital-45/gallery/capital-45-cabana-terrace.jpg',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-cabana-terrace.webp',
       cap: 'The cabana terrace',
       alt: 'The cabana terrace',
     },
     {
-      src: '/assets/projects/capital-45/gallery/capital-45-games-lounge.jpg',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-games-lounge.webp',
       cap: 'The games lounge',
       alt: 'The games lounge',
     },
     {
-      src: '/assets/projects/capital-45/gallery/capital-45-gaming-room.jpg',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-gaming-room.webp',
       cap: 'The gaming room',
       alt: 'The gaming room',
     },
     {
-      src: '/assets/projects/capital-45/gallery/capital-45-open-air-cinema-lawn.jpg',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-open-air-cinema-lawn.webp',
       cap: 'The open-air cinema lawn',
       alt: 'The open-air cinema lawn',
     },
     {
-      src: '/assets/projects/capital-45/gallery/capital-45-living-room.jpg',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-living-room.webp',
       cap: 'A living room',
       alt: 'A living room',
     },
     {
-      src: '/assets/projects/capital-45/gallery/capital-45-suite.jpg',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-suite.webp',
       cap: 'A suite',
       alt: 'A suite',
     },
     {
-      src: '/assets/projects/capital-45/gallery/capital-45-dining-with-a-view.jpg',
+      src: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-dining-with-a-view.webp',
       cap: 'Dining with a view',
       alt: 'Dining with a view',
     },
   ],
   amenities: {
-    img: '/assets/projects/capital-45/gallery/capital-45-site-from-above.jpg',
+    img: '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-site-from-above.webp',
     alt: 'Capital 45 site from above',
     pins: [
       {
@@ -593,11 +593,11 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/capital-45/gallery/capital-45-financial-district-hyderabad-photo-4.jpg',
-      '/assets/projects/capital-45/gallery/capital-45-financial-district-hyderabad-photo-5.jpg',
-      '/assets/projects/capital-45/gallery/capital-45-financial-district-hyderabad-photo-6.jpg',
-      '/assets/projects/capital-45/gallery/capital-45-financial-district-hyderabad-photo-7.jpg',
-      '/assets/projects/capital-45/gallery/capital-45-financial-district-hyderabad-photo-8.jpg',
+      '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-photo-4.webp',
+      '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-photo-5.webp',
+      '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-photo-6.webp',
+      '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-photo-7.webp',
+      '/assets/projects/capital-45/gallery/capital-45-apartments-financial-district-photo-8.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Spots placed on the developer’s floor plan for reference; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

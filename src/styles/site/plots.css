@@ -4,7 +4,8 @@
 .op-d em{font-style:italic;color:var(--brass-lt)}
 .op-k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass)}
 .op-hero{position:relative;min-height:100svh;color:var(--paper);display:grid;align-items:end;padding:140px var(--gx) 72px;overflow:hidden;background:var(--ink-deep)}
-.op-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:opz 18s var(--ease) forwards}
+.op-hero>img,
+.op-hero>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:opz 18s var(--ease) forwards}
 @keyframes opz{to{transform:scale(1)}}
 .op-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,22,40,.55) 0%,rgba(12,22,40,.35) 35%,rgba(12,22,40,.9) 100%)}
 .op-in{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:end;max-width:1320px;margin:0 auto;width:100%}

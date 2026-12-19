@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Img from '@/components/ui/Img';
 
 /* About: the four promises, the record in numbers, who we work for, the founders and the team. Edit the words here. */
 export default function AboutContent() {
@@ -28,10 +29,10 @@ export default function AboutContent() {
         </div>
         <div className="fr" aria-hidden="true">
           <div className="a">
-            <img className="cov" src="/assets/img/stock/10647324.jpg" alt="" />
+            <Img className="cov" src="/assets/img/gorealty-hyderabad-luxury-modern-villa-with-pool.webp" alt="" />
           </div>
           <div className="b">
-            <img className="cov" src="/assets/img/stock/7534561.jpg" alt="" />
+            <Img className="cov" src="/assets/img/gorealty-hyderabad-luxury-living-room-with-rug.webp" alt="" />
           </div>
         </div>
       </div>
@@ -82,7 +83,7 @@ export default function AboutContent() {
               </p>
             </div>
             <div className="im">
-              <img className="cov" src="/assets/img/stock/39135603.jpg" alt="" loading="lazy" />
+              <Img className="cov" src="/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp" alt="" loading="lazy" />
             </div>
           </article>
           <article className="sc">
@@ -92,7 +93,7 @@ export default function AboutContent() {
               <p>Prices, absorption and rental yields come from registry-backed market data, not from a sales pitch.</p>
             </div>
             <div className="im">
-              <img className="cov" src="/assets/img/stock/40651442.jpg" alt="" loading="lazy" />
+              <Img className="cov" src="/assets/img/gorealty-hyderabad-luxury-sky-garden-towers.webp" alt="" loading="lazy" />
             </div>
           </article>
           <article className="sc">
@@ -102,7 +103,7 @@ export default function AboutContent() {
               <p>A shortlist of three that fit you beats a list of thirty that fit no one.</p>
             </div>
             <div className="im">
-              <img className="cov" src="/assets/img/stock/33529500.jpg" alt="" loading="lazy" />
+              <Img className="cov" src="/assets/img/gorealty-hyderabad-luxury-double-height-living-room-interior.webp" alt="" loading="lazy" />
             </div>
           </article>
           <article className="sc">
@@ -114,7 +115,7 @@ export default function AboutContent() {
               </p>
             </div>
             <div className="im">
-              <img className="cov" src="/assets/img/stock/28586227.jpg" alt="" loading="lazy" />
+              <Img className="cov" src="/assets/img/gorealty-hyderabad-luxury-courtyard-villa-with-pool.webp" alt="" loading="lazy" />
             </div>
           </article>
         </div>
@@ -153,7 +154,7 @@ export default function AboutContent() {
             <article className="bw">
               <div className="bw-ph">
                 <div className="bw-im">
-                  <img className="cov" src="/assets/img/stock/6980724.jpg" alt="" loading="lazy" />
+                  <Img className="cov" src="/assets/img/gorealty-hyderabad-luxury-living-room-interior.webp" alt="" loading="lazy" />
                 </div>
                 <div className="bw-st">
                   <b>3</b>
@@ -196,7 +197,7 @@ export default function AboutContent() {
             <article className="bw">
               <div className="bw-ph">
                 <div className="bw-im">
-                  <img className="cov" src="/assets/img/stock/39135603.jpg" alt="" loading="lazy" />
+                  <Img className="cov" src="/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp" alt="" loading="lazy" />
                 </div>
                 <div className="bw-st">
                   <b>1</b>
@@ -238,7 +239,7 @@ export default function AboutContent() {
             <article className="bw">
               <div className="bw-ph">
                 <div className="bw-im">
-                  <img className="cov" src="/assets/img/stock/40651442.jpg" alt="" loading="lazy" />
+                  <Img className="cov" src="/assets/img/gorealty-hyderabad-luxury-sky-garden-towers.webp" alt="" loading="lazy" />
                 </div>
                 <div className="bw-st">
                   <b>100+</b>

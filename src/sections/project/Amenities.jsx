@@ -1,5 +1,6 @@
 import Ico, { ICON } from '@/components/ui/Ico';
 import Raw from '@/components/ui/Raw';
+import Img from '@/components/ui/Img';
 
 /** Amenities: pins on the site picture; choosing one shows its photo and a line about it. */
 export default function Amenities({ a, texts }) {
@@ -7,7 +8,7 @@ export default function Amenities({ a, texts }) {
     <section className="am" id="amenities" data-dark>
       <div className="am-im">
         <div className="am-in">
-          <img src={a.img} alt={a.alt} />
+          <Img src={a.img} alt={a.alt} />
           {a.pins.map((p, i) => (
             <button
               key={i}
@@ -33,7 +34,7 @@ export default function Amenities({ a, texts }) {
       <div className="am-c" aria-live="polite">
         <div className="im">
           {a.imgs.map((src, i) => (
-            <img key={i} src={src} alt="" loading="lazy" className={i === 0 ? 'on' : ''} />
+            <Img sizes="(max-width: 760px) 92vw, 440px" key={i} src={src} alt="" loading="lazy" className={i === 0 ? 'on' : ''} />
           ))}
         </div>
         <div className="tx">

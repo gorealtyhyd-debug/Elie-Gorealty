@@ -20,7 +20,7 @@ const project = {
   },
   mainClass: ['pj', 'gen'],
   hero: {
-    img: '/assets/img/stock/11631278.jpg',
+    img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-apartment-balconies-facade.webp',
     alt: '',
     pos: null,
     h1: 'Marvel Advaya',
@@ -39,7 +39,7 @@ const project = {
     crumbName: 'Marvel Advaya',
     badge: {
       href: '#gallery',
-      img: '/assets/img/stock/7534561.jpg',
+      img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-luxury-living-room-interior.webp',
       label: 'See photos',
       icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
     },
@@ -65,7 +65,7 @@ const project = {
   overview: {
     cls: 'ov',
     type: 'brief',
-    img: '/assets/img/stock/39485845.jpg',
+    img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-riverside-apartments.webp',
     imgRep: 'Representative image',
     h2: 'Marvel Advaya, <em>in brief.</em>',
     p: 'Marvel Advaya is a residential project by Marvel Infra in Hyderabad, with 4 BHK Apartments of 4,370 sft. The completion date on record is May 2026. RERA number P02500008225.',
@@ -83,7 +83,7 @@ const project = {
       label: 'Get the plans',
     },
     brochure: {
-      img: '/assets/img/stock/11631278.jpg',
+      img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-apartment-balconies-facade.webp',
       pos: null,
       name: 'Marvel Advaya',
       fs: '32px',
@@ -113,17 +113,17 @@ const project = {
   },
   gallery: [
     {
-      src: '/assets/img/stock/11631278.jpg',
+      src: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-apartment-balconies-facade.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/7534561.jpg',
+      src: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-luxury-living-room-interior.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/39485845.jpg',
+      src: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-riverside-apartments.webp',
       cap: 'Representative image',
       alt: '',
     },

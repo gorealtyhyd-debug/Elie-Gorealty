@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { faqTopics } from '@/data/faqs';
+import Picture from '@/components/ui/Picture';
 
 const ARROW = (d) => (
   <svg
@@ -132,7 +133,7 @@ export default function FaqExplorer({ hero }) {
                   onClick={() => pick(t.id)}
                 >
                   <span className="fq-ph">
-                    <img src={t.photo} alt="" loading="lazy" />
+                    <Picture sizes="(max-width: 760px) 92vw, 440px" src={t.photo} alt="" loading="lazy" />
                     <em className="fq-badge">{t.questions.length}</em>
                   </span>
                   <i className="fq-ic" aria-hidden="true">

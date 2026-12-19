@@ -2,6 +2,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { phases, steps } from '@/data/home';
 import { filmUrl, poster } from '@/lib/media';
+import Picture from '@/components/ui/Picture';
 
 const DUR = 3800; /* time on each step while the section is on screen */
 const nn = (i) => String(i + 1).padStart(2, '0');
@@ -114,7 +115,7 @@ export default function Journey() {
       onBlur={() => setTimeout(go, 0)}
     >
       <div className="ps-film" aria-hidden="true">
-        <img src={poster('patio')} alt="" loading="lazy" decoding="async" />
+        <Picture src={poster('patio')} alt="" loading="lazy" decoding="async" />
         <video
           id="procVid"
           ref={film}

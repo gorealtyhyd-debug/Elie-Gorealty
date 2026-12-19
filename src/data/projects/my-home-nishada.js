@@ -6,7 +6,7 @@ const project = {
     'My Home Nishada by Aqua Space Developers (My Home Group) in Kokapet, Hyderabad. 1,398 homes of 3 and 4 BHK, 3,174 to 4,617 sft, in eight G+44 towers on 16.68 acres with a 1,00,000 sft clubhouse. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Nishada',
-    plan2d: '/assets/projects/my-home-nishada/floor-plans/my-home-nishada-2d-floor-plan.webp',
+    plan2d: '/assets/projects/my-home-nishada/floor-plans/my-home-nishada-apartments-kokapet-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '3 and 4 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 3592,
         label: 'Towers 01, 02, 06 and 07, Flat 01, east facing',
         bhk: '3 BHK',
-        img3d: '/assets/projects/my-home-nishada/floor-plans/my-home-nishada-3-bhk-3592-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/my-home-nishada/floor-plans/my-home-nishada-apartments-kokapet-3-bhk-3592-sft-3d-floor-plan.webp',
       },
       {
         sft: 3450,
@@ -230,7 +230,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/my-home-nishada/gallery/my-home-nishada-kokapet-hyderabad-hero.jpg',
+    img: '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-hero.webp',
     alt: '',
     pos: '50% 45%',
     h1: 'Nishada',
@@ -249,7 +249,7 @@ const project = {
     crumbName: 'Nishada',
     badge: {
       href: '#walk',
-      img: '/assets/projects/my-home-nishada/walkthrough/my-home-nishada-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/my-home-nishada/walkthrough/my-home-nishada-apartments-kokapet-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -276,12 +276,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-tower-elevation-kokapet-hyderabad.webp',
+      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-tower-elevation.webp',
       alt: 'The Nishada towers rising over Kokapet',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/my-home-nishada/floor-plans/my-home-nishada-3-bhk-3592-sft-3d-floor-plan.webp',
+      src: '/assets/projects/my-home-nishada/floor-plans/my-home-nishada-apartments-kokapet-3-bhk-3592-sft-3d-floor-plan.webp',
       w: '1600',
       h: '1006',
       alt: '3D view of the east facing 3 BHK, 3,592 sft home in Towers 01 and 06 at Nishada',
@@ -304,7 +304,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/my-home-nishada/gallery/my-home-nishada-kokapet-hyderabad-photo.jpg',
+      img: '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-photo.webp',
       pos: '50% 50%',
       name: 'Nishada',
       fs: '40px',
@@ -343,7 +343,7 @@ const project = {
   master: {
     h2: 'Eight towers, <em>one park.</em>',
     p: 'Choose a tower to see its four homes a floor and their sizes. The eight towers are set around the Central Park with unequal gaps of 20 to 35 m, so every home gets a view, and the clubhouse sits at the north end.',
-    img: '/assets/projects/my-home-nishada/master-plan/my-home-nishada-master-plan-kokapet-hyderabad.jpg',
+    img: '/assets/projects/my-home-nishada/master-plan/my-home-nishada-apartments-kokapet-master-plan.webp',
     w: '1400',
     h: '1063',
     alt: 'Nishada site layout: eight towers around the Central Park, the clubhouse to the north and the entry road along the east side',
@@ -573,54 +573,54 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/my-home-nishada/walkthrough/my-home-nishada-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/my-home-nishada/walkthrough/my-home-nishada-apartments-kokapet-3d-walkthrough-poster.webp',
     first: 'Dining',
     note: 'The east facing 3 BHK in Towers 01 and 06, 3,592 sft. The brochure has no room plan, so this home is an indicative layout sized to its 2,421 sft carpet area. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-kokapet-hyderabad-hero.jpg',
+      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-hero.webp',
       cap: 'The towers over Kokapet',
       alt: 'The towers over Kokapet',
     },
     {
-      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-arrival-portal.jpg',
+      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-arrival-portal.webp',
       cap: 'The arrival portal',
       alt: 'The arrival portal',
     },
     {
-      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-kokapet-hyderabad-photo.jpg',
+      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-photo.webp',
       cap: 'Central Plaza and water body',
       alt: 'Central Plaza and water body',
     },
     {
-      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-pools.jpg',
+      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-pools.webp',
       cap: 'The pools',
       alt: 'The pools',
     },
     {
-      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-clubhouse-lobby.jpg',
+      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-clubhouse-lobby.webp',
       cap: 'Clubhouse lobby',
       alt: 'Clubhouse lobby',
     },
     {
-      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-living-room.jpg',
+      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-living-room.webp',
       cap: 'Living room',
       alt: 'Living room',
     },
     {
-      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-bedroom.jpg',
+      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-bedroom.webp',
       cap: 'Bedroom',
       alt: 'Bedroom',
     },
     {
-      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-balcony-over-the-gardens.jpg',
+      src: '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-balcony-over-the-gardens.webp',
       cap: 'A balcony over the gardens',
       alt: 'A balcony over the gardens',
     },
   ],
   amenities: {
-    img: '/assets/projects/my-home-nishada/master-plan/my-home-nishada-master-plan-kokapet-hyderabad.jpg',
+    img: '/assets/projects/my-home-nishada/master-plan/my-home-nishada-apartments-kokapet-master-plan.webp',
     alt: 'Nishada site from above',
     pins: [
       {
@@ -655,11 +655,11 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/my-home-nishada/gallery/my-home-nishada-clubhouse-lobby.jpg',
-      '/assets/projects/my-home-nishada/gallery/my-home-nishada-pools.jpg',
-      '/assets/projects/my-home-nishada/gallery/my-home-nishada-kokapet-hyderabad-photo.jpg',
-      '/assets/projects/my-home-nishada/gallery/my-home-nishada-arrival-portal.jpg',
-      '/assets/projects/my-home-nishada/gallery/my-home-nishada-kokapet-hyderabad-hero.jpg',
+      '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-clubhouse-lobby.webp',
+      '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-pools.webp',
+      '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-photo.webp',
+      '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-arrival-portal.webp',
+      '/assets/projects/my-home-nishada/gallery/my-home-nishada-apartments-kokapet-hero.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

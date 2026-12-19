@@ -6,7 +6,7 @@ const project = {
     'DSR Valar by DSR Group in Kokapet, Hyderabad. 282 four bedroom homes of 3,242 to 4,090 sft in two towers of 36 floors, with a 36,000 sft clubhouse. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'DSR Valar',
-    plan2d: '/assets/projects/dsr-valar/floor-plans/dsr-valar-2d-floor-plan.webp',
+    plan2d: '/assets/projects/dsr-valar/floor-plans/dsr-valar-apartments-kokapet-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 3242,
         label: 'West facing, Block A Flats 1 and 2',
         bhk: '4 BHK',
-        img3d: '/assets/projects/dsr-valar/floor-plans/dsr-valar-4-bhk-3242-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/dsr-valar/floor-plans/dsr-valar-apartments-kokapet-4-bhk-3242-sft-3d-floor-plan.webp',
       },
       {
         sft: 3242,
@@ -234,7 +234,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/dsr-valar/gallery/dsr-valar-kokapet-hyderabad-hero.jpg',
+    img: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-hero.webp',
     alt: '',
     pos: '50% 40%',
     h1: 'DSR Valar',
@@ -253,7 +253,7 @@ const project = {
     crumbName: 'DSR Valar',
     badge: {
       href: '#walk',
-      img: '/assets/projects/dsr-valar/gallery/dsr-valar-kokapet-hyderabad-photo.jpg',
+      img: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-photo.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -280,12 +280,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/dsr-valar/gallery/dsr-valar-two-towers.webp',
+      src: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-two-towers.webp',
       alt: 'The two DSR Valar towers',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/dsr-valar/gallery/dsr-valar-3d-view-of-the-west-facing-4-bhk.webp',
+      src: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-3d-view-of-the-west-facing-4-bhk.webp',
       w: '1600',
       h: '1303',
       alt: '3D view of the west facing 4 BHK, 3,242 sft (Block A, Flat 1) at DSR Valar',
@@ -308,7 +308,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/dsr-valar/gallery/dsr-valar-kokapet-hyderabad-photo-2.jpg',
+      img: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-photo-2.webp',
       pos: '50% 50%',
       name: 'DSR Valar',
       fs: '36px',
@@ -346,7 +346,7 @@ const project = {
   master: {
     h2: 'Two towers, <em>four corners each.</em>',
     p: 'Choose a tower to see its homes on each floor. Every home is a corner home, four to a floor, with the clubhouse to the south and gardens along the east edge.',
-    img: '/assets/projects/dsr-valar/gallery/dsr-valar-kokapet-hyderabad-photo-3.jpg',
+    img: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-photo-3.webp',
     w: '1400',
     h: '1053',
     alt: 'DSR Valar site layout: Tower A and Tower B side by side with a landscaped walk between them, the clubhouse to the south and play courts and lawns along the east side',
@@ -498,54 +498,54 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/dsr-valar/gallery/dsr-valar-dining.jpg',
+    poster: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-dining.webp',
     first: 'Dining',
     note: 'The west facing 4 BHK, 3,242 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/dsr-valar/gallery/dsr-valar-site-in-kokapet-off-the-outer-ring-road.jpg',
+      src: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-site-in-the-outer-ring-road.webp',
       cap: 'The site in Kokapet, off the Outer Ring Road',
       alt: 'The site in Kokapet, off the Outer Ring Road',
     },
     {
-      src: '/assets/projects/dsr-valar/gallery/dsr-valar-towers-by-the-lake.jpg',
+      src: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-towers-by-the-lake.webp',
       cap: 'The towers by the lake',
       alt: 'The towers by the lake',
     },
     {
-      src: '/assets/projects/dsr-valar/gallery/dsr-valar-clubhouse.jpg',
+      src: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-clubhouse.webp',
       cap: 'The clubhouse',
       alt: 'The clubhouse',
     },
     {
-      src: '/assets/projects/dsr-valar/gallery/dsr-valar-infinity-pool.jpg',
+      src: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-infinity-pool.webp',
       cap: 'The infinity pool',
       alt: 'The infinity pool',
     },
     {
-      src: '/assets/projects/dsr-valar/gallery/dsr-valar-entrance-lobby.jpg',
+      src: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-entrance-lobby.webp',
       cap: 'The entrance lobby',
       alt: 'The entrance lobby',
     },
     {
-      src: '/assets/projects/dsr-valar/gallery/dsr-valar-banquet-hall.jpg',
+      src: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-banquet-hall.webp',
       cap: 'The banquet hall',
       alt: 'The banquet hall',
     },
     {
-      src: '/assets/projects/dsr-valar/gallery/dsr-valar-gym.jpg',
+      src: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-gym.webp',
       cap: 'The gym',
       alt: 'The gym',
     },
     {
-      src: '/assets/projects/dsr-valar/gallery/dsr-valar-basketball-court-and-gardens.jpg',
+      src: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-basketball-court-and-gardens.webp',
       cap: 'The basketball court and gardens',
       alt: 'The basketball court and gardens',
     },
   ],
   amenities: {
-    img: '/assets/projects/dsr-valar/gallery/dsr-valar-site-from-above.jpg',
+    img: '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-site-from-above.webp',
     alt: 'DSR Valar site from above',
     pins: [
       {
@@ -574,10 +574,10 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/dsr-valar/gallery/dsr-valar-kokapet-hyderabad-photo-4.jpg',
-      '/assets/projects/dsr-valar/gallery/dsr-valar-kokapet-hyderabad-photo-5.jpg',
-      '/assets/projects/dsr-valar/gallery/dsr-valar-kokapet-hyderabad-photo-6.jpg',
-      '/assets/projects/dsr-valar/gallery/dsr-valar-kokapet-hyderabad-photo-7.jpg',
+      '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-photo-4.webp',
+      '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-photo-5.webp',
+      '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-photo-6.webp',
+      '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-photo-7.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s site layout; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

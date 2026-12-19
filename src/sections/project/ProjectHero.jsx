@@ -2,13 +2,14 @@ import Link from 'next/link';
 import Ico from '@/components/ui/Ico';
 import Raw from '@/components/ui/Raw';
 import { css } from '@/lib/css';
+import Img from '@/components/ui/Img';
 
 /** Big photo with the name, the builder and place, a "Step inside" badge, four key facts and the main actions. */
 export default function ProjectHero({ hero: h, name }) {
   return (
     <section className="hx h7x">
       <div className="fr">
-        <img src={h.img} alt={h.alt} style={h.pos ? { objectPosition: h.pos } : undefined} fetchPriority="high" />
+        <Img src={h.img} alt={h.alt} style={h.pos ? { objectPosition: h.pos } : undefined} fetchPriority="high" />
         <div className="vl b"></div>
         {h.rep && <span className="rep">{h.rep}</span>}
         <div className="tt">
@@ -21,7 +22,7 @@ export default function ProjectHero({ hero: h, name }) {
       </div>
       {h.badge && (
         <a className="pt" href={h.badge.href}>
-          <img src={h.badge.img} alt="" />
+          <Img sizes="160px" src={h.badge.img} alt="" />
           <span>
             <Ico d={h.badge.icon} />
             {h.badge.label}

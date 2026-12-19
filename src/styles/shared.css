@@ -1,4 +1,7 @@
 /* Small additions made during the move to Next.js */
+/* Responsive pictures (components/ui/Picture.jsx): the <picture> wrapper takes no box of its own, so the
+   image inside lays out exactly as a bare <img> would. */
+picture{display:contents}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* Enquire now popup (components/forms/EnquiryPopup.jsx): full-screen paper overlay */
@@ -42,3 +45,17 @@ html.eqp-lock{overflow:hidden}
   .eqp-btn{justify-self:stretch;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.eqp[open]{animation:none}}
+
+/* Phone and tablet fixes: single-column grids use minmax(0,1fr) so a long word, e-mail address or size label
+   can no longer push the page wider than the screen. */
+.mp-i>button span{min-width:0}
+.contact-list div{grid-template-columns:140px minmax(0,1fr)}
+.contact-list dd{min-width:0;overflow-wrap:anywhere}
+@media (max-width:1080px){.mp-g{grid-template-columns:minmax(0,1fr)}.mp-i small{white-space:normal;text-align:right}}
+@media (max-width:900px){.fq-body{grid-template-columns:minmax(0,1fr)}.contact-list div{grid-template-columns:110px minmax(0,1fr)}}
+/* Last guard against sideways scrolling on phones (clip, unlike hidden, keeps sticky headers working). */
+html,body{overflow-x:clip}
+.calc>*,.calc-in,.fld{min-width:0}
+.fld .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.fld .seg::-webkit-scrollbar{display:none}
+.fld .seg button{flex:1 0 auto}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}

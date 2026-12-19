@@ -6,7 +6,7 @@ const project = {
     'Vamsiram Newmark by Vamsiram Builders and Newmark Urbanspaces at the ORR junction in Narsingi, Kokapet, Hyderabad. Two towers of 4 BHK homes from 5,200 to 6,500 sft, a 50,000+ sft clubhouse and 12 ft floor heights. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Vamsiram Newmark',
-    plan2d: '/assets/projects/vamsiram-newmark/floor-plans/vamsiram-newmark-2d-floor-plan.webp',
+    plan2d: '/assets/projects/vamsiram-newmark/floor-plans/vamsiram-newmark-apartments-narsingi-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 5200,
         label: 'Tower 1, east and west facing',
         bhk: '4 BHK',
-        img3d: '/assets/projects/vamsiram-newmark/floor-plans/vamsiram-newmark-4-bhk-5200-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/vamsiram-newmark/floor-plans/vamsiram-newmark-apartments-narsingi-4-bhk-5200-sft-3d-floor-plan.webp',
       },
       {
         sft: 5500,
@@ -192,7 +192,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-narsingi-kokapet-hyderabad-hero.jpg',
+    img: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-hero.webp',
     alt: '',
     pos: '50% 60%',
     h1: 'Vamsiram Newmark',
@@ -211,7 +211,7 @@ const project = {
     crumbName: 'Vamsiram Newmark',
     badge: {
       href: '#walk',
-      img: '/assets/projects/vamsiram-newmark/walkthrough/vamsiram-newmark-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/vamsiram-newmark/walkthrough/vamsiram-newmark-apartments-narsingi-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -238,12 +238,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-tower-elevation-narsingi-kokapet-hyderabad.webp',
+      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-tower-elevation.webp',
       alt: 'The Vamsiram Newmark site at the ORR junction in Narsingi, seen from above',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/vamsiram-newmark/floor-plans/vamsiram-newmark-4-bhk-5200-sft-3d-floor-plan.webp',
+      src: '/assets/projects/vamsiram-newmark/floor-plans/vamsiram-newmark-apartments-narsingi-4-bhk-5200-sft-3d-floor-plan.webp',
       w: '1600',
       h: '1272',
       alt: '3D view of the east facing 4 BHK, 5,200 sft in Tower 1 at Vamsiram Newmark',
@@ -265,7 +265,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-narsingi-kokapet-hyderabad-photo.jpg',
+      img: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-photo.webp',
       pos: '50% 50%',
       name: 'Vamsiram Newmark',
       fs: '34px',
@@ -301,7 +301,7 @@ const project = {
   master: {
     h2: 'Two towers, <em>infinite views.</em>',
     p: 'Choose a tower to see its homes. Tower 1 holds the 5,200 and 5,500 sft homes; Tower 2 the larger 6,300 and 6,500 sft homes. Both face landscaped gardens, with the clubhouse and pool by the entrance.',
-    img: '/assets/projects/vamsiram-newmark/master-plan/vamsiram-newmark-master-plan-narsingi-kokapet-hyderabad.jpg',
+    img: '/assets/projects/vamsiram-newmark/master-plan/vamsiram-newmark-apartments-narsingi-master-plan.webp',
     w: '1200',
     h: '1140',
     alt: 'Vamsiram Newmark master plan: two H shaped towers in landscaped gardens, the clubhouse and pool to the north by the entrance off the ORR road',
@@ -421,49 +421,49 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/vamsiram-newmark/walkthrough/vamsiram-newmark-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/vamsiram-newmark/walkthrough/vamsiram-newmark-apartments-narsingi-3d-walkthrough-poster.webp',
     first: 'Living',
     note: 'The east facing 4 BHK in Tower 1, 5,200 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-narsingi-kokapet-hyderabad-hero.jpg',
+      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-hero.webp',
       cap: 'Vamsiram Newmark at the ORR junction',
       alt: 'Vamsiram Newmark at the ORR junction',
     },
     {
-      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-narsingi-kokapet-hyderabad-photo.jpg',
+      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-photo.webp',
       cap: 'The high ceiling lobby',
       alt: 'The high ceiling lobby',
     },
     {
-      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-infinity-pool.jpg',
+      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-infinity-pool.webp',
       cap: 'The infinity pool',
       alt: 'The infinity pool',
     },
     {
-      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-conversations-and-coffee-lounge.jpg',
+      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-conversations-and-coffee-lounge.webp',
       cap: 'Conversations and coffee lounge',
       alt: 'Conversations and coffee lounge',
     },
     {
-      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-poolside-cabanas.jpg',
+      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-poolside-cabanas.webp',
       cap: 'Poolside cabanas',
       alt: 'Poolside cabanas',
     },
     {
-      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-fitness-centre.jpg',
+      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-fitness-centre.webp',
       cap: 'The fitness centre',
       alt: 'The fitness centre',
     },
     {
-      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-kids-play-zone.jpg',
+      src: '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-kids-play-zone.webp',
       cap: 'Kids play zone',
       alt: 'Kids play zone',
     },
   ],
   amenities: {
-    img: '/assets/projects/vamsiram-newmark/master-plan/vamsiram-newmark-master-plan-narsingi-kokapet-hyderabad.jpg',
+    img: '/assets/projects/vamsiram-newmark/master-plan/vamsiram-newmark-apartments-narsingi-master-plan.webp',
     alt: 'Vamsiram Newmark site from above',
     pins: [
       {
@@ -498,11 +498,11 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-infinity-pool.jpg',
-      '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-conversations-and-coffee-lounge.jpg',
-      '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-fitness-centre.jpg',
-      '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-poolside-cabanas.jpg',
-      '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-kids-play-zone.jpg',
+      '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-infinity-pool.webp',
+      '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-conversations-and-coffee-lounge.webp',
+      '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-fitness-centre.webp',
+      '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-poolside-cabanas.webp',
+      '/assets/projects/vamsiram-newmark/gallery/vamsiram-newmark-apartments-narsingi-kids-play-zone.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places are indicative on the developer’s master plan; photos are the developer’s images. The amenity list follows the brochure.',

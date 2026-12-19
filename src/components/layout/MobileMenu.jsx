@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Fragment, useEffect, useState } from 'react';
 import Icon from '@/components/ui/Icon';
 import { projectMenu, site } from '@/data/site';
+import Picture from '@/components/ui/Picture';
 
 const ROWS = [
   { id: 'home', label: 'Home', href: '/', home: '#top', icon: 'home' },
@@ -32,7 +33,7 @@ export default function MobileMenu({ open, onClose, home = false, active }) {
     <div className={`sheet${open ? ' open' : ''}`} id="sheet" aria-hidden={!open}>
       <div className="mn-top">
         <Link href={home ? '#top' : '/'} aria-label="GoRealty home" onClick={onClose}>
-          <img src={site.logo.navy} alt="GoRealty" />
+          <Picture sizes="200px" src={site.logo.navy} alt="GoRealty" />
         </Link>
         <button className="mn-x" id="closeMenu" aria-label="Close menu" onClick={onClose}>
           <Icon name="close" />

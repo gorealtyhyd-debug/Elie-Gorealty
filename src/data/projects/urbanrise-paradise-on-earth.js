@@ -14,7 +14,7 @@ const project = {
   },
   mainClass: ['pj', 'gen'],
   hero: {
-    img: '/assets/img/stock/28054849.jpg',
+    img: '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-villa-infinity-pool-at-dusk.webp',
     alt: 'Urbanrise Paradise on Earth',
     pos: null,
     h1: 'Urbanrise Paradise on Earth',
@@ -33,7 +33,7 @@ const project = {
     crumbName: 'Urbanrise Paradise on Earth',
     badge: {
       href: '#gallery',
-      img: '/assets/img/stock/39135603.jpg',
+      img: '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-residential-towers-at-dusk.webp',
       label: 'See photos',
       icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
     },
@@ -59,7 +59,7 @@ const project = {
   overview: {
     cls: 'ov',
     type: 'brief',
-    img: '/assets/img/stock/10647324.jpg',
+    img: '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-modern-villa-with-pool.webp',
     imgRep: 'Representative image',
     h2: 'Paradise on Earth, <em>in brief.</em>',
     p: 'Urbanrise Paradise on Earth is a gated community of 140 G+2 villas on 17 acres at Kothur, off NH 44 in South Hyderabad. The 4 BHK villas sit on plots of 267 to 483 sq yd, with 3,800 to 5,500 sft built up. The project is at pre-launch: launch is planned for January 2027 and handover for May 2029. Prices start at about ₹4 Cr for a 267 sq yd villa.',
@@ -82,7 +82,7 @@ const project = {
       label: 'Get the plans',
     },
     brochure: {
-      img: '/assets/img/stock/28054849.jpg',
+      img: '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-villa-infinity-pool-at-dusk.webp',
       pos: null,
       name: 'Paradise on Earth',
       fs: '40px',
@@ -98,17 +98,17 @@ const project = {
   },
   gallery: [
     {
-      src: '/assets/img/stock/28054849.jpg',
+      src: '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-villa-infinity-pool-at-dusk.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/10647324.jpg',
+      src: '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-modern-villa-with-pool.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/39135603.jpg',
+      src: '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-residential-towers-at-dusk.webp',
       cap: 'Representative image',
       alt: '',
     },

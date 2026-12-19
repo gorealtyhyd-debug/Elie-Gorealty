@@ -13,7 +13,7 @@ const project = {
   },
   mainClass: ['pj', 'gen'],
   hero: {
-    img: '/assets/img/stock/40651442.jpg',
+    img: '/assets/projects/vamsiram-jyothi-cosmos/gallery/vamsiram-jyothi-cosmos-apartments-kondapur-sky-garden-towers.webp',
     alt: '',
     pos: null,
     h1: 'Vamsiram’s Jyothi Cosmos',
@@ -32,7 +32,7 @@ const project = {
     crumbName: 'Vamsiram’s Jyothi Cosmos',
     badge: {
       href: '#gallery',
-      img: '/assets/img/stock/6980724.jpg',
+      img: '/assets/projects/vamsiram-jyothi-cosmos/gallery/vamsiram-jyothi-cosmos-apartments-kondapur-living-room-interior.webp',
       label: 'See photos',
       icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
     },
@@ -58,7 +58,7 @@ const project = {
   overview: {
     cls: 'ov',
     type: 'brief',
-    img: '/assets/img/stock/30506378.jpg',
+    img: '/assets/projects/vamsiram-jyothi-cosmos/gallery/vamsiram-jyothi-cosmos-apartments-kondapur-apartment-tower-at-dusk.webp',
     imgRep: 'Representative image',
     h2: 'Vamsiram’s Jyothi Cosmos, <em>in brief.</em>',
     p: 'Vamsiram’s Jyothi Cosmos is a residential project in Kondapur, Hyderabad. RERA registered.',
@@ -76,7 +76,7 @@ const project = {
       label: 'Get the plans',
     },
     brochure: {
-      img: '/assets/img/stock/40651442.jpg',
+      img: '/assets/projects/vamsiram-jyothi-cosmos/gallery/vamsiram-jyothi-cosmos-apartments-kondapur-sky-garden-towers.webp',
       pos: null,
       name: 'Vamsiram’s Jyothi Cosmos',
       fs: '25px',
@@ -92,17 +92,17 @@ const project = {
   },
   gallery: [
     {
-      src: '/assets/img/stock/40651442.jpg',
+      src: '/assets/projects/vamsiram-jyothi-cosmos/gallery/vamsiram-jyothi-cosmos-apartments-kondapur-sky-garden-towers.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/6980724.jpg',
+      src: '/assets/projects/vamsiram-jyothi-cosmos/gallery/vamsiram-jyothi-cosmos-apartments-kondapur-living-room-interior.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/30506378.jpg',
+      src: '/assets/projects/vamsiram-jyothi-cosmos/gallery/vamsiram-jyothi-cosmos-apartments-kondapur-apartment-tower-at-dusk.webp',
       cap: 'Representative image',
       alt: '',
     },

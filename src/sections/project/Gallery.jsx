@@ -1,4 +1,5 @@
 import Ico, { ICON } from '@/components/ui/Ico';
+import Img from '@/components/ui/Img';
 
 /** A sideways strip of photos with arrows and a caption (page script moves it). */
 export default function Gallery({ photos }) {
@@ -20,7 +21,7 @@ export default function Gallery({ photos }) {
       <div className="ga-s" data-lenis-prevent-touch>
         {photos.map((g, i) => (
           <figure key={i} data-cap={g.cap}>
-            <img src={g.src} alt={g.alt} loading={i > 2 ? 'lazy' : undefined} />
+            <Img sizes="(max-width: 760px) 90vw, 66vw" src={g.src} alt={g.alt} loading={i > 2 ? 'lazy' : undefined} />
           </figure>
         ))}
       </div>

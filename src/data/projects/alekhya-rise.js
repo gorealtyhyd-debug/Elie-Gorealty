@@ -25,7 +25,7 @@ const project = {
   },
   mainClass: ['pj', 'gen'],
   hero: {
-    img: '/assets/img/stock/33528643.jpg',
+    img: '/assets/projects/alekhya-rise/gallery/alekhya-rise-apartments-hyderabad-glass-balcony-apartment-tower.webp',
     alt: '',
     pos: null,
     h1: 'Alekhya Rise',
@@ -44,7 +44,7 @@ const project = {
     crumbName: 'Alekhya Rise',
     badge: {
       href: '#gallery',
-      img: '/assets/img/stock/33529500.jpg',
+      img: '/assets/projects/alekhya-rise/gallery/alekhya-rise-apartments-hyderabad-double-height-living-room-interior.webp',
       label: 'See photos',
       icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
     },
@@ -70,7 +70,7 @@ const project = {
   overview: {
     cls: 'ov',
     type: 'brief',
-    img: '/assets/img/stock/29560596.jpg',
+    img: '/assets/projects/alekhya-rise/gallery/alekhya-rise-apartments-hyderabad-high-rise-apartment-tower.webp',
     imgRep: 'Representative image',
     h2: 'Alekhya Rise, <em>in brief.</em>',
     p: 'Alekhya Rise is a residential project by Alekhya Homes in Hyderabad, with 2, 3 & 4 BHK Apartments of 3,014 – 6,415 sft. The completion date on record is Jan 2027. RERA number P02400004409.',
@@ -88,7 +88,7 @@ const project = {
       label: 'Get the plans',
     },
     brochure: {
-      img: '/assets/img/stock/33528643.jpg',
+      img: '/assets/projects/alekhya-rise/gallery/alekhya-rise-apartments-hyderabad-glass-balcony-apartment-tower.webp',
       pos: null,
       name: 'Alekhya Rise',
       fs: '32px',
@@ -118,17 +118,17 @@ const project = {
   },
   gallery: [
     {
-      src: '/assets/img/stock/33528643.jpg',
+      src: '/assets/projects/alekhya-rise/gallery/alekhya-rise-apartments-hyderabad-glass-balcony-apartment-tower.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/33529500.jpg',
+      src: '/assets/projects/alekhya-rise/gallery/alekhya-rise-apartments-hyderabad-double-height-living-room-interior.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/img/stock/29560596.jpg',
+      src: '/assets/projects/alekhya-rise/gallery/alekhya-rise-apartments-hyderabad-high-rise-apartment-tower.webp',
       cap: 'Representative image',
       alt: '',
     },

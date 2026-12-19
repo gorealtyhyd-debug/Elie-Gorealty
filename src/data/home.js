@@ -95,8 +95,8 @@ export const upcoming = [
     name: 'Urbanrise Paradise on Earth',
     slug: 'urbanrise-paradise-on-earth',
     tag: 'Pre-launch',
-    photo: '/assets/img/stock/28054849.jpg',
-    thumbs: ['/assets/img/stock/39135603.jpg', '/assets/img/stock/10647324.jpg'],
+    photo: '/assets/img/gorealty-hyderabad-luxury-villa-infinity-pool-at-dusk.webp',
+    thumbs: ['/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp', '/assets/img/gorealty-hyderabad-luxury-modern-villa-with-pool.webp'],
     gallery: 'https://urbanriseparadisevillas.in/',
     where: 'Kothur, off NH 44 · 18 km from RGI Airport',
     stats: [
@@ -112,8 +112,8 @@ export const upcoming = [
     name: 'Urbanrise The Lifescape',
     slug: 'urbanrise-the-lifescape',
     tag: 'Launching',
-    photo: '/assets/img/stock/10647324.jpg',
-    thumbs: ['/assets/img/stock/39135603.jpg', '/assets/img/stock/28054849.jpg'],
+    photo: '/assets/img/gorealty-hyderabad-luxury-modern-villa-with-pool.webp',
+    thumbs: ['/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp', '/assets/img/gorealty-hyderabad-luxury-villa-infinity-pool-at-dusk.webp'],
     gallery: 'https://urbanriserajendranagarvillas.in/',
     where: 'Rajendranagar (Sathamrai) · On the PVNR Expressway side',
     stats: [
@@ -150,7 +150,7 @@ export const builders = [
   },
   {
     name: 'DSR Group',
-    logo: '/assets/builders/dsr-builder-logo.png',
+    logo: '/assets/builders/dsr-builder-logo-hyderabad-gorealty-partner.webp',
   },
   {
     name: 'Myscape',
@@ -159,11 +159,11 @@ export const builders = [
   },
   {
     name: 'Auro Realty',
-    logo: '/assets/builders/auro-builder-logo.png',
+    logo: '/assets/builders/auro-builder-logo-hyderabad-gorealty-partner.webp',
   },
   {
     name: 'Sri Sreenivasa Infra',
-    logo: '/assets/builders/sri-sreenivasa-builder-logo.png',
+    logo: '/assets/builders/sri-sreenivasa-builder-logo-hyderabad-gorealty-partner.webp',
   },
   {
     name: 'Vamsiram Builders',
@@ -171,7 +171,7 @@ export const builders = [
   },
   {
     name: 'Meenakshi Group',
-    logo: '/assets/builders/meenakshi-builder-logo.jpg',
+    logo: '/assets/builders/meenakshi-builder-logo-hyderabad-gorealty-partner.webp',
   },
   {
     name: 'Giridhari Homes',
@@ -179,7 +179,7 @@ export const builders = [
   },
   {
     name: 'Candeur Constructions',
-    logo: '/assets/builders/candeur-builder-logo.png',
+    logo: '/assets/builders/candeur-builder-logo-hyderabad-gorealty-partner.webp',
     tone: 'dk',
   },
   {
@@ -188,15 +188,15 @@ export const builders = [
   },
   {
     name: 'Raichandani Group',
-    logo: '/assets/builders/raichandani-builder-logo.png',
+    logo: '/assets/builders/raichandani-builder-logo-hyderabad-gorealty-partner.webp',
   },
   {
     name: 'SAS Infra',
-    logo: '/assets/builders/sas-infra-builder-logo.webp',
+    logo: '/assets/builders/sas-infra-builder-logo-hyderabad-gorealty-partner.webp',
   },
   {
     name: 'Western Constructions',
-    logo: '/assets/builders/western-builder-logo.png',
+    logo: '/assets/builders/western-builder-logo-hyderabad-gorealty-partner.webp',
     tone: 'dk',
   },
   {
@@ -205,7 +205,7 @@ export const builders = [
   },
   {
     name: 'Deepaditya Developers',
-    logo: '/assets/builders/deepaditya-builder-logo.png',
+    logo: '/assets/builders/deepaditya-builder-logo-hyderabad-gorealty-partner.webp',
   },
 ];
 

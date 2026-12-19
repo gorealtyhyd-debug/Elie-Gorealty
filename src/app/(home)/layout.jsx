@@ -10,7 +10,7 @@ export const viewport = baseViewport;
 /* Root layout of the home page. It has its own stylesheet (the home page design), separate from the inner pages. */
 export default function HomeLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <head>
         <FontLinks />
         <JsonLd data={organizationLd()} />

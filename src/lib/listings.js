@@ -2,7 +2,7 @@ import { interiors, listings, ownPhotos, stock } from '@/data/listings';
 import { projectEnquiry } from './whatsapp';
 
 export const projectHref = (slug) => `/projects/${slug}`;
-const stockPhoto = (id) => `/assets/img/stock/${id}.jpg`;
+const stockPhoto = (name) => `/assets/img/${name}.webp`;
 
 /** Stand-in photos for a card: an exterior from the type's pool, an interior, then another exterior. */
 function standIns(type, n) {

@@ -6,7 +6,7 @@ const project = {
     'Aparna One by Aparna Constructions in Shaikpet, Hyderabad. 462 homes of 3 and 4 BHK, about 2,635 to 5,216 sft, in six towers on about 9 acres. See 2D and 3D floor plans, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Aparna One',
-    plan2d: '/assets/projects/aparna-one/floor-plans/aparna-one-2d-floor-plan.webp',
+    plan2d: '/assets/projects/aparna-one/floor-plans/aparna-one-apartments-shaikpet-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '3 and 4 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 2876,
         label: 'Blocks F and A, Flat 1, with maid’s room',
         bhk: '3 BHK',
-        img3d: '/assets/projects/aparna-one/floor-plans/aparna-one-3-bhk-2876-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/aparna-one/floor-plans/aparna-one-apartments-shaikpet-3-bhk-2876-sft-3d-floor-plan.webp',
       },
       {
         sft: 2635,
@@ -142,7 +142,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/img/stock/40415323.jpg',
+    img: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-curved-balcony-apartments.webp',
     alt: '',
     pos: '50% 70%',
     h1: 'Aparna One',
@@ -161,7 +161,7 @@ const project = {
     crumbName: 'Aparna One',
     badge: {
       href: '#walk',
-      img: '/assets/projects/aparna-one/gallery/aparna-one-shaikpet-hyderabad-hero.jpg',
+      img: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-hero.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -188,12 +188,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/aparna-one/gallery/aparna-one-representative-image-of-high-rise-towers.webp',
+      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-representative-image-of-high-rise-towers.webp',
       alt: 'Representative image of high-rise towers',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/aparna-one/gallery/aparna-one-3d-view-of-the-3-bhk-with-maids.webp',
+      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-3d-view-of-the-3-bhk-with-maids.webp',
       w: '1600',
       h: '1320',
       alt: '3D view of the 3 BHK with maid’s room, Blocks F and A, Flat 1 at Aparna One',
@@ -216,7 +216,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/img/stock/7534561.jpg',
+      img: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-luxury-living-room-interior.webp',
       pos: '50% 50%',
       name: 'Aparna One',
       fs: '36px',
@@ -252,33 +252,33 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/aparna-one/gallery/aparna-one-living.jpg',
+    poster: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-living.webp',
     first: 'Living',
     note: 'The 3 BHK with maid’s room in Blocks F and A (Flat 1), built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/img/stock/40415323.jpg',
+      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-curved-balcony-apartments.webp',
       cap: 'Representative image',
       alt: 'Representative image',
     },
     {
-      src: '/assets/img/stock/39135603.jpg',
+      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-residential-towers-at-dusk.webp',
       cap: 'Representative image',
       alt: 'Representative image',
     },
     {
-      src: '/assets/img/stock/40651442.jpg',
+      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-sky-garden-towers.webp',
       cap: 'Representative image',
       alt: 'Representative image',
     },
     {
-      src: '/assets/img/stock/7534561.jpg',
+      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-luxury-living-room-interior.webp',
       cap: 'Representative image of a living room',
       alt: 'Representative image of a living room',
     },
     {
-      src: '/assets/img/stock/10647324.jpg',
+      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-modern-villa-with-pool.webp',
       cap: 'Representative image of a pool deck',
       alt: 'Representative image of a pool deck',
     },

@@ -4,6 +4,7 @@ import { site } from '@/data/site';
 import { interests } from '@/data/home';
 import { whatsapp } from '@/lib/whatsapp';
 import { PREFILL_EVENT } from '@/lib/enquiry';
+import Picture from '@/components/ui/Picture';
 
 /**
  * The Enquire now popup: a full-screen paper overlay with a short form.
@@ -100,7 +101,7 @@ export default function EnquiryPopup() {
     >
       <div className="eqp-top">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="eqp-logo" src={site.logo.navy} alt="GoRealty" />
+        <Picture sizes="200px" className="eqp-logo" src={site.logo.navy} alt="GoRealty" />
         <button type="button" className="eqp-x" onClick={() => setOpen(false)}>
           Close <span aria-hidden="true">×</span>
         </button>

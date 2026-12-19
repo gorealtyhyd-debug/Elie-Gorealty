@@ -17,17 +17,29 @@ export function projectLd(p) {
     floorSize: { '@type': 'QuantitativeValue', value: u.sft, unitCode: 'FTK' },
     layoutImage: u.img3d ? absolute(u.img3d) : P.plan2d ? absolute(P.plan2d) : undefined,
   }));
+  const { place: area, typology } = projectPlace(p);
+  const amenities = (p.amenities?.pins || []).map((x) => ({ '@type': 'LocationFeatureSpecification', name: x.label, value: true }));
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'ApartmentComplex',
+        '@type': typology === 'villas' ? 'GatedResidenceCommunity' : 'ApartmentComplex',
+        keywords: projectKeywords(p).join(', '),
+        containedInPlace: { '@type': 'City', name: 'Hyderabad', address: { '@type': 'PostalAddress', addressLocality: 'Hyderabad', addressRegion: 'Telangana', addressCountry: 'IN' } },
+        ...(amenities.length ? { amenityFeature: amenities } : {}),
+        ...(p.location?.map ? { hasMap: p.location.map.replace('&output=embed', '') } : {}),
+        additionalProperty: [
+          P.cfg && { '@type': 'PropertyValue', name: 'Configuration', value: P.cfg },
+          { '@type': 'PropertyValue', name: 'Locality', value: area },
+        ].filter(Boolean),
         '@id': absolute(`/projects/${p.slug}#project`),
         name,
         description: p.description,
         url: absolute(`/projects/${p.slug}`),
         image: images.map((src) => absolute(src)),
         address: { '@type': 'PostalAddress', addressLocality: (place || 'Hyderabad').trim(), addressRegion: 'Telangana', addressCountry: 'IN' },
+        ...(by.trim() ? { provider: { '@type': 'Organization', name: by.trim() } } : {}),
+        offeredBy: { '@id': absolute('/#organization') },
         ...(by.trim() ? { brand: { '@type': 'Organization', name: by.trim() } } : {}),
         ...(plans.length ? { accommodationFloorPlan: plans } : {}),
       },
@@ -39,7 +51,16 @@ export function projectLd(p) {
           { '@type': 'ListItem', position: 3, name, item: absolute(`/projects/${p.slug}`) },
         ],
       },
-      ...(p.gallery || []).map((g) => ({ '@type': 'ImageObject', contentUrl: absolute(g.src), caption: g.cap || g.alt || name, creditText: by.trim() || site.name })),
+      ...(p.gallery || []).map((g) => ({
+        '@type': 'ImageObject',
+        contentUrl: absolute(g.src),
+        name: g.alt || name,
+        caption: g.cap || g.alt || name,
+        creditText: by.trim() || site.name,
+        copyrightNotice: `© ${by.trim() || site.name}`,
+        acquireLicensePage: absolute('/about'),
+        contentLocation: { '@type': 'Place', name: area },
+      })),
     ],
   };
 }
@@ -49,7 +70,42 @@ export function projectPlace(p) {
   const name = p.project?.name || p.hero.crumbName || p.hero.h1;
   const [, by = '', place = 'Hyderabad'] = (p.hero.by || '').match(/^(?:by )?([^·]*)(?:·\s*(.*))?$/) || [];
   const area = place.trim() || 'Hyderabad';
-  return { name, by: by.trim(), place: /hyderabad/i.test(area) ? area : `${area}, Hyderabad` };
+  const crumb = p.hero.crumb?.[1] || '';
+  const typology = crumb.startsWith('/villas') || (!crumb.startsWith('/apartments') && /villa/i.test(p.project?.cfg || '')) ? 'villas' : 'apartments';
+  const locality = area.replace(/\(.*?\)/g, '').split(',')[0].trim();
+  return { name, by: by.trim(), place: /hyderabad/i.test(area) ? area : `${area}, Hyderabad`, locality, typology };
+}
+
+/**
+ * The searches a project page should be found for: the project with its area, builder, price, plans and BHK,
+ * and the area searches it answers ("4 BHK apartments in Kokapet", "luxury villas in Kollur").
+ */
+/* Other ways people spell some areas in searches. */
+const ALT_SPELLING = { Rajendranagar: 'Rajendra Nagar', Puppalaguda: 'Puppalguda', Narsingi: 'Narsingi Kokapet', 'Financial District': 'Gachibowli Financial District' };
+
+export function projectKeywords(p) {
+  const { name, by, locality, typology } = projectPlace(p);
+  const cfg = p.project?.cfg || '';
+  const bhks = !/BHK/i.test(cfg) ? [] : [...new Set((cfg.match(/\d(?:\.\d)?(?=\s*(?:&|and|,|BHK))/g) || []).concat(cfg.match(/\d(?=\s*BHK)/g) || []))];
+  const kind = typology === 'villas' ? 'villas' : 'apartments';
+  const loc = locality && !/^hyderabad$/i.test(locality) ? locality : 'Hyderabad';
+  return [
+    name,
+    `${name} ${loc}`,
+    `${name} Hyderabad`,
+    `${name} price`,
+    `${name} floor plans`,
+    `${name} brochure`,
+    `${name} RERA`,
+    by && `${by} projects in Hyderabad`,
+    by && !name.toLowerCase().includes(by.toLowerCase()) && `${by} ${name}`,
+    ...(ALT_SPELLING[loc] ? [`${kind} in ${ALT_SPELLING[loc]}`, `${name} ${ALT_SPELLING[loc]}`] : []),
+    ...bhks.map((b) => `${b} BHK ${kind} in ${loc}`),
+    `luxury ${kind} in ${loc}`,
+    `new launch ${kind} in ${loc}`,
+    `gated community ${kind} ${loc}`,
+    `luxury ${kind} in Hyderabad`,
+  ].filter(Boolean);
 }
 
 /**

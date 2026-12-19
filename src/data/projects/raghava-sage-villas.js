@@ -6,7 +6,7 @@ const project = {
     'Sage by Raghava in Kollur, Hyderabad. 169 triplex villas of 4 BHK on 335 and 400 sq yd plots, 5,647 to 6,370 sft, across 20.86 acres with a 28,500 sft clubhouse. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Sage by Raghava Villas',
-    plan2d: '/assets/projects/raghava-sage-villas/floor-plans/raghava-sage-villas-2d-floor-plan.webp',
+    plan2d: '/assets/projects/raghava-sage-villas/floor-plans/raghava-sage-villas-kollur-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 BHK Triplex Villas',
@@ -15,7 +15,7 @@ const project = {
         sft: 5647,
         label: '335 sq yd plot, east or west facing, G+2 with a private pool',
         bhk: '4 BHK',
-        img3d: '/assets/projects/raghava-sage-villas/floor-plans/raghava-sage-villas-4-bhk-5647-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/raghava-sage-villas/floor-plans/raghava-sage-villas-kollur-4-bhk-5647-sft-3d-floor-plan.webp',
       },
       {
         sft: 6370,
@@ -166,7 +166,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-hyderabad-hero.jpg',
+    img: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-hero.webp',
     alt: '',
     pos: '50% 45%',
     h1: 'Sage',
@@ -185,7 +185,7 @@ const project = {
     crumbName: 'Sage by Raghava Villas',
     badge: {
       href: '#walk',
-      img: '/assets/projects/raghava-sage-villas/walkthrough/raghava-sage-villas-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/raghava-sage-villas/walkthrough/raghava-sage-villas-kollur-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -212,12 +212,12 @@ const project = {
     cls: 'ov ov-villa',
     type: 'villa',
     tower: {
-      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-tower-elevation-kollur-hyderabad.webp',
+      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-tower-elevation.webp',
       alt: 'A Sage by Raghava triplex villa',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/raghava-sage-villas/floor-plans/raghava-sage-villas-4-bhk-5647-sft-3d-floor-plan.webp',
+      src: '/assets/projects/raghava-sage-villas/floor-plans/raghava-sage-villas-kollur-4-bhk-5647-sft-3d-floor-plan.webp',
       w: '1600',
       h: '1612',
       alt: '3D view of the first floor of the 335 sq yd east facing villa at Sage by Raghava Villas',
@@ -241,7 +241,7 @@ const project = {
     ],
     bands: ['Ground', 'First', 'Second'],
     brochure: {
-      img: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-hyderabad-photo.jpg',
+      img: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-photo.webp',
       pos: '50% 50%',
       name: 'Sage',
       fs: '44px',
@@ -275,7 +275,7 @@ const project = {
   master: {
     h2: '169 villas, <em>one green spine.</em>',
     p: 'Choose a block of villas to see the plot sizes it holds. Tree-lined 40 ft drives run between the rows, with the clubhouse, pools and lawns at the centre and the entrance on the road to the east.',
-    img: '/assets/projects/raghava-sage-villas/master-plan/raghava-sage-villas-master-plan-kollur-hyderabad.jpg',
+    img: '/assets/projects/raghava-sage-villas/master-plan/raghava-sage-villas-kollur-master-plan.webp',
     w: '1400',
     h: '758',
     alt: 'Sage by Raghava master plan: rows of villa plots on 40 ft drives around a central clubhouse, pool and lawns, with the entrance on the road to the east',
@@ -445,64 +445,64 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/raghava-sage-villas/walkthrough/raghava-sage-villas-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/raghava-sage-villas/walkthrough/raghava-sage-villas-kollur-3d-walkthrough-poster.webp',
     first: 'Living',
     note: 'The first floor of the 335 sq yd east facing villa (living, dining, kitchens and a bedroom), built to scale from the developer’s plan. The ground and second floors are not modelled. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-hyderabad-hero.jpg',
+      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-hero.webp',
       cap: 'Villas on a 40 ft drive',
       alt: 'Villas on a 40 ft drive',
     },
     {
-      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-hyderabad-photo.jpg',
+      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-photo.webp',
       cap: 'The entrance arch',
       alt: 'The entrance arch',
     },
     {
-      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-sage-from-above.jpg',
+      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-sage-from-above.webp',
       cap: 'Sage from above',
       alt: 'Sage from above',
     },
     {
-      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-tree-lined-avenue.jpg',
+      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-tree-lined-avenue.webp',
       cap: 'A tree-lined avenue',
       alt: 'A tree-lined avenue',
     },
     {
-      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-private-pool.jpg',
+      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-private-pool.webp',
       cap: 'A private pool',
       alt: 'A private pool',
     },
     {
-      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-living-atrium.jpg',
+      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-living-atrium.webp',
       cap: 'The living atrium',
       alt: 'The living atrium',
     },
     {
-      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-bedroom.jpg',
+      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-bedroom.webp',
       cap: 'A bedroom',
       alt: 'A bedroom',
     },
     {
-      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-clubhouse.jpg',
+      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-clubhouse.webp',
       cap: 'The clubhouse',
       alt: 'The clubhouse',
     },
     {
-      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-pool-at-night.jpg',
+      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-pool-at-night.webp',
       cap: 'The pool at night',
       alt: 'The pool at night',
     },
     {
-      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-clubhouse-and-villas.jpg',
+      src: '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-clubhouse-and-villas.webp',
       cap: 'The clubhouse and villas',
       alt: 'The clubhouse and villas',
     },
   ],
   amenities: {
-    img: '/assets/projects/raghava-sage-villas/master-plan/raghava-sage-villas-master-plan-kollur-hyderabad.jpg',
+    img: '/assets/projects/raghava-sage-villas/master-plan/raghava-sage-villas-kollur-master-plan.webp',
     alt: 'Sage by Raghava Villas site from above',
     pins: [
       {
@@ -531,10 +531,10 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-clubhouse.jpg',
-      '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-pool-at-night.jpg',
-      '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-private-pool.jpg',
-      '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-tree-lined-avenue.jpg',
+      '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-clubhouse.webp',
+      '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-pool-at-night.webp',
+      '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-private-pool.webp',
+      '/assets/projects/raghava-sage-villas/gallery/raghava-sage-villas-kollur-tree-lined-avenue.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

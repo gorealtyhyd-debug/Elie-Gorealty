@@ -6,7 +6,7 @@ const project = {
     'Fortune One by Sri Sreenivasa Constructions on Road No. 12, Banjara Hills, Hyderabad. 174 homes of 2,630 to 4,015 sft in four wings, with a 24,500 sft clubhouse and a 70,000 sft terrace skywalk. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Fortune One',
-    plan2d: '/assets/projects/fortune-one/floor-plans/fortune-one-2d-floor-plan.webp',
+    plan2d: '/assets/projects/fortune-one/floor-plans/fortune-one-apartments-banjara-hills-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '3 and 4 BHK Apartments',
@@ -15,7 +15,7 @@ const project = {
         sft: 4015,
         label: 'Wings A and D, Flat 3, east facing',
         bhk: '4 BHK',
-        img3d: '/assets/projects/fortune-one/floor-plans/fortune-one-4-bhk-4015-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/fortune-one/floor-plans/fortune-one-apartments-banjara-hills-4-bhk-4015-sft-3d-floor-plan.webp',
       },
       {
         sft: 3920,
@@ -237,7 +237,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/fortune-one/gallery/fortune-one-banjara-hills-hyderabad-hero.jpg',
+    img: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-hero.webp',
     alt: '',
     pos: '50% 55%',
     h1: 'Fortune One',
@@ -256,7 +256,7 @@ const project = {
     crumbName: 'Fortune One',
     badge: {
       href: '#walk',
-      img: '/assets/projects/fortune-one/walkthrough/fortune-one-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/fortune-one/walkthrough/fortune-one-apartments-banjara-hills-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -283,12 +283,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/fortune-one/gallery/fortune-one-tower-elevation-banjara-hills-hyderabad.webp',
+      src: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-tower-elevation.webp',
       alt: 'A Fortune One wing at dusk',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/fortune-one/floor-plans/fortune-one-4-bhk-4015-sft-3d-floor-plan.webp',
+      src: '/assets/projects/fortune-one/floor-plans/fortune-one-apartments-banjara-hills-4-bhk-4015-sft-3d-floor-plan.webp',
       w: '1600',
       h: '1358',
       alt: '3D view of the east facing 4 BHK, 4,015 sft home in Wings A and D at Fortune One',
@@ -311,7 +311,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/fortune-one/gallery/fortune-one-banjara-hills-hyderabad-photo.jpg',
+      img: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-photo.webp',
       pos: '50% 50%',
       name: 'Fortune One',
       fs: '40px',
@@ -348,7 +348,7 @@ const project = {
   master: {
     h2: 'Four wings, <em>one garden.</em>',
     p: 'Choose a wing to see its homes on each floor. The four wings stand around a central courtyard garden, with the clubhouse at the north end.',
-    img: '/assets/projects/fortune-one/master-plan/fortune-one-master-plan-banjara-hills-hyderabad.jpg',
+    img: '/assets/projects/fortune-one/master-plan/fortune-one-apartments-banjara-hills-master-plan.webp',
     w: '1785',
     h: '896',
     alt: 'Fortune One master plan: Wings B and C to the north, Wings A and D to the south, the courtyard garden between them and the entrance on Road No. 12 to the south',
@@ -528,69 +528,69 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/fortune-one/walkthrough/fortune-one-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/fortune-one/walkthrough/fortune-one-apartments-banjara-hills-3d-walkthrough-poster.webp',
     first: 'Dining',
     note: 'The east facing 4 BHK in Wings A and D, 4,015 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/fortune-one/gallery/fortune-one-banjara-hills-hyderabad-hero.jpg',
+      src: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-hero.webp',
       cap: 'Fortune One at dusk',
       alt: 'Fortune One at dusk',
     },
     {
-      src: '/assets/projects/fortune-one/gallery/fortune-one-four-wings-and-the-terrace-skywalk.jpg',
+      src: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-four-wings-and-the-terrace-skywalk.webp',
       cap: 'The four wings and the terrace skywalk',
       alt: 'The four wings and the terrace skywalk',
     },
     {
-      src: '/assets/projects/fortune-one/gallery/fortune-one-banjara-hills-hyderabad-photo.jpg',
+      src: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-photo.webp',
       cap: 'The courtyard and water wall',
       alt: 'The courtyard and water wall',
     },
     {
-      src: '/assets/projects/fortune-one/gallery/fortune-one-courtyard-garden-from-above.jpg',
+      src: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-courtyard-garden-from-above.webp',
       cap: 'The courtyard garden from above',
       alt: 'The courtyard garden from above',
     },
     {
-      src: '/assets/projects/fortune-one/gallery/fortune-one-living-room.jpg',
+      src: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-living-room.webp',
       cap: 'Living room',
       alt: 'Living room',
     },
     {
-      src: '/assets/projects/fortune-one/gallery/fortune-one-dining-room.jpg',
+      src: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-dining-room.webp',
       cap: 'Dining room',
       alt: 'Dining room',
     },
     {
-      src: '/assets/projects/fortune-one/master-plan/fortune-one-master-plan-banjara-hills-hyderabad-2.jpg',
+      src: '/assets/projects/fortune-one/master-plan/fortune-one-apartments-banjara-hills-master-plan-2.webp',
       cap: 'Master bedroom',
       alt: 'Master bedroom',
     },
     {
-      src: '/assets/projects/fortune-one/gallery/fortune-one-master-bath.jpg',
+      src: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-master-bath.webp',
       cap: 'Master bath',
       alt: 'Master bath',
     },
     {
-      src: '/assets/projects/fortune-one/gallery/fortune-one-banquet-hall.jpg',
+      src: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-banquet-hall.webp',
       cap: 'The banquet hall',
       alt: 'The banquet hall',
     },
     {
-      src: '/assets/projects/fortune-one/gallery/fortune-one-gym.jpg',
+      src: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-gym.webp',
       cap: 'The gym',
       alt: 'The gym',
     },
     {
-      src: '/assets/projects/fortune-one/gallery/fortune-one-play-area-and-jogging-path.jpg',
+      src: '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-play-area-and-jogging-path.webp',
       cap: 'The play area and jogging path',
       alt: 'The play area and jogging path',
     },
   ],
   amenities: {
-    img: '/assets/projects/fortune-one/master-plan/fortune-one-master-plan-banjara-hills-hyderabad.jpg',
+    img: '/assets/projects/fortune-one/master-plan/fortune-one-apartments-banjara-hills-master-plan.webp',
     alt: 'Fortune One site from above',
     pins: [
       {
@@ -631,12 +631,12 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/fortune-one/gallery/fortune-one-courtyard-garden-from-above.jpg',
-      '/assets/projects/fortune-one/gallery/fortune-one-banjara-hills-hyderabad-photo.jpg',
-      '/assets/projects/fortune-one/gallery/fortune-one-banquet-hall.jpg',
-      '/assets/projects/fortune-one/gallery/fortune-one-gym.jpg',
-      '/assets/projects/fortune-one/gallery/fortune-one-four-wings-and-the-terrace-skywalk.jpg',
-      '/assets/projects/fortune-one/gallery/fortune-one-play-area-and-jogging-path.jpg',
+      '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-courtyard-garden-from-above.webp',
+      '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-photo.webp',
+      '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-banquet-hall.webp',
+      '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-gym.webp',
+      '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-four-wings-and-the-terrace-skywalk.webp',
+      '/assets/projects/fortune-one/gallery/fortune-one-apartments-banjara-hills-play-area-and-jogging-path.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

@@ -6,7 +6,7 @@ const project = {
     'Fortune Sonthalia Sky Villas by Sri Sreenivasa Infra in Kokapet, Hyderabad, overlooking Gandipet Lake. 4 BHK sky villas of 6,333 and 7,333 sft in four G+28 towers on 5.2 acres, with a 45,000 sft clubhouse and a terrace infinity pool. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'Fortune Sonthalia Sky Villas',
-    plan2d: '/assets/projects/fortune-sonthalia-sky-villas/floor-plans/fortune-sonthalia-sky-villas-2d-floor-plan.webp',
+    plan2d: '/assets/projects/fortune-sonthalia-sky-villas/floor-plans/fortune-sonthalia-sky-villas-apartments-kokapet-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 BHK Sky Villas',
@@ -15,7 +15,7 @@ const project = {
         sft: 6333,
         label: 'Blocks A and B, Flats 1 and 2',
         bhk: '4 BHK Sky Villa',
-        img3d: '/assets/projects/fortune-sonthalia-sky-villas/floor-plans/fortune-sonthalia-sky-villas-6333-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/fortune-sonthalia-sky-villas/floor-plans/fortune-sonthalia-sky-villas-apartments-kokapet-6333-sft-3d-floor-plan.webp',
       },
       {
         sft: 7333,
@@ -227,7 +227,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-kokapet-hyderabad-hero.jpg',
+    img: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-hero.webp',
     alt: '',
     pos: '50% 45%',
     h1: 'Fortune Sonthalia Sky Villas',
@@ -246,7 +246,7 @@ const project = {
     crumbName: 'Fortune Sonthalia Sky Villas',
     badge: {
       href: '#walk',
-      img: '/assets/projects/fortune-sonthalia-sky-villas/walkthrough/fortune-sonthalia-sky-villas-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/fortune-sonthalia-sky-villas/walkthrough/fortune-sonthalia-sky-villas-apartments-kokapet-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -273,12 +273,12 @@ const project = {
     cls: 'ov ov-villa',
     type: 'villa',
     tower: {
-      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-tower-elevation-kokapet-hyderabad.webp',
+      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-tower-elevation.webp',
       alt: 'The Fortune Sonthalia Sky Villas towers at dusk',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/fortune-sonthalia-sky-villas/floor-plans/fortune-sonthalia-sky-villas-6333-sft-3d-floor-plan.webp',
+      src: '/assets/projects/fortune-sonthalia-sky-villas/floor-plans/fortune-sonthalia-sky-villas-apartments-kokapet-6333-sft-3d-floor-plan.webp',
       w: '1000',
       h: '1731',
       alt: '3D view of the 4 BHK, 6,333 sft sky villa in Blocks A and B at Fortune Sonthalia Sky Villas',
@@ -301,7 +301,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-kokapet-hyderabad-photo.jpg',
+      img: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-photo.webp',
       pos: '50% 50%',
       name: 'Fortune Sonthalia Sky Villas',
       fs: '34px',
@@ -335,7 +335,7 @@ const project = {
   master: {
     h2: 'Four towers, <em>one park.</em>',
     p: 'Choose a tower to see its homes on each floor. Four towers of 28 floors stand around a central water fountain, with the clubhouse to the north and the entrance on the Gandipet road.',
-    img: '/assets/projects/fortune-sonthalia-sky-villas/master-plan/fortune-sonthalia-sky-villas-master-plan-kokapet-hyderabad.jpg',
+    img: '/assets/projects/fortune-sonthalia-sky-villas/master-plan/fortune-sonthalia-sky-villas-apartments-kokapet-master-plan.webp',
     w: '1600',
     h: '1217',
     alt: 'Fortune Sonthalia Sky Villas master plan: Blocks A and B to the north, Blocks C and D to the south, the central fountain between them, the clubhouse at the north end and the entrance on the Gandipet road to the south east',
@@ -521,54 +521,54 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/fortune-sonthalia-sky-villas/walkthrough/fortune-sonthalia-sky-villas-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/fortune-sonthalia-sky-villas/walkthrough/fortune-sonthalia-sky-villas-apartments-kokapet-3d-walkthrough-poster.webp',
     first: 'Living and dining',
     note: 'The 4 BHK sky villa in Blocks A and B, 6,333 sft, built to scale from the developer’s plan. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-kokapet-hyderabad-hero.jpg',
+      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-hero.webp',
       cap: 'The towers at dusk',
       alt: 'The towers at dusk',
     },
     {
-      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-sky-deck-views-over-gandipet-lake.jpg',
+      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-sky-deck-views-over-gandipet-lake.webp',
       cap: 'Sky deck views over Gandipet Lake',
       alt: 'Sky deck views over Gandipet Lake',
     },
     {
-      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-kokapet-hyderabad-photo.jpg',
+      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-photo.webp',
       cap: 'The terrace infinity pool',
       alt: 'The terrace infinity pool',
     },
     {
-      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-living-room.jpg',
+      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-living-room.webp',
       cap: 'Living room',
       alt: 'Living room',
     },
     {
-      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-dining.jpg',
+      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-dining.webp',
       cap: 'Dining',
       alt: 'Dining',
     },
     {
-      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-master-bedroom.jpg',
+      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-master-bedroom.webp',
       cap: 'Master bedroom',
       alt: 'Master bedroom',
     },
     {
-      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-clubhouse-lounge.jpg',
+      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-clubhouse-lounge.webp',
       cap: 'The clubhouse lounge',
       alt: 'The clubhouse lounge',
     },
     {
-      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-indoor-badminton-courts.jpg',
+      src: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-indoor-badminton-courts.webp',
       cap: 'Indoor badminton courts',
       alt: 'Indoor badminton courts',
     },
   ],
   amenities: {
-    img: '/assets/projects/fortune-sonthalia-sky-villas/master-plan/fortune-sonthalia-sky-villas-master-plan-kokapet-hyderabad.jpg',
+    img: '/assets/projects/fortune-sonthalia-sky-villas/master-plan/fortune-sonthalia-sky-villas-apartments-kokapet-master-plan.webp',
     alt: 'Fortune Sonthalia Sky Villas site plan',
     pins: [
       {
@@ -603,11 +603,11 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-kokapet-hyderabad-photo.jpg',
-      '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-clubhouse-lounge.jpg',
-      '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-indoor-badminton-courts.jpg',
-      '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-kokapet-hyderabad-hero.jpg',
-      '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-sky-deck-views-over-gandipet-lake.jpg',
+      '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-photo.webp',
+      '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-clubhouse-lounge.webp',
+      '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-indoor-badminton-courts.webp',
+      '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-hero.webp',
+      '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-sky-deck-views-over-gandipet-lake.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s master plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',

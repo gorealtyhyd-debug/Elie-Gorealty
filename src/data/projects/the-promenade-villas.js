@@ -6,7 +6,7 @@ const project = {
     'The Promenade boutique villas by One Developers in Kollur, Tellapur, Hyderabad. About 121 villas of 4 BHK, 3,996 and 4,086 sft on 295 sq yd plots, in Terrace and Court home designs. See 2D and 3D floor plans, the master plan, sft wise pricing, a price and EMI calculator and a 3D walkthrough.',
   project: {
     name: 'The Promenade Villas',
-    plan2d: '/assets/projects/the-promenade-villas/floor-plans/the-promenade-villas-2d-floor-plan.webp',
+    plan2d: '/assets/projects/the-promenade-villas/floor-plans/the-promenade-villas-kollur-2d-floor-plan.webp',
     sample: true,
     gst: 5,
     cfg: '4 BHK Villas',
@@ -15,7 +15,7 @@ const project = {
         sft: 3996,
         label: 'Terrace Home, east and west facing, 295 sq yd plot',
         bhk: '4 BHK',
-        img3d: '/assets/projects/the-promenade-villas/floor-plans/the-promenade-villas-4-bhk-3996-sft-3d-floor-plan.webp',
+        img3d: '/assets/projects/the-promenade-villas/floor-plans/the-promenade-villas-kollur-4-bhk-3996-sft-3d-floor-plan.webp',
       },
       {
         sft: 4086,
@@ -164,7 +164,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-hyderabad-hero.jpg',
+    img: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-hero.webp',
     alt: '',
     pos: '50% 45%',
     h1: 'The Promenade',
@@ -183,7 +183,7 @@ const project = {
     crumbName: 'The Promenade Villas',
     badge: {
       href: '#walk',
-      img: '/assets/projects/the-promenade-villas/walkthrough/the-promenade-villas-3d-walkthrough-preview.jpg',
+      img: '/assets/projects/the-promenade-villas/walkthrough/the-promenade-villas-kollur-3d-walkthrough-preview.webp',
       label: 'Step inside',
       icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
@@ -210,12 +210,12 @@ const project = {
     cls: 'ov',
     type: 'plan',
     tower: {
-      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-tower-elevation-kollur-hyderabad.webp',
+      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-tower-elevation.webp',
       alt: 'A Terrace Home villa at The Promenade',
     },
     h2: 'Pick a floor, <em>step inside.</em>',
     plan3d: {
-      src: '/assets/projects/the-promenade-villas/floor-plans/the-promenade-villas-4-bhk-3996-sft-3d-floor-plan.webp',
+      src: '/assets/projects/the-promenade-villas/floor-plans/the-promenade-villas-kollur-4-bhk-3996-sft-3d-floor-plan.webp',
       w: '1600',
       h: '1398',
       alt: '3D view of the ground floor of the east facing Terrace Home, 3,996 sft at The Promenade Villas',
@@ -237,7 +237,7 @@ const project = {
     ],
     bands: ['Ground', 'First', 'Second'],
     brochure: {
-      img: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-hyderabad-photo.jpg',
+      img: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-photo.webp',
       pos: '50% 50%',
       name: 'The Promenade',
       fs: '36px',
@@ -271,7 +271,7 @@ const project = {
   master: {
     h2: 'Lanes of villas, <em>a club by the gate.</em>',
     p: 'Choose a cluster to see its villa types. Each cluster mixes Terrace and Court homes, east (E) and west (W) facing, along tree-lined lanes off the central avenue.',
-    img: '/assets/projects/the-promenade-villas/master-plan/the-promenade-villas-master-plan-kollur-hyderabad.jpg',
+    img: '/assets/projects/the-promenade-villas/master-plan/the-promenade-villas-kollur-master-plan.webp',
     w: '1400',
     h: '849',
     alt: 'The Promenade master plan: villas in rows either side of a central avenue, with the clubhouse, pool and gate at the north-east corner and courts along the edges',
@@ -407,64 +407,64 @@ const project = {
   walk: {
     h2: 'Walk through <em>the home.</em>',
     p: 'You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.',
-    poster: '/assets/projects/the-promenade-villas/walkthrough/the-promenade-villas-3d-walkthrough-poster.jpg',
+    poster: '/assets/projects/the-promenade-villas/walkthrough/the-promenade-villas-kollur-3d-walkthrough-poster.webp',
     first: 'Drawing room',
     note: 'Ground floor of the east facing Terrace Home, 3,996 sft villa, built to scale from the developer’s plan. The upper floors are not modelled. Furniture, finishes and lighting are a design idea; the real home will differ.',
   },
   gallery: [
     {
-      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-hyderabad-photo.jpg',
+      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-photo.webp',
       cap: 'The Promenade from above',
       alt: 'The Promenade from above',
     },
     {
-      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-hyderabad-hero.jpg',
+      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-hero.webp',
       cap: 'A Terrace Home, east facing',
       alt: 'A Terrace Home, east facing',
     },
     {
-      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-court-home-east-facing.jpg',
+      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-court-home-east-facing.webp',
       cap: 'A Court Home, east facing',
       alt: 'A Court Home, east facing',
     },
     {
-      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-green-walkways.jpg',
+      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-green-walkways.webp',
       cap: 'The green walkways',
       alt: 'The green walkways',
     },
     {
-      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-clubhouse.jpg',
+      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-clubhouse.webp',
       cap: 'The clubhouse',
       alt: 'The clubhouse',
     },
     {
-      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-living-and-dining.jpg',
+      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-living-and-dining.webp',
       cap: 'Living and dining',
       alt: 'Living and dining',
     },
     {
-      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-double-height-living-room.jpg',
+      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-double-height-living-room.webp',
       cap: 'The double height living room',
       alt: 'The double height living room',
     },
     {
-      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kitchen.jpg',
+      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-kitchen.webp',
       cap: 'Kitchen',
       alt: 'Kitchen',
     },
     {
-      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-dining-by-the-garden.jpg',
+      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-dining-by-the-garden.webp',
       cap: 'Dining by the garden',
       alt: 'Dining by the garden',
     },
     {
-      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-bedroom.jpg',
+      src: '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-bedroom.webp',
       cap: 'A bedroom',
       alt: 'A bedroom',
     },
   ],
   amenities: {
-    img: '/assets/projects/the-promenade-villas/master-plan/the-promenade-villas-master-plan-kollur-hyderabad.jpg',
+    img: '/assets/projects/the-promenade-villas/master-plan/the-promenade-villas-kollur-master-plan.webp',
     alt: 'The Promenade Villas site from above',
     pins: [
       {
@@ -493,10 +493,10 @@ const project = {
       },
     ],
     imgs: [
-      '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-clubhouse.jpg',
-      '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-hyderabad-photo-2.jpg',
-      '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-green-walkways.jpg',
-      '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-hyderabad-photo.jpg',
+      '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-clubhouse.webp',
+      '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-photo-2.webp',
+      '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-green-walkways.webp',
+      '/assets/projects/the-promenade-villas/gallery/the-promenade-villas-kollur-photo.webp',
     ],
     h2: 'Find your <em>place.</em>',
     note: 'Places marked on the developer’s site plan; photos are the developer’s artist’s impressions. The amenity list follows the brochure.',
