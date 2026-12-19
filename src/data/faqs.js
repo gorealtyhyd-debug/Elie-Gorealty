@@ -64,7 +64,7 @@ export const faqTopics = [
       },
       {
         q: 'How soon will I receive a call after submitting an enquiry on GoRealty?',
-        a: '<p>Enquiries submitted on GoRealty during advisory hours (9:00 AM – 10:00 PM IST) are typically answered within 10 to 15 minutes by a dedicated advisor. Submissions received outside these hours are prioritized first thing the next morning.</p>',
+        a: '<p>Enquiries submitted on GoRealty during advisory hours (10:00 AM – 10:00 PM IST, every day) are typically answered within 10 to 15 minutes by a dedicated advisor. Submissions received outside these hours are prioritized first thing the next morning.</p>',
       },
       {
         q: 'How do I determine the right selling price for my flat or villa?',
