@@ -23,7 +23,7 @@ if (!existsSync(`${DIST}/404.html`) && existsSync(`${DIST}/_not-found.html`))
 
 const host = (() => {
   try {
-    return new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://www.gorealtyprophub.com').hostname;
+    return new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://gorealty.co.in').hostname;
   } catch {
     return '';
   }
@@ -49,9 +49,10 @@ const lines = [
   'RewriteEngine On',
   'RewriteBase /',
   '',
-  '# https and www',
+  '# https, and one spelling of the domain',
   'RewriteCond %{HTTPS} off [OR]',
-  `RewriteCond %{HTTP_HOST} ^${esc(bare)}$ [NC]`,
+  // send the other spelling (with or without www) to the main address
+  host.startsWith('www.') ? `RewriteCond %{HTTP_HOST} ^${esc(bare)}$ [NC]` : `RewriteCond %{HTTP_HOST} ^www\\.${esc(bare)}$ [NC]`,
   `RewriteCond %{HTTP_HOST} ^(www\\.)?${esc(bare)}$ [NC]`,
   `RewriteRule ^(.*)$ https://${host}/$1 [R=301,L]`,
   '',
