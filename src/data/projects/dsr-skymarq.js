@@ -290,7 +290,7 @@ const project = {
       bottom: 'DSR SSI Builders and Developers',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://doc.squareyards.com/ProjectKnowledge/223439-dsr-sky-marq-5808.pdf',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20DSR%20Skymarq.',
       download: null,
       target: '_blank',
     },

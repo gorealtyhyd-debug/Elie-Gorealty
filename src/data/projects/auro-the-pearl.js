@@ -335,7 +335,7 @@ const project = {
       bottom: 'Auro Realty',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://swapnagruha.com/images/UploadBrocher/062624020323_AURO-the-pearl.pdf',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20The%20Pearl.',
       download: null,
       target: '_blank',
     },

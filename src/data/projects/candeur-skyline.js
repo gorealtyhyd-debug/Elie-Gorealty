@@ -323,7 +323,7 @@ const project = {
       bottom: 'Candeur Constructions',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://swapnagruha.com/images/UploadBrocher/CS-163_BR_307232397.pdf',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20Candeur%20Skyline.',
       download: null,
       target: '_blank',
     },

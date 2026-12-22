@@ -274,7 +274,7 @@ const project = {
       bottom: 'Vamsiram Builders',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://squareyards.com/hyderabad-residential-property/vamsiram-newmark/237475/project',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20Vamsiram%20Newmark.',
       download: null,
       target: '_blank',
     },

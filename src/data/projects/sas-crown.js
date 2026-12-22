@@ -333,7 +333,7 @@ const project = {
       bottom: 'SAS Infra',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://swapnagruha.com/PropertyDetail.aspx?qr=318',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20SAS%20Crown.',
       download: null,
       target: '_blank',
     },

@@ -359,7 +359,7 @@ const project = {
       bottom: 'Prestige Group',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://issuu.com/prestigeclairmont/docs/prestige_clairmont_1_',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20Prestige%20Clairemont.',
       download: null,
       target: '_blank',
     },
