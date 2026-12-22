@@ -80,9 +80,10 @@ function PlanOverview({ p }) {
   return (
     <section className={o.cls} id="overview">
       <div className="w">
-        <div className="ov-g">
-          <Tower o={o} />
+        <div className={o.tower ? 'ov-g' : 'ov-g nt'}>
+          {o.tower && <Tower o={o} />}
           <div className="ov-m">
+            {!o.tower && <span className="k">Project overview</span>}
             <Raw as="h2" className="f" html={o.h2} />
             <Controls o={o} />
             <Plan o={o} />

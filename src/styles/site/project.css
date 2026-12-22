@@ -16,6 +16,8 @@
 /* ---- overview: tower, plan, brochure ---- */
 .ov{padding:var(--gap) 0 calc(var(--gap)*.7);overflow:hidden}
 .ov-g{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.55fr) 200px;gap:clamp(20px,3vw,48px);align-items:stretch}
+/* no tower picture: the plan takes its place */
+.ov-g.nt{grid-template-columns:minmax(0,1fr) 200px}
 .ov-t{position:relative;min-height:640px}
 .ov-t .k{position:relative;z-index:2}
 .ov-t img{position:absolute;left:-14%;bottom:0;width:124%;max-width:none;height:calc(100% - 30px);object-fit:contain;object-position:50% 100%;-webkit-mask:linear-gradient(#000 92%,transparent);mask:linear-gradient(#000 92%,transparent)}
@@ -205,7 +207,7 @@
 /* ---- phone action bar ---- */
 .mbar{display:none}.mbar svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:1080px){
- .ov-g{grid-template-columns:1fr 1.5fr}.ov-r{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}.ov-r>div:last-child{display:grid;grid-template-columns:130px 1fr;gap:24px;align-items:center}.ov-r .bt{margin:0}
+ .ov-g{grid-template-columns:1fr 1.5fr}.ov-g.nt{grid-template-columns:minmax(0,1fr)}.ov-r{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}.ov-r>div:last-child{display:grid;grid-template-columns:130px 1fr;gap:24px;align-items:center}.ov-r .bt{margin:0}
  .ov-t{min-height:520px}.ov-t img{left:-12%;width:108%}.ov-r .bkc b{font-size:32px}.ov-r .bkc span{font-size:7px}
  .calc{grid-template-columns:1fr}
  .rl-g{grid-template-columns:1fr 1fr}
@@ -235,15 +237,15 @@
 @media (prefers-reduced-motion:reduce){.wk-hs i::after{animation:none}.wk-c,.ov-plan>div{transition:none}}
 
 /* project pages made from the listing data */
-.gen .rep,.gen figure .rep{position:absolute;z-index:3;padding:6px 13px;border-radius:99px;background:rgba(12,22,40,.55);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.gen .h7x .rep{right:22px;top:104px}.gen .h7x h1{max-width:min(74vw,1000px);line-height:1;margin:8px 0 .1em -.03em}.gen .h7x .pt{width:min(280px,22vw)}.gen .h7x .nt{padding-right:calc(min(280px,22vw) + clamp(60px,9vw,160px))}
+.pj .h7x .rep,.gen .rep,.gen figure .rep{position:absolute;z-index:3;padding:6px 13px;border-radius:99px;background:rgba(12,22,40,.55);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.pj .h7x .rep,.gen .h7x .rep{right:22px;top:104px}.gen .h7x h1{max-width:min(74vw,1000px);line-height:1;margin:8px 0 .1em -.03em}.gen .h7x .pt{width:min(280px,22vw)}.gen .h7x .nt{padding-right:calc(min(280px,22vw) + clamp(60px,9vw,160px))}
 .gv{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) 200px;gap:clamp(24px,4vw,64px);align-items:start}
 .gv-i{position:relative;margin:0;height:640px;border-radius:999px 999px 20px 20px;overflow:hidden}.gv-i img{width:100%;height:100%;object-fit:cover}.gv-i .rep{left:50%;bottom:20px;transform:translateX(-50%);white-space:nowrap}
 .gv-m h2{margin:14px 0 18px}.gv-p{font-size:17px;line-height:1.75;color:var(--ink-mid);max-width:56ch;margin-bottom:18px}.gv-m .ln b{max-width:62%}
 .gv-pl{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:26px;padding:22px 24px;border-radius:20px;background:#fff;border:1px solid var(--line)}.gv-pl div{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:center}.gv-pl svg.i{width:34px;height:34px;color:var(--brass);grid-row:1/3}.gv-pl b{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1}.gv-pl span{font-size:14.5px;color:var(--ink-mid)}
 .gv-b .bt{width:100%;padding:0 10px;margin-top:20px}.gen .sm{padding:var(--gap) 0;background:var(--paper)}.gen .sm .gc-grid{margin-top:40px}.gen .pr{padding-top:0}
 @media (max-width:1080px){.gv{grid-template-columns:1fr 1.4fr}.gv-b{grid-column:1/-1;display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}.gv-b .bt{margin:0;max-width:320px}.gv-i{height:560px}}
-@media (max-width:760px){.gen .h7x .rep{top:84px;right:16px}.gen .h7x h1{max-width:none}.gen .h7x .pt{width:118px;top:auto;bottom:auto;right:24px;top:128px}.gen .h7x .nt{padding:22px 14px 30px}}
+@media (max-width:760px){.pj .h7x .rep,.gen .h7x .rep{top:84px;right:16px}.gen .h7x h1{max-width:none}.gen .h7x .pt{width:118px;top:auto;bottom:auto;right:24px;top:128px}.gen .h7x .nt{padding:22px 14px 30px}}
 @media (max-width:700px){.gv{display:block}.gv-i{height:420px;margin-bottom:34px}.gv-m .ln b{font-size:21px}.gv-pl{display:block}.gv-pl .bt{width:100%;margin-top:16px}.gv-b{margin-top:30px}}
 
 /* amenity card stays closed until a pin is clicked */
