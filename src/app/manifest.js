@@ -13,6 +13,13 @@ export default function manifest() {
     background_color: '#FBF8F2',
     theme_color: '#0C1628',
     lang: 'en-IN',
-    icons: [{ src: site.logo.navy, sizes: 'any', type: 'image/webp' }],
+    icons: [192, 512].flatMap((size) =>
+      ['any', 'maskable'].map((purpose) => ({
+        src: `/icon-${size}.png`,
+        sizes: `${size}x${size}`,
+        type: 'image/png',
+        purpose,
+      }))
+    ),
   };
 }
