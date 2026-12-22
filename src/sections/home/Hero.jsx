@@ -11,11 +11,11 @@ export default function Hero() {
         <div className="label h-in">GoRealty Property Hub · Hyderabad</div>
         <h1 className="display">
           <span className="ln">
-            <span>Build your</span>
+            <span>Beyond Property</span>
           </span>
           <span className="ln">
             <span>
-              <em>dream.</em>
+              <em>Building Prosperity</em>
             </span>
           </span>
         </h1>
