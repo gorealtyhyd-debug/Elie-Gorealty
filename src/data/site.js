@@ -15,8 +15,7 @@ export const site = {
   // Every website form sends its lead here (Privyr generic webhook), from the visitor's browser.
   leadWebhook: 'https://www.privyr.com/api/v1/incoming-leads/0vZfjMQw/bKY9JFdX',
   address: {
-    street: '408 Regus, 4th Floor, AVK Sri Harsha Icon, Sy No 88/AA & 86(part), Nanakramguda, Ranga Reddy District',
-    short: '408 Regus, AVK Sri Harsha Icon, Nanakramguda', // for tight spots such as the footer
+    street: '408, 4th Floor, AVK Sri Harsha Icon, Nanakramguda, Ranga Reddy District',
     city: 'Hyderabad',
     region: 'Telangana',
     postalCode: '500032',
