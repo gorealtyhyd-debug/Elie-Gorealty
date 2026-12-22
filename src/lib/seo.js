@@ -84,8 +84,8 @@ export const organizationLd = () => ({
         {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          opens: '10:00',
-          closes: '22:00',
+          opens: '09:00',
+          closes: '22:30',
         },
       ],
       areaServed: [

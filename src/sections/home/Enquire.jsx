@@ -31,7 +31,9 @@ export default function Enquire() {
             )}
             <div>
               <dt>Visit</dt>
-              <dd>408, AVK Sri Harsha Icon, Nanakramguda, Hyderabad 500032</dd>
+              <dd>
+                {site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}
+              </dd>
             </div>
             <div>
               <dt>Hours</dt>
