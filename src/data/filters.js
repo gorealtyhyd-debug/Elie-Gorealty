@@ -36,8 +36,9 @@ export function readFinder(menus, params) {
 }
 
 /** The address of a finder page with the choices in it. Localities and sizes differ between homes and plots. */
-export function finderHref(type, val, sameKind = true) {
+export function finderHref(type, val, sameKind = true, q = '') {
   const u = new URLSearchParams();
+  if (q.trim() && type !== 'plots') u.set('q', q.trim());
   for (const [k, v] of Object.entries(val))
     if (v !== 'all' && k !== 'city' && (sameKind || !['loc', 'unit'].includes(k))) u.set(k, v);
   const page = { villas: '/villas', plots: '/open-plots' }[type] || '/apartments';

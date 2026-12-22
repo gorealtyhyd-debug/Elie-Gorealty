@@ -6,8 +6,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
  * options: [{ value, label, side?, group? }]. A `group` starts a new heading above that option.
  * The wheel or a finger over the open list scrolls the list, never the page, and the list is never taller
  * than the room it has (it opens upwards when there is more space above).
+ * `chip`: a small one-line button that shows the label until something is chosen, then the choice.
  */
-export default function SelectMenu({ label, value, options, onChange, display, ariaLabel, id, className = '' }) {
+export default function SelectMenu({ label, value, options, onChange, display, ariaLabel, id, chip, className = '' }) {
   const [open, setOpen] = useState(false);
   const [up, setUp] = useState(false);
   const [maxH, setMaxH] = useState();
@@ -41,7 +42,8 @@ export default function SelectMenu({ label, value, options, onChange, display, a
       let bottom = innerHeight;
       for (let p = box.current.parentElement; p && p !== document.body; p = p.parentElement)
         if (getComputedStyle(p).overflowY === 'hidden') bottom = Math.min(bottom, p.getBoundingClientRect().bottom);
-      const r = btn.current.getBoundingClientRect();
+      /* the box the list hangs from: the menu itself, or the whole row of chips on phones */
+      const r = list.current.offsetParent.getBoundingClientRect();
       const below = bottom - r.bottom - 22;
       const above = r.top - 96;
       const goUp = below < 120 && above > below;
@@ -103,9 +105,22 @@ export default function SelectMenu({ label, value, options, onChange, display, a
 
   return (
     <div className={`hsel${open ? ' open' : ''}${up ? ' up' : ''} ${className}`.trim()} id={id} ref={box}>
-      <button type="button" ref={btn} aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <small>{label}</small>
-        <b data-v>{display ?? current?.label}</b>
+      <button
+        type="button"
+        ref={btn}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={chip ? `${label}: ${current?.label}` : undefined}
+        onClick={() => setOpen((o) => !o)}
+      >
+        {chip ? (
+          <b data-v>{value === 'all' ? label : current?.label}</b>
+        ) : (
+          <>
+            <small>{label}</small>
+            <b data-v>{display ?? current?.label}</b>
+          </>
+        )}
       </button>
       <div
         className="hmenu"
