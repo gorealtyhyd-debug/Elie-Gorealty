@@ -43,6 +43,8 @@ export const finderMenus = [
       ['Khanammet', 'Khanammet'],
       ['Manchirevula', 'Manchirevula'],
       ['Bandlaguda Jagir', 'Bandlaguda Jagir'],
+      ['Kothur', 'Kothur'],
+      ['Rajendranagar', 'Rajendranagar'],
     ],
   },
   {
