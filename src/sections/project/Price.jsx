@@ -30,7 +30,7 @@ export default function Price({ p }) {
         <h2 className="f">
           Price by <em>square feet.</em>
         </h2>
-        <span className="smp">Sample rate, for layout only</span>
+        <span className="smp">{p.price.tag || 'Sample rate, for layout only'}</span>
       </div>
       <table className="pr-t">
         <thead>

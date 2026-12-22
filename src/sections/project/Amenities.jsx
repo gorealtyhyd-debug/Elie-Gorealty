@@ -13,7 +13,7 @@ export default function Amenities({ a, texts }) {
             <button
               key={i}
               type="button"
-              className="am-p"
+              className={p.side === 'left' ? 'am-p l' : 'am-p'}
               data-am={i}
               aria-pressed={i === 0}
               style={{ left: p.x, top: p.y }}
@@ -34,7 +34,14 @@ export default function Amenities({ a, texts }) {
       <div className="am-c" aria-live="polite">
         <div className="im">
           {a.imgs.map((src, i) => (
-            <Img sizes="(max-width: 760px) 92vw, 440px" key={i} src={src} alt="" loading="lazy" className={i === 0 ? 'on' : ''} />
+            <Img
+              sizes="(max-width: 760px) 92vw, 440px"
+              key={i}
+              src={src}
+              alt=""
+              loading="lazy"
+              className={i === 0 ? 'on' : ''}
+            />
           ))}
         </div>
         <div className="tx">
