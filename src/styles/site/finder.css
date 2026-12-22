@@ -20,3 +20,38 @@
 @media (max-width:1100px){.hf-row{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:24px}.hf-row .hsel:nth-child(4)::before{display:none}.hf-row .hsel:nth-child(n+4){border-top:1px solid rgba(255,255,255,.16)}.hf-row .hsel:nth-child(3n) .hmenu{left:auto;right:0}}
 @media (max-width:640px){.hf-tabs{width:100%}.hf-tabs button{flex:1;padding:11px 2px;font-size:9.5px;letter-spacing:.1em}.hf-row{grid-template-columns:1fr 1fr;gap:6px;padding:8px}.hf-row .hsel::before{display:none}.hf-row .hsel{border:1px solid rgba(255,255,255,.2)!important;border-radius:14px}.hf-row .hsel>button{border-radius:14px;padding:10px 32px 10px 14px}.hf-row .hsel:nth-child(even) .hmenu{left:auto;right:0}.hf-row .hsel:nth-child(odd) .hmenu{left:0;right:auto}.hf-cta{width:100%}.hf-cta .pill{flex:1 1 100%}}
 .hf-tabs button,.hf-row .hsel>button{cursor:pointer}
+
+/* home page, Apartments and Villas: a large search box, the filters as small glass chips under it */
+.hf-search{display:flex;align-items:center;gap:14px;width:100%;max-width:900px;margin-top:14px;padding:10px 10px 10px 30px;border-radius:999px;text-align:left;transition:border-color .3s}
+.hf-search:focus-within{border-color:rgba(255,255,255,.7)}
+.hf-search svg{width:20px;height:20px;flex:none}
+.hf-search input{flex:1;min-width:0;padding:10px 0;border:0;outline:0;background:none;color:inherit;font:300 20px/1.3 var(--sans);-webkit-appearance:none;appearance:none}
+.hf-search input::placeholder{color:rgba(255,255,255,.8);opacity:1}
+.hf-search input::-webkit-search-cancel-button{display:none}
+.hf-search .clr{flex:none;width:36px;height:36px;border-radius:50%;color:rgba(255,255,255,.85);font-size:15px;cursor:pointer}
+.hf-search .clr:hover{background:rgba(255,255,255,.14)}
+.hf-search .go{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer;transition:background .3s}
+.hf-search .go:hover{background:#fff}
+.hf-search button:focus-visible,.hf-chips .hsel>button:focus-visible{outline:2px solid #C9A877;outline-offset:2px}
+.hf-chips{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;text-align:left}
+.hf-chips .hsel{position:relative}
+.hf-chips .hsel>button{position:relative;display:block;padding:10px 36px 10px 18px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);cursor:pointer;transition:background .3s,border-color .3s}
+.hf-chips .hsel>button:hover,.hf-chips .hsel.open>button{background:rgba(255,255,255,.24)}
+.hf-chips .hsel.set>button{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.hf-chips .hsel>button b{display:block;font-weight:400;font-size:14px;line-height:1.5;white-space:nowrap}
+.hf-chips .hsel>button::after{content:"";position:absolute;right:17px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.3px solid;border-bottom:1.3px solid;transform:rotate(45deg);opacity:.8;transition:transform .35s var(--ease)}
+.hf-chips .hsel.open>button::after{transform:rotate(225deg);margin-top:-1px}
+.hf-chips .hsel:nth-child(n+4) .hmenu{left:auto;right:0}
+@media (max-width:760px){
+ /* the lists hang from the whole row of chips, so they always fit the screen */
+ .hf-chips{gap:8px;width:100%}
+ .hf-chips .hsel{position:static}
+ .hf-chips .hsel>button{padding:10px 32px 10px 15px}
+ .hf-chips .hsel>button::after{right:15px}
+ .hf-chips .hsel .hmenu,.hf-chips .hsel:nth-child(n) .hmenu{left:0;right:0;width:auto;min-width:0}
+}
+@media (max-width:640px){
+ .hf-search{gap:10px;padding:7px 7px 7px 18px}
+ .hf-search input{font-size:16px}
+ .hf-search .go{width:44px;height:44px}
+}

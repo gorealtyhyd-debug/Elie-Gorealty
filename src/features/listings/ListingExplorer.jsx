@@ -27,9 +27,9 @@ const WORDS = {
 };
 
 /**
- * The listing search: the finder (type tabs and six menus, as on the home page), the project cards and "Show more".
+ * The listing search: the finder (type tabs, search box and six filter chips, as on the home page), the project cards and "Show more".
  * Choices can be passed in the address, e.g. /apartments?loc=Kokapet&unit=3&poss=1y. Links such as
- * /apartments?q=Raghava (builder, year) still work; that search shows as a tag that can be removed.
+ * /apartments?q=Raghava (builder, year) fill in the search box.
  * `children` is the top of the hero (film, breadcrumb, heading), rendered on the server.
  */
 export default function ListingExplorer({ type, children }) {
@@ -73,7 +73,7 @@ export default function ListingExplorer({ type, children }) {
       ),
     [items, q, val]
   );
-  const filtering = !!q || finderMenus.some((m) => m.key !== 'city' && val[m.key] !== 'all');
+  const filtering = !!q.trim() || finderMenus.some((m) => m.key !== 'city' && val[m.key] !== 'all');
   const part = filtering ? list : list.slice(0, shown);
 
   /* cards rise in as they come into view */
@@ -93,7 +93,7 @@ export default function ListingExplorer({ type, children }) {
   const chosen = (key) => val[key] !== 'all' && labelIn(finderMenus.find((m) => m.key === key).options, val[key]);
   const budget = chosen('budget');
   const picks = [
-    q && `“${q}”`,
+    q.trim() && `“${q.trim()}”`,
     chosen('loc'),
     chosen('unit'),
     chosen('status'),
@@ -103,6 +103,7 @@ export default function ListingExplorer({ type, children }) {
   const ask = whatsapp(
     `Hello GoRealty, I am looking for ${w.many}${choices.length ? ` (${choices.join(', ')})` : ''}.`
   );
+  const toGrid = () => scrollToY(grid.current.getBoundingClientRect().top + scrollY - 150);
   const unpriced = budget && list.some((o) => !o.price);
 
   return (
@@ -112,17 +113,18 @@ export default function ListingExplorer({ type, children }) {
         <Finder
           tabs={TABS}
           type={type}
-          onType={(t) => router.push(finderHref(t, val, t !== 'plots'))}
+          onType={(t) => router.push(finderHref(t, val, t !== 'plots', q))}
           menus={finderMenus}
           val={val}
           onPick={(k, v) => setVal((o) => ({ ...o, [k]: v }))}
+          search={{
+            q,
+            onChange: setQ,
+            onSubmit: (e) => (e.preventDefault(), document.activeElement?.blur(), toGrid()),
+          }}
         >
           <div className="hf-cta">
-            <button
-              type="button"
-              className="pill pill-paper"
-              onClick={() => scrollToY(grid.current.getBoundingClientRect().top + scrollY - 150)}
-            >
+            <button type="button" className="pill pill-paper" onClick={toGrid}>
               {list.length ? `Show ${list.length} ${list.length === 1 ? 'project' : 'projects'}` : 'No matches yet'}{' '}
               <span aria-hidden="true">↓</span>
             </button>
@@ -142,13 +144,6 @@ export default function ListingExplorer({ type, children }) {
             </>
           )}
         </p>
-        {q && (
-          <p className="lpick">
-            <button type="button" onClick={() => setQ('')} aria-label={`Remove the search ${q}`}>
-              {q} <span aria-hidden="true">✕</span>
-            </button>
-          </p>
-        )}
         {unpriced && (
           <p className="lprice">
             Prices are shared on request.{' '}
