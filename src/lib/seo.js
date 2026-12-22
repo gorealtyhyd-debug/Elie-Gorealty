@@ -114,8 +114,10 @@ export const organizationLd = () => ({
     {
       '@type': 'WebSite',
       '@id': absolute('/#website'),
-      url: site.url,
+      url: absolute('/'),
+      // the site name Google shows above the address; the alternatives are in order of preference
       name: site.name,
+      alternateName: [site.shortName, new URL(site.url).hostname],
       inLanguage: 'en-IN',
       publisher: { '@id': absolute('/#organization') },
     },

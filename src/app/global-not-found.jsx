@@ -1,9 +1,10 @@
 import '@/styles/site.css';
 import Link from 'next/link';
 import { FontLinks } from './fonts';
+import { icons } from './shared-metadata';
 import PageShell from '@/components/layout/PageShell';
 
-export const metadata = { title: 'Page not found — GoRealty Property Hub', robots: { index: false } };
+export const metadata = { title: 'Page not found — GoRealty Property Hub', robots: { index: false }, icons };
 
 /* Shown for any address that has no page. */
 export default function GlobalNotFound() {

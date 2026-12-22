@@ -8,7 +8,8 @@
     "start": "npx serve dist",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "images": "node scripts/build-images.mjs"
+    "images": "node scripts/build-images.mjs",
+    "icons": "node scripts/build-icons.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
