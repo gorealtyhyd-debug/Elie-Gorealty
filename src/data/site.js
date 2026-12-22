@@ -14,7 +14,14 @@ export const site = {
   email: '', // no public email for now; set one here to show it again
   // Every website form sends its lead here (Privyr generic webhook), from the visitor's browser.
   leadWebhook: 'https://www.privyr.com/api/v1/incoming-leads/0vZfjMQw/bKY9JFdX',
-  address: { street: 'Nanakramguda', city: 'Hyderabad', region: 'Telangana', postalCode: '500032', country: 'IN' },
+  address: {
+    street: '408 Regus, 4th Floor, AVK Sri Harsha Icon, Sy No 88/AA & 86(part), Nanakramguda, Ranga Reddy District',
+    short: '408 Regus, AVK Sri Harsha Icon, Nanakramguda', // for tight spots such as the footer
+    city: 'Hyderabad',
+    region: 'Telangana',
+    postalCode: '500032',
+    country: 'IN',
+  },
   hours: 'Mon – Sun, 9 am – 10:30 pm',
   social: {
     instagram: 'https://www.instagram.com/gorealtyhub',
@@ -29,8 +36,10 @@ export const site = {
 
 /* Search settings: the place the business serves, the words people search with, and the default social picture. */
 export const seo = {
-  geo: { region: 'IN-TG', placename: 'Nanakramguda, Hyderabad, Telangana', lat: 17.4183, lng: 78.3401 },
-  mapUrl: 'https://www.google.com/maps?q=GoRealty+Property+Hub+Nanakramguda+Hyderabad',
+  geo: { region: 'IN-TG', placename: 'Nanakramguda, Hyderabad, Telangana', lat: 17.41589, lng: 78.35498 },
+  // Opens the AVK Sri Harsha Icon building on Google Maps.
+  mapUrl:
+    'https://www.google.com/maps/search/?api=1&query=AVK%20Sri%20Harsha%20Icon%2C%20Nanakramguda%2C%20Hyderabad%20500032&query_place_id=ChIJd5YFACKVyzsRVz68B9HhKKw',
   defaultImage: '/assets/video/gorealty-hyderabad-high-rise-skyline-at-dusk.webp',
   localities: [
     'Financial District',

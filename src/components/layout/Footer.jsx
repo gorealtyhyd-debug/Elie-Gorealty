@@ -105,7 +105,7 @@ export default function Footer({ home = false }) {
               </a>
               {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
               <span>
-                {site.address.street}, {site.address.city} <span className="nf">{site.address.postalCode}</span>
+                {site.address.short}, {site.address.city} <span className="nf">{site.address.postalCode}</span>
               </span>
               <span>
                 Mon – Sun, <span className="nf">9</span> am – <span className="nf">10:30</span> pm

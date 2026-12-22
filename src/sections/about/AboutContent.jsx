@@ -439,7 +439,7 @@ export default function AboutContent() {
         </div>
         <div className="offs">
           <div>
-            <b>Hyderabad</b>Head office · 408 AVK Sri Harsha Icon, Nanakramguda
+            <b>Hyderabad</b>Head office · 408 Regus, 4th Floor, AVK Sri Harsha Icon, Nanakramguda
           </div>
           <div>
             <b>Dubai</b>NRI investment desk
