@@ -9,7 +9,7 @@ const TYPE_WORDS = { all: 'any property', apartments: 'an apartment', villas: 'a
 
 /**
  * Property finder in the hero: type tabs, six menus, Explore and Book buttons.
- * Explore opens the Apartments or Villas page with the locality and BHK in the address.
+ * Explore opens the Apartments, Villas or Open plots page with the choices in the address.
  */
 export default function HeroFinder() {
   const router = useRouter();
@@ -25,11 +25,16 @@ export default function HeroFinder() {
 
   const explore = (e) => {
     e.preventDefault();
-    if (type === 'plots') return router.push('/open-plots');
     const u = new URLSearchParams();
-    if (val.loc !== 'all') u.set('loc', val.loc);
-    if (val.unit !== 'all') u.set('q', val.unit + ' bhk');
-    router.push(`/${type === 'villas' ? 'villas' : 'apartments'}${u.toString() ? '?' + u : ''}`);
+    if (type !== 'plots') {
+      if (val.loc !== 'all') u.set('loc', val.loc);
+      if (val.unit !== 'all') u.set('q', val.unit + ' bhk');
+    }
+    const poss = val.poss === 'all' && val.status === 'ready' ? 'now' : val.poss;
+    if (poss !== 'all') u.set('poss', poss);
+    if (val.budget !== 'all') u.set('budget', val.budget);
+    const page = { villas: '/villas', plots: '/open-plots' }[type] || '/apartments';
+    router.push(`${page}${u.toString() ? '?' + u : ''}`);
   };
 
   return (
@@ -47,7 +52,7 @@ export default function HeroFinder() {
           </button>
         ))}
       </div>
-      <div className="hf-row" role="search" aria-label="Find a property">
+      <div className="hf-row glass-bar" role="search" aria-label="Find a property">
         {finderMenus.map((m) => (
           <SelectMenu
             key={m.key}

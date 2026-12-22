@@ -1,4 +1,4 @@
-import EarlyAccessForm from '@/components/forms/EarlyAccessForm';
+import PlotFinder from '@/features/listings/PlotFinder';
 import Img from '@/components/ui/Img';
 
 /* Open plots: coming soon, the four checks every layout must clear, and the early access form. */
@@ -8,7 +8,7 @@ export default function OpenPlotsContent() {
       <section className="op-hero" data-dark>
         <Img src="/assets/img/gorealty-hyderabad-luxury-villa-infinity-pool-at-dusk.webp" alt="Landscaped plot at dusk" />
         <div className="op-in">
-          <div>
+          <div className="op-tx">
             <span className="op-badge">
               <i></i>Coming soon
             </span>
@@ -25,7 +25,7 @@ export default function OpenPlotsContent() {
               {' · Projects · Open plots'}
             </nav>
           </div>
-          <EarlyAccessForm />
+          <PlotFinder />
         </div>
       </section>
       <section className="op-sec">

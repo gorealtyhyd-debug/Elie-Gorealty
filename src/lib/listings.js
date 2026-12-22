@@ -42,6 +42,36 @@ export function bhks(cfg) {
   return [...out];
 }
 
+const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const monthNo = (y, m) => y * 12 + m;
+
+/** The completion month as a running number, 0 when ready to move, null when it is not published. */
+function readyOn(completion) {
+  if (/ready/i.test(completion)) return 0;
+  const m = /([a-z]{3})[a-z]*\s+(\d{4})/i.exec(completion || '');
+  return m ? monthNo(+m[2], MONTHS.indexOf(m[1].toLowerCase())) : null;
+}
+
+/** Possession filter. Projects without a published date only show under "Any time". */
+export function matchPossession(o, poss, today = new Date()) {
+  if (poss === 'all') return true;
+  if (o.ready === null) return false;
+  const left = o.ready - monthNo(today.getFullYear(), today.getMonth());
+  if (poss === 'now') return left <= 0;
+  if (poss === '1y') return left > 0 && left <= 12;
+  if (poss === '3y') return left > 12 && left <= 36;
+  return left > 36;
+}
+
+const BUDGET_RANGE = { u1: [0, 1], '1-2': [1, 2], '2-3': [2, 3], '3-5': [3, 5], '5+': [5, Infinity] };
+
+/** Budget filter. A project whose price is not published stays in the list: its price is on request. */
+export function matchBudget(o, budget) {
+  if (budget === 'all' || !o.price) return true;
+  const [from, to] = BUDGET_RANGE[budget];
+  return o.price[0] < to && o.price[1] >= from;
+}
+
 /** The listing rows of one type, ready for search: card data plus a lower-case haystack and the locality. */
 export function searchable(type) {
   const rows = listings[type] || [];
@@ -59,6 +89,8 @@ export function searchable(type) {
       card,
       place,
       bhk: bhks(p.config),
+      ready: readyOn(p.completion),
+      price: p.price || null,
       hay: `${p.name} ${p.by} ${p.config} ${p.size} ${p.size.replace(/,/g, '')} ${p.completion} ${p.rera ? 'rera approved' : ''} hyderabad`.toLowerCase(),
     };
   });

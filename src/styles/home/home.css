@@ -1,7 +1,5 @@
 /* Home page section styles (later inline <style> blocks of index.html) */
-.hf-row .hsel>button,.hf-row .hsel>button:hover,.hf-row .hsel.open>button,.hf-row .hsel>button:focus,.hf-row .hsel>button:active{background:transparent!important;box-shadow:none}.hf-row .hsel>button:focus-visible{outline:2px solid #C9A877;outline-offset:-2px}
-
-.hf-row .hmenu{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(26px) saturate(140%);backdrop-filter:blur(26px) saturate(140%);box-shadow:0 30px 60px -28px rgba(12,22,40,.45);scrollbar-color:rgba(169,139,93,.7) transparent}.hf-row .hmenu .grp{color:#7D6440}.hf-row .hmenu button{color:#15233D}.hf-row .hmenu button:hover,.hf-row .hmenu button:focus-visible{background:rgba(21,35,61,.06)}.hf-row .hmenu button[aria-checked="true"]{background:rgba(21,35,61,.09);color:#15233D;font-weight:500;box-shadow:none}.hf-row .hmenu button span{color:#7D6440;opacity:1}
+.hf-row .hsel>button:focus-visible{outline:2px solid #C9A877;outline-offset:-2px}
 
 .up-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:clamp(32px,4vw,56px)}
 .up-hd p{max-width:420px;color:var(--ink-mid);line-height:1.7}

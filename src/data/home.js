@@ -1,5 +1,7 @@
 /* Content of the home page. Edit the words here; the page sections read them. */
 
+import { BUDGETS, POSSESSION } from './filters';
+
 /** Promises that scroll across the ribbon under the hero. */
 export const ribbon = [
   'RERA-verified projects only',
@@ -67,25 +69,12 @@ export const finderMenus = [
   {
     key: 'budget',
     label: 'Budget',
-    options: [
-      ['all', 'Any budget'],
-      ['u1', 'Under ₹1 Cr'],
-      ['1-2', '₹1 – 2 Cr'],
-      ['2-3', '₹2 – 3 Cr'],
-      ['3-5', '₹3 – 5 Cr'],
-      ['5+', 'Above ₹5 Cr'],
-    ],
+    options: BUDGETS,
   },
   {
     key: 'poss',
     label: 'Possession',
-    options: [
-      ['all', 'Any time'],
-      ['now', 'Ready now'],
-      ['1y', 'Within 1 year'],
-      ['3y', '1 – 3 years'],
-      ['3y+', '3 years +'],
-    ],
+    options: POSSESSION,
   },
 ];
 

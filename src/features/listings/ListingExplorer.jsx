@@ -3,7 +3,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import ProjectCard from '@/components/cards/ProjectCard';
 import SelectMenu from '@/components/ui/SelectMenu';
-import { matchQuery, searchable } from '@/lib/listings';
+import { BUDGETS, POSSESSION, choiceFrom, labelIn, menuOptions } from '@/data/filters';
+import { matchBudget, matchPossession, matchQuery, searchable } from '@/lib/listings';
 import { whatsapp } from '@/lib/whatsapp';
 
 const STEP = 12;
@@ -29,8 +30,8 @@ const WORDS = {
 };
 
 /**
- * The listing search: Location and Type menus, a search box, the project cards and "Show more".
- * A search can be passed in the address, e.g. /apartments?q=3+bhk or /apartments?loc=Kokapet.
+ * The listing search: Location, Type, Possession and Budget menus, a search box, the project cards and "Show more".
+ * A search can be passed in the address, e.g. /apartments?q=3+bhk or /apartments?loc=Kokapet&poss=1y&budget=2-3.
  * `children` is the top of the hero (film, breadcrumb, heading), rendered on the server.
  */
 export default function ListingExplorer({ type, children }) {
@@ -40,6 +41,8 @@ export default function ListingExplorer({ type, children }) {
   const [q, setQ] = useState('');
   const [query, setQuery] = useState(''); /* the debounced search */
   const [loc, setLoc] = useState('');
+  const [poss, setPoss] = useState('all');
+  const [budget, setBudget] = useState('all');
   const [shown, setShown] = useState(STEP);
   const grid = useRef(null);
 
@@ -53,6 +56,8 @@ export default function ListingExplorer({ type, children }) {
       setQ(q0);
       setQuery(q0);
       setLoc(l0 in places || l0 in CITY ? l0 : '');
+      setPoss(choiceFrom(params, 'poss', POSSESSION));
+      setBudget(choiceFrom(params, 'budget', BUDGETS));
     };
     read();
     addEventListener('popstate', read);
@@ -66,10 +71,15 @@ export default function ListingExplorer({ type, children }) {
 
   const city = CITY[loc];
   const list = useMemo(
-    () => (city ? [] : matchQuery(items, query).filter((o) => !loc || o.place === loc)),
-    [city, items, query, loc]
+    () =>
+      city
+        ? []
+        : matchQuery(items, query).filter(
+            (o) => (!loc || o.place === loc) && matchPossession(o, poss) && matchBudget(o, budget)
+          ),
+    [city, items, query, loc, poss, budget]
   );
-  const filtering = !!(query.trim() || loc);
+  const filtering = !!(query.trim() || loc || poss !== 'all' || budget !== 'all');
   const part = filtering ? list : list.slice(0, shown);
 
   /* cards rise in as they come into view */
@@ -102,12 +112,17 @@ export default function ListingExplorer({ type, children }) {
   const typeOptions = [
     { value: 'apartments', label: 'Apartments' },
     { value: 'villas', label: 'Villas' },
+    { value: 'open-plots', label: 'Open plots' },
   ];
   const switchType = (t) => {
     if (t === type) return;
     const u = new URLSearchParams();
-    if (q.trim()) u.set('q', q.trim());
-    if (loc) u.set('loc', loc);
+    if (t !== 'open-plots') {
+      if (q.trim()) u.set('q', q.trim());
+      if (loc) u.set('loc', loc);
+    }
+    if (poss !== 'all') u.set('poss', poss);
+    if (budget !== 'all') u.set('budget', budget);
     router.push(`/${t}${u.toString() ? '?' + u : ''}`);
   };
   const submit = (e) => {
@@ -118,8 +133,14 @@ export default function ListingExplorer({ type, children }) {
     else scrollTo({ top: y, behavior: 'smooth' });
   };
 
+  const possLabel = poss !== 'all' && labelIn(POSSESSION, poss);
+  const budgetLabel = budget !== 'all' && labelIn(BUDGETS, budget);
   const what = [query.trim() && `“${query.trim()}”`, loc && !city && `in ${loc}`].filter(Boolean).join(' ');
-  const ask = whatsapp(`Hello GoRealty, I am looking for ${query.trim() || w.many}${loc ? ' in ' + loc : ''}.`);
+  const choices = [possLabel && `Possession: ${possLabel}`, budgetLabel && `Budget: ${budgetLabel}`].filter(Boolean);
+  const ask = whatsapp(
+    `Hello GoRealty, I am looking for ${query.trim() || w.many}${loc ? ' in ' + loc : ''}${choices.length ? ` (${choices.join(', ')})` : ''}.`
+  );
+  const unpriced = budgetLabel && list.some((o) => !o.price);
 
   return (
     <>
@@ -143,6 +164,16 @@ export default function ListingExplorer({ type, children }) {
             options={typeOptions}
             onChange={switchType}
           />
+          <span className="sep" aria-hidden="true"></span>
+          <SelectMenu
+            id="lPoss"
+            label="Possession"
+            value={poss}
+            options={menuOptions(POSSESSION)}
+            onChange={setPoss}
+          />
+          <span className="sep" aria-hidden="true"></span>
+          <SelectMenu id="lBudget" label="Budget" value={budget} options={menuOptions(BUDGETS)} onChange={setBudget} />
           <span className="sep" aria-hidden="true"></span>
           <svg
             viewBox="0 0 24 24"
@@ -185,6 +216,7 @@ export default function ListingExplorer({ type, children }) {
             <>
               <b>{list.length}</b> of {items.length} {w.many} {query.trim() ? 'match ' : ''}
               {what}
+              {possLabel && ` · Possession: ${possLabel}`}
             </>
           ) : (
             <>
@@ -192,6 +224,14 @@ export default function ListingExplorer({ type, children }) {
             </>
           )}
         </p>
+        {unpriced && (
+          <p className="lprice">
+            Prices are shared on request.{' '}
+            <a href={ask} target="_blank" rel="noopener">
+              Ask which of these fit {budgetLabel}
+            </a>
+          </p>
+        )}
       </section>
       <section className="lgrid gc-grid" id="lGrid" data-type={type} aria-label={w.label} ref={grid}>
         {part.length ? (
@@ -203,7 +243,7 @@ export default function ListingExplorer({ type, children }) {
             <b>
               {city
                 ? `Projects in ${loc} are ${city === 'On request' ? 'shared on request' : 'coming soon'}.`
-                : `Nothing matches ${what}.`}
+                : `Nothing matches ${[what, ...choices].filter(Boolean).join(', ')}.`}
             </b>
             <p>Tell us what you are looking for and we will send a shortlist that fits.</p>
             <a className="pill pill-paper" href={ask} target="_blank" rel="noopener">

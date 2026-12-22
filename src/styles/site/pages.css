@@ -218,7 +218,7 @@ ul{list-style:none}
 /* listing search: Location and Type menus, same look as the home page */
 .listing .lhero{overflow:visible;z-index:3}
 .lhero .media{overflow:hidden}
-.listing .lhero .lsearch{position:relative;gap:0;max-width:960px;padding:8px}
+.listing .lhero .lsearch{position:relative;gap:0;max-width:1240px;padding:8px}
 .lsearch .hsel{position:relative;flex:none}
 .lsearch .hsel>button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;height:54px;padding:0 42px 0 22px;border-radius:999px;color:#fff;text-align:left;transition:background .3s}
 .lsearch .hsel>button:hover,.lsearch .hsel.open>button{background:rgba(255,255,255,.12)}
@@ -238,15 +238,23 @@ ul{list-style:none}
 .hmenu button:hover,.hmenu button:focus-visible{background:rgba(255,255,255,.1);outline:0}
 .hmenu button[aria-checked="true"]{background:rgba(251,248,242,.94);color:var(--ink)}
 .hmenu button[aria-checked="true"] span{opacity:.75}
-@media (max-width:760px){
+.lprice{margin-top:10px;text-align:center;font-size:15px;color:var(--ink-mid)}
+.lprice a{color:var(--ink);border-bottom:1px solid var(--brass)}
+/* tablets and small laptops: the menus on one row, the search box under them; phones: the menus two by two */
+@media (max-width:1180px){
  .listing .lhero .lsearch{flex-wrap:wrap;border-radius:24px}
- .lsearch .hsel{flex:1 1 45%}
+ .lsearch .hsel{flex:1 1 22%;min-width:0}
+ .lsearch #lBudget .hmenu{left:auto;right:0}
+ .lsearch .hsel>button b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
  .lsearch .hsel>button{width:100%;height:50px}
  .lsearch .sep{display:none}
  .lsearch .sep+svg{margin:0 10px 0 14px}
  .lsearch::after{content:"";order:1;flex-basis:100%;height:1px;margin:4px 0;background:rgba(255,255,255,.16)}
  .lsearch>svg,.lsearch>input,.lsearch>.clr,.lsearch>.go{order:2}
  .lsearch .go{display:inline-flex;height:46px;padding:0 20px}
+}
+@media (max-width:760px){
+ .lsearch .hsel{flex:1 1 45%}
  .hmenu{min-width:0;width:calc(100vw - 56px)}
- .hsel+.sep+.hsel .hmenu{left:auto;right:0}
+ .lsearch .hsel:nth-child(4n+3) .hmenu{left:auto;right:0}
 }

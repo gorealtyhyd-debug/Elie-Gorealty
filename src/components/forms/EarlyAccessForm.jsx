@@ -1,10 +1,11 @@
 'use client';
 import { useState } from 'react';
+import { BUDGETS, POSSESSION, labelIn } from '@/data/filters';
 import { site } from '@/data/site';
 import { whatsapp } from '@/lib/whatsapp';
 import { sendLead } from '@/lib/leads';
 
-const AREAS = [
+export const AREAS = [
   'Any area',
   'Shadnagar',
   'Shankarpally',
@@ -15,10 +16,12 @@ const AREAS = [
   'Other',
 ];
 const SIZES = ['Any size', 'Up to 200 sq yd', '200 to 300 sq yd', '300 to 500 sq yd', '500 sq yd and above'];
-const BUDGETS = ['Any budget', 'Under ₹50 L', '₹50 L to ₹1 Cr', '₹1 Cr to ₹2 Cr', 'Above ₹2 Cr'];
 
-/** Open plots early access: opens WhatsApp with the buyer's details, like the home page enquiry form. */
-export default function EarlyAccessForm() {
+/**
+ * Open plots early access: opens WhatsApp with the buyer's details, like the home page enquiry form.
+ * `find` holds the choices shared with the search bar (area, poss, budget); `onFind` changes one of them.
+ */
+export default function EarlyAccessForm({ find, onFind }) {
   const [done, setDone] = useState(false);
   const [bad, setBad] = useState(null);
   const submit = (e) => {
@@ -34,22 +37,26 @@ export default function EarlyAccessForm() {
       return;
     }
     setBad(null);
-    const msg = `Hello GoRealty, please add me to the open plots early access list.\nName: ${n}\nPhone: ${p}\nArea: ${d.get('area')}\nPlot size: ${d.get('size')}\nBudget: ${d.get('budget')}`;
+    const possession = labelIn(POSSESSION, find.poss);
+    const budget = labelIn(BUDGETS, find.budget);
+    const msg = `Hello GoRealty, please add me to the open plots early access list.\nName: ${n}\nPhone: ${p}\nArea: ${find.area}\nPlot size: ${d.get('size')}\nPossession: ${possession}\nBudget: ${budget}`;
     setDone(true);
     window.open(whatsapp(msg), '_blank', 'noopener');
     sendLead({
       name: n,
       phone: p,
       interest: 'Open plots early access',
-      message: `${d.get('area')} · ${d.get('size')} · ${d.get('budget')}`,
+      message: `${find.area} · ${d.get('size')} · ${possession} · ${budget}`,
       form: 'Open plots early access',
     });
   };
   const red = (k) => (bad === k ? { borderColor: '#E5261F' } : undefined);
-  const select = (name, list) => (
-    <select name={name}>
-      {list.map((o) => (
-        <option key={o}>{o}</option>
+  const shared = (key, pairs) => (
+    <select name={key} value={find[key]} onChange={(e) => onFind(key, e.target.value)}>
+      {pairs.map(([v, label]) => (
+        <option key={v} value={v}>
+          {label}
+        </option>
       ))}
     </select>
   );
@@ -81,15 +88,23 @@ export default function EarlyAccessForm() {
         </label>
         <label className="op-f">
           <span>Preferred area</span>
-          {select('area', AREAS)}
+          {shared('area', AREAS.map((a) => [a, a]))}
         </label>
         <label className="op-f">
           <span>Plot size</span>
-          {select('size', SIZES)}
+          <select name="size">
+            {SIZES.map((o) => (
+              <option key={o}>{o}</option>
+            ))}
+          </select>
         </label>
-        <label className="op-f full">
+        <label className="op-f">
+          <span>Possession</span>
+          {shared('poss', POSSESSION)}
+        </label>
+        <label className="op-f">
           <span>Budget</span>
-          {select('budget', BUDGETS)}
+          {shared('budget', BUDGETS)}
         </label>
       </div>
       <button className="op-sub" type="submit">

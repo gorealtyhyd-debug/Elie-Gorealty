@@ -486,24 +486,24 @@ form.enq{display:flex;flex-direction:column;gap:6px}
   .logo-track,.gr-track,.ribbon-track{flex-wrap:wrap;width:auto}
 }
 
-/* hero finder: property-type tabs over one white row of six filters */
+/* hero finder: property-type tabs over one glass row of six filters (the glass itself is .glass-bar in site/glass.css) */
 .hero-in{max-width:1320px}
 .hf{width:100%;display:flex;flex-direction:column;align-items:center;margin-top:34px}
 .hf-tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px}
 .hf-tabs button{padding:12px 24px;border-radius:999px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#fff;transition:background .3s,color .3s}
 .hf-tabs button:hover{background:rgba(255,255,255,.14)}
 .hf-tabs button[aria-selected="true"]{background:#fff;color:var(--ink)}
-.hf-row{width:100%;margin-top:14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:#fff;color:var(--ink);border-radius:999px;padding:6px 8px;box-shadow:0 40px 80px -40px rgba(0,0,0,.75);text-align:left}
+.hf-row{width:100%;margin-top:14px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-radius:999px;padding:6px 8px;text-align:left}
 .hf-row .hsel{position:relative;min-width:0}
-.hf-row .hsel+.hsel::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:var(--line)}
+.hf-row .hsel+.hsel::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:rgba(255,255,255,.24)}
 .hf-row .hsel>button{position:relative;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 38px 10px 20px;border-radius:999px;text-align:left;transition:background .3s}
-.hf-row .hsel>button:hover,.hf-row .hsel.open>button{background:var(--paper-2)}
-.hf-row .hsel>button small{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#7D6440}
+.hf-row .hsel>button:hover,.hf-row .hsel.open>button{background:rgba(255,255,255,.12)}
+.hf-row .hsel>button small{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.72}
 .hf-row .hsel>button b{font-weight:400;font-size:15px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hf-row .hsel>button::after{content:"";position:absolute;right:18px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.3px solid;border-bottom:1.3px solid;transform:rotate(45deg);opacity:.7;transition:transform .35s var(--ease)}
 .hf-row .hsel.open>button::after{transform:rotate(225deg);margin-top:-1px}
 .hf-row .hsel:nth-child(n+5) .hmenu{left:auto;right:0}
 .hf-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:26px}
 .hf .hnote{max-width:none}
-@media (max-width:1100px){.hf-row{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:24px}.hf-row .hsel:nth-child(4)::before{display:none}.hf-row .hsel:nth-child(n+4){border-top:1px solid var(--line)}.hf-row .hsel:nth-child(3n) .hmenu{left:auto;right:0}}
-@media (max-width:640px){.hf-tabs{width:100%}.hf-tabs button{flex:1;padding:11px 2px;font-size:9.5px;letter-spacing:.1em}.hf-row{grid-template-columns:1fr 1fr;gap:6px;padding:8px}.hf-row .hsel::before{display:none}.hf-row .hsel{border:1px solid var(--line)!important;border-radius:14px}.hf-row .hsel>button{border-radius:14px;padding:10px 32px 10px 14px}.hf-row .hsel:nth-child(even) .hmenu{left:auto;right:0}.hf-row .hsel:nth-child(odd) .hmenu{left:0;right:auto}.hf-cta{width:100%}.hf-cta .pill{flex:1 1 100%}}
+@media (max-width:1100px){.hf-row{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:24px}.hf-row .hsel:nth-child(4)::before{display:none}.hf-row .hsel:nth-child(n+4){border-top:1px solid rgba(255,255,255,.16)}.hf-row .hsel:nth-child(3n) .hmenu{left:auto;right:0}}
+@media (max-width:640px){.hf-tabs{width:100%}.hf-tabs button{flex:1;padding:11px 2px;font-size:9.5px;letter-spacing:.1em}.hf-row{grid-template-columns:1fr 1fr;gap:6px;padding:8px}.hf-row .hsel::before{display:none}.hf-row .hsel{border:1px solid rgba(255,255,255,.2)!important;border-radius:14px}.hf-row .hsel>button{border-radius:14px;padding:10px 32px 10px 14px}.hf-row .hsel:nth-child(even) .hmenu{left:auto;right:0}.hf-row .hsel:nth-child(odd) .hmenu{left:0;right:auto}.hf-cta{width:100%}.hf-cta .pill{flex:1 1 100%}}
