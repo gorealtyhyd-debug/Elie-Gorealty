@@ -1,6 +1,6 @@
 /* Content of the home page. Edit the words here; the page sections read them. */
 
-import { BUDGETS, POSSESSION } from './filters';
+import { BUDGETS, POSSESSION, STATUS } from './filters';
 
 /** Promises that scroll across the ribbon under the hero. */
 export const ribbon = [
@@ -59,12 +59,7 @@ export const finderMenus = [
   {
     key: 'status',
     label: 'Status',
-    options: [
-      ['all', 'Any status'],
-      ['ready', 'Ready to move'],
-      ['uc', 'Under construction'],
-      ['new', 'New launch'],
-    ],
+    options: STATUS,
   },
   {
     key: 'budget',

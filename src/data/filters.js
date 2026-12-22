@@ -1,4 +1,10 @@
-/** The Budget and Possession choices, shared by the hero finder, the listing pages and Open plots. */
+/** The Status, Budget and Possession choices, shared by the finder on every page. */
+export const STATUS = [
+  ['all', 'Any status'],
+  ['ready', 'Ready to move'],
+  ['uc', 'Under construction'],
+  ['new', 'New launch'],
+];
 export const BUDGETS = [
   ['all', 'Any budget'],
   ['u1', 'Under ₹1 Cr'],
@@ -19,5 +25,21 @@ export const POSSESSION = [
 export const menuOptions = (pairs) => pairs.map(([value, label]) => ({ value, label }));
 export const labelIn = (pairs, value) => pairs.find(([v]) => v === value)?.[1];
 
-/** A choice passed in the address (?budget=2-3), or "all" when it is missing or unknown. */
-export const choiceFrom = (params, key, pairs) => (labelIn(pairs, params.get(key)) ? params.get(key) : 'all');
+/** The finder's starting point: every menu on "all". */
+export const emptyFinder = (menus) => Object.fromEntries(menus.map((m) => [m.key, 'all']));
+
+/** The finder's choices from a page address (?loc=Kokapet&unit=3&poss=1y); missing or unknown ones are "all". */
+export function readFinder(menus, params) {
+  const val = emptyFinder(menus);
+  for (const m of menus) if (labelIn(m.options, params.get(m.key))) val[m.key] = params.get(m.key);
+  return val;
+}
+
+/** The address of a finder page with the choices in it. Localities and sizes differ between homes and plots. */
+export function finderHref(type, val, sameKind = true) {
+  const u = new URLSearchParams();
+  for (const [k, v] of Object.entries(val))
+    if (v !== 'all' && k !== 'city' && (sameKind || !['loc', 'unit'].includes(k))) u.set(k, v);
+  const page = { villas: '/villas', plots: '/open-plots' }[type] || '/apartments';
+  return `${page}${u.toString() ? '?' + u : ''}`;
+}

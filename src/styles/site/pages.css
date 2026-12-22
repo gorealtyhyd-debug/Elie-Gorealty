@@ -97,17 +97,6 @@ ul{list-style:none}
 
 /* ---------------- search ---------------- */
 .lfind{position:relative;z-index:2;padding:26px var(--gx) 0;display:flex;flex-direction:column;align-items:center}
-.lsearch{display:flex;align-items:center;gap:14px;width:100%;max-width:780px;border-radius:999px;padding:8px 8px 8px 26px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 30px 60px -30px rgba(0,0,0,.6);transition:border-color .3s}
-.lsearch:focus-within{border-color:rgba(255,255,255,.62)}
-.lsearch svg{width:19px;height:19px;flex:none;opacity:.85}
-.lsearch input{flex:1;min-width:0;outline:0;font-size:16.5px;font-weight:300;padding:12px 0}
-.lsearch input::placeholder{color:rgba(255,255,255,.7)}
-.lsearch input::-webkit-search-cancel-button{display:none}
-.lsearch .clr{display:none;width:34px;height:34px;border-radius:50%;place-items:center;font-size:15px;color:rgba(255,255,255,.8)}
-.lsearch.has .clr{display:grid}
-.lsearch .clr:hover{background:rgba(255,255,255,.14)}
-.lsearch .go{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:background .3s}
-.lsearch .go:hover{background:#fff}
 .lcount{margin-top:18px;text-align:center;line-height:1.8;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(251,248,242,.72)}
 .lcount b{font-weight:400;color:#fff}
 
@@ -140,7 +129,7 @@ ul{list-style:none}
 .lempty p{margin:12px auto 22px;max-width:46ch;color:rgba(251,248,242,.78)}
 .lnote{max-width:1560px;margin:0 auto;padding:30px var(--gx) 0;font-size:12.5px;line-height:1.6;color:rgba(251,248,242,.5)}
 @media (max-width:1080px){.lgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
-@media (max-width:640px){.lgrid{grid-template-columns:1fr}.lsearch{padding-left:18px}.lsearch .go{display:none}.lsearch input{font-size:16px}.lhero{padding-top:120px}}
+@media (max-width:640px){.lgrid{grid-template-columns:1fr}.lhero{padding-top:120px}}
 
 /* ---------------- closing band + footer ---------------- */
 .lcta{margin:clamp(72px,8vw,112px) var(--gx) 0;border-radius:28px;border:1px solid rgba(251,248,242,.16);background:radial-gradient(60% 120% at 20% 0%,rgba(40,70,115,.5),transparent 70%),rgba(255,255,255,.04);padding:clamp(36px,5vw,64px);display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
@@ -169,13 +158,6 @@ ul{list-style:none}
 .listing{background:var(--paper);color:var(--ink)}
 .listing .lhero::after{background:linear-gradient(to bottom,rgba(12,22,40,.5),rgba(12,22,40,.22) 38%,rgba(12,22,40,.78))}
 .listing .lfind{padding-top:44px}
-.listing .lsearch{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:0 30px 60px -36px rgba(12,22,40,.45);-webkit-backdrop-filter:none;backdrop-filter:none}
-.listing .lsearch:focus-within{border-color:var(--brass)}
-.listing .lsearch input::placeholder{color:var(--ink-soft)}
-.listing .lsearch .clr{color:var(--ink-mid)}
-.listing .lsearch .clr:hover{background:var(--paper-2)}
-.listing .lsearch .go{background:var(--ink);color:var(--paper)}
-.listing .lsearch .go:hover{background:var(--ink-deep)}
 .listing .lcount{color:var(--ink-mid)}
 .listing .lcount b{color:var(--ink)}
 /* paper card */
@@ -199,36 +181,14 @@ ul{list-style:none}
 .listing .lcta{margin:clamp(72px,8vw,112px) 0 0;border-radius:0;border:0;background:radial-gradient(60% 120% at 20% 0%,rgba(40,70,115,.55),transparent 70%),var(--ink);color:var(--paper);padding:clamp(56px,7vw,96px) var(--gx)}
 .listing .ftr{margin-top:0}
 .listing .lhero{color:var(--paper)}
-/* search sits inside the film header */
-.lhero .lsearch{margin-top:34px;max-width:780px}
-.listing .lhero .lsearch{background:#fff;border-color:rgba(255,255,255,.7);box-shadow:0 30px 60px -28px rgba(0,0,0,.55)}
 .listing .lhero{padding-bottom:56px}
 .listing .lfind{padding-top:30px}
 .listing .lfind .lcount{margin-top:0}
-/* hero search: glass, sitting a little higher */
 .listing .lhero{padding-bottom:96px}
-.listing .lhero .lsearch{margin-top:26px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.32);color:#fff;-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 30px 60px -30px rgba(0,0,0,.6)}
-.listing .lhero .lsearch:focus-within{border-color:rgba(255,255,255,.65)}
-.listing .lhero .lsearch input::placeholder{color:rgba(255,255,255,.75)}
-.listing .lhero .lsearch .clr{color:rgba(255,255,255,.8)}
-.listing .lhero .lsearch .clr:hover{background:rgba(255,255,255,.14)}
-.listing .lhero .lsearch .go{background:var(--paper);color:var(--ink)}
-.listing .lhero .lsearch .go:hover{background:#fff}
 
-/* listing search: Location and Type menus, same look as the home page */
+/* the drop-down lists of the finder */
 .listing .lhero{overflow:visible;z-index:3}
 .lhero .media{overflow:hidden}
-.listing .lhero .lsearch{position:relative;gap:0;max-width:1240px;padding:8px}
-.lsearch .hsel{position:relative;flex:none}
-.lsearch .hsel>button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;height:54px;padding:0 42px 0 22px;border-radius:999px;color:#fff;text-align:left;transition:background .3s}
-.lsearch .hsel>button:hover,.lsearch .hsel.open>button{background:rgba(255,255,255,.12)}
-.lsearch .hsel>button small{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.72}
-.lsearch .hsel>button b{font-weight:400;font-size:15px;white-space:nowrap}
-.lsearch .hsel>button::after{content:"";position:absolute;right:20px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.3px solid;border-bottom:1.3px solid;transform:rotate(45deg);opacity:.8;transition:transform .35s var(--ease)}
-.lsearch .hsel.open>button::after{transform:rotate(225deg);margin-top:-1px}
-.lsearch .sep{flex:none;width:1px;height:30px;margin:0 6px;background:rgba(255,255,255,.24)}
-.lsearch .sep+svg{margin:0 12px 0 16px}
-.lsearch .go{flex:none;margin-left:8px}
 .hmenu{position:absolute;left:0;top:calc(100% + 12px);z-index:5;min-width:250px;padding:8px;border-radius:18px;white-space:nowrap;background:rgba(12,22,40,.985);border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 60px -28px rgba(0,0,0,.7);text-align:left;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .4s var(--ease),visibility 0s .25s;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(201,168,119,.7) transparent}
 .hsel.open .hmenu{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .4s var(--ease)}
 .hsel.up .hmenu{top:auto;bottom:calc(100% + 12px)}
@@ -238,23 +198,9 @@ ul{list-style:none}
 .hmenu button:hover,.hmenu button:focus-visible{background:rgba(255,255,255,.1);outline:0}
 .hmenu button[aria-checked="true"]{background:rgba(251,248,242,.94);color:var(--ink)}
 .hmenu button[aria-checked="true"] span{opacity:.75}
+.lpick{margin-top:12px}
+.lpick button{display:inline-flex;gap:10px;align-items:center;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-size:14px;cursor:pointer}
+.lpick button:hover{border-color:var(--brass)}
 .lprice{margin-top:10px;text-align:center;font-size:15px;color:var(--ink-mid)}
 .lprice a{color:var(--ink);border-bottom:1px solid var(--brass)}
-/* tablets and small laptops: the menus on one row, the search box under them; phones: the menus two by two */
-@media (max-width:1180px){
- .listing .lhero .lsearch{flex-wrap:wrap;border-radius:24px}
- .lsearch .hsel{flex:1 1 22%;min-width:0}
- .lsearch #lBudget .hmenu{left:auto;right:0}
- .lsearch .hsel>button b{max-width:100%;overflow:hidden;text-overflow:ellipsis}
- .lsearch .hsel>button{width:100%;height:50px}
- .lsearch .sep{display:none}
- .lsearch .sep+svg{margin:0 10px 0 14px}
- .lsearch::after{content:"";order:1;flex-basis:100%;height:1px;margin:4px 0;background:rgba(255,255,255,.16)}
- .lsearch>svg,.lsearch>input,.lsearch>.clr,.lsearch>.go{order:2}
- .lsearch .go{display:inline-flex;height:46px;padding:0 20px}
-}
-@media (max-width:760px){
- .lsearch .hsel{flex:1 1 45%}
- .hmenu{min-width:0;width:calc(100vw - 56px)}
- .lsearch .hsel:nth-child(4n+3) .hmenu{left:auto;right:0}
-}
+@media (max-width:760px){.hmenu{min-width:0;width:calc(100vw - 56px)}}

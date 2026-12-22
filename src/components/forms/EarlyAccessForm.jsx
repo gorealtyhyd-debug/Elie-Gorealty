@@ -1,25 +1,18 @@
 'use client';
 import { useState } from 'react';
-import { BUDGETS, POSSESSION, labelIn } from '@/data/filters';
+import { BUDGETS, POSSESSION, STATUS, labelIn } from '@/data/filters';
 import { site } from '@/data/site';
 import { whatsapp } from '@/lib/whatsapp';
 import { sendLead } from '@/lib/leads';
 
-export const AREAS = [
-  'Any area',
-  'Shadnagar',
-  'Shankarpally',
-  'Sadashivpet',
-  'Maheshwaram',
-  'Kollur',
-  'Yadagirigutta',
-  'Other',
-];
-const SIZES = ['Any size', 'Up to 200 sq yd', '200 to 300 sq yd', '300 to 500 sq yd', '500 sq yd and above'];
+const AREA_NAMES = ['Shadnagar', 'Shankarpally', 'Sadashivpet', 'Maheshwaram', 'Kollur', 'Yadagirigutta', 'Other'];
+const SIZE_NAMES = ['Up to 200 sq yd', '200 to 300 sq yd', '300 to 500 sq yd', '500 sq yd and above'];
+export const AREAS = [['all', 'Any area'], ...AREA_NAMES.map((a) => [a, a])];
+export const SIZES = [['all', 'Any size'], ...SIZE_NAMES.map((a) => [a, a])];
 
 /**
  * Open plots early access: opens WhatsApp with the buyer's details, like the home page enquiry form.
- * `find` holds the choices shared with the search bar (area, poss, budget); `onFind` changes one of them.
+ * `find` holds the choices shared with the finder (loc, unit, status, poss, budget); `onFind` changes one of them.
  */
 export default function EarlyAccessForm({ find, onFind }) {
   const [done, setDone] = useState(false);
@@ -37,16 +30,19 @@ export default function EarlyAccessForm({ find, onFind }) {
       return;
     }
     setBad(null);
+    const area = labelIn(AREAS, find.loc);
+    const size = labelIn(SIZES, find.unit);
+    const status = labelIn(STATUS, find.status);
     const possession = labelIn(POSSESSION, find.poss);
     const budget = labelIn(BUDGETS, find.budget);
-    const msg = `Hello GoRealty, please add me to the open plots early access list.\nName: ${n}\nPhone: ${p}\nArea: ${find.area}\nPlot size: ${d.get('size')}\nPossession: ${possession}\nBudget: ${budget}`;
+    const msg = `Hello GoRealty, please add me to the open plots early access list.\nName: ${n}\nPhone: ${p}\nArea: ${area}\nPlot size: ${size}\nStatus: ${status}\nPossession: ${possession}\nBudget: ${budget}`;
     setDone(true);
     window.open(whatsapp(msg), '_blank', 'noopener');
     sendLead({
       name: n,
       phone: p,
       interest: 'Open plots early access',
-      message: `${find.area} · ${d.get('size')} · ${possession} · ${budget}`,
+      message: `${area} · ${size} · ${status} · ${possession} · ${budget}`,
       form: 'Open plots early access',
     });
   };
@@ -88,15 +84,11 @@ export default function EarlyAccessForm({ find, onFind }) {
         </label>
         <label className="op-f">
           <span>Preferred area</span>
-          {shared('area', AREAS.map((a) => [a, a]))}
+          {shared('loc', AREAS)}
         </label>
         <label className="op-f">
           <span>Plot size</span>
-          <select name="size">
-            {SIZES.map((o) => (
-              <option key={o}>{o}</option>
-            ))}
-          </select>
+          {shared('unit', SIZES)}
         </label>
         <label className="op-f">
           <span>Possession</span>

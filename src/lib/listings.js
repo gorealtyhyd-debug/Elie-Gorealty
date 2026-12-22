@@ -63,6 +63,20 @@ export function matchPossession(o, poss, today = new Date()) {
   return left > 36;
 }
 
+/** Status filter. "New launch" needs `launch: true` on the listing. */
+export function matchStatus(o, status, today) {
+  if (status === 'all') return true;
+  if (status === 'new') return o.launch;
+  const ready = matchPossession(o, 'now', today);
+  return status === 'ready' ? ready : !ready && o.ready !== null;
+}
+
+/** Unit type filter: "2", "3", "4" BHK, and "5" for five or more. */
+export function matchUnit(o, unit) {
+  if (unit === 'all') return true;
+  return unit === '5' ? o.bhk.some((n) => n >= 5) : o.bhk.includes(+unit);
+}
+
 const BUDGET_RANGE = { u1: [0, 1], '1-2': [1, 2], '2-3': [2, 3], '3-5': [3, 5], '5+': [5, Infinity] };
 
 /** Budget filter. A project whose price is not published stays in the list: its price is on request. */
@@ -91,6 +105,7 @@ export function searchable(type) {
       bhk: bhks(p.config),
       ready: readyOn(p.completion),
       price: p.price || null,
+      launch: !!p.launch,
       hay: `${p.name} ${p.by} ${p.config} ${p.size} ${p.size.replace(/,/g, '')} ${p.completion} ${p.rera ? 'rera approved' : ''} hyderabad`.toLowerCase(),
     };
   });
