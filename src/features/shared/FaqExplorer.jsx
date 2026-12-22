@@ -172,7 +172,7 @@ export default function FaqExplorer({ hero }) {
           <b>
             Still have a <em>question?</em>
           </b>
-          <p>Talk to a GoRealty advisor. 10 am to 10 pm IST, every day.</p>
+          <p>Talk to a GoRealty advisor. 9 am to 10:30 pm IST, Monday to Sunday.</p>
           <a className="pill pill-paper" href="#enquire">
             Book free consultation
           </a>
