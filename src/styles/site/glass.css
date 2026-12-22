@@ -23,15 +23,5 @@
 .wk-s:not(.mv) .wk-tl button,.wk-s:not(.mv) .wk-ch button:not([aria-current=true]),.wk-s:not(.mv) .wk-go button,.wk-s:not(.mv) .wk-map,.wk-s:not(.mv) .wk-hint{-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .wk-s.mv .wk-tl button,.wk-s.mv .wk-ch button:not([aria-current=true]),.wk-s.mv .wk-go button:not(:active),.wk-s.mv .wk-map{background-color:rgba(12,22,40,.5)}
 .wk-s.mv.walking .wk-go button:first-child{background-color:transparent}
-/* phones: the logo sits in the middle of the header, with the call button on the left and the menu button on the right */
-@media (max-width:560px){
- .hdr{grid-template-columns:auto 1fr auto}
- .hdr:not(.scr){padding:0 6px}
- .hdr.scr{padding:0 max(14px,calc(var(--gx) - 10px))}
- .hdr .brand,.hdr.lt .brand,.hdr.scr .brand,.hdr.scr.lt .brand{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%)}
- .hdr-rt{display:contents}
- .hdr-rt .hdr-ico{grid-column:1;grid-row:1}
- .hdr-rt .menu-btn{grid-column:3;grid-row:1}
-}
 /* the logo's <source> tags were taking up rows in the brand grid and pushing the logo above the middle */
 .brand source{display:none}
