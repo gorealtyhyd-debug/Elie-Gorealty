@@ -79,8 +79,12 @@ export const upcoming = [
     name: 'Urbanrise Paradise on Earth',
     slug: 'urbanrise-paradise-on-earth',
     tag: 'Pre-launch',
-    photo: '/assets/img/gorealty-hyderabad-luxury-villa-infinity-pool-at-dusk.webp',
-    thumbs: ['/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp', '/assets/img/gorealty-hyderabad-luxury-modern-villa-with-pool.webp'],
+    photo:
+      '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-villas-at-sunset.webp',
+    thumbs: [
+      '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-corner-villa.webp',
+      '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-the-lane.webp',
+    ],
     gallery: 'https://urbanriseparadisevillas.in/',
     where: 'Kothur, off NH 44 · 18 km from RGI Airport',
     stats: [
@@ -96,8 +100,12 @@ export const upcoming = [
     name: 'Urbanrise The Lifescape',
     slug: 'urbanrise-the-lifescape',
     tag: 'Launching',
-    photo: '/assets/img/gorealty-hyderabad-luxury-modern-villa-with-pool.webp',
-    thumbs: ['/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp', '/assets/img/gorealty-hyderabad-luxury-villa-infinity-pool-at-dusk.webp'],
+    photo:
+      '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-villa-in-daylight.webp',
+    thumbs: [
+      '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-villa-in-the-evening.webp',
+      '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-front-door.webp',
+    ],
     gallery: 'https://urbanriserajendranagarvillas.in/',
     where: 'Rajendranagar (Sathamrai) · On the PVNR Expressway side',
     stats: [
