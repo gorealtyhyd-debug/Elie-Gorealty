@@ -32,6 +32,7 @@ function projectLine(p) {
     by && `by ${by}`,
     place,
     (l.reraNo || l.rera) && `TS RERA ${l.reraNo || 'registered'}`,
+    l.soon && 'launching soon',
     l.completion && `completion ${l.completion}`,
   ].filter(Boolean);
   return `- [${name}](${absolute(`/projects/${p.slug}`)}): ${bits.join(' · ')}`;

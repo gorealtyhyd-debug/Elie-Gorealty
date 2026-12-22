@@ -3,7 +3,7 @@
  *
  * Apartments: the GoRealty elite list, from each project's TS-RERA filing as shown in Atlas (read 28 Nov 2026).
  * Sizes are the range of the main BHK types. "completion" is the RERA building-completion date.
- * Villas: two communities, as asked by the client for now.
+ * Villas: two communities, plus the two launches shown under "Launching soon" on the home page (upcoming in home.js).
  *
  * Each project: name, config, size (sft), completion, rera (registered?), photo (own photo or null),
  * price ([lowest, highest] in ₹ crore; the Budget filter uses it, and a project without it stays in the list under
@@ -11,6 +11,7 @@
  * and charges, not confirmed by the developers. Never shown as a price on the site,
  * launch (optional: true for a new launch, used by the Status filter: work began in the last two years and a portal
  * lists it as a new launch),
+ * soon (optional: true before the launch: the card says "Launching soon", and it is not "under construction"),
  * by ("Builder · Locality"), reraNo, slug (its page under /projects, or null when it has no page yet).
  */
 export const listings = {
@@ -391,6 +392,34 @@ export const listings = {
       reraNo: '',
       slug: 'the-promenade-villas',
     },
+    {
+      name: 'Urbanrise Paradise on Earth',
+      config: '4 BHK Villas',
+      size: '3,800 – 5,500',
+      completion: 'May 2029',
+      rera: false,
+      photo: '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-villas-at-sunset.webp',
+      price: [4, 5.8],
+      launch: true,
+      soon: true,
+      by: 'Urbanrise · Kothur',
+      reraNo: '',
+      slug: 'urbanrise-paradise-on-earth',
+    },
+    {
+      name: 'Urbanrise The Lifescape',
+      config: '4 & 5 BHK Villas',
+      size: '4,600 – 9,100',
+      completion: '',
+      rera: false,
+      photo: '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-villa-in-daylight.webp',
+      price: [8, 15.8],
+      launch: true,
+      soon: true,
+      by: 'Urbanrise · Rajendranagar',
+      reraNo: '',
+      slug: 'urbanrise-the-lifescape',
+    },
   ],
 };
 
@@ -422,4 +451,6 @@ export const ownPhotos = {
   'Prestige Clairemont': ['/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-twin-towers-at-twilight.webp', '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-gated-high-rise-community.webp', '/assets/projects/prestige-clairemont/gallery/prestige-clairemont-apartments-neopolis-double-height-lounge-interior.webp'],
   'CINQ by Raghava': ['/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-clubhouse.webp', '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-arrival-lobby.webp', '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-photo.webp'],
   'The Art': ['/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-photo-2.webp', '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-hero.webp', '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-photo.webp'],
+  'Urbanrise Paradise on Earth': ['/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-villas-at-sunset.webp', '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-corner-villa.webp', '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-the-lane.webp'],
+  'Urbanrise The Lifescape': ['/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-villa-in-daylight.webp', '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-villa-in-the-evening.webp', '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-front-door.webp'],
 };
