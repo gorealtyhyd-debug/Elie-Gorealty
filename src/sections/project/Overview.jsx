@@ -150,7 +150,6 @@ function BriefOverview({ p }) {
         <div className="gv">
           <figure className="gv-i">
             <Img src={o.img} alt="" loading="lazy" />
-            {o.imgRep && <span className="rep">{o.imgRep}</span>}
           </figure>
           <div className="gv-m">
             <span className="k">Project overview</span>

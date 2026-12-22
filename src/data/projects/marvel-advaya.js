@@ -34,7 +34,7 @@ const project = {
       ['Price', 'On request'],
     ],
     h1Style: 'font-size:clamp(68px,10.500vw,156px)',
-    rep: 'Representative image',
+    rep: null,
     crumb: ['Apartments', '/apartments'],
     crumbName: 'Marvel Advaya',
     badge: {
@@ -66,7 +66,6 @@ const project = {
     cls: 'ov',
     type: 'brief',
     img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-riverside-apartments.webp',
-    imgRep: 'Representative image',
     h2: 'Marvel Advaya, <em>in brief.</em>',
     p: 'Marvel Advaya is a residential project by Marvel Infra in Hyderabad, with 4 BHK Apartments of 4,370 sft. The completion date on record is May 2026. RERA number P02500008225.',
     facts: [

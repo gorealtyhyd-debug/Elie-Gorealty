@@ -22,7 +22,6 @@ export function cardItem(p, type, n) {
     reg: p.reraNo ? `RERA ${p.reraNo}` : p.rera ? 'RERA registered' : 'RERA on request',
     href: p.slug ? projectHref(p.slug) : null,
     ask: projectEnquiry(p.name),
-    own: !!own,
     photos: own || (p.photo ? [p.photo] : standIns(type, n)),
   };
 }

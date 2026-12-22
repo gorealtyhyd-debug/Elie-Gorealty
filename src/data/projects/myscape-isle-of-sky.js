@@ -34,7 +34,7 @@ const project = {
       ['Price', 'On request'],
     ],
     h1Style: 'font-size:clamp(56px,8.200vw,118px)',
-    rep: 'Representative image',
+    rep: null,
     crumb: ['Apartments', '/apartments'],
     crumbName: 'Myscape Isle of Sky',
     badge: {
@@ -66,7 +66,6 @@ const project = {
     cls: 'ov',
     type: 'brief',
     img: '/assets/projects/myscape-isle-of-sky/gallery/myscape-isle-of-sky-apartments-hyderabad-penthouse-terrace-pool.webp',
-    imgRep: 'Representative image',
     h2: 'Myscape Isle of Sky, <em>in brief.</em>',
     p: 'Myscape Isle of Sky is a residential project by Myscape Properties in Hyderabad, with 4 BHK Apartments of 7,718 sft. The completion date on record is Jun 2021. RERA number P02400000466.',
     facts: [

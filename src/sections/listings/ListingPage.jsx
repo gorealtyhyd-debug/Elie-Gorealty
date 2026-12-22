@@ -48,8 +48,8 @@ export default function ListingPage({ type }) {
       </ListingExplorer>
       <p className="lnote">
         Configurations, sizes and possession dates are as published by the developers and may change; please confirm
-        with our team before you decide. Photographs marked “Representative image” are illustrative and do not show the
-        named project.
+        with our team before you decide. Some photographs are illustrative and do not show the named
+        project.
       </p>
       <section className="lcta" data-dark>
         <div>
