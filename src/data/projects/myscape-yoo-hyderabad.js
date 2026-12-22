@@ -334,7 +334,7 @@ const project = {
       bottom: 'Myscape Properties',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://www.squareyards.com/hyderabad-residential-property/myscape-yoo-hyderabad/226710/project',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20YOO%20Hyderabad%20by%20Myscape.',
       download: null,
       target: '_blank',
     },

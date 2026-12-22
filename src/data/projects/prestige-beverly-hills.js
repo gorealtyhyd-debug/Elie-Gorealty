@@ -337,7 +337,7 @@ const project = {
       bottom: 'Prestige Group',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://jll-global-gdim-res.cloudinary.com/raw/upload/v1669096587/IN/Horizon/Resi/PROD/JLL_Hyderabad_Prestige%20Beverly%20Hills_7744_BRC_1.pdf',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20Prestige%20Beverly%20Hills.',
       download: null,
       target: '_blank',
     },

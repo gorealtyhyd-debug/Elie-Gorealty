@@ -250,7 +250,7 @@ const project = {
       bottom: 'Raghava',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://www.squareyards.com/hyderabad-residential-property/raghava-sage/308177/project',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20Sage%20by%20Raghava%20Villas.',
       download: null,
       target: '_blank',
     },

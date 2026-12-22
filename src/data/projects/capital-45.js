@@ -345,7 +345,7 @@ const project = {
       bottom: 'Sri Madhura Kamakshi Constructions',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://swapnagruha.com/images/UploadBrocher/C4-714_BR_222049913.pdf',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20Capital%2045.',
       download: null,
       target: '_blank',
     },

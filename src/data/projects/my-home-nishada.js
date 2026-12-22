@@ -313,7 +313,7 @@ const project = {
       bottom: 'My Home Group',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://swapnagruha.com/images/UploadBrocher/052724074652_Nishada_Brochure.pdf',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20Nishada.',
       download: null,
       target: '_blank',
     },

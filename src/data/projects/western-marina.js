@@ -373,7 +373,7 @@ const project = {
       bottom: 'Western Constructions',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://swapnagruha.com/images/UploadBrocher/082724105233_Western%20Marina%20Brochure.pdf',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20Western%20Marina.',
       download: null,
       target: '_blank',
     },

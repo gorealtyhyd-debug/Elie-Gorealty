@@ -279,7 +279,7 @@ const project = {
       bottom: 'Hallmark Builders',
       tstyle: 'top:8%',
       bottomStyle: 'bottom:8%',
-      href: 'https://doc.squareyards.com/ProjectKnowledge/110724-hallmark-vesta-4894.pdf',
+      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20brochure%20for%20Hallmark%20Vesta.',
       download: null,
       target: '_blank',
     },
