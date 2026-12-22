@@ -74,7 +74,7 @@ export default function initProject(env, C, PLAN) {
     const t = $('.ov-tag'),
       on = $('.ov-plan>.on'),
       b = C.bands && C.bands[st.band];
-    if (t && on && b) t.textContent = b.name + ' · ' + (on.classList.contains('d2') ? '2D' : '3D');
+    if (t && on && b) t.textContent = (C.planFloor || b.name) + ' · ' + (on.classList.contains('d2') ? '2D' : '3D');
   }
   /* put the floor marker on the tower itself, wherever the picture is drawn at this screen size */
   function placePin() {
@@ -186,7 +186,7 @@ export default function initProject(env, C, PLAN) {
     })
   );
   if (C.units.length) setUnit(0);
-  if (C.bands.length) setBand(1);
+  if (C.bands.length) setBand(C.startBand ?? 1);
 
   /* ---- master plan: choose a place, zoom, drag ---- */
   const mp = $('.mp');

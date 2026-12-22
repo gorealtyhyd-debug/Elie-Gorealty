@@ -17,7 +17,7 @@ export const planLoaders = {
   'prestige-clairemont': () => import('./prestige-clairemont'),
   'raghava-sage-villas': () => import('./raghava-sage-villas'),
   'sas-crown': () => import('./sas-crown'),
-  'skyven': () => import('./skyven'),
+  skyven: () => import('./skyven'),
   'the-marquise': () => import('./the-marquise'),
   'auro-the-pearl': () => import('./auro-the-pearl'),
   'the-promenade-villas': () => import('./the-promenade-villas'),
@@ -25,4 +25,6 @@ export const planLoaders = {
   'dsr-w': () => import('./dsr-w'),
   'western-marina': () => import('./western-marina'),
   'myscape-yoo-hyderabad': () => import('./myscape-yoo-hyderabad'),
+  'urbanrise-paradise-on-earth': () => import('./urbanrise-paradise-on-earth'),
+  'urbanrise-the-lifescape': () => import('./urbanrise-the-lifescape'),
 };

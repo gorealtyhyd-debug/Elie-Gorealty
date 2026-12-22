@@ -68,7 +68,7 @@ const Size = ({ o }) => (
   <div className="ov-sz1">
     <b>
       {o.sft}
-      <small>sft</small>
+      <small>{o.unit || 'sft'}</small>
     </b>
     <span>{o.text}</span>
   </div>
