@@ -161,11 +161,6 @@ button{cursor:pointer;background:none;border:0}
 .gs.flash{animation:flash 1.6s var(--ease)}
 @keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(169,139,93,0)}25%{box-shadow:0 0 0 4px rgba(169,139,93,.85)}}
 .k{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-mid)}
-.film-ctl{position:absolute;z-index:2;right:var(--gx);bottom:clamp(36px,6vw,84px);display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:rgba(251,248,242,.8)}
-.film-ctl button{width:42px;height:42px;border:1px solid var(--line-lt);border-radius:50%;display:grid;place-items:center;color:var(--paper);transition:background .3s}
-.film-ctl button:hover{background:rgba(251,248,242,.14)}
-.film-ctl svg{width:14px;height:14px}
-@media (max-width:900px){.film-ctl{display:none}}
 @media (max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr)}.hero-ctas .pill{flex:1 1 auto}}
 
 /* ribbon */
