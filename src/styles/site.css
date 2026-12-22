@@ -13,6 +13,7 @@
 @import './site/hero-project.css' layer(components);
 @import './site/about.css' layer(components);
 @import './site/glass.css' layer(components);
+@import './site/finder.css' layer(components);
 @import './site/faqs.css' layer(components);
 @import './site/plots.css' layer(components);
 @import './site/services.css' layer(components);

@@ -6,6 +6,9 @@
  * Villas: two communities, as asked by the client for now.
  *
  * Each project: name, config, size (sft), completion, rera (registered?), photo (own photo or null),
+ * price (optional: [lowest, highest] in ₹ crore, e.g. [2.4, 5.1]; the Budget filter uses it, and a project
+ * without it is shown as "price on request" under every budget),
+ * launch (optional: true for a new launch, used by the Status filter),
  * by ("Builder · Locality"), reraNo, slug (its page under /projects, or null when it has no page yet).
  */
 export const listings = {

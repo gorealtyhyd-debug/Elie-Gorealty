@@ -8,6 +8,7 @@
 @import './site/gcard.css' layer(components);
 @import './site/menu.css' layer(components);
 @import './site/glass.css' layer(components);
+@import './site/finder.css' layer(components);
 @import './home/home.css' layer(components);
 @import './site/footer.css' layer(components);
 @import './shared.css' layer(components);

@@ -2,74 +2,78 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import ProjectCard from '@/components/cards/ProjectCard';
-import SelectMenu from '@/components/ui/SelectMenu';
-import { matchQuery, searchable } from '@/lib/listings';
+import Finder from './Finder';
+import { emptyFinder, finderHref, labelIn, readFinder } from '@/data/filters';
+import { finderMenus, finderTabs } from '@/data/home';
+import { matchBudget, matchPossession, matchQuery, matchStatus, matchUnit, searchable } from '@/lib/listings';
+import { scrollToY } from '@/lib/scroll';
 import { whatsapp } from '@/lib/whatsapp';
 
 const STEP = 12;
-/* other cities: shown in the Location menu, projects there are shared on request */
-const CITY = { Bangalore: 'On request', Dubai: 'On request', Pune: 'Coming soon', Chennai: 'Coming soon' };
+const TABS = finderTabs.filter((t) => t.value !== 'all');
 const WORDS = {
   apartments: {
     one: 'apartment project',
     many: 'apartment projects',
-    placeholder: 'Project, builder or 3 BHK',
-    aria: 'Search apartments by project, builder, size or 3 BHK',
     label: 'Apartment projects',
     more: 'Show more apartments',
   },
   villas: {
     one: 'villa community',
     many: 'villa communities',
-    placeholder: 'Community, builder or 4 BHK',
-    aria: 'Search villas by community, builder, size or 4 BHK',
     label: 'Villa communities',
     more: 'Show more villas',
   },
 };
 
 /**
- * The listing search: Location and Type menus, a search box, the project cards and "Show more".
- * A search can be passed in the address, e.g. /apartments?q=3+bhk or /apartments?loc=Kokapet.
+ * The listing search: the finder (type tabs and six menus, as on the home page), the project cards and "Show more".
+ * Choices can be passed in the address, e.g. /apartments?loc=Kokapet&unit=3&poss=1y. Links such as
+ * /apartments?q=Raghava (builder, year) still work; that search shows as a tag that can be removed.
  * `children` is the top of the hero (film, breadcrumb, heading), rendered on the server.
  */
 export default function ListingExplorer({ type, children }) {
   const router = useRouter();
   const w = WORDS[type];
-  const { items, places } = useMemo(() => searchable(type), [type]);
+  const { items } = useMemo(() => searchable(type), [type]);
   const [q, setQ] = useState('');
-  const [query, setQuery] = useState(''); /* the debounced search */
-  const [loc, setLoc] = useState('');
+  const [val, setVal] = useState(() => emptyFinder(finderMenus));
   const [shown, setShown] = useState(STEP);
   const grid = useRef(null);
 
-  /* a search passed in the address */
+  /* choices passed in the address */
   /* (read in the browser, so the full list is still pre-rendered for search engines) */
   useEffect(() => {
     const read = () => {
       const params = new URLSearchParams(location.search);
-      const q0 = params.get('q') || '';
-      const l0 = params.get('loc') || '';
-      setQ(q0);
-      setQuery(q0);
-      setLoc(l0 in places || l0 in CITY ? l0 : '');
+      const next = readFinder(finderMenus, params);
+      let text = (params.get('q') || '').trim();
+      const bhk = /^([2-5]) bhk$/i.exec(text);
+      if (bhk) {
+        next.unit = bhk[1];
+        text = '';
+      }
+      setQ(text);
+      setVal(next);
     };
     read();
     addEventListener('popstate', read);
     return () => removeEventListener('popstate', read);
-  }, [places]);
+  }, []);
 
-  useEffect(() => {
-    const t = setTimeout(() => setQuery(q), 90);
-    return () => clearTimeout(t);
-  }, [q]);
-
-  const city = CITY[loc];
   const list = useMemo(
-    () => (city ? [] : matchQuery(items, query).filter((o) => !loc || o.place === loc)),
-    [city, items, query, loc]
+    () =>
+      matchQuery(items, q).filter(
+        (o) =>
+          (val.loc === 'all' || o.place === val.loc) &&
+          matchUnit(o, val.unit) &&
+          matchStatus(o, val.status) &&
+          matchPossession(o, val.poss) &&
+          matchBudget(o, val.budget)
+      ),
+    [items, q, val]
   );
-  const filtering = !!(query.trim() || loc);
+  const filtering = !!q || finderMenus.some((m) => m.key !== 'city' && val[m.key] !== 'all');
   const part = filtering ? list : list.slice(0, shown);
 
   /* cards rise in as they come into view */
@@ -86,105 +90,51 @@ export default function ListingExplorer({ type, children }) {
     return () => io.disconnect();
   }, [part]);
 
-  const locOptions = [
-    { value: '', label: 'All Hyderabad', side: items.length, group: 'Hyderabad' },
-    ...Object.keys(places)
-      .sort((a, b) => places[b] - places[a] || a.localeCompare(b))
-      .map((l) => ({ value: l, label: l, side: places[l] })),
-    ...['Bangalore', 'Pune', 'Chennai'].map((c, i) => ({
-      value: c,
-      label: c,
-      side: CITY[c],
-      group: i ? undefined : 'Other cities in India',
-    })),
-    { value: 'Dubai', label: 'Dubai', side: CITY.Dubai, group: 'United Arab Emirates' },
-  ];
-  const typeOptions = [
-    { value: 'apartments', label: 'Apartments' },
-    { value: 'villas', label: 'Villas' },
-  ];
-  const switchType = (t) => {
-    if (t === type) return;
-    const u = new URLSearchParams();
-    if (q.trim()) u.set('q', q.trim());
-    if (loc) u.set('loc', loc);
-    router.push(`/${t}${u.toString() ? '?' + u : ''}`);
-  };
-  const submit = (e) => {
-    e.preventDefault();
-    setQuery(q);
-    const y = grid.current.getBoundingClientRect().top + scrollY - 150;
-    if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.2 });
-    else scrollTo({ top: y, behavior: 'smooth' });
-  };
-
-  const what = [query.trim() && `“${query.trim()}”`, loc && !city && `in ${loc}`].filter(Boolean).join(' ');
-  const ask = whatsapp(`Hello GoRealty, I am looking for ${query.trim() || w.many}${loc ? ' in ' + loc : ''}.`);
+  const chosen = (key) => val[key] !== 'all' && labelIn(finderMenus.find((m) => m.key === key).options, val[key]);
+  const budget = chosen('budget');
+  const picks = [
+    q && `“${q}”`,
+    chosen('loc'),
+    chosen('unit'),
+    chosen('status'),
+    chosen('poss') && `Possession: ${chosen('poss')}`,
+  ].filter(Boolean);
+  const choices = [...picks, budget && `Budget: ${budget}`].filter(Boolean);
+  const ask = whatsapp(
+    `Hello GoRealty, I am looking for ${w.many}${choices.length ? ` (${choices.join(', ')})` : ''}.`
+  );
+  const unpriced = budget && list.some((o) => !o.price);
 
   return (
     <>
       <section className="lhero" data-dark>
         {children}
-        <form className={`lsearch${q ? ' has' : ''}`} id="lSearch" role="search" onSubmit={submit}>
-          <SelectMenu
-            id="lLoc"
-            label="Location"
-            value={loc}
-            display={loc || 'Hyderabad'}
-            options={locOptions}
-            onChange={setLoc}
-          />
-          <span className="sep" aria-hidden="true"></span>
-          <SelectMenu
-            id="lType"
-            label="Type"
-            ariaLabel="Property type"
-            value={type}
-            options={typeOptions}
-            onChange={switchType}
-          />
-          <span className="sep" aria-hidden="true"></span>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            aria-hidden="true"
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-          <input
-            id="lQ"
-            type="search"
-            autoComplete="off"
-            placeholder={w.placeholder}
-            aria-label={w.aria}
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-          />
-          <button
-            type="button"
-            className="clr"
-            aria-label="Clear search"
-            onClick={() => (setQ(''), setQuery(''), document.getElementById('lQ').focus())}
-          >
-            ✕
-          </button>
-          <button type="submit" className="go">
-            Search
-          </button>
-        </form>
+        <Finder
+          tabs={TABS}
+          type={type}
+          onType={(t) => router.push(finderHref(t, val, t !== 'plots'))}
+          menus={finderMenus}
+          val={val}
+          onPick={(k, v) => setVal((o) => ({ ...o, [k]: v }))}
+        >
+          <div className="hf-cta">
+            <button
+              type="button"
+              className="pill pill-paper"
+              onClick={() => scrollToY(grid.current.getBoundingClientRect().top + scrollY - 150)}
+            >
+              {list.length ? `Show ${list.length} ${list.length === 1 ? 'project' : 'projects'}` : 'No matches yet'}{' '}
+              <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+        </Finder>
       </section>
       <section className="lfind" aria-label={`Search ${type}`}>
         <p className="lcount" id="lCount" aria-live="polite">
-          {city ? (
-            `${loc} · ${city}`
-          ) : filtering ? (
+          {filtering ? (
             <>
-              <b>{list.length}</b> of {items.length} {w.many} {query.trim() ? 'match ' : ''}
-              {what}
+              <b>{list.length}</b> of {items.length} {w.many}
+              {picks.map((p) => ` · ${p}`)}
             </>
           ) : (
             <>
@@ -192,6 +142,21 @@ export default function ListingExplorer({ type, children }) {
             </>
           )}
         </p>
+        {q && (
+          <p className="lpick">
+            <button type="button" onClick={() => setQ('')} aria-label={`Remove the search ${q}`}>
+              {q} <span aria-hidden="true">✕</span>
+            </button>
+          </p>
+        )}
+        {unpriced && (
+          <p className="lprice">
+            Prices are shared on request.{' '}
+            <a href={ask} target="_blank" rel="noopener">
+              Ask which of these fit {budget}
+            </a>
+          </p>
+        )}
       </section>
       <section className="lgrid gc-grid" id="lGrid" data-type={type} aria-label={w.label} ref={grid}>
         {part.length ? (
@@ -200,11 +165,7 @@ export default function ListingExplorer({ type, children }) {
           ))
         ) : (
           <div className="lempty">
-            <b>
-              {city
-                ? `Projects in ${loc} are ${city === 'On request' ? 'shared on request' : 'coming soon'}.`
-                : `Nothing matches ${what}.`}
-            </b>
+            <b>Nothing matches {choices.join(', ')}.</b>
             <p>Tell us what you are looking for and we will send a shortlist that fits.</p>
             <a className="pill pill-paper" href={ask} target="_blank" rel="noopener">
               Ask GoRealty
