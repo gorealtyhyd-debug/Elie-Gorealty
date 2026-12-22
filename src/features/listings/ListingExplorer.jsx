@@ -104,7 +104,6 @@ export default function ListingExplorer({ type, children }) {
     `Hello GoRealty, I am looking for ${w.many}${choices.length ? ` (${choices.join(', ')})` : ''}.`
   );
   const toGrid = () => scrollToY(grid.current.getBoundingClientRect().top + scrollY - 150);
-  const unpriced = budget && list.some((o) => !o.price);
 
   return (
     <>
@@ -144,11 +143,11 @@ export default function ListingExplorer({ type, children }) {
             </>
           )}
         </p>
-        {unpriced && (
+        {budget && list.length > 0 && (
           <p className="lprice">
-            Prices are shared on request.{' '}
+            Matched on indicative prices, which can change.{' '}
             <a href={ask} target="_blank" rel="noopener">
-              Ask which of these fit {budget}
+              Ask for today’s prices
             </a>
           </p>
         )}
