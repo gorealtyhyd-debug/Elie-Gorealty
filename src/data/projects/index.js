@@ -34,6 +34,46 @@ import p_vamsiram_jyothi_cosmos from './vamsiram-jyothi-cosmos';
 import p_dsr_w from './dsr-w';
 import p_western_marina from './western-marina';
 import p_myscape_yoo_hyderabad from './myscape-yoo-hyderabad';
+import p_godrej_epoque from './godrej-epoque';
+import p_my_home_apas from './my-home-apas';
+import p_raghava_linq from './raghava-linq';
+import p_brigade_gateway from './brigade-gateway';
+import p_sattva_lakeridge from './sattva-lakeridge';
+import p_rajapushpa_skyra from './rajapushpa-skyra';
+import p_msn_one from './msn-one';
+import p_yula_neo from './yula-neo';
+import p_raghava_nova from './raghava-nova';
+import p_ananda_the_legacey from './ananda-the-legacey';
+import p_auro_kohinoor from './auro-kohinoor';
+import p_auro_the_regent from './auro-the-regent';
+import p_bhavya_tulasivanam_avani from './bhavya-tulasivanam-avani';
+import p_brigade_barcelona from './brigade-barcelona';
+import p_candeur_lakescape from './candeur-lakescape';
+import p_cybercity_stone_ridge from './cybercity-stone-ridge';
+import p_dsr_ciel from './dsr-ciel';
+import p_fortune_suraj_bhan_grande from './fortune-suraj-bhan-grande';
+import p_godrej_brooklyn_avenue from './godrej-brooklyn-avenue';
+import p_godrej_regal_pavilion from './godrej-regal-pavilion';
+import p_hallmark_altus from './hallmark-altus';
+import p_lansum_elena from './lansum-elena';
+import p_lansum_encanto from './lansum-encanto';
+import p_moonglade from './moonglade';
+import p_namishree_vrindavan from './namishree-vrindavan';
+import p_pranav_ixora from './pranav-ixora';
+import p_prestige_high_fields from './prestige-high-fields';
+import p_rajapushpa_aurelia from './rajapushpa-aurelia';
+import p_rajapushpa_imperia from './rajapushpa-imperia';
+import p_rajapushpa_infina from './rajapushpa-infina';
+import p_rajapushpa_pristinia from './rajapushpa-pristinia';
+import p_rajapushpa_provincia from './rajapushpa-provincia';
+import p_rise_with_9 from './rise-with-9';
+import p_sree_varaaha_aurum from './sree-varaaha-aurum';
+import p_sumadhura_palais_royale from './sumadhura-palais-royale';
+import p_sumadhura_the_olympus from './sumadhura-the-olympus';
+import p_team4_aria from './team4-aria';
+import p_the_cascades from './the-cascades';
+import p_vasavi_atlantis from './vasavi-atlantis';
+import p_vision_arsha from './vision-arsha';
 
 export const projects = [
   p_alekhya_rise,
@@ -70,6 +110,46 @@ export const projects = [
   p_dsr_w,
   p_western_marina,
   p_myscape_yoo_hyderabad,
+  p_godrej_epoque,
+  p_my_home_apas,
+  p_raghava_linq,
+  p_brigade_gateway,
+  p_sattva_lakeridge,
+  p_rajapushpa_skyra,
+  p_msn_one,
+  p_yula_neo,
+  p_raghava_nova,
+  p_ananda_the_legacey,
+  p_auro_kohinoor,
+  p_auro_the_regent,
+  p_bhavya_tulasivanam_avani,
+  p_brigade_barcelona,
+  p_candeur_lakescape,
+  p_cybercity_stone_ridge,
+  p_dsr_ciel,
+  p_fortune_suraj_bhan_grande,
+  p_godrej_brooklyn_avenue,
+  p_godrej_regal_pavilion,
+  p_hallmark_altus,
+  p_lansum_elena,
+  p_lansum_encanto,
+  p_moonglade,
+  p_namishree_vrindavan,
+  p_pranav_ixora,
+  p_prestige_high_fields,
+  p_rajapushpa_aurelia,
+  p_rajapushpa_imperia,
+  p_rajapushpa_infina,
+  p_rajapushpa_pristinia,
+  p_rajapushpa_provincia,
+  p_rise_with_9,
+  p_sree_varaaha_aurum,
+  p_sumadhura_palais_royale,
+  p_sumadhura_the_olympus,
+  p_team4_aria,
+  p_the_cascades,
+  p_vasavi_atlantis,
+  p_vision_arsha,
 ];
 
 /* Every project gets a location section with a live map (see lib/projectLocation). */

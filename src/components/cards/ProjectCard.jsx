@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
 import Picture from '@/components/ui/Picture';
 
 /**
@@ -102,7 +102,9 @@ export default function ProjectCard({ card: c, pre = false, eager = false, style
         </h3>
         {c.by && (
           <p className="gc-by" title={c.by}>
-            {c.by}
+            {c.by.split(' · ').map((t, k) => (
+              <span key={t}>{k ? `· ${t} ` : `${t} `}</span>
+            ))}
           </p>
         )}
         <p className="gc-cf">{c.config}</p>
@@ -114,7 +116,14 @@ export default function ProjectCard({ card: c, pre = false, eager = false, style
           </div>
         )}
         <div className="gc-ft">
-          <span className="gc-rg">{c.reg}</span>
+          <span className="gc-rg">
+            {c.reg.split(/(?<=,) /).map((t, k) => (
+              <Fragment key={t}>
+                {k > 0 && ' '}
+                <span>{t}</span>
+              </Fragment>
+            ))}
+          </span>
           {c.href ? (
             <Link className="gc-enq" href={c.href} aria-label={`Explore ${c.name}`}>
               Explore<i>→</i>
