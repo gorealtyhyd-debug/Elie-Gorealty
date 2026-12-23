@@ -5,7 +5,7 @@ import { menuOptions } from '@/data/filters';
 
 /**
  * The property finder: type tabs, a large search box and the filters as small glass chips, with the buttons
- * (`children`) under them. Home page, Apartments and Villas pass `search` ({ q, onChange, onSubmit }).
+ * (`children`) under them. Home page, Apartments and Villas pass `search` ({ q, onChange, onSubmit, hint }).
  * Without it (Open plots, which has nothing to search yet) the filters are one glass row of menus.
  */
 export default function Finder({ tabs, type, onType, menus, val, onPick, search, id, className = '', children }) {
@@ -47,18 +47,21 @@ export default function Finder({ tabs, type, onType, menus, val, onPick, search,
   );
 }
 
-const HINT = 'Search project, builder or 3 BHK';
+/* the words shown in an empty search box: in full, and shorter for phones */
+const HINT = ['Search project, builder or 3 BHK', 'Project or builder'];
+export const PLOT_HINT = ['Search plot area or size, e.g. Shadnagar', 'Plot area or size'];
 
-function SearchBox({ q, onChange, onSubmit }) {
+function SearchBox({ q, onChange, onSubmit, hint = HINT }) {
+  const [full, short] = hint;
   const input = useRef(null);
   /* a shorter hint where the long one does not fit */
   useEffect(() => {
     const small = matchMedia('(max-width: 640px)');
-    const fit = () => (input.current.placeholder = small.matches ? 'Project or builder' : HINT);
+    const fit = () => (input.current.placeholder = small.matches ? short : full);
     fit();
     small.addEventListener('change', fit);
     return () => small.removeEventListener('change', fit);
-  }, []);
+  }, [full, short]);
   return (
     <form className="hf-search glass-bar" role="search" onSubmit={onSubmit}>
       <SearchIcon />
@@ -67,8 +70,8 @@ function SearchBox({ q, onChange, onSubmit }) {
         type="search"
         autoComplete="off"
         enterKeyHint="search"
-        placeholder={HINT}
-        aria-label="Search by project, builder or BHK"
+        placeholder={full}
+        aria-label={full}
         value={q}
         onChange={(e) => onChange(e.target.value)}
       />

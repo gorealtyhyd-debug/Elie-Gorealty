@@ -1,15 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import EarlyAccessForm, { AREAS, SIZES } from '@/components/forms/EarlyAccessForm';
+import EarlyAccessForm from '@/components/forms/EarlyAccessForm';
 import Finder from './Finder';
 import { emptyFinder, finderHref, readFinder } from '@/data/filters';
-import { finderMenus, finderTabs } from '@/data/home';
+import { finderTabs, plotMenus } from '@/data/home';
 import { scrollToY } from '@/lib/scroll';
 
-/* the home page menus, with the plot areas and plot sizes in place of the localities and BHKs */
-const PLOT_OPTIONS = { loc: { options: AREAS }, unit: { label: 'Plot size', options: SIZES } };
-const MENUS = finderMenus.map((m) => ({ ...m, ...PLOT_OPTIONS[m.key] }));
 const TABS = finderTabs.filter((t) => t.value !== 'all');
 
 /**
@@ -18,13 +15,13 @@ const TABS = finderTabs.filter((t) => t.value !== 'all');
  */
 export default function PlotFinder() {
   const router = useRouter();
-  const [val, setVal] = useState(() => emptyFinder(MENUS));
+  const [val, setVal] = useState(() => emptyFinder(plotMenus));
   const pick = (key, value) => setVal((v) => ({ ...v, [key]: value }));
 
   /* choices passed in the address by the home page finder */
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- read in the browser, the page itself is pre-rendered
-    setVal(readFinder(MENUS, new URLSearchParams(location.search)));
+    setVal(readFinder(plotMenus, new URLSearchParams(location.search)));
   }, []);
 
   const toForm = () => {
@@ -39,7 +36,7 @@ export default function PlotFinder() {
         tabs={TABS}
         type="plots"
         onType={(t) => router.push(finderHref(t, val, false))}
-        menus={MENUS}
+        menus={plotMenus}
         val={val}
         onPick={pick}
       >

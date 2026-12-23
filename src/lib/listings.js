@@ -1,4 +1,6 @@
 import { interiors, listings, ownPhotos, standInPhotos, stock } from '@/data/listings';
+import { AREAS, SIZES } from '@/data/filters';
+import { buildIndex, searchIndex, wordsOf } from './search';
 import { projectEnquiry } from './whatsapp';
 
 export const projectHref = (slug) => `/projects/${slug}`;
@@ -41,14 +43,15 @@ export function bhks(cfg) {
   return [...out];
 }
 
-const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+const MONTHS = 'january february march april may june july august september october november december'.split(' ');
+const monthOf = (name) => MONTHS.findIndex((m) => m.startsWith(name.slice(0, 3).toLowerCase()));
 const monthNo = (y, m) => y * 12 + m;
 
 /** The completion month as a running number, 0 when ready to move, null when it is not published. */
 function readyOn(completion) {
   if (/ready/i.test(completion)) return 0;
   const m = /([a-z]{3})[a-z]*\s+(\d{4})/i.exec(completion || '');
-  return m ? monthNo(+m[2], MONTHS.indexOf(m[1].toLowerCase())) : null;
+  return m ? monthNo(+m[2], monthOf(m[1])) : null;
 }
 
 /** Possession filter. Projects without a published date only show under "Any time". */
@@ -88,7 +91,7 @@ export function matchBudget(o, budget) {
 /** The locality after the builder: "Kokapet" for both "Builder · Kokapet" and "Builder · Neopolis, Kokapet". */
 const localityOf = (by) => (by.split(' · ')[1] || '').split(', ').pop();
 
-/** The listing rows of one type, ready for search: card data plus a lower-case haystack and the locality. */
+/** The listing rows of one type, ready for search: card data plus the locality and the words it can be found by. */
 export function searchable(type) {
   const rows = listings[type] || [];
   const places = {};
@@ -100,8 +103,9 @@ export function searchable(type) {
     const card = cardItem(p, type, k);
     const place = Object.keys(places).find((l) => p.by === l || localityOf(p.by) === l) || '';
     if (place) places[place]++;
-    return {
+    const item = {
       key: p.name,
+      slug: p.slug || '',
       card,
       place,
       bhk: bhks(p.config),
@@ -109,24 +113,112 @@ export function searchable(type) {
       price: p.price || null,
       launch: !!p.launch,
       soon: !!p.soon,
-      hay: `${p.name} ${p.by} ${p.config} ${p.size} ${p.size.replace(/,/g, '')} ${p.completion} ${p.rera ? 'rera approved' : ''} ${p.soon ? 'launching soon upcoming' : ''} hyderabad`.toLowerCase(),
     };
+    item.text = [
+      TYPE_WORDS[type],
+      ...[p.by, p.config, p.size, p.completion, p.reraNo, place.replace(' ', '')],
+      p.completion && MONTHS[monthOf(p.completion)],
+      p.rera && 'rera approved registered',
+      p.soon && 'launching soon upcoming',
+      p.launch && 'new launch',
+      matchStatus(item, 'ready') && 'ready to move',
+      matchStatus(item, 'uc') && 'under construction',
+    ]
+      .filter(Boolean)
+      .join(' ');
+    return item;
   });
   return { items, places };
 }
 
-/** Filter search items by a typed query such as "3 bhk kokapet 2027". */
-export function matchQuery(items, q) {
-  q = q.toLowerCase().trim();
-  if (!q) return items;
-  const want = [];
-  q = q.replace(/(\d+(?:\.\d)?)\s*bhk/g, (m, n) => {
-    want.push(+n);
-    return ' ';
-  });
-  const toks = q.split(/\s+/).filter(Boolean);
-  return items.filter((o) => want.every((n) => o.bhk.includes(n)) && toks.every((t) => o.hay.includes(t)));
+const TYPE_WORDS = { apartments: 'apartment flat home house hyderabad', villas: 'villa home house hyderabad' };
+
+const BHK = '(?:bhk|b h k|bkh|hbk|kbh|bh|bk|b h|bed room|bedroom|bed|b$)';
+const COUNTS = ['one', 'two', 'three', 'four', 'five', 'six'];
+
+/** Split a search into the BHKs it asks for ("4bhk", "4 BHK", "3 or 4 bedroom", "four bhk") and its other words. */
+function readQuery(q) {
+  const want = new Set();
+  const rest = wordsOf(q.replace(/(\d)\s*[-–]\s*(?=\d)/g, '$1 to '))
+    .join(' ')
+    .replace(new RegExp(`\\b(${COUNTS.join('|')})(?= ${BHK}(?: |$))`, 'g'), (w) => COUNTS.indexOf(w) + 1)
+    /* a price is one unknown word, never a BHK: prices are only matched by the Budget filter */
+    .replace(/(?:(?:under|below|above|over|within|upto) )?[\d.]+ (?:cr|crore|lakh|lac|l)(?= |$)/g, 'price0')
+    .replace(new RegExp(`(?<![\\d.])((?:\\d(?:\\.\\d)? (?:(?:and|or|to) )?)+)${BHK}(?= |$)`, 'g'), (_, list) => {
+      const nums = list.match(/[\d.]+/g).map(Number);
+      if (/ to /.test(list)) for (let k = nums[0]; k <= nums.at(-1); k++) want.add(k);
+      nums.forEach((n) => want.add(n));
+      return ' ';
+    })
+    /* a lone digit is the start of "4 BHK" */
+    .replace(/(?<=^| )[1-6](?= |$)/g, (n) => (want.add(+n), ' '));
+  return { want: [...want], words: rest.split(' ').filter(Boolean) };
 }
+
+/** The BHK when that is all a search says ("4bhk", "4 BHK"), else null. */
+export function onlyBhk(q) {
+  const { want, words } = readQuery(q);
+  return want.length === 1 && !words.length ? want[0] : null;
+}
+
+/* both types share one index, so a villa's name is never taken for a misspelt apartment */
+let index;
+function projectIndex() {
+  if (!index) {
+    const all = ['apartments', 'villas'].flatMap((type) => searchable(type).items.map((item) => ({ type, item })));
+    index = buildIndex(all.map(({ item }) => ({ name: `${item.card.name} ${item.slug}`, text: item.text })));
+    index.docs.forEach((d, i) => Object.assign(d, all[i]));
+  }
+  return index;
+}
+
+/**
+ * Search one type's projects by keywords such as "3bhk kokapet 2027". Gives the projects that match every word, best
+ * first; when none does, `exact` is false and `items` are the closest ones.
+ */
+export function searchProjects(type, q) {
+  const all = projectIndex();
+  const docs = all.docs.filter((d) => d.type === type);
+  const { want, words } = readQuery(q);
+  const more = want.length ? [(d) => want.filter((n) => d.item.bhk.includes(n)).length] : [];
+  const { hits, exact } = searchIndex(all, words, { docs, more });
+  return { items: hits.map((i) => docs[i].item), exact };
+}
+
+/** The page for a search under "All": "plots" or the type that has matches (apartments first, unless it says villa). */
+export function typeFor(q, loc = 'all') {
+  const words = wordsOf(q);
+  if (words.includes('plot') || words.includes('land')) return 'plots';
+  const types = words.includes('villa') ? ['villas', 'apartments'] : ['apartments', 'villas'];
+  const found = (type, exact) => {
+    const r = searchProjects(type, q);
+    return r.exact === exact && r.items.some((o) => loc === 'all' || o.place === loc);
+  };
+  for (const exact of [true, false]) for (const type of types) if (found(type, exact)) return type;
+  return 'apartments';
+}
+
+/**
+ * Open plots choices from a typed search: "shadnagar 250 sq yd" is the area Shadnagar and 200 to 300 sq yd. A place
+ * that is not in the list is "Other".
+ */
+export function plotChoices(q) {
+  const out = {};
+  const places = AREAS.filter(([v]) => v !== 'all' && v !== 'Other');
+  const index = buildIndex(places.map(([v]) => ({ name: v, text: '' })));
+  const typed = wordsOf(q);
+  const words = typed.filter((w) => !/\d/.test(w) && !PLOT_WORDS.includes(w));
+  const { hits, empty } = searchIndex(index, words);
+  if (hits.length === 1) out.loc = places[hits[0]][0];
+  else if (!empty && !hits.length) out.loc = 'Other';
+  /* "300-500" counts as the middle of the two */
+  const sizes = typed.filter((w) => /^\d{2,5}$/.test(w)).slice(0, 2);
+  const yards = sizes.reduce((sum, n) => sum + +n / sizes.length, 0);
+  if (yards) out.unit = SIZES[yards <= 200 ? 1 : yards <= 300 ? 2 : yards < 500 ? 3 : 4][0];
+  return out;
+}
+const PLOT_WORDS =
+  'open plot land site villa hyderabad under above below yard yd gaj size cr crore lakh lac bhk'.split(' ');
 
 /** Up to four other projects for a project page: same locality first, then the rest of its type. */
 export function similarProjects({ me, loc, type }) {
