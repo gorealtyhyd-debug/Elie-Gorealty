@@ -142,14 +142,15 @@ export function leadSource() {
   return out;
 }
 
-/** +91 for a 10-digit Indian number; otherwise the digits as typed, with a leading +. */
+/** A number that starts with + keeps its country code; +91 is added to a 10-digit Indian number. */
 export function normalisePhone(p) {
   const raw = String(p || '').trim();
   const d = raw.replace(/\D/g, '');
+  if (raw.startsWith('+')) return '+' + d;
   if (d.length === 10) return '+91' + d;
   if (d.length === 12 && d.startsWith('91')) return '+' + d;
   if (d.length === 11 && d.startsWith('0')) return '+91' + d.slice(1);
-  return raw.startsWith('+') ? '+' + d : d;
+  return d;
 }
 
 /**
