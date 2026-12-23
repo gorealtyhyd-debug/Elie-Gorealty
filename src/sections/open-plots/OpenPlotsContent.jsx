@@ -1,12 +1,24 @@
 import PlotFinder from '@/features/listings/PlotFinder';
 import Img from '@/components/ui/Img';
 
-/* Open plots: coming soon, the four checks every layout must clear, and the early access form. */
+const nextSteps = [
+  { title: 'Join the list', text: 'Share your area, plot size and budget. It takes under a minute.', open: true },
+  {
+    title: 'Get a verified shortlist',
+    text: 'We send matching layouts with approvals, title notes and price per square yard.',
+  },
+  { title: 'Visit with an advisor', text: 'Walk the plot with us, or join on video if you are abroad.' },
+];
+
+/* Open plots: coming soon, the four checks every layout must clear, what happens next, and the early access form. */
 export default function OpenPlotsContent() {
   return (
     <>
       <section className="op-hero" data-dark>
-        <Img src="/assets/img/gorealty-hyderabad-luxury-villa-infinity-pool-at-dusk.webp" alt="Landscaped plot at dusk" />
+        <Img
+          src="/assets/img/gorealty-hyderabad-luxury-villa-infinity-pool-at-dusk.webp"
+          alt="Landscaped plot at dusk"
+        />
         <div className="op-in">
           <div className="op-tx">
             <span className="op-badge">
@@ -90,43 +102,36 @@ export default function OpenPlotsContent() {
           </article>
         </div>
       </section>
-      <section className="op-tl" data-dark>
-        <div className="op-sec">
-          <div className="op-hd">
-            <div>
-              <span className="op-k" style={{ color: 'var(--brass-lt)' }}>
-                What happens next
-              </span>
-              <h2 className="op-d">
-                {'From waiting list to '}
-                <em>site visit.</em>
-              </h2>
-            </div>
-            <p>
-              No spam and no pressure. You hear from us only when there is a verified plot that matches what you asked
-              for.
-            </p>
-          </div>
-          <div className="op-steps">
-            <div className="op-st now">
-              <span>01</span>
-              <b>Join the list</b>
-              <p>Share your area, plot size and budget. It takes under a minute.</p>
-              <em>Open now</em>
-            </div>
-            <div className="op-st">
-              <span>02</span>
-              <b>Get a verified shortlist</b>
-              <p>We send matching layouts with approvals, title notes and price per square yard.</p>
-              <em>On launch</em>
-            </div>
-            <div className="op-st">
-              <span>03</span>
-              <b>Visit with an advisor</b>
-              <p>Walk the plot with us, or join on video if you are abroad.</p>
-              <em>On launch</em>
-            </div>
-          </div>
+      <section className="op-nx">
+        <div className="op-nx-ph">
+          <Img
+            src="/assets/img/gorealty-hyderabad-luxury-modern-villa-with-pool.webp"
+            alt="Modern villa with a long pool and palm trees"
+            loading="lazy"
+          />
+        </div>
+        <div className="op-nx-tx">
+          <span className="op-nx-k">What happens next</span>
+          <h2>
+            {'From waiting list to '}
+            <em>site visit.</em>
+          </h2>
+          <p className="op-nx-lead">
+            No spam and no pressure. You hear from us only when there is a verified plot that matches what you asked
+            for.
+          </p>
+          <ol className="op-nx-steps">
+            {nextSteps.map((s, i) => (
+              <li key={s.title} className={s.open ? 'now' : undefined}>
+                <span className="op-nx-n">{`0${i + 1}`}</span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+                <span className="op-nx-tag">{s.open ? 'Open now' : 'On launch'}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
       <section className="op-sec">

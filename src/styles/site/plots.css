@@ -41,15 +41,6 @@
 .op-c b{display:block;font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;margin:26px 0 10px}
 .op-c p{font-size:15px;font-weight:300;color:var(--ink-mid)}
 .op-c i{position:absolute;top:28px;right:28px;font-style:normal;font-size:12px;letter-spacing:.16em;color:var(--ink-soft)}
-.op-tl{background:var(--ink-deep);color:var(--paper)}
-.op-tl .op-hd p{color:rgba(251,248,242,.7)}.op-tl .op-hd h2 em{color:var(--brass-lt)}
-.op-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-lt)}
-.op-st{padding:34px 34px 0 0}.op-st+.op-st{padding-left:34px;border-left:1px solid var(--line-lt)}
-.op-st span{font-family:var(--display);font-style:italic;font-size:44px;color:var(--brass-lt);line-height:1}
-.op-st b{display:block;font-weight:500;margin:14px 0 6px;font-size:17px}
-.op-st p{font-size:15px;font-weight:300;color:rgba(251,248,242,.68)}
-.op-st em{display:inline-block;margin-top:14px;font-style:normal;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid var(--line-lt);color:rgba(251,248,242,.75)}
-.op-st.now em{background:var(--brass);border-color:var(--brass);color:#fff}
 .op-alt{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .op-a{position:relative;height:380px;border-radius:26px;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:32px}
 .op-a img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
@@ -60,9 +51,32 @@
 .op-a small{display:block;font-size:14px;font-weight:300;color:rgba(255,255,255,.8);margin-top:8px}
 .op-a span{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-size:20px}
 @media (max-width:1080px){.op-in{grid-template-columns:1fr;gap:40px}.op-chk{grid-template-columns:1fr 1fr}.op-hd{grid-template-columns:1fr;gap:18px}}
-@media (max-width:720px){.op-hero{padding:120px var(--gx) 40px}.op-g{grid-template-columns:1fr}.op-chk,.op-alt,.op-steps{grid-template-columns:1fr}.op-st,.op-st+.op-st{padding:26px 0;border-left:0;border-bottom:1px solid var(--line-lt)}.op-sec{padding:80px var(--gx)}.op-a{height:300px}.op-form{padding:24px}}
+@media (max-width:720px){.op-hero{padding:120px var(--gx) 40px}.op-g{grid-template-columns:1fr}.op-chk,.op-alt{grid-template-columns:1fr}.op-sec{padding:80px var(--gx)}.op-a{height:300px}.op-form{padding:24px}}
 /* finder: heading and form side by side, the finder across the full width under them */
 .op-in{grid-template-areas:"tx form" "find find";row-gap:20px}
 .op-tx{grid-area:tx}.op-form{grid-area:form}
 .op-in .hf{grid-area:find;position:relative;z-index:2;min-width:0;margin-top:14px}
 @media (max-width:1080px){.op-in{grid-template-areas:"tx" "find" "form"}}
+/* what happens next: photo on the left, the three steps down a line on the right. Lettering follows the home page:
+   light Cormorant headings, regular Jost text and Jost numbers. */
+.op-nx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--paper);color:var(--ink)}
+.op-nx-ph{position:relative;min-height:690px;overflow:hidden}
+.op-nx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% center}
+.op-nx-tx{align-self:center;width:100%;max-width:1020px;padding:96px var(--gx) 96px clamp(40px,5.6vw,96px)}
+.op-nx-k{display:block;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--ink-mid)}
+.op-nx h2{font-family:var(--display);font-weight:300;font-size:clamp(40px,4.2vw,68px);line-height:1.02;letter-spacing:-.01em;margin-top:16px;text-wrap:balance}
+.op-nx h2 em{font-style:italic;color:var(--brass);white-space:nowrap}
+.op-nx p{color:var(--ink-mid);text-wrap:pretty}
+.op-nx-lead{margin-top:20px;max-width:46ch;font-size:clamp(15px,1.15vw,18px);line-height:1.75}
+.op-nx-steps{list-style:none;margin-top:46px}
+.op-nx-steps li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:0 24px;align-items:start;padding-bottom:34px}
+.op-nx-steps li:last-child{padding-bottom:0}
+.op-nx-steps li:not(:last-child)::before{content:"";position:absolute;left:28px;top:56px;bottom:0;width:1px;background:var(--line)}
+.op-nx-n{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid rgba(21,35,61,.26);font-size:15px;letter-spacing:.08em;font-feature-settings:"lnum" 1}
+.op-nx-steps .now .op-nx-n{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.op-nx h3{font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;margin:3px 0 6px}
+.op-nx-steps p{font-size:16px;line-height:1.6}
+.op-nx-tag{margin-top:5px;padding:7px 13px;border-radius:999px;border:1px solid rgba(21,35,61,.26);font-size:10.5px;line-height:1.5;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.op-nx-steps .now .op-nx-tag{background:var(--brass-lt);border-color:var(--brass-lt);color:var(--ink-deep)}
+@media (max-width:1080px){.op-nx{grid-template-columns:minmax(0,1fr)}.op-nx-ph{min-height:0;height:clamp(260px,48vw,460px)}.op-nx-tx{max-width:none;padding:64px var(--gx) 72px}}
+@media (max-width:560px){.op-nx-steps li{grid-template-columns:44px minmax(0,1fr);gap:0 18px;padding-bottom:30px}.op-nx-steps li:not(:last-child)::before{left:22px;top:44px}.op-nx-n{width:44px;height:44px;font-size:13px}.op-nx-tag{grid-column:2;justify-self:start;margin-top:12px}.op-nx h3{margin-top:7px}}
