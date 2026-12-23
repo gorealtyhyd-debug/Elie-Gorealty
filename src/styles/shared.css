@@ -13,16 +13,19 @@ picture{display:contents}
 
 /* Enquire now popup (components/forms/EnquiryPopup.jsx): full-screen paper overlay */
 html.eqp-lock{overflow:hidden}
-.eqp{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#fbf8f2;color:#15233d;font-family:'Jost','Jost Extra',system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
+.eqp{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:radial-gradient(520px 360px at 96% 12%,rgba(201,168,119,.34),transparent 70%),radial-gradient(520px 400px at 56% 56%,rgba(120,150,205,.22),transparent 70%),#fbf8f2;color:#15233d;font-family:'Jost','Jost Extra',system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
 .eqp[open]{display:flex;flex-direction:column;animation:eqp-in .45s cubic-bezier(.2,.7,.2,1)}
 .eqp::backdrop{background:rgba(12,22,40,.55)}
 @keyframes eqp-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.eqp-top{display:flex;align-items:center;justify-content:space-between;padding:28px clamp(20px,5vw,64px)}
+.eqp-top{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,64px) 14px}
+.eqp-top source{display:none}
 .eqp-logo{height:32px;width:auto}
 .eqp-x{background:none;border:0;color:inherit;font:500 12px 'Jost','Jost Extra',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;padding:10px 0;display:flex;gap:8px;align-items:center}
 .eqp-x span{font-size:20px;line-height:1;letter-spacing:0}
 .eqp-x:hover{color:#a98b5d}
-.eqp-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px);align-items:center;padding:20px clamp(20px,8vw,120px) 60px;max-width:1440px;width:100%;margin:0 auto}
+.eqp-grid{flex:1;display:grid;grid-template:'intro sg' auto 'intro form' auto/minmax(0,1.02fr) minmax(0,1fr);gap:26px clamp(36px,4.5vw,64px);align-content:center;padding:10px clamp(20px,5vw,64px) 44px;max-width:1440px;width:100%;margin:0 auto}
+.eqp-intro{grid-area:intro;align-self:center;min-width:0}
+.eqp-form,.eqp-done{grid-area:form;min-width:0}
 .eqp-eye{font:500 11px 'Jost','Jost Extra',sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#a98b5d}
 .eqp-h{font:300 clamp(56px,7vw,104px)/1 'Cormorant Garamond',Georgia,serif;margin-top:20px}
 .eqp-h i,.eqp-dh i{font-style:italic;color:#a98b5d}
@@ -42,16 +45,98 @@ html.eqp-lock{overflow:hidden}
 .eqp-btn:hover{background:#a98b5d}
 .eqp-done .eqp-dh{font:300 clamp(40px,4.5vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin-top:16px}
 .eqp-done .eqp-btn{margin-top:32px}
+/* India / NRI switch: two choices with a sliding glass thumb */
+.eqp-sg{grid-area:sg;position:relative;display:grid;grid-template-columns:1fr 1fr;min-width:0;margin:0;padding:5px;border:0;border-radius:99px;background:rgba(21,35,61,.07);box-shadow:inset 0 2px 6px rgba(21,35,61,.12);text-align:center;font:400 16px/1.2 'Jost','Jost Extra',sans-serif}
+.eqp-sg legend,.eqp-sg input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0}
+.eqp-sg::before{content:'';position:absolute;inset:5px 50% 5px 5px;border-radius:99px;transition:transform .35s cubic-bezier(.2,.7,.2,1);background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.4) 45%,rgba(255,255,255,.64));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(21,35,61,.06),0 20px 40px -26px rgba(21,35,61,.5);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.eqp-grid.nri .eqp-sg::before{transform:translateX(100%)}
+.eqp-sg label{position:relative;cursor:pointer}
+.eqp-sg span{display:block;padding:12px 6px;border-radius:99px;color:#5b6476;transition:color .2s}
+.eqp-sg :checked+span{color:#15233d;font-weight:500}
+.eqp-sg :focus-visible+span{outline:2px solid #a98b5d;outline-offset:-2px}
+.eqp-sg:disabled{display:none}
+/* phone number with the country code list */
+.eqp-ph{position:relative;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(21,35,61,.22);transition:border-color .2s}
+.eqp-ph:focus-within{border-color:#a98b5d}
+.eqp-f.bad .eqp-ph{border-color:#e5261f}
+.eqp-ph>input{flex:1;min-width:0;border:0}
+.eqp-cc{display:flex;align-items:center;gap:7px;flex:none;border-radius:99px;padding:7px 11px 7px 7px;color:#15233d;font:400 15px/1 'Jost','Jost Extra',sans-serif;cursor:pointer;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.4) 45%,rgba(255,255,255,.64));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(21,35,61,.06),0 20px 40px -26px rgba(21,35,61,.5);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.eqp-cc:focus-visible,.eqp-mh button:focus-visible,.eqp-mg button:focus-visible,.eqp-vd button:focus-visible{outline:2px solid #a98b5d;outline-offset:2px}
+.eqp-flag{flex:none;display:block;width:20px;height:20px;border-radius:50%;background:url(/assets/brand/flags.webp) 0 0/320px 320px;box-shadow:0 0 0 1px rgba(21,35,61,.12)}
+.eqp-cl{position:absolute;z-index:5;left:0;top:calc(100% + 8px);width:min(320px,100%);min-width:min(290px,100%);padding:8px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(21,35,61,.07),0 26px 50px -22px rgba(21,35,61,.55)}
+.eqp-cl.up{top:auto;bottom:calc(100% + 8px)}
+.eqp-cl input{padding:9px 12px;font-size:16px;border:0;border-radius:12px;background:rgba(21,35,61,.05)}
+.eqp-cl ul{list-style:none;margin:6px 0 0;padding:0;max-height:240px;overflow-y:auto;overscroll-behavior:contain}
+.eqp-cl li{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;font:400 15px/1.2 'Jost','Jost Extra',sans-serif;cursor:pointer}
+.eqp-cl li span{margin-left:auto;color:#667082}
+.eqp-cl li.on,.eqp-cl li:hover{background:rgba(201,168,119,.18)}
+.eqp-cl p{padding:12px;font-size:14px;color:#667082}
+/* NRI webinar: the video, the calendar and the times */
+.eqp-grid.nri{row-gap:16px}
+.eqp-vt{font:300 clamp(36px,3.5vw,50px)/1.02 'Cormorant Garamond',Georgia,serif}
+.eqp-vt:focus{outline:none}
+.eqp-vt i,.eqp-sh i{color:#a98b5d;font-style:italic}
+.eqp-vt i{white-space:nowrap}
+.eqp-tag{display:inline-flex;align-items:center;gap:9px;margin:20px 0 14px;padding:9px 18px 9px 14px;border:1px solid;border-radius:99px;color:#15233d;font:500 13px/1 'Jost','Jost Extra',sans-serif;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(135deg,#efddb4,#d8ba85 50%,#ead5a8);border-color:rgba(226,200,150,.95);box-shadow:inset 0 1px 0 rgba(255,250,236,.95),0 10px 20px -12px rgba(169,139,93,.9)}
+.eqp-vd{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#0c1628;box-shadow:0 0 0 1px #c9a877,0 0 0 6px rgba(201,168,119,.2),0 34px 60px -34px rgba(12,22,40,.8)}
+.eqp-vd button,.eqp-vd iframe,.eqp-vd img{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;display:block}
+.eqp-vd button{background:none;cursor:pointer;border-radius:22px}
+.eqp-vd img{object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.eqp-vd button:hover img{transform:scale(1.03)}
+.eqp-note{margin-top:20px;font:400 14.5px/1.45 'Jost','Jost Extra',sans-serif;color:#5b6476}
+.eqp-sh{font:400 30px/1.05 'Cormorant Garamond',Georgia,serif}
+.nri .eqp-form{gap:14px 26px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.nri .eqp-form>:is(.eqp-sh,.eqp-slots,.eqp-note,.eqp-btn){grid-column:1/-1;margin-top:0}
+.nri .eqp-f{gap:2px}
+.nri .eqp-f>input,.nri .eqp-f select,.nri .eqp-ph>input{padding-top:8px;padding-bottom:8px;font-size:16px}
+.nri .eqp-btn{padding:15px 40px}
+.eqp-slots{display:grid;gap:10px}
+.eqp-cal{border-radius:24px;padding:12px 18px;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.4) 45%,rgba(255,255,255,.64));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(21,35,61,.06),0 20px 40px -26px rgba(21,35,61,.5);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.eqp-mh{display:flex;align-items:center;gap:2px;margin-bottom:4px}
+.eqp-mh b{flex:1;font:500 22px/1 'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums}
+.eqp-mh button{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.eqp-mh button:hover:enabled{background:rgba(201,168,119,.2)}
+.eqp-mh button:disabled{opacity:.25;cursor:default}
+.eqp-mg{display:grid;grid-template-columns:repeat(7,1fr);gap:1px 0;justify-items:center;text-align:center;font:400 14.5px/1 'Jost','Jost Extra',sans-serif}
+.eqp-mg small{font:500 11px 'Jost','Jost Extra',sans-serif;letter-spacing:.04em;color:#667082;padding-bottom:4px}
+.eqp-mg span,.eqp-mg button{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:50%;font:inherit}
+.eqp-mg span{color:#a3a9b3}
+.eqp-mg button{background:rgba(201,168,119,.22);color:#15233d;font-weight:500;cursor:pointer;transition:background .2s}
+.eqp-mg button:hover{background:rgba(201,168,119,.5)}
+.eqp-mg button[aria-pressed=true]{background:#15233d;color:#fff}
+.eqp-tzh,.eqp-tl label{display:grid;grid-template-columns:1fr 1fr 18px;align-items:center;padding:7px 16px;font:400 15px/1.35 'Jost','Jost Extra',sans-serif}
+.eqp-tzh{padding-top:0;font-size:14px;font-weight:500}
+.eqp-tzh span{display:flex;align-items:center;gap:8px;min-width:0}
+.eqp-tzh select{appearance:none;min-width:0;border:0;padding:3px 18px 3px 0;color:inherit;font:inherit;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' fill='none' stroke='%23a98b5d' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") right center no-repeat}
+.eqp-tl{display:grid;gap:5px}
+.eqp-tl label{position:relative;border-radius:14px;cursor:pointer;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.4) 45%,rgba(255,255,255,.64));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(21,35,61,.06),0 20px 40px -26px rgba(21,35,61,.5);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.eqp-tl label:hover{border-color:#c9a877}
+.eqp-tl input{position:absolute;opacity:0;pointer-events:none}
+.eqp-tl svg{visibility:hidden}
+.eqp-tl em{font-style:normal;font-size:13px;opacity:.75}
+.eqp-tl label:has(:checked){font-weight:500;background:linear-gradient(135deg,#efddb4,#d8ba85 50%,#ead5a8);border-color:rgba(226,200,150,.95);box-shadow:inset 0 1px 0 rgba(255,250,236,.95),0 10px 20px -12px rgba(169,139,93,.9)}
+.eqp-tl label:has(:checked) svg{visibility:visible}
+.eqp-tl label:has(:focus-visible){outline:2px solid #a98b5d;outline-offset:2px}
+.eqp-tz .eqp-err{display:block;margin-top:8px}
 @media (max-width:860px){
   .eqp-top{padding:20px}
   .eqp-logo{height:26px}
-  .eqp-grid{grid-template-columns:1fr;align-items:start;gap:36px;padding:16px 20px 40px}
+  .eqp-grid{grid-template:'sg' auto 'intro' auto 'form' auto/minmax(0,1fr);align-content:start;gap:28px;padding:6px 20px 40px}
+  .eqp-grid.nri{row-gap:22px}
+  .eqp-vt{font-size:38px}
+  .eqp-vd,.eqp-vd button{border-radius:18px}
+  .nri .eqp-form{grid-template-columns:minmax(0,1fr);gap:18px}
+  .eqp-cal{padding:14px 12px}
+  .eqp-mg{gap:3px 0}
+  .eqp-mg span,.eqp-mg button{width:36px;height:36px}
+  .eqp-mh button{width:40px;height:40px}
+  .eqp-tl label{padding:11px 16px}
   .eqp-h{font-size:clamp(48px,14vw,72px);margin-top:12px}
   .eqp-lead{margin-top:18px;font-size:15px}
   .eqp-form{gap:22px}
   .eqp-btn{justify-self:stretch;justify-content:center}
 }
-@media (prefers-reduced-motion:reduce){.eqp[open]{animation:none}}
+@media (prefers-reduced-motion:reduce){.eqp[open]{animation:none}.eqp-sg::before,.eqp-vd img{transition:none}}
 
 /* Phone and tablet fixes: single-column grids use minmax(0,1fr) so a long word, e-mail address or size label
    can no longer push the page wider than the screen. */
