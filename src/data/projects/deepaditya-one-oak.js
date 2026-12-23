@@ -25,7 +25,7 @@ const project = {
   },
   mainClass: ['pj', 'gen'],
   hero: {
-    img: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-glass-high-rise-towers-at-night.webp',
+    img: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-green-balcony-apartments.webp',
     alt: '',
     pos: null,
     h1: 'One Oak',
@@ -44,7 +44,7 @@ const project = {
     crumbName: 'One Oak',
     badge: {
       href: '#gallery',
-      img: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-luxury-lounge-at-night.webp',
+      img: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-sunlit-living-room.webp',
       label: 'See photos',
       icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
     },
@@ -70,7 +70,7 @@ const project = {
   overview: {
     cls: 'ov',
     type: 'brief',
-    img: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-penthouse-terrace-pool.webp',
+    img: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-bedroom-with-warm-lighting.webp',
     h2: 'One Oak, <em>in brief.</em>',
     p: 'One Oak is a residential project by Deepaditya Developers in Manchirevula, Hyderabad, with 3 & 4 BHK Apartments of 4,240 – 7,800 sft. The completion date on record is Dec 2027. RERA number P02400004291.',
     facts: [
@@ -88,7 +88,7 @@ const project = {
       label: 'Get the plans',
     },
     brochure: {
-      img: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-glass-high-rise-towers-at-night.webp',
+      img: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-green-balcony-apartments.webp',
       pos: null,
       name: 'One Oak',
       fs: '44px',
@@ -118,17 +118,17 @@ const project = {
   },
   gallery: [
     {
-      src: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-glass-high-rise-towers-at-night.webp',
+      src: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-green-balcony-apartments.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-luxury-lounge-at-night.webp',
+      src: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-sunlit-living-room.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-penthouse-terrace-pool.webp',
+      src: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-bedroom-with-warm-lighting.webp',
       cap: 'Representative image',
       alt: '',
     },

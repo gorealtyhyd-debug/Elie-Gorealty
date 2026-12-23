@@ -142,7 +142,7 @@ const project = {
   },
   mainClass: ['pj'],
   hero: {
-    img: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-curved-balcony-apartments.webp',
+    img: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-high-rise-community-at-dusk.webp',
     alt: '',
     pos: '50% 70%',
     h1: 'Aparna One',
@@ -216,7 +216,7 @@ const project = {
     ],
     bands: ['Lower', 'Middle', 'Higher'],
     brochure: {
-      img: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-luxury-living-room-interior.webp',
+      img: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-marble-living-room.webp',
       pos: '50% 50%',
       name: 'Aparna One',
       fs: '36px',
@@ -258,27 +258,27 @@ const project = {
   },
   gallery: [
     {
-      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-curved-balcony-apartments.webp',
+      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-high-rise-community-at-dusk.webp',
       cap: 'Representative image',
       alt: 'Representative image',
     },
     {
-      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-residential-towers-at-dusk.webp',
+      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-towers-with-pool-and-gardens.webp',
       cap: 'Representative image',
       alt: 'Representative image',
     },
     {
-      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-sky-garden-towers.webp',
+      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-white-balcony-apartments.webp',
       cap: 'Representative image',
       alt: 'Representative image',
     },
     {
-      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-luxury-living-room-interior.webp',
+      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-marble-living-room.webp',
       cap: 'Representative image of a living room',
       alt: 'Representative image of a living room',
     },
     {
-      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-modern-villa-with-pool.webp',
+      src: '/assets/projects/aparna-one/gallery/aparna-one-apartments-shaikpet-sunny-pool-deck.webp',
       cap: 'Representative image of a pool deck',
       alt: 'Representative image of a pool deck',
     },

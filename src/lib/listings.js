@@ -1,4 +1,4 @@
-import { interiors, listings, ownPhotos, stock } from '@/data/listings';
+import { interiors, listings, ownPhotos, standInPhotos, stock } from '@/data/listings';
 import { projectEnquiry } from './whatsapp';
 
 export const projectHref = (slug) => `/projects/${slug}`;
@@ -22,7 +22,7 @@ export function cardItem(p, type, n) {
     reg: p.soon && !p.rera ? 'RERA to be announced' : p.reraNo ? `RERA ${p.reraNo}` : p.rera ? 'RERA registered' : 'RERA on request',
     href: p.slug ? projectHref(p.slug) : null,
     ask: projectEnquiry(p.name),
-    photos: own || (p.photo ? [p.photo] : standIns(type, n)),
+    photos: own || (p.photo ? [p.photo] : standInPhotos[p.name] || standIns(type, n)),
   };
 }
 

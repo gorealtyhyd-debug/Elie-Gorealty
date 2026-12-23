@@ -20,7 +20,7 @@ const project = {
   },
   mainClass: ['pj', 'gen'],
   hero: {
-    img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-apartment-balconies-facade.webp',
+    img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-high-rise-tower-from-below.webp',
     alt: '',
     pos: null,
     h1: 'Marvel Advaya',
@@ -39,7 +39,7 @@ const project = {
     crumbName: 'Marvel Advaya',
     badge: {
       href: '#gallery',
-      img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-luxury-living-room-interior.webp',
+      img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-contemporary-living-room.webp',
       label: 'See photos',
       icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
     },
@@ -65,7 +65,7 @@ const project = {
   overview: {
     cls: 'ov',
     type: 'brief',
-    img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-riverside-apartments.webp',
+    img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-master-bedroom-in-green-and-gold.webp',
     h2: 'Marvel Advaya, <em>in brief.</em>',
     p: 'Marvel Advaya is a residential project by Marvel Infra in Hyderabad, with 4 BHK Apartments of 4,370 sft. The completion date on record is May 2026. RERA number P02500008225.',
     facts: [
@@ -82,7 +82,7 @@ const project = {
       label: 'Get the plans',
     },
     brochure: {
-      img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-apartment-balconies-facade.webp',
+      img: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-high-rise-tower-from-below.webp',
       pos: null,
       name: 'Marvel Advaya',
       fs: '32px',
@@ -112,17 +112,17 @@ const project = {
   },
   gallery: [
     {
-      src: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-apartment-balconies-facade.webp',
+      src: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-high-rise-tower-from-below.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-luxury-living-room-interior.webp',
+      src: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-contemporary-living-room.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-riverside-apartments.webp',
+      src: '/assets/projects/marvel-advaya/gallery/marvel-advaya-apartments-hyderabad-master-bedroom-in-green-and-gold.webp',
       cap: 'Representative image',
       alt: '',
     },
