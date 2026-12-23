@@ -140,7 +140,7 @@ export default function EnquiryPopup() {
             </div>
             <div className="eqp-f">
               <label htmlFor="eqp-int">Interested in</label>
-              <select id="eqp-int" name="interest" key={project || 'any'} defaultValue={options[0]}>
+              <select id="eqp-int" name="interest" key={project || 'any'} defaultValue={project || options[0]}>
                 {options.map((t) => (
                   <option key={t}>{t}</option>
                 ))}

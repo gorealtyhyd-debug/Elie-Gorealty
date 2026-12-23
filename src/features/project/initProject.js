@@ -609,12 +609,4 @@ export default function initProject(env, C, PLAN) {
       document.fonts?.ready.then(tidy);
     }
   }
-
-  /* ---- phone action bar ---- */
-  const mb = $('.mbar');
-  if (mb) {
-    const f = () => mb.classList.toggle('on', scrollY > innerHeight * 0.6);
-    addEventListener('scroll', f, { passive: true });
-    f();
-  }
 }

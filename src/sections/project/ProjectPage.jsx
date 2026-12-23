@@ -33,7 +33,7 @@ export default function ProjectPage({ p }) {
     location: () => p.location && <Location l={p.location} />,
   };
   return (
-    <PageShell variant="proj" active="projects" mainClass={p.mainClass.join(' ')} after={<ProjectExtras name={name} />}>
+    <PageShell variant="proj" active="projects" mainClass={p.mainClass.join(' ')} after={<ProjectExtras />} project={name}>
       {p.order.map((k) => {
         const S = SECTIONS[k];
         return S ? <S key={k} /> : null;

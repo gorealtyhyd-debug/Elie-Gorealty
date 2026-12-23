@@ -26,7 +26,7 @@
 .sheet .mn-sub svg.i{width:16px;height:16px;color:var(--m-brass)}
 .sheet .mn-sub em{font-style:normal;color:var(--m-soft)}
 .sheet .mn-sub.on{color:var(--m-ink);font-weight:500}
-.sheet .mn-blk{margin:auto -22px 0;padding:22px 22px calc(24px + env(safe-area-inset-bottom));background:var(--m-ink);color:var(--m-paper)}
+.sheet .mn-blk{position:sticky;bottom:0;z-index:1;margin:auto -22px 0;padding:22px 22px calc(24px + env(safe-area-inset-bottom));background:var(--m-ink);color:var(--m-paper)}
 .sheet .mn-bd>a.mn-row:nth-last-of-type(1){margin-bottom:28px}
 .sheet .mn-blk h3{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:26px;line-height:1.1;margin:0}
 .sheet .mn-blk h3 em{color:var(--m-brass-lt)}
@@ -34,5 +34,8 @@
 .sheet .mn-bt a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:999px;font-family:Jost,"Jost Extra",sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;background:var(--m-paper);color:var(--m-ink)}
 .sheet .mn-bt a+a{background:none;color:var(--m-paper);border:1px solid rgba(251,248,242,.35)}
 .sheet .mn-bt svg.i{width:16px;height:16px}
+/* the Call and Enquire buttons stay in view: the block sticks to the bottom, and shorter screens get tighter rows */
+@media (max-height:860px){.sheet .mn-top{min-height:60px;padding-top:12px}.sheet .mn-bd{padding-top:6px}.sheet .mn-row{padding-top:8px;padding-bottom:8px}.sheet .mn-sub{padding-top:8px;padding-bottom:8px}.sheet .mn-bd>a.mn-row:nth-last-of-type(1){margin-bottom:0;border-bottom:0}.sheet .mn-blk{padding-top:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}.sheet .mn-blk h3{font-size:24px}.sheet .mn-bt{margin-top:12px}}
+@media (max-height:480px){.sheet .mn-blk{position:static}}
 @media (min-width:600px){.sheet .mn-top,.sheet .mn-bd{padding-left:40px;padding-right:40px}.sheet .mn-blk{margin-left:-40px;margin-right:-40px;padding-left:40px;padding-right:40px}}
 @media (prefers-reduced-motion:reduce){.sheet,.sheet.open{transform:none;transition:none}}
