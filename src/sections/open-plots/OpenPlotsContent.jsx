@@ -1,6 +1,55 @@
 import PlotFinder from '@/features/listings/PlotFinder';
 import Img from '@/components/ui/Img';
 
+const cardSizes = '(max-width: 620px) 90vw, (max-width: 1080px) 45vw, 320px';
+
+const checks = [
+  {
+    title: 'Approved layout',
+    text: 'HMDA or DTCP layout approval and, where it applies, RERA registration, checked against the official records.',
+    photo: 'terrace-apartments-with-gardens',
+    icon: (
+      <>
+        <path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z" />
+        <path d="m9 12 2.2 2.2L15.5 10" />
+      </>
+    ),
+  },
+  {
+    title: 'Clear title',
+    text: 'Link documents and encumbrance history read end to end, so the land you buy has a clean chain of ownership.',
+    photo: 'courtyard-villa-with-pool',
+    icon: (
+      <>
+        <path d="M7 3.5h7l4 4v13H7z" />
+        <path d="M14 3.5v4h4M10 12h5M10 15.5h5" />
+      </>
+    ),
+  },
+  {
+    title: 'Ready on the ground',
+    text: 'Roads, drainage, water and power lines visited and photographed on site, not taken from a brochure.',
+    photo: 'garden-facing-residential-towers',
+    icon: (
+      <>
+        <path d="M3 17l5-10 8 3 5 7z" />
+        <path d="M8 7v10M16 10v7" />
+      </>
+    ),
+  },
+  {
+    title: 'Location that grows',
+    text: 'Distance to the ORR, upcoming RRR, jobs and schools measured, with registry price trends for the area.',
+    photo: 'high-rise-community-at-dusk',
+    icon: (
+      <>
+        <path d="M12 20.5s-6-5.4-6-10.5a6 6 0 1 1 12 0c0 5.1-6 10.5-6 10.5z" />
+        <circle cx="12" cy="10" r="2.2" />
+      </>
+    ),
+  },
+];
+
 const nextSteps = [
   { title: 'Join the list', text: 'Share your area, plot size and budget. It takes under a minute.', open: true },
   {
@@ -40,11 +89,11 @@ export default function OpenPlotsContent() {
           <PlotFinder />
         </div>
       </section>
-      <section className="op-sec">
-        <div className="op-hd">
+      <section className="op-ck">
+        <div className="op-ck-hd">
           <div>
-            <span className="op-k">Why the wait</span>
-            <h2 className="op-d">
+            <span className="op-ck-k">Why the wait</span>
+            <h2>
               {'Every plot is checked '}
               <em>before</em>
               {' you see it.'}
@@ -55,51 +104,27 @@ export default function OpenPlotsContent() {
             this page only after it clears all four checks.
           </p>
         </div>
-        <div className="op-chk">
-          <article className="op-c">
-            <i>01</i>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6z" />
-              <path d="m9 12 2.2 2.2L15.5 10" />
-            </svg>
-            <b>Approved layout</b>
-            <p>
-              HMDA or DTCP layout approval and, where it applies, RERA registration, checked against the official
-              records.
-            </p>
-          </article>
-          <article className="op-c">
-            <i>02</i>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 3.5h7l4 4v13H7z" />
-              <path d="M14 3.5v4h4M10 12h5M10 15.5h5" />
-            </svg>
-            <b>Clear title</b>
-            <p>
-              Link documents and encumbrance history read end to end, so the land you buy has a clean chain of
-              ownership.
-            </p>
-          </article>
-          <article className="op-c">
-            <i>03</i>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 17l5-10 8 3 5 7z" />
-              <path d="M8 7v10M16 10v7" />
-            </svg>
-            <b>Ready on the ground</b>
-            <p>Roads, drainage, water and power lines visited and photographed on site, not taken from a brochure.</p>
-          </article>
-          <article className="op-c">
-            <i>04</i>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 20.5s-6-5.4-6-10.5a6 6 0 1 1 12 0c0 5.1-6 10.5-6 10.5z" />
-              <circle cx="12" cy="10" r="2.2" />
-            </svg>
-            <b>Location that grows</b>
-            <p>
-              Distance to the ORR, upcoming RRR, jobs and schools measured, with registry price trends for the area.
-            </p>
-          </article>
+        <div className="op-ck-g">
+          {checks.map((c, i) => (
+            <article key={c.title}>
+              <div className="op-ck-ph">
+                <Img
+                  src={`/assets/img/gorealty-hyderabad-luxury-${c.photo}.webp`}
+                  alt=""
+                  loading="lazy"
+                  sizes={cardSizes}
+                />
+              </div>
+              <span className="op-ck-ic">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {c.icon}
+                </svg>
+              </span>
+              <span className="op-ck-n">{`0${i + 1}`}</span>
+              <h3>{c.title}</h3>
+              <p>{c.text}</p>
+            </article>
+          ))}
         </div>
       </section>
       <section className="op-nx">
