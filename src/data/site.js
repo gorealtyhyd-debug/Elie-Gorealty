@@ -92,6 +92,7 @@ export const nav = [
   { id: 'journey', label: 'Our Journey', href: '/#process', home: '#process' },
   { id: 'faqs', label: 'FAQs', href: '/faqs' },
   { id: 'about', label: 'About', href: '/about' },
+  { id: 'blogs', label: 'Blogs', href: '/blogs' },
   // Opens the Enquire now popup with the NRI choice already selected.
   { id: 'nri', label: 'NRI Connect', href: '/#enquire', icon: 'globe', interest: 'Investing from abroad (NRI)' },
 ];
