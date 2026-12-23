@@ -299,8 +299,6 @@ button{cursor:pointer;background:none;border:0}
 @media (max-width:1180px){.hp-row{grid-template-columns:repeat(5,minmax(240px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 calc(var(--gx)*-1);padding-left:var(--gx);padding-right:var(--gx);scrollbar-width:none}.hp-row::-webkit-scrollbar{display:none}.hp-c{scroll-snap-align:start}}
 .hp-row[data-hp="villas"]{grid-template-columns:repeat(5,minmax(0,1fr))}
 
-.hp-grid[data-hp="villas"]{grid-template-columns:repeat(2,minmax(0,330px));justify-content:center}
-@media (max-width:540px){.hp-grid[data-hp="villas"]{grid-template-columns:1fr}}
 /* Cormorant's hyphen is long; headings use a plain short hyphen */
 .hy{font-family:var(--sans);font-weight:300;font-style:normal;font-size:.8em;padding:0 .02em}
 /* ---------------- process (glass panel, all ten steps) ---------------- */
