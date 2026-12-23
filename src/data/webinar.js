@@ -8,7 +8,7 @@ export const webinar = {
   videoTitle: 'GoRealty exclusive webinar: mega villa communities in South Hyderabad',
 
   /** Days it runs every week: 0 Sunday, 1 Monday ... 6 Saturday */
-  days: [3, 6, 0],
+  days: [0, 1, 2, 3, 4, 5, 6],
   /** Start times on those days, India time, 24-hour clock */
   times: ['11:00', '17:00', '19:00', '20:30'],
   /**
@@ -17,8 +17,8 @@ export const webinar = {
    */
   special: {},
 
-  /** How many weeks ahead can be booked */
-  weeksAhead: 8,
+  /** Dates can be booked until the end of the month this many months from now */
+  monthsAhead: 6,
   /** A time can be picked until this many hours before it starts */
   noticeHours: 6,
 };
