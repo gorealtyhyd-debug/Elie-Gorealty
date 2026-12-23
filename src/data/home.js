@@ -399,6 +399,9 @@ export const phases = [
 ];
 
 /** Choices in the enquiry form's "Interested in" menu. */
+/** The choice that opens the Enquire now popup on "I'm an NRI" (see NRI Connect in data/site.js). */
+export const nriInterest = 'Investing from abroad (NRI)';
+
 export const interests = [
   'Any premium project',
   'Prestige Clairemont',
@@ -406,5 +409,5 @@ export const interests = [
   'The Art',
   'Villas',
   'Land parcels',
-  'Investing from abroad (NRI)',
+  nriInterest,
 ];

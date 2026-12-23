@@ -93,7 +93,7 @@ export const nav = [
   { id: 'faqs', label: 'FAQs', href: '/faqs' },
   { id: 'about', label: 'About', href: '/about' },
   { id: 'blogs', label: 'Blogs', href: '/blogs' },
-  // Opens the Enquire now popup with the NRI choice already selected.
+  // Opens the Enquire now popup on "I'm an NRI", with the webinar video and slots.
   { id: 'nri', label: 'NRI Connect', href: '/#enquire', icon: 'globe', interest: 'Investing from abroad (NRI)' },
 ];
 
@@ -142,7 +142,7 @@ export const footerLinks = [
       ['Upcoming launches', '/#upcoming'],
       ['Apartments', '/apartments'],
       ['Villas', '/villas'],
-      ['NRI desk', '/#enquire'],
+      ['NRI desk', '/#enquire', 'Investing from abroad (NRI)'],
       ['Book a site visit', '/#enquire'],
     ],
   },

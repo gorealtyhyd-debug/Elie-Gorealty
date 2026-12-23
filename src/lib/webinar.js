@@ -1,0 +1,53 @@
+import { webinar } from '@/data/webinar';
+
+/* Dates are 'YYYY-MM-DD' in India time. India has one time zone, 5:30 ahead of UTC all year. */
+const IST = 5.5 * 3600 * 1000;
+const DAY = 24 * 3600 * 1000;
+export const INDIA = 'Asia/Kolkata';
+
+const at = (date, time) => new Date(Date.parse(`${date}T${time}:00Z`) - IST);
+
+/** The webinar times still open for booking: [{ date, times: [Date] }], soonest first. */
+export function openDays(now = new Date()) {
+  const { days, times, special, weeksAhead, noticeHours } = webinar;
+  const today = Date.parse(new Date(now.getTime() + IST).toISOString().slice(0, 10));
+  const from = now.getTime() + noticeHours * 3600 * 1000;
+  const out = [];
+  for (let i = 0; i <= weeksAhead * 7; i++) {
+    const d = new Date(today + i * DAY);
+    const date = d.toISOString().slice(0, 10);
+    const starts = (special[date] ?? (days.includes(d.getUTCDay()) ? times : []))
+      .map((t) => at(date, t))
+      .filter((t) => t.getTime() >= from);
+    if (starts.length) out.push({ date, times: starts });
+  }
+  return out;
+}
+
+/** '7:00 pm' in that time zone */
+export const clock = (d, timeZone) =>
+  d.toLocaleTimeString('en-US', { timeZone, hour: 'numeric', minute: '2-digit' }).toLowerCase();
+
+/** 'Saturday 9 January' in that time zone */
+export const longDate = (d, timeZone) => {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', { timeZone, weekday: 'long', day: 'numeric', month: 'long' })
+      .formatToParts(d)
+      .map((x) => [x.type, x.value])
+  );
+  return `${p.weekday} ${p.day} ${p.month}`;
+};
+
+export const weekday = (d, timeZone) => d.toLocaleDateString('en-GB', { timeZone, weekday: 'short' });
+
+/** 'America/New_York' as 'New York' */
+export const cityOf = (zone) => zone.split('/').pop().replace(/_/g, ' ');
+
+/** The visitor's own time zone, or '' when the browser does not say. */
+export const visitorZone = () => {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  } catch {
+    return '';
+  }
+};
