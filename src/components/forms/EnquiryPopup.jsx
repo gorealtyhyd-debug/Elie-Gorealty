@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { site } from '@/data/site';
 import { interests, nriInterest } from '@/data/home';
-import { countries, country as byIso } from '@/data/countries';
+import { country as byIso } from '@/data/countries';
 import { whatsapp } from '@/lib/whatsapp';
 import { sendLead } from '@/lib/leads';
 import { PREFILL_EVENT } from '@/lib/enquiry';
@@ -12,8 +12,8 @@ import PhoneField, { nationalNumber, phoneOk } from '@/components/forms/PhoneFie
 import WebinarSlots from '@/components/forms/WebinarSlots';
 import WebinarVideo from '@/components/forms/WebinarVideo';
 
-/** Where an NRI visitor most likely is, from the browser's time zone; the UAE when that says nothing. */
-const guessCountry = (zone) => countries.find((c) => c.iso !== 'IN' && c.zones.includes(zone)) || byIso('AE');
+/** The country code the form starts with. */
+const startCountry = (abroad) => byIso(abroad ? 'US' : 'IN');
 /** The time zone shown next to India's: the visitor's own when it is in the chosen country. */
 const zoneFor = (c) => (c.iso === 'IN' ? '' : c.zones.includes(visitorZone()) ? visitorZone() : c.zones[0]);
 
@@ -47,7 +47,7 @@ export default function EnquiryPopup() {
   const choose = (abroad) => {
     setNri(abroad);
     setBad(null);
-    if (!phone) pickCountry(abroad ? guessCountry(visitorZone()) : byIso('IN'));
+    if (!phone) pickCountry(startCountry(abroad));
   };
 
   /* open from any #enquire link; runs before the page's own scroll handlers */
@@ -58,7 +58,7 @@ export default function EnquiryPopup() {
       if (!a) return;
       e.preventDefault();
       const abroad = a.dataset.project === nriInterest;
-      const c = abroad ? guessCountry(visitorZone()) : byIso('IN');
+      const c = startCountry(abroad);
       const open = openDays();
       setProject(abroad ? null : a.dataset.project || null);
       setNri(abroad);
