@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Fragment, useEffect, useState } from 'react';
 import Icon from '@/components/ui/Icon';
-import { projectMenu, site } from '@/data/site';
+import { nav, projectMenu, site } from '@/data/site';
 import Picture from '@/components/ui/Picture';
 
 const ROWS = [
@@ -12,6 +12,7 @@ const ROWS = [
   { id: 'journey', label: 'Our Journey', href: '/#process', home: '#process', icon: 'journey' },
   { id: 'faqs', label: 'FAQs', href: '/faqs', icon: 'faq' },
   { id: 'about', label: 'About us', href: '/about', icon: 'about' },
+  nav.find((n) => n.id === 'nri'),
 ];
 
 /** Full-screen menu for phones and tablets. */
@@ -71,7 +72,13 @@ export default function MobileMenu({ open, onClose, home = false, active }) {
               </div>
             </Fragment>
           ) : (
-            <Link key={r.id} className={`mn-row${active === r.id ? ' on' : ''}`} href={to(r)} onClick={onClose}>
+            <Link
+              key={r.id}
+              className={`mn-row${active === r.id ? ' on' : ''}`}
+              href={to(r)}
+              data-project={r.interest}
+              onClick={onClose}
+            >
               <span className="mn-ic">
                 <Icon name={r.icon} />
               </span>

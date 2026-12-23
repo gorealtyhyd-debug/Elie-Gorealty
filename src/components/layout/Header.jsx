@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { nav, projectMenu, site } from '@/data/site';
+import Icon from '@/components/ui/Icon';
 import Picture from '@/components/ui/Picture';
 
 /**
@@ -153,7 +154,9 @@ export default function Header({ home = false, active, onOpenMenu }) {
               href={href(item)}
               className={isOn(item) ? 'on' : undefined}
               aria-current={!home && active === item.id ? 'page' : undefined}
+              data-project={item.interest}
             >
+              {item.icon && <Icon name={item.icon} />}
               {item.label}
             </Link>
           )

@@ -32,7 +32,7 @@ export const metadata = pageMeta({
 
 export default function EkaOnePage() {
   return (
-    <PageShell variant="plots" active="projects">
+    <PageShell variant="plots" active="projects" project="Eka One">
       <ComingSoonProject c={eka} />
       <JsonLd data={breadcrumbLd([['Home', '/'], ['Apartments', '/apartments'], ['Eka One by Raichandanis', '/projects/eka-one']])} />
     </PageShell>

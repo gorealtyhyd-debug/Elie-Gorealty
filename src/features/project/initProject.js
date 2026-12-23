@@ -475,12 +475,4 @@ export default function initProject(env, C, PLAN) {
     /* nothing is open until a pin is clicked */ pins.forEach((q) => q.setAttribute('aria-pressed', 'false'));
     ims.forEach((m) => m.classList.remove('on'));
   }
-
-  /* ---- phone action bar ---- */
-  const mb = $('.mbar');
-  if (mb) {
-    const f = () => mb.classList.toggle('on', scrollY > innerHeight * 0.6);
-    addEventListener('scroll', f, { passive: true });
-    f();
-  }
 }
