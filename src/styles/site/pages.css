@@ -149,8 +149,6 @@ ul{list-style:none}
 [hidden]{display:none!important}
 /* a single card left on the last row sits in the middle column */
 @media (min-width:1081px){.lgrid .dc:last-child:nth-child(3n+1){grid-column:2}}
-/* only two villas for now: keep them centred */
-@media (min-width:861px){.lgrid.gc-grid[data-type="villas"]{grid-template-columns:repeat(2,minmax(0,330px));justify-content:center}}
 @media (min-width:1181px){.lgrid.gc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* ---------------- listing pages: mixed palette like the home page ----------------
