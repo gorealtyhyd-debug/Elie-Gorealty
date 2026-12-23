@@ -28,9 +28,9 @@ export default function HeroFinder() {
   };
   const explore = (e) => {
     e.preventDefault();
-    /* under "All", a search that only a villa matches opens the Villas page */
-    const found = (t) => matchQuery(searchable(t).items, q).length > 0;
-    const to = type === 'all' && q.trim() && !found('apartments') && found('villas') ? 'villas' : type;
+    /* under "All", a search or locality that only a villa matches opens the Villas page */
+    const found = (t) => matchQuery(searchable(t).items, q).some((o) => val.loc === 'all' || o.place === val.loc);
+    const to = type === 'all' && (q.trim() || val.loc !== 'all') && !found('apartments') && found('villas') ? 'villas' : type;
     router.push(finderHref(to, val, to !== 'plots', q));
   };
 

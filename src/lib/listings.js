@@ -18,8 +18,8 @@ export function cardItem(p, type, n) {
     name: p.name,
     by: p.by,
     config: p.config || 'Configuration on request',
-    chips: [p.size && `${p.size} sq ft`, p.completion && (dated ? `Completion ${p.completion}` : p.completion)].filter(Boolean),
-    reg: p.reraNo ? `RERA ${p.reraNo}` : p.rera ? 'RERA registered' : 'RERA on request',
+    chips: [p.soon && 'Launching soon', p.size && `${p.size} sq ft`, p.completion && (dated ? `Completion ${p.completion}` : p.completion)].filter(Boolean),
+    reg: p.soon && !p.rera ? 'RERA to be announced' : p.reraNo ? `RERA ${p.reraNo}` : p.rera ? 'RERA registered' : 'RERA on request',
     href: p.slug ? projectHref(p.slug) : null,
     ask: projectEnquiry(p.name),
     own: !!own,
@@ -68,7 +68,7 @@ export function matchStatus(o, status, today) {
   if (status === 'all') return true;
   if (status === 'new') return o.launch;
   const ready = matchPossession(o, 'now', today);
-  return status === 'ready' ? ready : !ready && o.ready !== null;
+  return status === 'ready' ? ready : !ready && !o.soon && o.ready !== null;
 }
 
 /** Unit type filter: "2", "3", "4" BHK, and "5" for five or more. */
@@ -106,7 +106,8 @@ export function searchable(type) {
       ready: readyOn(p.completion),
       price: p.price || null,
       launch: !!p.launch,
-      hay: `${p.name} ${p.by} ${p.config} ${p.size} ${p.size.replace(/,/g, '')} ${p.completion} ${p.rera ? 'rera approved' : ''} hyderabad`.toLowerCase(),
+      soon: !!p.soon,
+      hay: `${p.name} ${p.by} ${p.config} ${p.size} ${p.size.replace(/,/g, '')} ${p.completion} ${p.rera ? 'rera approved' : ''} ${p.soon ? 'launching soon upcoming' : ''} hyderabad`.toLowerCase(),
     };
   });
   return { items, places };
