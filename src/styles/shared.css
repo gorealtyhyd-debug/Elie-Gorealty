@@ -13,8 +13,8 @@ picture{display:contents}
 
 /* Enquire now popup (components/forms/EnquiryPopup.jsx): full-screen paper overlay */
 html.eqp-lock{overflow:hidden}
-.eqp{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:radial-gradient(520px 360px at 96% 12%,rgba(201,168,119,.34),transparent 70%),radial-gradient(520px 400px at 56% 56%,rgba(120,150,205,.22),transparent 70%),#fbf8f2;color:#15233d;font-family:'Jost','Jost Extra',system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
-.eqp[open]{display:flex;flex-direction:column;animation:eqp-in .45s cubic-bezier(.2,.7,.2,1)}
+.eqp,.eqs{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;background:radial-gradient(520px 360px at 96% 12%,rgba(201,168,119,.34),transparent 70%),radial-gradient(520px 400px at 56% 56%,rgba(120,150,205,.22),transparent 70%),#fbf8f2;color:#15233d;font-family:'Jost','Jost Extra',system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
+.eqp[open],.eqs[open]{display:flex;flex-direction:column;animation:eqp-in .45s cubic-bezier(.2,.7,.2,1)}
 .eqp::backdrop{background:rgba(12,22,40,.55)}
 @keyframes eqp-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .eqp-top{display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,5vw,64px) 14px}
@@ -101,8 +101,9 @@ html.eqp-lock{overflow:hidden}
 .eqp-vd button:hover img{transform:scale(1.03)}
 .eqp-note{margin-top:20px;font:400 14.5px/1.45 'Jost','Jost Extra',sans-serif;color:#5b6476}
 .eqp-sh{font:400 30px/1.05 'Cormorant Garamond',Georgia,serif}
-.nri .eqp-form{gap:14px 26px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.nri .eqp-form>:is(.eqp-sh,.eqp-slots,.eqp-note,.eqp-btn){grid-column:1/-1;margin-top:0}
+.nri .eqp-sg{align-self:end}
+.nri .eqp-form{align-self:start;gap:22px 26px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.nri .eqp-form>:is(.eqp-sh,.eqp-sb,.eqp-note,.eqp-btn){grid-column:1/-1;margin-top:0}
 .nri .eqp-f{gap:2px}
 .nri .eqp-f>input,.nri .eqp-dd>button,.nri .eqp-ph>input{padding-top:8px;padding-bottom:8px;font-size:16px}
 .nri .eqp-btn{padding:15px 40px}
@@ -133,6 +134,41 @@ html.eqp-lock{overflow:hidden}
 .eqp-tl label:has(:checked) svg{visibility:visible}
 .eqp-tl label:has(:focus-visible){outline:2px solid #a98b5d;outline-offset:2px}
 .eqp-tz .eqp-err{display:block;margin-top:8px}
+/* the button that opens the webinar calendar, and the full-screen calendar */
+.eqp-sb>button{display:flex;align-items:center;gap:13px;width:100%;min-height:58px;padding:10px 24px;border:1px solid rgba(255,255,255,.2);border-radius:18px;background:linear-gradient(180deg,#22365c,#15233d);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 34px -20px rgba(12,22,40,.85);color:#fbf8f2;font:500 13px/1.2 'Jost','Jost Extra',sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:left;cursor:pointer;transition:filter .2s}
+.eqp-sb>button:hover{filter:brightness(1.18)}
+.eqp-sb>button:focus-visible,.eqs-h button:focus-visible{outline:2px solid #a98b5d;outline-offset:3px}
+.eqp-sb>button span{flex:1;min-width:0}
+.eqp-sb>button svg{flex:none}
+.eqp-sb .eqp-sv{font-weight:400;font-size:14.5px;line-height:1.4;letter-spacing:0;text-transform:none}
+.eqp-sv b{display:block;font-weight:500;font-size:16px;color:#e9d3a8}
+.eqp-sb u{font-size:11.5px;text-underline-offset:4px}
+.eqp-sb .eqp-err{display:block;margin-top:8px}
+.eqs-in{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;width:100%;max-width:1024px;margin:auto;padding:32px}
+.eqs-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eqs-h h2{font:400 34px/1.05 'Cormorant Garamond',Georgia,serif;outline:none}
+.eqs-h i{color:#a98b5d}
+.eqs-h button{display:grid;place-items:center;flex:none;width:44px;height:44px;margin-right:-11px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.eqs-h button:hover{color:#a98b5d}
+.eqs .eqp-slots{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:center}
+.eqs .eqp-cal{padding:18px 20px}
+.eqs .eqp-mg :is(span,button){width:38px;height:38px}
+.eqs .eqp-tl label{padding:12px 16px}
+.eqs-f{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid rgba(21,35,61,.12)}
+.eqs-f p{min-width:0;font:400 15px/1.45 'Jost','Jost Extra',sans-serif}
+.eqs-f b{display:block;font-weight:500}
+.eqs-f .eqp-btn{flex:none;padding:16px 30px;letter-spacing:.16em}
+@media (max-width:860px){
+  .eqs-in{gap:12px;max-width:560px;padding:16px}
+  .eqs-h h2{font-size:27px}
+  .eqs .eqp-slots{grid-template-columns:minmax(0,1fr);gap:12px}
+  .eqs .eqp-cal{padding:12px}
+  .eqs .eqp-mg :is(span,button){width:36px;height:36px}
+  .eqs .eqp-tl label{padding:10px 14px}
+  .eqs-f{padding-top:12px}
+  .eqs-f p{font-size:14px}
+  .eqs-f .eqp-btn{padding:16px 20px}
+}
 @media (max-width:860px){
   .eqp-top{padding:20px}
   .eqp-logo{height:26px}
@@ -151,7 +187,7 @@ html.eqp-lock{overflow:hidden}
   .eqp-form{gap:22px}
   .eqp-btn{justify-self:stretch;justify-content:center}
 }
-@media (prefers-reduced-motion:reduce){.eqp[open]{animation:none}.eqp-sg::before,.eqp-vd img{transition:none}}
+@media (prefers-reduced-motion:reduce){.eqp[open],.eqs[open]{animation:none}.eqp-sg::before,.eqp-vd img{transition:none}}
 
 /* Phone and tablet fixes: single-column grids use minmax(0,1fr) so a long word, e-mail address or size label
    can no longer push the page wider than the screen. */

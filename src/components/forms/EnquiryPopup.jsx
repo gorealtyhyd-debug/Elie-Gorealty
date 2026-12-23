@@ -10,7 +10,7 @@ import { INDIA, cityOf, clock, longDate, openDays, visitorZone } from '@/lib/web
 import Picture from '@/components/ui/Picture';
 import PhoneField, { nationalNumber, phoneOk } from '@/components/forms/PhoneField';
 import FormSelect from '@/components/forms/FormSelect';
-import WebinarSlots from '@/components/forms/WebinarSlots';
+import WebinarPicker, { SlotButton } from '@/components/forms/WebinarPicker';
 import WebinarVideo from '@/components/forms/WebinarVideo';
 
 /** The country code the form starts with. */
@@ -23,7 +23,7 @@ const zoneFor = (c) => (c.iso === 'IN' ? '' : c.zones.includes(visitorZone()) ? 
  * Any link to #enquire (or /#enquire) on any page opens it instead of scrolling. A link can name a project with
  * data-project="Western Marina" to pre-select it. Sending opens WhatsApp with the details filled in, and the same
  * details go to the CRM (Privyr) with the lead source and UTM parameters.
- * "I'm an NRI" swaps the left side for the webinar video and adds the webinar slots (days and times: data/webinar.js).
+ * "I'm an NRI" swaps the left side for the webinar video and adds a button that opens the webinar calendar (days and times: data/webinar.js).
  */
 export default function EnquiryPopup() {
   const ref = useRef(null);
@@ -39,8 +39,8 @@ export default function EnquiryPopup() {
   const [country, setCountry] = useState(byIso('IN'));
   const [zone, setZone] = useState('');
   const [days, setDays] = useState([]);
-  const [date, setDate] = useState('');
   const [slot, setSlot] = useState(null);
+  const [picking, setPicking] = useState(false);
 
   const pickCountry = (c) => {
     setCountry(c);
@@ -61,14 +61,13 @@ export default function EnquiryPopup() {
       e.preventDefault();
       const abroad = a.dataset.project === nriInterest;
       const c = startCountry(abroad);
-      const open = openDays();
       setProject(abroad ? null : a.dataset.project || null);
       setNri(abroad);
       setCountry(c);
       setZone(zoneFor(c));
-      setDays(open);
-      setDate(open[0]?.date || '');
+      setDays(openDays());
       setSlot(null);
+      setPicking(false);
       setName('');
       setPhone('');
       setPicked(null);
@@ -126,7 +125,7 @@ export default function EnquiryPopup() {
     const first = Object.keys(wrong).find((k) => wrong[k]);
     if (first) {
       setBad(first);
-      f.querySelector(first === 'slot' ? '[name=slot]' : `#eqp-${first}`)?.focus();
+      f.querySelector(`#eqp-${first}`)?.focus();
       return;
     }
     setBad(null);
@@ -158,8 +157,8 @@ export default function EnquiryPopup() {
       ref={ref}
       className="eqp"
       aria-labelledby="eqp-title"
-      onClose={() => setOpen(false)}
-      onCancel={() => setOpen(false)}
+      onClose={(e) => e.target === ref.current && setOpen(false)}
+      onCancel={(e) => e.target === ref.current && setOpen(false)}
       data-lenis-prevent
     >
       <div className="eqp-top">
@@ -232,25 +231,15 @@ export default function EnquiryPopup() {
             {nri && (
               <>
                 <h3 className="eqp-sh">
-                  Available slots for <i>webinar</i>
+                  Join our <i>webinar</i>
                 </h3>
-                <WebinarSlots
-                  days={days}
-                  date={date}
-                  onDate={(d) => {
-                    setDate(d);
-                    setSlot(null);
-                  }}
-                  slot={slot}
-                  onSlot={(t) => {
-                    setSlot(t);
-                    setBad((b) => (b === 'slot' ? null : b));
-                  }}
-                  country={country}
-                  zone={zone}
-                  onZone={setZone}
-                  bad={bad === 'slot'}
-                />
+                {days.length ? (
+                  <SlotButton slot={slot} zone={zone} bad={bad === 'slot'} onOpen={() => setPicking(true)} />
+                ) : (
+                  <p className="eqp-note">
+                    New webinar dates are coming soon. Leave your details and we&rsquo;ll share them.
+                  </p>
+                )}
               </>
             )}
             <div className={`eqp-f${bad === 'name' ? ' bad' : ''}`}>
@@ -299,11 +288,25 @@ export default function EnquiryPopup() {
               />
             </div>
             <button className="eqp-btn" type="submit">
-              {nri && days.length ? 'Book my slot' : 'Send enquiry'} <span aria-hidden="true">→</span>
+              {nri && days.length ? 'Confirm my booking' : 'Send enquiry'} <span aria-hidden="true">→</span>
             </button>
           </form>
         )}
       </div>
+      {picking && (
+        <WebinarPicker
+          days={days}
+          slot={slot}
+          onConfirm={(t) => {
+            setSlot(t);
+            setBad((b) => (b === 'slot' ? null : b));
+          }}
+          onClose={() => setPicking(false)}
+          country={country}
+          zone={zone}
+          onZone={setZone}
+        />
+      )}
     </dialog>
   );
 }

@@ -16,11 +16,6 @@ export default function WebinarSlots({ days, date, onDate, slot, onSlot, country
   const [month, setMonth] = useState(date?.slice(0, 7) || months[0]);
   const at = months.indexOf(month);
 
-  if (!days.length)
-    return (
-      <p className="eqp-note">New webinar dates are coming soon. Leave your details and we&rsquo;ll share them.</p>
-    );
-
   const [y, m] = month.split('-').map(Number);
   const blanks = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
   const count = new Date(Date.UTC(y, m, 0)).getUTCDate();
