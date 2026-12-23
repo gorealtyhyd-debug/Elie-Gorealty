@@ -22,7 +22,7 @@ export default function Header({ home = false, active, onOpenMenu }) {
     let queued = false;
     const update = () => {
       queued = false;
-      const dark = [...document.querySelectorAll(home ? '.hero,#process,#enquire,[data-dark]' : '[data-dark]')];
+      const dark = [...document.querySelectorAll(home ? '.hero,.ribbon,#process,#enquire,[data-dark]' : '[data-dark]')];
       const top = document.querySelector(home ? '.hero' : '.lhero');
       hdr.classList.toggle('scr', top ? top.getBoundingClientRect().bottom < 90 : scrollY > 40);
       const y = hdr.offsetHeight - 22;

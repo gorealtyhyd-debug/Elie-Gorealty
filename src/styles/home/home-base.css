@@ -165,7 +165,11 @@ button{cursor:pointer;background:none;border:0}
 .k{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-mid)}
 @media (max-width:640px){.hero-stats{grid-template-columns:repeat(2,1fr)}.hero-ctas .pill{flex:1 1 auto}}
 
-/* logo wall scroll */
+/* ribbon */
+.ribbon{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:16px 0}
+.ribbon-track{display:inline-flex;gap:46px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;animation:marquee 48s linear infinite}
+.ribbon-track span{display:inline-flex;align-items:center;gap:46px}
+.ribbon-track span::after{content:"·";opacity:.6}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* ---------------- about (statement and founders left, circular photo with an orbit of words right) ---------------- */
