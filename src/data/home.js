@@ -2,18 +2,6 @@
 
 import { AREAS, BUDGETS, POSSESSION, SIZES, STATUS } from './filters';
 
-/** Promises that scroll across the ribbon under the hero. */
-export const ribbon = [
-  'RERA-verified projects only',
-  'Zero brokerage on most projects',
-  'NRI desk in Dubai',
-  'Registry-backed market data',
-  'One relationship manager',
-  'Site visits & virtual tours',
-  'Home-loan assistance',
-  'After-sales leasing & resale',
-];
-
 /** Property finder in the hero: the type tabs and the six menus. */
 export const finderTabs = [
   { value: 'all', label: 'All' },

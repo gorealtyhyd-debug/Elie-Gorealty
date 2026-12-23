@@ -1,7 +1,6 @@
 import SiteChrome from '@/components/layout/SiteChrome';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/sections/home/Hero';
-import Ribbon from '@/sections/home/Ribbon';
 import Upcoming from '@/sections/home/Upcoming';
 import ProjectRows from '@/sections/home/ProjectRows';
 import Journey from '@/sections/home/Journey';
@@ -29,7 +28,6 @@ export default function HomePage() {
       <SiteChrome home />
       <main id="top">
         <Hero />
-        <Ribbon />
         <Upcoming />
         <ProjectRows />
         <Journey />
