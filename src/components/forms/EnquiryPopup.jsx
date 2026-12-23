@@ -9,6 +9,7 @@ import { PREFILL_EVENT } from '@/lib/enquiry';
 import { INDIA, cityOf, clock, longDate, openDays, visitorZone } from '@/lib/webinar';
 import Picture from '@/components/ui/Picture';
 import PhoneField, { nationalNumber, phoneOk } from '@/components/forms/PhoneField';
+import FormSelect from '@/components/forms/FormSelect';
 import WebinarSlots from '@/components/forms/WebinarSlots';
 import WebinarVideo from '@/components/forms/WebinarVideo';
 
@@ -28,6 +29,7 @@ export default function EnquiryPopup() {
   const ref = useRef(null);
   const [open, setOpen] = useState(false);
   const [project, setProject] = useState(null);
+  const [picked, setPicked] = useState(null);
   const [message, setMessage] = useState('');
   const [bad, setBad] = useState(null);
   const [sent, setSent] = useState(false);
@@ -69,6 +71,7 @@ export default function EnquiryPopup() {
       setSlot(null);
       setName('');
       setPhone('');
+      setPicked(null);
       setMessage('');
       setBad(null);
       setSent(false);
@@ -109,6 +112,7 @@ export default function EnquiryPopup() {
 
   const list = interests.filter((t) => t !== nriInterest);
   const options = project && !list.includes(project) ? [project, ...list] : list;
+  const interest = picked || project || options[0];
 
   const submit = (e) => {
     e.preventDefault();
@@ -127,7 +131,7 @@ export default function EnquiryPopup() {
     }
     setBad(null);
     const p = `+${country.dial} ${nationalNumber(phone, country)}`;
-    const d = { name: n, phone: p, interest: f.interest.value, message: f.msg.value.trim(), page: location.pathname };
+    const d = { name: n, phone: p, interest, message: f.msg.value.trim(), page: location.pathname };
     const inIndia = slot && `${longDate(slot, INDIA)}, ${clock(slot, INDIA)}`;
     const atHome = slot && zone && `${longDate(slot, zone)}, ${clock(slot, zone)} in ${cityOf(zone)}`;
     const booking = !nri
@@ -276,11 +280,13 @@ export default function EnquiryPopup() {
             />
             <div className="eqp-f">
               <label htmlFor="eqp-int">Interested in</label>
-              <select id="eqp-int" name="interest" key={project || 'any'} defaultValue={project || options[0]}>
-                {options.map((t) => (
-                  <option key={t}>{t}</option>
-                ))}
-              </select>
+              <FormSelect
+                id="eqp-int"
+                label="Interested in"
+                value={interest}
+                onChange={setPicked}
+                options={options.map((t) => ({ value: t, label: t }))}
+              />
             </div>
             <div className="eqp-f">
               <label htmlFor="eqp-msg">Message (optional)</label>

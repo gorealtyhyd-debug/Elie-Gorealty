@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { country as byIso } from '@/data/countries';
 import { INDIA, cityOf, clock, longDate, weekday } from '@/lib/webinar';
 import { Flag } from '@/components/forms/PhoneField';
+import FormSelect from '@/components/forms/FormSelect';
 
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const pad = (n) => String(n).padStart(2, '0');
@@ -81,13 +82,17 @@ export default function WebinarSlots({ days, date, onDate, slot, onSlot, country
             <span>
               <Flag c={country} />
               {country.zones.length > 1 ? (
-                <select aria-label="Your city" value={zone} onChange={(e) => onZone(e.target.value)}>
-                  {[...new Set([...country.zones, zone])].map((z) => (
-                    <option key={z} value={z}>
-                      {cityOf(z)}
-                    </option>
-                  ))}
-                </select>
+                <FormSelect
+                  id="eqp-city"
+                  label="Your city"
+                  value={zone}
+                  onChange={onZone}
+                  options={[...new Set([...country.zones, zone])].map((z) => ({
+                    value: z,
+                    label: cityOf(z),
+                    side: times[0] && (slot || times[0]) && clock(slot || times[0], z),
+                  }))}
+                />
               ) : (
                 cityOf(zone)
               )}
