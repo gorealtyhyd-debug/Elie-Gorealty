@@ -1,5 +1,6 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 
 /**
@@ -25,5 +26,22 @@ export default function SmoothScroll() {
       document.documentElement.classList.remove('lenis', 'lenis-smooth');
     };
   }, []);
+
+  /* a new page opens at its top: without this, a scroll still gliding on the old page carries on into the new one.
+     Back and forward keep the place the browser restores. */
+  const path = usePathname();
+  const last = useRef(path);
+  const back = useRef(false);
+  useEffect(() => {
+    const onBack = () => (back.current = true);
+    addEventListener('popstate', onBack);
+    return () => removeEventListener('popstate', onBack);
+  }, []);
+  useEffect(() => {
+    if (last.current === path) return;
+    last.current = path;
+    if (!back.current && !location.hash) window.__lenis?.scrollTo(0, { immediate: true, force: true });
+    back.current = false;
+  }, [path]);
   return null;
 }

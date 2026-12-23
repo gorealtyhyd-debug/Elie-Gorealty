@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { credits, footerLinks, offices, site } from '@/data/site';
+import { footerLinks, offices, site } from '@/data/site';
 import Img from '@/components/ui/Img';
 
 const SOCIAL = [
@@ -120,9 +120,8 @@ export default function Footer({ home = false }) {
       </div>
       <div className="gft-bot px">
         <span>
-          © <span className="nf">{new Date().getFullYear()}</span> {site.legalName}
+          Copyright © {site.legalName.toUpperCase()} <span className="nf">{new Date().getFullYear()}</span>
         </span>
-        <span>{credits}</span>
       </div>
     </footer>
   );

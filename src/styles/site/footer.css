@@ -18,7 +18,6 @@
 .gft-con{display:flex;flex-direction:column;gap:8px}
 .gft-con .gft-ph{font-size:22px;color:var(--gft-ink)}
 .gft-word{font-family:var(--display,"Cormorant Garamond",Georgia,serif);font-weight:400;font-size:clamp(96px,21vw,320px);line-height:.78;letter-spacing:-.02em;color:rgba(125,100,64,.11);text-align:center;white-space:nowrap;margin-top:clamp(40px,5vw,72px);padding-bottom:.2em;border-bottom:1px solid rgba(125,100,64,.25);user-select:none;pointer-events:none}
-.gft-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 30px;padding-top:22px;padding-bottom:28px;font-size:12px;color:rgba(21,35,61,.55)}
-.gft-bot span:last-child{text-align:right;max-width:70ch}
+.gft-bot{padding-top:22px;padding-bottom:28px;font-size:12px;color:rgba(21,35,61,.55)}
 @media (max-width:900px){.gft-cols{grid-template-columns:1fr 1fr;row-gap:40px}}
-@media (max-width:560px){.gft-cols{grid-template-columns:1fr 1fr;gap:32px 20px}.gft-cols>div:last-child{grid-column:1/-1}.gft-bot{flex-direction:column}.gft-bot span:last-child{text-align:left}.gft-word{font-size:27vw}}
+@media (max-width:560px){.gft-cols{grid-template-columns:1fr 1fr;gap:32px 20px}.gft-cols>div:last-child{grid-column:1/-1}.gft-word{font-size:27vw}}
