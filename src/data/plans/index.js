@@ -63,4 +63,5 @@ export const planLoaders = {
   'sumadhura-the-olympus': () => import('./sumadhura-the-olympus'),
   'team4-aria': () => import('./team4-aria'),
   'vision-arsha': () => import('./vision-arsha'),
+  'western-springs': () => import('./western-springs'),
 };

@@ -407,6 +407,7 @@ export const listings = {
     {"name": "The Cascades", "config": "3 & 4 BHK Apartments, Triplex Penthouses", "size": "2,560 – 4,825", "completion": "", "rera": true, "photo": "/assets/projects/the-cascades/gallery/the-cascades-apartments-neopolis-the-towers-and-their-sky-bridges.webp", "by": "GHR Infra, Laxmi Infra and Urbanblocks · Neopolis, Kokapet", "reraNo": "P02400009538", "slug": "the-cascades"},
     {"name": "Vasavi Atlantis", "config": "Apartments and Sky Villas", "size": "1,250 – 6,500", "completion": "Aug 2028", "rera": true, "photo": "/assets/projects/vasavi-atlantis/gallery/vasavi-atlantis-apartments-narsingi-the-towers-across-the-lake.webp", "by": "Vasavi Group · Narsingi", "reraNo": "P02400003398", "slug": "vasavi-atlantis"},
     {"name": "Vision Arsha", "config": "2, 2.5, 3 & 3.5 BHK Apartments", "size": "1,390 – 2,700", "completion": "", "rera": true, "photo": "/assets/projects/vision-arsha/gallery/vision-arsha-apartments-tellapur-vision-arsha-at-dusk.webp", "by": "Vision Infra · Tellapur", "reraNo": "P01100005595", "slug": "vision-arsha"},
+    {"name": "Western Springs", "config": "3 BHK Apartments", "size": "2,130 – 3,400", "completion": "Apr 2028", "rera": true, "photo": "/assets/projects/western-springs/gallery/western-springs-apartments-puppalaguda-the-living-room-from-our-3d-walkthrough.webp", "by": "Western Constructions · Puppalaguda", "reraNo": "P02400005326", "slug": "western-springs"},
   ],
   villas: [
     {
@@ -554,6 +555,7 @@ export const ownPhotos = {
   "The Cascades": ["/assets/projects/the-cascades/gallery/the-cascades-apartments-neopolis-the-towers-and-their-sky-bridges.webp", "/assets/projects/the-cascades/gallery/the-cascades-apartments-neopolis-the-towers-at-dusk.webp", "/assets/projects/the-cascades/gallery/the-cascades-apartments-neopolis-the-clubhouse.webp"],
   "Vasavi Atlantis": ["/assets/projects/vasavi-atlantis/gallery/vasavi-atlantis-apartments-narsingi-the-towers-across-the-lake.webp", "/assets/projects/vasavi-atlantis/gallery/vasavi-atlantis-apartments-narsingi-the-towers.webp", "/assets/projects/vasavi-atlantis/gallery/vasavi-atlantis-apartments-narsingi-a-tower-above-the-gardens.webp"],
   "Vision Arsha": ["/assets/projects/vision-arsha/gallery/vision-arsha-apartments-tellapur-vision-arsha-at-dusk.webp", "/assets/projects/vision-arsha/gallery/vision-arsha-apartments-tellapur-the-towers-from-the-road.webp", "/assets/projects/vision-arsha/gallery/vision-arsha-apartments-tellapur-the-clubhouse-and-pool.webp"],
+  "Western Springs": ["/assets/projects/western-springs/gallery/western-springs-apartments-puppalaguda-the-living-room-from-our-3d-walkthrough.webp", "/assets/projects/western-springs/gallery/western-springs-apartments-puppalaguda-the-drawing-room-from-our-3d-walkthrough.webp", "/assets/projects/western-springs/gallery/western-springs-apartments-puppalaguda-the-master-bedroom-from-our-3d-walkthrough.webp"],
 };
 
 /** Stock photos (Pexels licence) chosen for the projects that have no photos of their own yet. They do not show the project. */

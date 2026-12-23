@@ -74,6 +74,7 @@ import p_team4_aria from './team4-aria';
 import p_the_cascades from './the-cascades';
 import p_vasavi_atlantis from './vasavi-atlantis';
 import p_vision_arsha from './vision-arsha';
+import p_western_springs from './western-springs';
 
 export const projects = [
   p_alekhya_rise,
@@ -150,6 +151,7 @@ export const projects = [
   p_the_cascades,
   p_vasavi_atlantis,
   p_vision_arsha,
+  p_western_springs,
 ];
 
 /* Every project gets a location section with a live map (see lib/projectLocation). */

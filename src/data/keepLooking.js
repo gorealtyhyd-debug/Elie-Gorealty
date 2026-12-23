@@ -11,7 +11,7 @@ export const keepLooking = [
       [
         "Apartments in Puppalaguda",
         "/apartments?loc=Puppalaguda",
-        "8"
+        "9"
       ],
       [
         "Apartments in Kondapur",
@@ -101,7 +101,7 @@ export const keepLooking = [
       [
         "3 BHK in Hyderabad",
         "/apartments?q=3+bhk",
-        "45"
+        "46"
       ],
       [
         "4 BHK in Hyderabad",
@@ -136,7 +136,7 @@ export const keepLooking = [
       [
         "Possession in 2028",
         "/apartments?q=2028",
-        "14"
+        "15"
       ],
       [
         "Possession in 2029",
