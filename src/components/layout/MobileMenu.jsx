@@ -12,6 +12,7 @@ const ROWS = [
   { id: 'journey', label: 'Our Journey', href: '/#process', home: '#process', icon: 'journey' },
   { id: 'faqs', label: 'FAQs', href: '/faqs', icon: 'faq' },
   { id: 'about', label: 'About us', href: '/about', icon: 'about' },
+  { id: 'blogs', label: 'Blogs', href: '/blogs', icon: 'blog' },
   nav.find((n) => n.id === 'nri'),
 ];
 
