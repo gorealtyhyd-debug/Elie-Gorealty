@@ -1,6 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { interiors, stock } from '@/data/listings';
 import { projects } from '@/data/projects';
 import { site } from '@/data/site';
 import { poster } from '@/lib/media';
@@ -89,11 +88,6 @@ const dedupe = (list) => {
 export function pagesWithImages() {
   const fixed = Object.entries(STATIC_PAGES).map(([p, entries]) => {
     let list = fromSources(expand(entries)).filter(isResponsive);
-    // Cards without the developer's own photos show representative photos, named in data/listings
-    if (['/', '/apartments', '/villas'].includes(p)) {
-      const pool = p === '/villas' ? stock.villas : p === '/apartments' ? stock.apartments : [...stock.apartments, ...stock.villas];
-      list.push(...[...pool, ...interiors].map((n) => `/assets/img/${n}.webp`));
-    }
     // The listing pages show only their own film still plus the cards
     if (p === '/apartments') list = list.filter((s) => !/villa-aerial-view/.test(s));
     if (p === '/villas') list = list.filter((s) => !/apartment-towers/.test(s));

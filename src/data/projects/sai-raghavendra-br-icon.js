@@ -25,7 +25,7 @@ const project = {
   },
   mainClass: ['pj', 'gen'],
   hero: {
-    img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-terrace-apartments-with-gardens.webp',
+    img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-twin-block-apartments.webp',
     alt: '',
     pos: null,
     h1: 'Sai Raghavendra’s B R Icon',
@@ -44,7 +44,7 @@ const project = {
     crumbName: 'Sai Raghavendra’s B R Icon',
     badge: {
       href: '#gallery',
-      img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-double-height-living-room-interior.webp',
+      img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-living-room-with-accent-lighting.webp',
       label: 'See photos',
       icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
     },
@@ -70,7 +70,7 @@ const project = {
   overview: {
     cls: 'ov',
     type: 'brief',
-    img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-premium-apartment-tower.webp',
+    img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-lap-pool-from-above.webp',
     h2: 'Sai Raghavendra’s B R Icon, <em>in brief.</em>',
     p: 'Sai Raghavendra’s B R Icon is a residential project by Sai Raghavendra Constructions and Developers in Hyderabad, with 3 & 4 BHK Apartments of 1,477 – 5,440 sft. The completion date on record is Nov 2025. RERA number P02500002074.',
     facts: [
@@ -87,7 +87,7 @@ const project = {
       label: 'Get the plans',
     },
     brochure: {
-      img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-terrace-apartments-with-gardens.webp',
+      img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-twin-block-apartments.webp',
       pos: null,
       name: 'Sai Raghavendra’s B R Icon',
       fs: '25px',
@@ -117,17 +117,17 @@ const project = {
   },
   gallery: [
     {
-      src: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-terrace-apartments-with-gardens.webp',
+      src: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-twin-block-apartments.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-double-height-living-room-interior.webp',
+      src: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-living-room-with-accent-lighting.webp',
       cap: 'Representative image',
       alt: '',
     },
     {
-      src: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-premium-apartment-tower.webp',
+      src: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-lap-pool-from-above.webp',
       cap: 'Representative image',
       alt: '',
     },
