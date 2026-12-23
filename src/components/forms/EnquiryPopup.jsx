@@ -122,7 +122,11 @@ export default function EnquiryPopup() {
       name: !n,
       phone: !phoneOk(phone, country),
     };
-    const first = Object.keys(wrong).find((k) => wrong[k]);
+    /* the topmost one on screen: on phones the slot button comes after the fields */
+    const top = (k) => f.querySelector(`#eqp-${k}`).getBoundingClientRect().top;
+    const [first] = Object.keys(wrong)
+      .filter((k) => wrong[k])
+      .sort((a, b) => top(a) - top(b));
     if (first) {
       setBad(first);
       f.querySelector(`#eqp-${first}`)?.focus();

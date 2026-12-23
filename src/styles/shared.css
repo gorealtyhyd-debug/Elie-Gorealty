@@ -177,6 +177,8 @@ html.eqp-lock{overflow:hidden}
   .eqp-vt{font-size:38px}
   .eqp-vd,.eqp-vd button{border-radius:18px}
   .nri .eqp-form{grid-template-columns:minmax(0,1fr);gap:18px}
+  .eqp-sb{order:1;margin-top:6px}
+  .nri .eqp-form>.eqp-btn{order:2}
   .eqp-cal{padding:14px 12px}
   .eqp-mg{gap:3px 0}
   .eqp-mg span,.eqp-mg button{width:36px;height:36px}
