@@ -1,6 +1,6 @@
 /* Content of the home page. Edit the words here; the page sections read them. */
 
-import { BUDGETS, POSSESSION, STATUS } from './filters';
+import { AREAS, BUDGETS, POSSESSION, SIZES, STATUS } from './filters';
 
 /** Promises that scroll across the ribbon under the hero. */
 export const ribbon = [
@@ -42,6 +42,14 @@ export const finderMenus = [
       ['Kondapur', 'Kondapur'],
       ['Khanammet', 'Khanammet'],
       ['Manchirevula', 'Manchirevula'],
+      ['Kukatpally', 'Kukatpally'],
+      ['Nanakramguda', 'Nanakramguda'],
+      ['HITEC City', 'HITEC City'],
+      ['Tellapur', 'Tellapur'],
+      ['Gopanpally', 'Gopanpally'],
+      ['Hydernagar', 'Hydernagar'],
+      ['Miyapur', 'Miyapur'],
+      ['Moosapet', 'Moosapet'],
       ['Bandlaguda Jagir', 'Bandlaguda Jagir'],
       ['Kothur', 'Kothur'],
       ['Rajendranagar', 'Rajendranagar'],
@@ -74,6 +82,9 @@ export const finderMenus = [
     options: POSSESSION,
   },
 ];
+/** The same menus for open plots: plot areas and plot sizes in place of the localities and BHKs. */
+const PLOT_OPTIONS = { loc: { options: AREAS }, unit: { label: 'Plot size', options: SIZES } };
+export const plotMenus = finderMenus.map((m) => ({ ...m, ...PLOT_OPTIONS[m.key] }));
 
 /** Upcoming launches (cards under "Launching soon"). Each has its own page at /projects/[slug]. */
 export const upcoming = [

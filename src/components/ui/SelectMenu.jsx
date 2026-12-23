@@ -39,7 +39,7 @@ export default function SelectMenu({ label, value, options, onChange, display, a
   useLayoutEffect(() => {
     if (!open) return;
     const fit = () => {
-      let bottom = innerHeight;
+      let bottom = innerHeight - (document.querySelector('.cbar')?.offsetHeight || 0); // above the phone contact bar
       for (let p = box.current.parentElement; p && p !== document.body; p = p.parentElement)
         if (getComputedStyle(p).overflowY === 'hidden') bottom = Math.min(bottom, p.getBoundingClientRect().bottom);
       /* the box the list hangs from: the menu itself, or the whole row of chips on phones */

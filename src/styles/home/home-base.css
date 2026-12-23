@@ -102,7 +102,7 @@ button{cursor:pointer;background:none;border:0}
 .hdr-rt{justify-self:end;display:flex;gap:10px;align-items:center}
 .hdr-ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
 .hdr-ico svg{width:16px;height:16px}
-.hdr .pill{height:46px;padding:0 24px;font-size:11px;background:var(--chip-bg);color:var(--chip-fg);border:0;transition:background .4s,color .4s}
+.hdr .pill{height:46px;padding:0 24px;font-size:12px;font-weight:500;letter-spacing:.16em;background:var(--chip-bg);color:var(--chip-fg);border:0;transition:background .4s,color .4s}
 .menu-btn{display:none;width:46px;height:46px;border-radius:50%;align-items:center;justify-content:center}
 .menu-btn svg{width:18px;height:18px}
 @media (max-width:1240px){.hdr{grid-template-columns:1fr auto}.nav{display:none}.menu-btn{display:inline-flex}}
