@@ -5,6 +5,8 @@ import { countries } from '@/data/countries';
 /** Other names people type for a country */
 const ALSO = { AE: 'united arab emirates dubai abu dhabi', US: 'united states of america', GB: 'uk england britain' };
 
+const EXAMPLE = { IN: '98765 43210', US: '201 555 0123', AE: '50 123 4567' };
+
 /** Digits of the number without the country code, and without the 0 (or 1) people dial at home. */
 export function nationalNumber(value, c) {
   const d = value.replace(/\D/g, '');
@@ -125,7 +127,7 @@ export default function PhoneField({ value, onChange, country, onCountry, bad })
           type="tel"
           ref={input}
           autoComplete="tel"
-          placeholder={country.iso === 'IN' ? '98765 43210' : country.iso === 'AE' ? '50 123 4567' : 'Phone number'}
+          placeholder={EXAMPLE[country.iso] || 'Phone number'}
           value={value}
           onChange={(e) => type(e.target.value)}
           aria-invalid={bad || undefined}
