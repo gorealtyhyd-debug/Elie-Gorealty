@@ -1,6 +1,6 @@
 # GoRealty site (Next.js + Tailwind, plain JavaScript)
 
-The GoRealty Property Hub website: 7 main pages and 74 project pages, built as a plain static site (HTML, CSS, JS and
+The GoRealty Property Hub website: 7 main pages and 75 project pages, built as a plain static site (HTML, CSS, JS and
 images) with no server code, ready for Hostinger or any web host.
 
 ## Run it
