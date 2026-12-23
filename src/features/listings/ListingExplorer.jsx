@@ -1,11 +1,20 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import ProjectCard from '@/components/cards/ProjectCard';
 import Finder from './Finder';
 import { emptyFinder, finderHref, labelIn, readFinder } from '@/data/filters';
 import { finderMenus, finderTabs } from '@/data/home';
-import { matchBudget, matchPossession, matchQuery, matchStatus, matchUnit, searchable } from '@/lib/listings';
+import {
+  matchBudget,
+  matchPossession,
+  matchStatus,
+  matchUnit,
+  onlyBhk,
+  searchable,
+  searchProjects,
+} from '@/lib/listings';
 import { scrollToY } from '@/lib/scroll';
 import { whatsapp } from '@/lib/whatsapp';
 
@@ -48,9 +57,9 @@ export default function ListingExplorer({ type, children }) {
       const params = new URLSearchParams(location.search);
       const next = readFinder(finderMenus, params);
       let text = (params.get('q') || '').trim();
-      const bhk = /^([2-5]) bhk$/i.exec(text);
-      if (bhk) {
-        next.unit = bhk[1];
+      const bhk = onlyBhk(text);
+      if (bhk >= 2 && bhk <= 5 && Number.isInteger(bhk)) {
+        next.unit = String(bhk);
         text = '';
       }
       setQ(text);
@@ -61,9 +70,11 @@ export default function ListingExplorer({ type, children }) {
     return () => removeEventListener('popstate', read);
   }, []);
 
+  const typed = q.trim();
+  const found = useMemo(() => (typed ? searchProjects(type, typed) : { items, exact: true }), [items, type, typed]);
   const list = useMemo(
     () =>
-      matchQuery(items, q).filter(
+      found.items.filter(
         (o) =>
           (val.loc === 'all' || o.place === val.loc) &&
           matchUnit(o, val.unit) &&
@@ -71,9 +82,16 @@ export default function ListingExplorer({ type, children }) {
           matchPossession(o, val.poss) &&
           matchBudget(o, val.budget)
       ),
-    [items, q, val]
+    [found, val]
   );
-  const filtering = !!q.trim() || finderMenus.some((m) => m.key !== 'city' && val[m.key] !== 'all');
+  const close = !found.exact && list.length > 0;
+  /* the search fits the other type instead, e.g. a villa's name typed on the Apartments page */
+  const other = type === 'villas' ? 'apartments' : 'villas';
+  const elsewhere = useMemo(() => {
+    const r = typed && !found.exact && searchProjects(other, typed);
+    return r?.exact ? r.items.length : 0;
+  }, [found, other, typed]);
+  const filtering = !!typed || finderMenus.some((m) => m.key !== 'city' && val[m.key] !== 'all');
   const part = filtering ? list : list.slice(0, shown);
 
   /* cards rise in as they come into view */
@@ -93,7 +111,7 @@ export default function ListingExplorer({ type, children }) {
   const chosen = (key) => val[key] !== 'all' && labelIn(finderMenus.find((m) => m.key === key).options, val[key]);
   const budget = chosen('budget');
   const picks = [
-    q.trim() && `“${q.trim()}”`,
+    typed && `“${typed}”`,
     chosen('loc'),
     chosen('unit'),
     chosen('status'),
@@ -134,6 +152,7 @@ export default function ListingExplorer({ type, children }) {
         <p className="lcount" id="lCount" aria-live="polite">
           {filtering ? (
             <>
+              {close && 'No exact match · Closest: '}
               <b>{list.length}</b> of {items.length} {w.many}
               {picks.map((p) => ` · ${p}`)}
             </>
@@ -143,6 +162,13 @@ export default function ListingExplorer({ type, children }) {
             </>
           )}
         </p>
+        {elsewhere > 0 && (
+          <p className="lprice">
+            <Link href={finderHref(other, emptyFinder(finderMenus), true, typed)}>
+              See {elsewhere} matching {elsewhere === 1 ? WORDS[other].one : WORDS[other].many}
+            </Link>
+          </p>
+        )}
         {budget && list.length > 0 && (
           <p className="lprice">
             Matched on indicative prices, which can change.{' '}

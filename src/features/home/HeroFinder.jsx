@@ -1,16 +1,17 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Finder from '@/features/listings/Finder';
+import Finder, { PLOT_HINT } from '@/features/listings/Finder';
 import { emptyFinder, finderHref, labelIn } from '@/data/filters';
-import { finderMenus, finderTabs } from '@/data/home';
+import { finderMenus, finderTabs, plotMenus } from '@/data/home';
 import { setEnquiryMessage } from '@/lib/enquiry';
-import { matchQuery, searchable } from '@/lib/listings';
+import { plotChoices, typeFor } from '@/lib/listings';
 
 const TYPE_WORDS = { all: 'any property', apartments: 'an apartment', villas: 'a villa', plots: 'an open plot' };
 
 /**
  * Property finder in the hero: type tabs, search box, six filter chips, Explore and Book buttons.
+ * Under Open plots the chips offer plot areas and plot sizes, as on the Open plots page.
  * Explore opens the Apartments, Villas or Open plots page with the choices in the address.
  */
 export default function HeroFinder() {
@@ -18,9 +19,17 @@ export default function HeroFinder() {
   const [type, setType] = useState('all');
   const [q, setQ] = useState('');
   const [val, setVal] = useState(() => emptyFinder(finderMenus));
+  const plots = type === 'plots';
+  const menus = plots ? plotMenus : finderMenus;
+
+  const changeType = (t) => {
+    /* homes and plots have different areas and sizes, so those two choices start again */
+    if (plots !== (t === 'plots')) setVal((v) => ({ ...v, loc: 'all', unit: 'all' }));
+    setType(t);
+  };
 
   const summary = () => {
-    const picks = finderMenus
+    const picks = menus
       .filter((m) => m.key !== 'city' && val[m.key] !== 'all')
       .map((m) => labelIn(m.options, val[m.key]));
     const bits = [q.trim() && `“${q.trim()}”`, ...picks].filter(Boolean);
@@ -28,10 +37,14 @@ export default function HeroFinder() {
   };
   const explore = (e) => {
     e.preventDefault();
-    /* under "All", a search or locality that only a villa matches opens the Villas page */
-    const found = (t) => matchQuery(searchable(t).items, q).some((o) => val.loc === 'all' || o.place === val.loc);
-    const to = type === 'all' && (q.trim() || val.loc !== 'all') && !found('apartments') && found('villas') ? 'villas' : type;
-    router.push(finderHref(to, val, to !== 'plots', q));
+    /* under "All", the search decides which page opens */
+    const to = type === 'all' && (q.trim() || val.loc !== 'all') ? typeFor(q, val.loc) : type;
+    if (to !== 'plots') return router.push(finderHref(to, val, true, q));
+    /* the Open plots page has no search box: what was typed becomes an area and a size there */
+    const chosen = Object.fromEntries(
+      Object.entries(val).filter(([k, v]) => v !== 'all' && (plots || (k !== 'loc' && k !== 'unit')))
+    );
+    router.push(finderHref('plots', { ...plotChoices(q), ...chosen }));
   };
 
   return (
@@ -40,11 +53,11 @@ export default function HeroFinder() {
       className="h-in"
       tabs={finderTabs}
       type={type}
-      onType={setType}
-      menus={finderMenus}
+      onType={changeType}
+      menus={menus}
       val={val}
       onPick={(k, v) => setVal((o) => ({ ...o, [k]: v }))}
-      search={{ q, onChange: setQ, onSubmit: explore }}
+      search={{ q, onChange: setQ, onSubmit: explore, hint: plots ? PLOT_HINT : undefined }}
     >
       <div className="hf-cta">
         <a className="pill pill-paper" id="hExplore" href="/apartments" onClick={explore}>

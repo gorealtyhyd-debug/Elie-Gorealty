@@ -1,14 +1,9 @@
 'use client';
 import { useState } from 'react';
-import { BUDGETS, POSSESSION, STATUS, labelIn } from '@/data/filters';
+import { AREAS, BUDGETS, POSSESSION, SIZES, STATUS, labelIn } from '@/data/filters';
 import { site } from '@/data/site';
 import { whatsapp } from '@/lib/whatsapp';
 import { sendLead } from '@/lib/leads';
-
-const AREA_NAMES = ['Shadnagar', 'Shankarpally', 'Sadashivpet', 'Maheshwaram', 'Kollur', 'Yadagirigutta', 'Other'];
-const SIZE_NAMES = ['Up to 200 sq yd', '200 to 300 sq yd', '300 to 500 sq yd', '500 sq yd and above'];
-export const AREAS = [['all', 'Any area'], ...AREA_NAMES.map((a) => [a, a])];
-export const SIZES = [['all', 'Any size'], ...SIZE_NAMES.map((a) => [a, a])];
 
 /**
  * Open plots early access: opens WhatsApp with the buyer's details, like the home page enquiry form.

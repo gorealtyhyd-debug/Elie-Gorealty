@@ -2,9 +2,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { faqTopics } from '@/data/faqs';
 import Picture from '@/components/ui/Picture';
+import { buildIndex, searchIndex, wordsOf } from '@/lib/search';
 
 const total = faqTopics.reduce((n, t) => n + t.questions.length, 0);
 const strip = (h) => h.replace(/<[^>]+>/g, ' ');
+const FILLER = 'what how why when which who can do does did be it my you your should will if there have has get'.split(
+  ' '
+);
 const pad = (n) => String(n).padStart(2, '0');
 
 /**
@@ -33,9 +37,22 @@ export default function FaqExplorer({ hero }) {
   }, [q]);
 
   const term = query.trim().toLowerCase();
-  const hay = useMemo(() => faqTopics.map((t) => t.questions.map((x) => (x.q + ' ' + strip(x.a)).toLowerCase())), []);
-  const visible = (ti, qi) => (term ? hay[ti][qi].includes(term) : faqTopics[ti].id === cur);
-  const count = term ? hay.flat().filter((h) => h.includes(term)).length : 0;
+  const all = useMemo(
+    () => faqTopics.flatMap((t) => t.questions.map((x, qi) => ({ key: `${t.id}-${qi}`, name: x.q, text: strip(x.a) }))),
+    []
+  );
+  const index = useMemo(() => buildIndex(all), [all]);
+  /* the questions with the exact phrase, else with every word of it, else the closest */
+  const { hits, exact } = useMemo(() => {
+    if (!term) return { hits: [], exact: true };
+    const phrase = all.flatMap((x, i) => (`${x.name} ${x.text}`.toLowerCase().includes(term) ? [i] : []));
+    if (phrase.length) return { hits: phrase, exact: true };
+    const found = searchIndex(index, wordsOf(term), { filler: FILLER });
+    return found.empty ? { hits: [], exact: true } : found;
+  }, [all, index, term]);
+  const matches = useMemo(() => new Set(hits.map((i) => all[i].key)), [all, hits]);
+  const visible = (ti, qi) => (term ? matches.has(`${faqTopics[ti].id}-${qi}`) : faqTopics[ti].id === cur);
+  const count = matches.size;
 
   const pick = (id) => {
     setCur(id);
@@ -112,7 +129,7 @@ export default function FaqExplorer({ hero }) {
           <p className="fq-count" aria-live="polite">
             {term
               ? count
-                ? `${count} result${count > 1 ? 's' : ''} for “${query.trim()}”`
+                ? `${exact ? '' : 'No exact match. Closest: '}${count} result${count > 1 ? 's' : ''} for “${query.trim()}”`
                 : `No questions match “${query.trim()}”. Ask us on WhatsApp.`
               : ''}
           </p>

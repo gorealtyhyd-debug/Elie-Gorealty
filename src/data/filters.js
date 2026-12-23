@@ -21,6 +21,12 @@ export const POSSESSION = [
   ['3y+', '3 years +'],
 ];
 
+const PLOT_AREAS = ['Shadnagar', 'Shankarpally', 'Sadashivpet', 'Maheshwaram', 'Kollur', 'Yadagirigutta', 'Other'];
+const PLOT_SIZES = ['Up to 200 sq yd', '200 to 300 sq yd', '300 to 500 sq yd', '500 sq yd and above'];
+/** Open plots: the areas and plot sizes, for the finder and the early access form. */
+export const AREAS = [['all', 'Any area'], ...PLOT_AREAS.map((a) => [a, a])];
+export const SIZES = [['all', 'Any size'], ...PLOT_SIZES.map((a) => [a, a])];
+
 /** [value, label] pairs as SelectMenu options. */
 export const menuOptions = (pairs) => pairs.map(([value, label]) => ({ value, label }));
 export const labelIn = (pairs, value) => pairs.find(([v]) => v === value)?.[1];
