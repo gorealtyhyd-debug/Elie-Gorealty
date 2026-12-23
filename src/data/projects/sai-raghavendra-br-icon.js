@@ -39,7 +39,7 @@ const project = {
       ['Price', 'On request'],
     ],
     h1Style: 'font-size:clamp(46px,6.400vw,92px)',
-    rep: 'Representative image',
+    rep: null,
     crumb: ['Apartments', '/apartments'],
     crumbName: 'Sai Raghavendra’s B R Icon',
     badge: {
@@ -71,7 +71,6 @@ const project = {
     cls: 'ov',
     type: 'brief',
     img: '/assets/projects/sai-raghavendra-br-icon/gallery/sai-raghavendra-br-icon-apartments-hyderabad-premium-apartment-tower.webp',
-    imgRep: 'Representative image',
     h2: 'Sai Raghavendra’s B R Icon, <em>in brief.</em>',
     p: 'Sai Raghavendra’s B R Icon is a residential project by Sai Raghavendra Constructions and Developers in Hyderabad, with 3 & 4 BHK Apartments of 1,477 – 5,440 sft. The completion date on record is Nov 2025. RERA number P02500002074.',
     facts: [

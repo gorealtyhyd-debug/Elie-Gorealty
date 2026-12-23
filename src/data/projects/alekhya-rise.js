@@ -39,7 +39,7 @@ const project = {
       ['Price', 'On request'],
     ],
     h1Style: 'font-size:clamp(68px,10.500vw,156px)',
-    rep: 'Representative image',
+    rep: null,
     crumb: ['Apartments', '/apartments'],
     crumbName: 'Alekhya Rise',
     badge: {
@@ -71,7 +71,6 @@ const project = {
     cls: 'ov',
     type: 'brief',
     img: '/assets/projects/alekhya-rise/gallery/alekhya-rise-apartments-hyderabad-high-rise-apartment-tower.webp',
-    imgRep: 'Representative image',
     h2: 'Alekhya Rise, <em>in brief.</em>',
     p: 'Alekhya Rise is a residential project by Alekhya Homes in Hyderabad, with 2, 3 & 4 BHK Apartments of 3,014 – 6,415 sft. The completion date on record is Jan 2027. RERA number P02400004409.',
     facts: [

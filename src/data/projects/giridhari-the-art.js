@@ -71,7 +71,6 @@ const project = {
     cls: 'ov',
     type: 'brief',
     img: '/assets/projects/giridhari-the-art/gallery/giridhari-the-art-apartments-bandlaguda-jagir-photo.webp',
-    imgRep: null,
     h2: 'The Art, <em>in brief.</em>',
     p: 'The Art is a residential project by Giridhari Homes in Bandlaguda Jagir, Hyderabad, with 2 & 3 BHK Apartments, Villaments of 1,173 – 1,862 sft. It is ready to move in. RERA number P02400000378.',
     facts: [

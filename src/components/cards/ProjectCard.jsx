@@ -68,7 +68,6 @@ export default function ProjectCard({ card: c, pre = false, eager = false, style
             ))}
           </div>
         </div>
-        {!c.own && <span className="gc-rep">Representative image</span>}
         {n > 1 && (
           <>
             <div className="gc-dots">

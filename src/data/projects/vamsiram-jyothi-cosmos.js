@@ -27,7 +27,7 @@ const project = {
       ['Price', 'On request'],
     ],
     h1Style: 'font-size:clamp(46px,6.400vw,92px)',
-    rep: 'Representative image',
+    rep: null,
     crumb: ['Apartments', '/apartments'],
     crumbName: 'Vamsiram’s Jyothi Cosmos',
     badge: {
@@ -59,7 +59,6 @@ const project = {
     cls: 'ov',
     type: 'brief',
     img: '/assets/projects/vamsiram-jyothi-cosmos/gallery/vamsiram-jyothi-cosmos-apartments-kondapur-apartment-tower-at-dusk.webp',
-    imgRep: 'Representative image',
     h2: 'Vamsiram’s Jyothi Cosmos, <em>in brief.</em>',
     p: 'Vamsiram’s Jyothi Cosmos is a residential project in Kondapur, Hyderabad. RERA registered.',
     facts: [
