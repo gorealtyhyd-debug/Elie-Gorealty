@@ -16,7 +16,7 @@ export const LISTING_COPY = {
         Apartments, <em>above</em> the city.
       </>
     ),
-    p: 'Our elite collection: seventy high-rise residences from Hyderabad’s most respected developers, each one checked before it reaches this page.',
+    p: 'Our elite collection: seventy high-rise residences from Hyderabad’s most respected developers.',
   },
   villas: {
     film: 'villa',
