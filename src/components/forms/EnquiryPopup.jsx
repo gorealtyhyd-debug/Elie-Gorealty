@@ -1,28 +1,17 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { site } from '@/data/site';
-import { interests, nriInterest } from '@/data/home';
-import { countries, country as byIso } from '@/data/countries';
+import { interests } from '@/data/home';
 import { whatsapp } from '@/lib/whatsapp';
 import { sendLead } from '@/lib/leads';
 import { PREFILL_EVENT } from '@/lib/enquiry';
-import { INDIA, cityOf, clock, longDate, openDays, visitorZone } from '@/lib/webinar';
 import Picture from '@/components/ui/Picture';
-import PhoneField, { nationalNumber, phoneOk } from '@/components/forms/PhoneField';
-import WebinarSlots from '@/components/forms/WebinarSlots';
-import WebinarVideo from '@/components/forms/WebinarVideo';
-
-/** Where an NRI visitor most likely is, from the browser's time zone; the UAE when that says nothing. */
-const guessCountry = (zone) => countries.find((c) => c.iso !== 'IN' && c.zones.includes(zone)) || byIso('AE');
-/** The time zone shown next to India's: the visitor's own when it is in the chosen country. */
-const zoneFor = (c) => (c.iso === 'IN' ? '' : c.zones.includes(visitorZone()) ? visitorZone() : c.zones[0]);
 
 /**
  * The Enquire now popup: a full-screen paper overlay with a short form.
  * Any link to #enquire (or /#enquire) on any page opens it instead of scrolling. A link can name a project with
  * data-project="Western Marina" to pre-select it. Sending opens WhatsApp with the details filled in, and the same
  * details go to the CRM (Privyr) with the lead source and UTM parameters.
- * "I'm an NRI" swaps the left side for the webinar video and adds the webinar slots (days and times: data/webinar.js).
  */
 export default function EnquiryPopup() {
   const ref = useRef(null);
@@ -31,24 +20,6 @@ export default function EnquiryPopup() {
   const [message, setMessage] = useState('');
   const [bad, setBad] = useState(null);
   const [sent, setSent] = useState(false);
-  const [nri, setNri] = useState(false);
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [country, setCountry] = useState(byIso('IN'));
-  const [zone, setZone] = useState('');
-  const [days, setDays] = useState([]);
-  const [date, setDate] = useState('');
-  const [slot, setSlot] = useState(null);
-
-  const pickCountry = (c) => {
-    setCountry(c);
-    setZone(zoneFor(c));
-  };
-  const choose = (abroad) => {
-    setNri(abroad);
-    setBad(null);
-    if (!phone) pickCountry(abroad ? guessCountry(visitorZone()) : byIso('IN'));
-  };
 
   /* open from any #enquire link; runs before the page's own scroll handlers */
   useEffect(() => {
@@ -57,18 +28,7 @@ export default function EnquiryPopup() {
       const a = e.target.closest?.('a[href$="#enquire"]');
       if (!a) return;
       e.preventDefault();
-      const abroad = a.dataset.project === nriInterest;
-      const c = abroad ? guessCountry(visitorZone()) : byIso('IN');
-      const open = openDays();
-      setProject(abroad ? null : a.dataset.project || null);
-      setNri(abroad);
-      setCountry(c);
-      setZone(zoneFor(c));
-      setDays(open);
-      setDate(open[0]?.date || '');
-      setSlot(null);
-      setName('');
-      setPhone('');
+      setProject(a.dataset.project || null);
       setMessage('');
       setBad(null);
       setSent(false);
@@ -94,9 +54,7 @@ export default function EnquiryPopup() {
       d.showModal();
       window.__lenis?.stop();
       document.documentElement.classList.add('eqp-lock');
-      d.scrollTop = 0;
-      /* for NRIs the video comes first, so start at the heading and not at the form */
-      setTimeout(() => d.querySelector(nri ? '#eqp-title' : '#eqp-name')?.focus({ preventScroll: nri }), 60);
+      setTimeout(() => d.querySelector('input')?.focus(), 60);
     } else if (!open && d.open) {
       d.close();
     }
@@ -104,48 +62,26 @@ export default function EnquiryPopup() {
       window.__lenis?.start();
       document.documentElement.classList.remove('eqp-lock');
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the popup opens or closes
   }, [open]);
 
-  const list = interests.filter((t) => t !== nriInterest);
-  const options = project && !list.includes(project) ? [project, ...list] : list;
+  const options = project && !interests.includes(project) ? [project, ...interests] : interests;
 
   const submit = (e) => {
     e.preventDefault();
     const f = e.currentTarget;
-    const n = name.trim();
-    const wrong = {
-      slot: nri && days.length > 0 && !slot,
-      name: !n,
-      phone: !phoneOk(phone, country),
-    };
-    const first = Object.keys(wrong).find((k) => wrong[k]);
-    if (first) {
-      setBad(first);
-      f.querySelector(first === 'slot' ? '[name=slot]' : `#eqp-${first}`)?.focus();
+    const n = f.name.value.trim();
+    const p = f.phone.value.trim();
+    if (!n || p.replace(/\D/g, '').length < 10) {
+      const field = n ? 'phone' : 'name';
+      setBad(field);
+      f[field].focus();
       return;
     }
     setBad(null);
-    const p = `+${country.dial} ${nationalNumber(phone, country)}`;
     const d = { name: n, phone: p, interest: f.interest.value, message: f.msg.value.trim(), page: location.pathname };
-    const inIndia = slot && `${longDate(slot, INDIA)}, ${clock(slot, INDIA)}`;
-    const atHome = slot && zone && `${longDate(slot, zone)}, ${clock(slot, zone)} in ${cityOf(zone)}`;
-    const booking = !nri
-      ? ''
-      : slot
-        ? ` I'm an NRI and would like to book the webinar on ${inIndia} India time${atHome ? ` (${atHome})` : ''}.`
-        : " I'm an NRI. Please tell me about the next webinar.";
-    const text = `Hi GoRealty, I'm ${d.name} (${d.phone}).${booking} I'm interested in: ${d.interest}.${d.message ? ' ' + d.message : ''}`;
+    const text = `Hi GoRealty, I'm ${d.name} (${d.phone}). I'm interested in: ${d.interest}.${d.message ? ' ' + d.message : ''}`;
     window.open(whatsapp(text), '_blank', 'noopener');
-    sendLead(
-      { ...d, form: nri ? 'NRI webinar booking' : 'Enquire now popup' },
-      {
-        'Living In': nri ? 'Abroad (NRI)' : 'India',
-        'Phone Country': country.name,
-        'Webinar Slot (India time)': nri ? inIndia : null,
-        'Webinar Slot (Visitor time)': nri ? atHome : null,
-      }
-    );
+    sendLead({ ...d, form: 'Enquire now popup' });
     setSent(true);
   };
 
@@ -165,49 +101,19 @@ export default function EnquiryPopup() {
           Close <span aria-hidden="true">×</span>
         </button>
       </div>
-      <div className={`eqp-grid${nri ? ' nri' : ''}`}>
-        <fieldset className="eqp-sg" disabled={sent}>
-          <legend>Where do you live?</legend>
-          {[
-            [false, 'I live in India'],
-            [true, 'I\u2019m an NRI'],
-          ].map(([v, label]) => (
-            <label key={label}>
-              <input type="radio" name="eqp-live" checked={nri === v} onChange={() => choose(v)} />
-              <span>{label}</span>
-            </label>
-          ))}
-        </fieldset>
-        {nri ? (
-          <div className="eqp-intro">
-            <h2 className="eqp-vt" id="eqp-title" tabIndex={-1}>
-              Own a home in Hyderabad, <i>from anywhere.</i>
-            </h2>
-            <p className="eqp-tag">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                <rect x="3" y="4.5" width="18" height="12.5" rx="2.5" strokeWidth="1.6" />
-                <path d="M8.5 20.500h7" strokeWidth="1.6" strokeLinecap="round" />
-                <path d="m10.5 8 4 2.75-4 2.75z" fill="currentColor" strokeWidth="1" strokeLinejoin="round" />
-              </svg>
-              Recorded webinar
-            </p>
-            {open && <WebinarVideo />}
-            <p className="eqp-note">Watch our last webinar here, then pick a slot for the next one.</p>
-          </div>
-        ) : (
-          <div className="eqp-intro">
-            <p className="eqp-eye">Enquire</p>
-            <h2 className="eqp-h" id="eqp-title">
-              Let&rsquo;s
-              <br />
-              <i>talk</i> homes.
-            </h2>
-            <p className="eqp-lead">
-              Call <a href={`tel:${site.phone}`}>{site.phoneLabel}</a> or leave your details and we&rsquo;ll call you
-              back.
-            </p>
-          </div>
-        )}
+      <div className="eqp-grid">
+        <div className="eqp-intro">
+          <p className="eqp-eye">Enquire</p>
+          <h2 className="eqp-h" id="eqp-title">
+            Let&rsquo;s
+            <br />
+            <i>talk</i> homes.
+          </h2>
+          <p className="eqp-lead">
+            Call <a href={`tel:${site.phone}`}>{site.phoneLabel}</a> or leave your details and we&rsquo;ll call you
+            back.
+          </p>
+        </div>
         {sent ? (
           <div className="eqp-done" role="status">
             <p className="eqp-eye">Thank you</p>
@@ -215,9 +121,7 @@ export default function EnquiryPopup() {
               We&rsquo;ve got your <i>details.</i>
             </p>
             <p className="eqp-lead">
-              {nri && slot
-                ? `You asked for ${longDate(slot, INDIA)}, ${clock(slot, INDIA)} India time. WhatsApp has opened with your message. Send it there and an advisor will confirm your webinar slot.`
-                : 'WhatsApp has opened with your message. Send it there and an advisor will reply within working hours.'}
+              WhatsApp has opened with your message. Send it there and an advisor will reply within working hours.
             </p>
             <button type="button" className="eqp-btn" onClick={() => setOpen(false)}>
               Back to the site
@@ -225,55 +129,15 @@ export default function EnquiryPopup() {
           </div>
         ) : (
           <form className="eqp-form" onSubmit={submit} noValidate>
-            {nri && (
-              <>
-                <h3 className="eqp-sh">
-                  Available slots for <i>webinar</i>
-                </h3>
-                <WebinarSlots
-                  days={days}
-                  date={date}
-                  onDate={(d) => {
-                    setDate(d);
-                    setSlot(null);
-                  }}
-                  slot={slot}
-                  onSlot={(t) => {
-                    setSlot(t);
-                    setBad((b) => (b === 'slot' ? null : b));
-                  }}
-                  country={country}
-                  zone={zone}
-                  onZone={setZone}
-                  bad={bad === 'slot'}
-                />
-              </>
-            )}
             <div className={`eqp-f${bad === 'name' ? ' bad' : ''}`}>
               <label htmlFor="eqp-name">Your name</label>
-              <input
-                id="eqp-name"
-                name="name"
-                autoComplete="name"
-                placeholder="Full name"
-                value={name}
-                onChange={(e) => {
-                  setName(e.target.value);
-                  setBad((b) => (b === 'name' ? null : b));
-                }}
-              />
-              {bad === 'name' && <span className="eqp-err">Please enter your name.</span>}
+              <input id="eqp-name" name="name" autoComplete="name" placeholder="Full name" />
             </div>
-            <PhoneField
-              value={phone}
-              onChange={(v) => {
-                setPhone(v);
-                setBad((b) => (b === 'phone' ? null : b));
-              }}
-              country={country}
-              onCountry={pickCountry}
-              bad={bad === 'phone'}
-            />
+            <div className={`eqp-f${bad === 'phone' ? ' bad' : ''}`}>
+              <label htmlFor="eqp-phone">Phone / WhatsApp</label>
+              <input id="eqp-phone" name="phone" type="tel" autoComplete="tel" placeholder="+91 98765 43210" />
+              {bad === 'phone' && <span className="eqp-err">Please enter a 10 digit number.</span>}
+            </div>
             <div className="eqp-f">
               <label htmlFor="eqp-int">Interested in</label>
               <select id="eqp-int" name="interest" key={project || 'any'} defaultValue={project || options[0]}>
@@ -293,7 +157,7 @@ export default function EnquiryPopup() {
               />
             </div>
             <button className="eqp-btn" type="submit">
-              {nri && days.length ? 'Book my slot' : 'Send enquiry'} <span aria-hidden="true">→</span>
+              Send enquiry <span aria-hidden="true">→</span>
             </button>
           </form>
         )}
