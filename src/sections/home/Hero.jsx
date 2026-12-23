@@ -12,7 +12,7 @@ export default function Hero() {
         <h1 className="display">
           <span className="ln">
             <span>Beyond Property</span>
-          </span>
+          </span>{' '}
           <span className="ln">
             <span>
               <em>Building Prosperity</em>
