@@ -14,18 +14,6 @@ const Pin = () => (
     <circle cx="12" cy="9.5" r="2.5" />
   </svg>
 );
-/** Numbers in a different face: "4 & 5 BHK" → <span class="nf">4</span> & <span class="nf">5</span> BHK */
-const nums = (t) =>
-  t.split(/(\d[\d,–.]*)/).map((p, i) =>
-    i % 2 ? (
-      <span className="nf" key={i}>
-        {p}
-      </span>
-    ) : (
-      p
-    )
-  );
-
 /** "Launching soon": the upcoming launches. */
 export default function Upcoming() {
   return (
@@ -78,7 +66,7 @@ export default function Upcoming() {
                 <ul className="up9-st">
                   {u.stats.map(([v, l]) => (
                     <li key={l}>
-                      <b>{nums(v)}</b>
+                      <b>{v}</b>
                       <span>{l}</span>
                     </li>
                   ))}
@@ -87,7 +75,7 @@ export default function Upcoming() {
               <div className="up9-pr">
                 <div>
                   <small>{u.tag}</small>
-                  <b className="display">{nums(u.price)}</b>
+                  <b className="display">{u.price}</b>
                   <span>{u.possession}</span>
                 </div>
                 <div className="up9-cta">

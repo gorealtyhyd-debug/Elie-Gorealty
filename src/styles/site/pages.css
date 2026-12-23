@@ -3,7 +3,7 @@
   --paper:#FBF8F2;--paper-2:#F3EEE5;--sand:#E8DECD;--ink:#15233D;--ink-deep:#0C1628;--ink-mid:#5B6476;--ink-soft:#8A919E;
   --brass:#A98B5D;--brass-lt:#C9A877;--line:rgba(21,35,61,.14);--line-lt:rgba(251,248,242,.18);
   --display:"Cormorant Garamond",Georgia,serif;
-  --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Jost","Jost Extra",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);--gx:clamp(20px,5vw,72px)
 }
 *{box-sizing:border-box;margin:0;padding:0}
