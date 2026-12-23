@@ -18,7 +18,7 @@ export function cardItem(p, type, n) {
     name: p.name,
     by: p.by,
     config: p.config || 'Configuration on request',
-    chips: [p.soon && 'Launching soon', p.size && `${p.size} sq ft`, p.completion && (dated ? `Completion ${p.completion}` : p.completion)].filter(Boolean),
+    chips: [p.tag, p.soon && 'Launching soon', p.size && `${p.size} sq ft`, p.completion && (dated ? `Completion ${p.completion}` : p.completion)].filter(Boolean),
     reg: p.soon && !p.rera ? 'RERA to be announced' : p.reraNo ? `RERA ${p.reraNo}` : p.rera ? 'RERA registered' : 'RERA on request',
     href: p.slug ? projectHref(p.slug) : null,
     ask: projectEnquiry(p.name),
@@ -85,17 +85,20 @@ export function matchBudget(o, budget) {
   return o.price[0] < to && o.price[1] >= from;
 }
 
+/** The locality after the builder: "Kokapet" for both "Builder · Kokapet" and "Builder · Neopolis, Kokapet". */
+const localityOf = (by) => (by.split(' · ')[1] || '').split(', ').pop();
+
 /** The listing rows of one type, ready for search: card data plus a lower-case haystack and the locality. */
 export function searchable(type) {
   const rows = listings[type] || [];
   const places = {};
   rows.forEach((r) => {
-    const l = (r.by || '').split(' · ')[1];
+    const l = localityOf(r.by || '');
     if (l) places[l] = 0;
   });
   const items = rows.map((p, k) => {
     const card = cardItem(p, type, k);
-    const place = Object.keys(places).find((l) => p.by === l || p.by.endsWith('· ' + l)) || '';
+    const place = Object.keys(places).find((l) => p.by === l || localityOf(p.by) === l) || '';
     if (place) places[place]++;
     return {
       key: p.name,

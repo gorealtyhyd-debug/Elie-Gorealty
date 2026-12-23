@@ -5,6 +5,7 @@ import Overview from './Overview';
 import Price from './Price';
 import MasterPlan from './MasterPlan';
 import Walkthrough from './Walkthrough';
+import WalkthroughSoon from './WalkthroughSoon';
 import Gallery from './Gallery';
 import Amenities from './Amenities';
 import Similar from './Similar';
@@ -24,6 +25,7 @@ export default function ProjectPage({ p }) {
     price: () => <Price p={p} />,
     master: () => p.master && <MasterPlan m={p.master} />,
     walk: () => p.walk && <Walkthrough w={p.walk} />,
+    'walk-soon': () => p.walkSoon && <WalkthroughSoon w={p.walkSoon} />,
     gallery: () => p.gallery && <Gallery photos={p.gallery} />,
     amenities: () => p.amenities && <Amenities a={p.amenities} texts={p.project?.amenities} />,
     sm: () => p.similar && <Similar h2={p.similar.h2} cfg={p.similarCfg} />,

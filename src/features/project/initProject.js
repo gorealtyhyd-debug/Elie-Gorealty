@@ -96,6 +96,9 @@ export default function initProject(env, C, PLAN) {
     p.style.right = 'auto';
     p.style.left = x0 + b.at[0] * s - 8 + 'px';
     p.style.top = y0 + b.at[1] * s - 8 + 'px';
+    /* the label moves to the right of the dot when it would run off the left edge */
+    const l = p.querySelector('span');
+    if (C.tidy) p.classList.toggle('flip', bb.left + x0 + b.at[0] * s - 24 - l.offsetWidth < 10);
   }
   {
     const im = $('.ov-t img');
@@ -233,6 +236,7 @@ export default function initProject(env, C, PLAN) {
     box.appendChild(cd);
     const card = () => {
       const it = items[cur];
+      box.classList.toggle('card', !!it);
       if (!it) {
         cd.classList.remove('on');
         return;
@@ -319,6 +323,65 @@ export default function initProject(env, C, PLAN) {
     addEventListener('resize', draw);
     document.addEventListener('fullscreenchange', () => setTimeout(draw, 80));
     draw();
+    /* keep pins off their neighbours, then put the zoom buttons in a corner without pins */
+    const zb = $('.mp-z', mp),
+      ps = $$('.mp-p', mp),
+      home = ps.map((p) => [parseFloat(p.style.left) / 100, parseFloat(p.style.top) / 100, p.classList.contains('s')]);
+    const tidy = () => {
+      const w = inn.offsetWidth,
+        h = inn.offsetHeight;
+      if (!w || !ps.length) return;
+      const at = home.map(([x, y, s]) => ({ x: x * w, y: y * h, s })),
+        min = ps[0].offsetWidth * 0.96;
+      for (let k = 0; k < 24; k++)
+        at.forEach((a, i) =>
+          at.forEach((b, j) => {
+            if (j <= i) return;
+            let dx = b.x - a.x,
+              dy = b.y - a.y,
+              d = Math.hypot(dx, dy);
+            if (d >= min) return;
+            if (d < 0.1) {
+              dx = d = 1;
+              dy = 0;
+            }
+            const m = min - d,
+              ma = a.s === b.s ? 0.5 : a.s ? 1 : 0;
+            a.x -= (dx / d) * m * ma;
+            a.y -= (dy / d) * m * ma;
+            b.x += (dx / d) * m * (1 - ma);
+            b.y += (dy / d) * m * (1 - ma);
+          })
+        );
+      ps.forEach((p, i) => {
+        p.style.left = ((at[i].x / w) * 100).toFixed(2) + '%';
+        p.style.top = ((at[i].y / h) * 100).toFixed(2) + '%';
+      });
+      if (!zb) return;
+      const W = box.clientWidth,
+        H = box.clientHeight,
+        r = ps[0].offsetWidth / 2,
+        l1 = 170,
+        l2 = 62,
+        ox = (W - w) / 2,
+        oy = (H - h) / 2;
+      const under = (c) => {
+        const zw = c[2] ? l2 : l1,
+          zh = c[2] === 'v' ? l1 : l2;
+        return at.filter((a) => {
+          const x = a.x + ox,
+            y = a.y + oy;
+          return (c[1] === 'r' ? x + r > W - zw : x - r < zw) && (c[0] === 'b' ? y + r > H - zh : y - r < zh);
+        }).length;
+      };
+      box.dataset.z = ['br', 'tr', 'tl', 'bl', 'brv', 'trv', 'tlv', 'blv', 'brs', 'trs', 'tls', 'bls'].reduce((a, c) =>
+        under(c) < under(a) ? c : a
+      );
+    };
+    if (C.tidy) {
+      tidy();
+      addEventListener('resize', tidy);
+    }
   }
 
   /* ---- brochure pages: choose a home type, enlarge its plan ---- */
@@ -444,12 +507,16 @@ export default function initProject(env, C, PLAN) {
           inn.style.setProperty('--s', 1.12);
         }
       }
+      /* on wide screens a tidy page keeps the slide that shows every pin (see tidy below) */
       const bx = $('.am-im', am),
         ov = Math.max(0, (inn.offsetWidth - bx.clientWidth) / 2);
-      inn.style.setProperty(
-        '--px',
-        ov > 60 ? Math.max(-ov, Math.min(ov, ((50 - parseFloat(p.style.left)) / 100) * inn.offsetWidth)) + 'px' : '0px'
-      );
+      if (!C.tidy || innerWidth <= 760)
+        inn.style.setProperty(
+          '--px',
+          ov > 60
+            ? Math.max(-ov, Math.min(ov, ((50 - parseFloat(p.style.left)) / 100) * inn.offsetWidth)) + 'px'
+            : '0px'
+        );
       const l = $$('.am-l button', am)[a],
         box = $('.am-l', am);
       if (l && box.scrollWidth > box.clientWidth)
@@ -474,5 +541,72 @@ export default function initProject(env, C, PLAN) {
     $('.nx', am).addEventListener('click', () => set(a + 1, true));
     /* nothing is open until a pin is clicked */ pins.forEach((q) => q.setAttribute('aria-pressed', 'false'));
     ims.forEach((m) => m.classList.remove('on'));
+    /* the site plan is cropped to fill the section: slide it towards its pins, keep the rest inside the edge, and keep pins off each other */
+    const home = pts.map((p) => [parseFloat(p.style.left) / 100, parseFloat(p.style.top) / 100]);
+    const tidy = () => {
+      const bx = $('.am-im', am),
+        W = bx.clientWidth,
+        H = bx.clientHeight,
+        w = inn.offsetWidth,
+        h = inn.offsetHeight;
+      if (!w || !pts.length) return;
+      if (innerWidth <= 760) {
+        pts.forEach((p, i) => {
+          p.style.left = home[i][0] * 100 + '%';
+          p.style.top = home[i][1] * 100 + '%';
+        });
+        inn.style.setProperty('--py', '0px');
+        return;
+      }
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v)),
+        size = pts.map((p) => p.offsetWidth - 24);
+      const slide = (lo, hi, len, view) => {
+        const ov = Math.max(0, (len - view) / 2),
+          at = len / 2 - (lo + hi) / 2;
+        return lo - (len - view) / 2 >= 34 && hi - (len - view) / 2 <= view - 34 ? 0 : clamp(at, -ov, ov);
+      };
+      const xs = home.map((q) => q[0] * w),
+        ys = home.map((q) => q[1] * h);
+      const px = slide(Math.min(...xs), Math.max(...xs.map((x, i) => x + size[i])), w, W),
+        py = slide(Math.min(...ys), Math.max(...ys), h, H);
+      const ox = (W - w) / 2 + px,
+        oy = (H - h) / 2 + py,
+        at = home.map((q, i) => ({ x: xs[i] + ox, y: ys[i] + oy }));
+      const hd = $('.am-h', am),
+        hr = hd ? hd.offsetLeft + hd.offsetWidth : 0,
+        hb = hd ? hd.offsetTop + hd.offsetHeight + 34 : 40;
+      const keep = () =>
+        at.forEach((q, i) => {
+          q.x = clamp(q.x, 40, W - size[i] - 16);
+          q.y = clamp(q.y, q.x - 34 < hr ? hb : 40, H - 40);
+        });
+      keep();
+      for (let k = 0; k < 30; k++) {
+        at.forEach((a, i) =>
+          at.forEach((b, j) => {
+            if (j <= i) return;
+            const dx = Math.min(a.x + size[i], b.x + size[j]) - Math.max(a.x, b.x) + 32,
+              dy = 54 - Math.abs(a.y - b.y);
+            if (dx <= 0 || dy <= 0) return;
+            const v = b.y >= a.y ? 1 : -1;
+            a.y -= (v * dy) / 2;
+            b.y += (v * dy) / 2;
+          })
+        );
+        keep();
+      }
+      inn.style.setProperty('--px', px + 'px');
+      inn.style.setProperty('--py', py + 'px');
+      pts.forEach((p, i) => {
+        p.style.left = (((at[i].x - ox) / w) * 100).toFixed(2) + '%';
+        p.style.top = (((at[i].y - oy) / h) * 100).toFixed(2) + '%';
+      });
+    };
+    if (C.tidy) {
+      tidy();
+      im0.addEventListener('load', tidy);
+      addEventListener('resize', tidy);
+      document.fonts?.ready.then(tidy);
+    }
   }
 }
