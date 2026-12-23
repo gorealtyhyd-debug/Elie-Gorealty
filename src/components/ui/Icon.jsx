@@ -1,5 +1,6 @@
 /* Line icons used across the site (24 x 24, stroked by the .i class in the design CSS). */
 const PATHS = {
+  globe: ['M3.4 12h17.2M12 3.4c2.6 2.5 3.8 5.4 3.8 8.6s-1.2 6.1-3.8 8.6c-2.6-2.5-3.8-5.4-3.8-8.6s1.2-6.1 3.8-8.6z'],
   close: ['M6 6l12 12M18 6 6 18'],
   home: ['M3.5 11 12 4l8.5 7', 'M5.5 9.5V20h13V9.5'],
   grid: null,
@@ -47,6 +48,7 @@ const EXTRA = {
       <path d="M5.5 8v8M10 6h10M10 12h7M10 18h10" />
     </>
   ),
+  globe: <circle cx="12" cy="12" r="8.6" />,
   faq: <circle cx="12" cy="12" r="8.5" />,
   about: <circle cx="12" cy="8" r="3.6" />,
   mail: <rect x="3.5" y="5.5" width="17" height="13" rx="2" />,
