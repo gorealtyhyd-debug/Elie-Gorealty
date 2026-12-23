@@ -60,14 +60,14 @@ function nearest(word, known) {
   return found;
 }
 
-/** The known words a typed word stands for: the start of a word first, then part of one, then the closest spelling. */
+/** The known words a typed word stands for: the start of a word first, then the end of one, then the closest spelling. */
 function lookUp(word, { known, joined }) {
   if (/^[\d.]+$/.test(word)) return known.filter((k) => (word.length > 2 ? k.startsWith(word) : k === word));
   if (word.length < 3 && known.includes(word)) return [word];
   const starts = known.filter((k) => k.startsWith(word));
   if (starts.length) return starts;
   if (word.length > 3) {
-    const inside = [...joined.filter((k) => k.startsWith(word)), ...known.filter((k) => k.includes(word))];
+    const inside = [...joined.filter((k) => k.startsWith(word)), ...known.filter((k) => k.endsWith(word))];
     if (inside.length) return inside;
   }
   const close = nearest(word, known);

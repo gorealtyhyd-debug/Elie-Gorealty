@@ -13,9 +13,6 @@
  .hdr-rt{gap:8px}
 }
 @media (max-width:560px){.hdr:not(.scr){height:60px;padding:0 6px 0 18px}.hdr.scr{height:62px}}
-/* phone action bar */
-.mbar{background:rgba(12,22,40,.46)!important;border-color:rgba(255,255,255,.28)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 24px 46px -20px rgba(6,12,24,.7);-webkit-backdrop-filter:blur(20px) saturate(170%)!important;backdrop-filter:blur(20px) saturate(170%)!important}
-.mbar a:not(:last-child){background:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 /* walkthrough controls: real glass whenever the picture rests, a lighter version of it while walking so the movement stays smooth */
 .wk-s .wk-tl button,.wk-s .wk-ch button:not([aria-current=true]),.wk-s .wk-go button,.wk-s .wk-map,.wk-s .wk-hint{background-color:rgba(12,22,40,.34);background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 30px -16px rgba(0,0,0,.6)}
 .wk-s .wk-go button:active,.wk-s.walking .wk-go button:first-child{background-color:transparent;background-image:linear-gradient(120deg,#C9A877,#E9D3A8)}

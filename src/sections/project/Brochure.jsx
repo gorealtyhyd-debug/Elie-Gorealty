@@ -10,8 +10,18 @@ export default function Brochure({ b }) {
       <div className="bkc">
         <Img src={b.img} alt="" style={b.pos ? { objectPosition: b.pos } : undefined} />
         <span style={css(b.tstyle)}>{b.top}</span>
-        <Raw as="b" style={css(b.bstyle)} html={b.name} />
-        {b.bottom && <span style={css(b.bottomStyle)}>{b.bottom}</span>}
+        {b.fit ? (
+          /* name and builder in one block at the foot, sized to the cover's width */
+          <div className="bkt">
+            <Raw as="b" style={{ '--bf': b.fit[0], '--bw': b.fit[1] }} html={b.name} />
+            {b.bottom && <span>{b.bottom}</span>}
+          </div>
+        ) : (
+          <>
+            <Raw as="b" style={css(b.bstyle)} html={b.name} />
+            {b.bottom && <span style={css(b.bottomStyle)}>{b.bottom}</span>}
+          </>
+        )}
       </div>
       {b.href && (
         <a

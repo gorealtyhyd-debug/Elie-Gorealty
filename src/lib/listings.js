@@ -20,7 +20,7 @@ export function cardItem(p, type, n) {
     name: p.name,
     by: p.by,
     config: p.config || 'Configuration on request',
-    chips: [p.soon && 'Launching soon', p.size && `${p.size} sq ft`, p.completion && (dated ? `Completion ${p.completion}` : p.completion)].filter(Boolean),
+    chips: [p.tag, p.soon && 'Launching soon', p.size && `${p.size} sq ft`, p.completion && (dated ? `Completion ${p.completion}` : p.completion)].filter(Boolean),
     reg: p.soon && !p.rera ? 'RERA to be announced' : p.reraNo ? `RERA ${p.reraNo}` : p.rera ? 'RERA registered' : 'RERA on request',
     href: p.slug ? projectHref(p.slug) : null,
     ask: projectEnquiry(p.name),
@@ -88,17 +88,20 @@ export function matchBudget(o, budget) {
   return o.price[0] < to && o.price[1] >= from;
 }
 
+/** The locality after the builder: "Kokapet" for both "Builder · Kokapet" and "Builder · Neopolis, Kokapet". */
+const localityOf = (by) => (by.split(' · ')[1] || '').split(', ').pop();
+
 /** The listing rows of one type, ready for search: card data plus the locality and the words it can be found by. */
 export function searchable(type) {
   const rows = listings[type] || [];
   const places = {};
   rows.forEach((r) => {
-    const l = (r.by || '').split(' · ')[1];
+    const l = localityOf(r.by || '');
     if (l) places[l] = 0;
   });
   const items = rows.map((p, k) => {
     const card = cardItem(p, type, k);
-    const place = Object.keys(places).find((l) => p.by === l || p.by.endsWith('· ' + l)) || '';
+    const place = Object.keys(places).find((l) => p.by === l || localityOf(p.by) === l) || '';
     if (place) places[place]++;
     const item = {
       key: p.name,
@@ -113,7 +116,8 @@ export function searchable(type) {
     };
     item.text = [
       TYPE_WORDS[type],
-      ...[p.by, p.config, p.size, p.completion, p.completion && MONTHS[monthOf(p.completion)], p.reraNo, place.replace(' ', '')],
+      ...[p.by, p.config, p.size, p.completion, p.reraNo, place.replace(' ', '')],
+      p.completion && MONTHS[monthOf(p.completion)],
       p.rera && 'rera approved registered',
       p.soon && 'launching soon upcoming',
       p.launch && 'new launch',
@@ -147,7 +151,7 @@ function readQuery(q) {
       return ' ';
     })
     /* a lone digit is the start of "4 BHK" */
-    .replace(/(?<=^| )[1-9](?= |$)/g, (n) => (want.add(+n), ' '));
+    .replace(/(?<=^| )[1-6](?= |$)/g, (n) => (want.add(+n), ' '));
   return { want: [...want], words: rest.split(' ').filter(Boolean) };
 }
 

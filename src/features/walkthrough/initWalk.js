@@ -129,7 +129,7 @@ export default function initWalk(env, C) {
   const toFilm = t => { const q = pose(t); ft = t; fv = 0; mode = 'film'; path = null; dest = null; join = false; off = { x: me.x - q.x, z: me.z - q.z, y: wrap(me.yaw - q.y), p: me.pit + .04 }; lk = { y: 0, p: 0, t: 0 }; };
   const rejoin = () => { if (mode === 'film' || join) return; const t = nearestT(), q = pose(t); if (Math.hypot(q.x - me.x, q.z - me.z) < 1.4 || !walkTo(q.x, q.z)) toFilm(t); else { join = true; dest = null; } };
 
-  const room = () => { let b = null; for (const r of PLAN.rooms) if (me.x >= r[1] && me.x <= r[3] && me.z >= r[2] && me.z <= r[4]) b = r; return !b ? '' : b[0] || 'Passage'; };
+  const room = () => { if (C.tidy) for (const k in W.stops) { const q = W.stops[k]; if (Math.hypot(q.x - me.x, q.z - me.z) < 1) return q.name; } let b = null; for (const r of PLAN.rooms) if (me.x >= r[1] && me.x <= r[3] && me.z >= r[2] && me.z <= r[4]) b = r; return !b ? '' : b[0] || 'Passage'; };
   function walkTo(x, z, d) { if (!grid) return false; const p = WALK_CORE.path(grid, me.x, me.z, x, z); if (!p) return false; mode = 'free'; join = false; path = round(p); pi = 1; dest = d || null; lk.t = 0; kick(); return true; }
   const label = () => { const on = tour; play.setAttribute('aria-pressed', on); $('span', play).textContent = on ? 'Pause' : 'Guided tour'; S.classList.toggle('playing', on); };
   const stopTour = () => { if (tour) { tour = false; label(); } };

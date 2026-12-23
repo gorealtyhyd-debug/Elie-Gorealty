@@ -41,6 +41,8 @@ window.WALK_CORE = (() => {
     const pack = den => { const L = charts.map((c, i) => { c.w = Math.max(2, Math.ceil((c.u1 - c.u0) * den * c.d)) + 4; c.h = Math.max(2, Math.ceil((c.v1 - c.v0) * den * c.d)) + 4; return [i, c]; }).sort((a, b) => b[1].h - a[1].h || b[1].w - a[1].w || a[0] - b[0]); let x = 0, y = 0, row = 0; for (const [, c] of L) { if (c.w > SIZE) return false; if (x + c.w > SIZE) { x = 0; y += row; row = 0; } if (!row) row = c.h; if (y + c.h > SIZE) return false; c.x = x; c.y = y; x += c.w; } return true; };
     let lo = 1, hi = 24; for (let i = 0; i < 14; i++) { const k = (lo + hi) / 2; pack(k) ? lo = k : hi = k; } lo = Math.floor(lo * 100) / 100; pack(lo);
     parts.forEach(p => { const uv2 = new Float32Array(p.n * 2); if (p.lit) { const a = p.g.attributes.position.array; for (let t = 0; t < p.n / 3; t++) { const c = p.ch[p.face[t]]; for (let k = 0; k < 3; k++) { const q = t * 9 + k * 3, u = c.ax === 0 ? a[q + 2] : a[q], v = c.ax === 1 ? a[q + 2] : a[q + 1]; uv2[(t * 3 + k) * 2] = (c.x + 2 + (u - c.u0) / Math.max(1e-4, c.u1 - c.u0) * (c.w - 4)) / SIZE; uv2[(t * 3 + k) * 2 + 1] = (c.y + 2 + (v - c.v0) / Math.max(1e-4, c.v1 - c.v0) * (c.h - 4)) / SIZE; } } } p.uv2 = uv2; });
+    /* curtains and bed-head panels stop at the end of their own room. Done after the light map layout, so finished light maps stay valid. */
+    parts.forEach(p => { const c = p.o.userData.clip; if (!c) return; const q = p.g.attributes.position.array; for (let i = c[0]; i < q.length; i += 3) q[i] = Math.min(c[2], Math.max(c[1], q[i])); });
     return { parts, density: lo };
   }
   function merge(THREE, parts, colour, index) {

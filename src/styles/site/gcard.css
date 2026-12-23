@@ -24,13 +24,15 @@
 .gc-bg::before{width:80%;height:120%;left:-25%;top:-40%;background:rgba(232,222,205,.95)}
 .gc-bg::after{width:70%;height:110%;right:-25%;bottom:-50%;background:rgba(201,168,119,.35)}
 .gc-nm{font-family:var(--display,"Cormorant Garamond",serif);font-weight:400;font-size:25px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gc-by{margin-top:4px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mid,#5B6476);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-by{margin-top:4px;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mid,#5B6476);display:flex;flex-wrap:wrap;gap:2px .6em}
+.gc-by span{min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gc-cf{margin-top:9px;font-size:12.5px;line-height:1.35}
 .gc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
 .gc-chips span{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid rgba(21,35,61,.25);white-space:nowrap}
 .gc-ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line,rgba(21,35,61,.14))}
 .gc-chips+.gc-ft,.gc-cf+.gc-ft{margin-top:12px}
-.gc-rg{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mid,#5B6476);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gc-rg{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mid,#5B6476);line-height:1.5;min-width:0}
+.gc-rg span{white-space:nowrap}
 .gc-rg::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#3E9B6B;margin-right:6px;vertical-align:middle}
 .gc-enq{flex:none;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 5px 0 14px;border-radius:999px;background:var(--ink,#15233D);color:var(--paper,#FBF8F2);font-size:10px;letter-spacing:.18em;text-transform:uppercase;transition:background .3s}
 .gc-enq i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--paper,#FBF8F2);color:var(--ink,#15233D)}
