@@ -4,7 +4,7 @@
   --ink:#15233D; --ink-deep:#0C1628; --ink-mid:#5B6476; --ink-soft:#8A919E;
   --brass:#A98B5D; --line:rgba(21,35,61,.14); --line-lt:rgba(251,248,242,.22);
   --display:"Cormorant Garamond",Georgia,serif;
-  --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Jost","Jost Extra",system-ui,-apple-system,"Segoe UI",sans-serif;
   --gx:clamp(20px,5vw,72px);
   --ease:cubic-bezier(.2,.7,.2,1);
 }
@@ -338,6 +338,7 @@ button{cursor:pointer;background:none;border:0}
 .ps.run .ps-st.on::after,.ps.run .ps-prog i{animation-play-state:running}
 @keyframes psbar{to{transform:scaleX(1)}}
 .ps-ph,.ps-more,.ps-mhead{display:none}
+.ps-more b{font-weight:500}
 /* phone and tablet: the step on the film, all ten steps in a glass bottom sheet (design T9) */
 @media (max-width:980px){
  .ps{flex-direction:column;min-height:0;padding-top:clamp(88px,12vw,104px)}
