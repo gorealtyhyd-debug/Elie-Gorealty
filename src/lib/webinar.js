@@ -9,12 +9,14 @@ const at = (date, time) => new Date(Date.parse(`${date}T${time}:00Z`) - IST);
 
 /** The webinar times still open for booking: [{ date, times: [Date] }], soonest first. */
 export function openDays(now = new Date()) {
-  const { days, times, special, weeksAhead, noticeHours } = webinar;
+  const { days, times, special, monthsAhead, noticeHours } = webinar;
   const today = Date.parse(new Date(now.getTime() + IST).toISOString().slice(0, 10));
   const from = now.getTime() + noticeHours * 3600 * 1000;
+  const t = new Date(today);
+  const last = Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + monthsAhead + 1, 0);
   const out = [];
-  for (let i = 0; i <= weeksAhead * 7; i++) {
-    const d = new Date(today + i * DAY);
+  for (let day = today; day <= last; day += DAY) {
+    const d = new Date(day);
     const date = d.toISOString().slice(0, 10);
     const starts = (special[date] ?? (days.includes(d.getUTCDay()) ? times : []))
       .map((t) => at(date, t))
