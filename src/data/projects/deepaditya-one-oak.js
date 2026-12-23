@@ -39,7 +39,7 @@ const project = {
       ['Price', 'On request'],
     ],
     h1Style: 'font-size:clamp(104px,15vw,220px)',
-    rep: 'Representative image',
+    rep: null,
     crumb: ['Apartments', '/apartments'],
     crumbName: 'One Oak',
     badge: {
@@ -71,7 +71,6 @@ const project = {
     cls: 'ov',
     type: 'brief',
     img: '/assets/projects/deepaditya-one-oak/gallery/deepaditya-one-oak-apartments-manchirevula-penthouse-terrace-pool.webp',
-    imgRep: 'Representative image',
     h2: 'One Oak, <em>in brief.</em>',
     p: 'One Oak is a residential project by Deepaditya Developers in Manchirevula, Hyderabad, with 3 & 4 BHK Apartments of 4,240 – 7,800 sft. The completion date on record is Dec 2027. RERA number P02400004291.',
     facts: [
