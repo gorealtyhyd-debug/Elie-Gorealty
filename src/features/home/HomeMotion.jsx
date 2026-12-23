@@ -31,19 +31,21 @@ export default function HomeMotion() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    /* in-page links glide */
+    /* in-page links glide. Caught on the way down, before Next's <Link> can make its own jump: two scrolls at
+       once stop each other part of the way. */
     const glide = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
       const a = e.target.closest('a[href^="#"]');
-      if (!a || e.defaultPrevented) return;
-      const id = a.getAttribute('href');
-      const t = id.length > 1 && document.querySelector(id);
-      if (t) {
-        e.preventDefault();
-        lenis.scrollTo(t, { offset: 0, duration: 1.4 });
-        history.replaceState(null, '', id);
-      }
+      const id = a?.getAttribute('href');
+      const t = id?.length > 1 && document.querySelector(id);
+      if (!t) return;
+      e.preventDefault();
+      stopAligning();
+      history.replaceState(null, '', id);
+      /* after the click has closed the phone menu, which holds scrolling while it is open */
+      setTimeout(() => lenis.scrollTo(t, { offset: 0, duration: 1.4, force: true }), 0);
     };
-    document.addEventListener('click', glide);
+    document.addEventListener('click', glide, true);
 
     const ctx = gsap.context(() => {
       gsap
@@ -86,14 +88,28 @@ export default function HomeMotion() {
     /* trigger positions once fonts and images have settled */
     const refresh = () => ScrollTrigger.refresh();
     addEventListener('load', refresh);
-    /* arriving with #enquire etc. in the address */
-    if (location.hash.length > 1)
-      setTimeout(() => document.querySelector(location.hash) && lenis.scrollTo(location.hash, { immediate: true }), 50);
+    /* arriving with #process etc. in the address: go there, and stay on it while fonts and pictures above
+       are still changing the page height, until the visitor scrolls */
+    const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    const align = () => lenis.scrollTo(target, { immediate: true, force: true });
+    const holding = new ResizeObserver(align);
+    const INPUT = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    const stopAligning = () => {
+      holding.disconnect();
+      clearTimeout(holdTimer);
+      INPUT.forEach((n) => removeEventListener(n, stopAligning));
+    };
+    const holdTimer = setTimeout(() => stopAligning(), 4000);
+    if (target) {
+      holding.observe(document.body);
+      INPUT.forEach((n) => addEventListener(n, stopAligning, { passive: true }));
+    }
 
     return () => {
       io.disconnect();
       removeEventListener('load', refresh);
-      document.removeEventListener('click', glide);
+      document.removeEventListener('click', glide, true);
+      stopAligning();
       ctx.revert();
       gsap.ticker.remove(tick);
       lenis.destroy();

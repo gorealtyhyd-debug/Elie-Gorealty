@@ -153,6 +153,3 @@ export const offices = [
   ['Dubai', 'NRI desk'],
   ['USA', 'Cumming, GA'],
 ];
-
-export const credits =
-  'Film and photography: Pexels · Project photographs © respective developers · City photography: Wikimedia Commons (CC BY-SA)';
