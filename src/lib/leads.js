@@ -155,7 +155,8 @@ export function normalisePhone(p) {
 
 /**
  * Sends a lead to the CRM. `lead` has name and phone, and optionally email, interest, message and form (which form
- * it came from); `extra` adds more CRM fields. Never throws: the visitor's WhatsApp message is the backup.
+ * it came from); `extra` adds more CRM fields. Never throws: true when the CRM
+ * has the lead, false when it could not be sent (the form then offers a call or WhatsApp).
  */
 export async function sendLead({ name, phone, email = '', interest, message, form }, extra = {}) {
   if (!site.leadWebhook) return false;
@@ -177,7 +178,12 @@ export async function sendLead({ name, phone, email = '', interest, message, for
     other_fields: fields,
   });
   try {
-    const r = await fetch(site.leadWebhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+    const r = await fetch(site.leadWebhook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body,
+      signal: AbortSignal.timeout?.(20000),
+    });
     return r.ok;
   } catch {
     return false;
