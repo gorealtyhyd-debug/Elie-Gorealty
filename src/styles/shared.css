@@ -41,6 +41,9 @@ html.eqp-lock{overflow:hidden}
 .eqp-f input:focus,.eqp-f select:focus{border-color:#a98b5d}
 .eqp-f.bad input{border-color:#e5261f}
 .eqp-err{font-size:12px;color:#e5261f}
+.eqp-fail{grid-column:1/-1;font-size:15px;line-height:1.55;color:#c01f19}
+.eqp-fail a{color:#15233d;font-weight:500;text-underline-offset:3px}
+.eqp-btn[aria-disabled=true]{opacity:.65;cursor:progress}
 .eqp-btn{justify-self:start;display:inline-flex;align-items:center;gap:10px;background:#15233d;color:#fff;border:0;border-radius:99px;padding:18px 48px;font:500 12.5px 'Jost','Jost Extra',sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:background .25s}
 .eqp-btn:hover{background:#a98b5d}
 .eqp-done .eqp-dh{font:300 clamp(40px,4.5vw,60px)/1.05 'Cormorant Garamond',Georgia,serif;margin-top:16px}

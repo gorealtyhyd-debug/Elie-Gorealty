@@ -21,8 +21,8 @@ const zoneFor = (c) => (c.iso === 'IN' ? '' : c.zones.includes(visitorZone()) ? 
 /**
  * The Enquire now popup: a full-screen paper overlay with a short form.
  * Any link to #enquire (or /#enquire) on any page opens it instead of scrolling. A link can name a project with
- * data-project="Western Marina" to pre-select it. Sending opens WhatsApp with the details filled in, and the same
- * details go to the CRM (Privyr) with the lead source and UTM parameters.
+ * data-project="Western Marina" to pre-select it. The details go to the CRM (Privyr) with the
+ * lead source and UTM parameters. WhatsApp is only offered, as a link, when sending fails.
  * An NRI link can also carry a webinar time the visitor already chose: data-slot (ISO date) and data-zone (their city).
  * A link with data-tour asks for a live video tour: no webinar time, and the message and the lead say "live tour".
  * "I'm an NRI" swaps the left side for the webinar video and adds a button that opens the webinar calendar (days and times: data/webinar.js).
@@ -35,6 +35,9 @@ export default function EnquiryPopup() {
   const [message, setMessage] = useState('');
   const [bad, setBad] = useState(null);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(null); // sending failed: a WhatsApp link with the same details
+  const opened = useRef(0);
   const [nri, setNri] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -81,6 +84,9 @@ export default function EnquiryPopup() {
       setMessage('');
       setBad(null);
       setSent(false);
+      setSending(false);
+      setFailed(null);
+      opened.current += 1;
       setOpen(true);
     };
     const onPrefill = (e) => {
@@ -121,8 +127,9 @@ export default function EnquiryPopup() {
   const options = project && !list.includes(project) ? [project, ...list] : list;
   const interest = picked || project || options[0];
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
+    if (sending) return;
     const f = e.currentTarget;
     const n = name.trim();
     const wrong = {
@@ -149,8 +156,10 @@ export default function EnquiryPopup() {
           ? ` I'm an NRI and would like to book the webinar on ${inIndia} India time${atHome ? ` (${atHome})` : ''}.`
           : " I'm an NRI. Please tell me about the next webinar.";
     const text = `Hi GoRealty, I'm ${d.name} (${d.phone}).${booking} I'm interested in: ${d.interest}.${d.message ? ' ' + d.message : ''}`;
-    window.open(whatsapp(text), '_blank', 'noopener');
-    sendLead(
+    setFailed(null);
+    setSending(true);
+    const visit = opened.current;
+    const ok = await sendLead(
       { ...d, form: tour ? 'Live tour booking' : nri ? 'NRI webinar booking' : 'Enquire now popup' },
       {
         'Living In': nri ? 'Abroad (NRI)' : 'India',
@@ -159,7 +168,10 @@ export default function EnquiryPopup() {
         'Webinar Slot (Visitor time)': webinar ? atHome : null,
       }
     );
-    setSent(true);
+    if (visit !== opened.current) return; // closed and opened again while sending
+    setSending(false);
+    if (ok) setSent(true);
+    else setFailed(whatsapp(text));
   };
 
   return (
@@ -233,10 +245,10 @@ export default function EnquiryPopup() {
             </p>
             <p className="eqp-lead">
               {tour
-                ? 'WhatsApp has opened with your message. Send it there and an advisor will fix a time for your live tour.'
+                ? 'An advisor will contact you soon to fix a time for your live tour.'
                 : nri && slot
-                  ? `You asked for ${longDate(slot, INDIA)}, ${clock(slot, INDIA)} India time. WhatsApp has opened with your message. Send it there and an advisor will confirm your webinar slot.`
-                  : 'WhatsApp has opened with your message. Send it there and an advisor will reply within working hours.'}
+                  ? `You asked for ${longDate(slot, INDIA)}, ${clock(slot, INDIA)} India time. An advisor will contact you soon to confirm your webinar slot.`
+                  : 'An advisor will contact you within working hours.'}
             </p>
             <button type="button" className="eqp-btn" onClick={() => setOpen(false)}>
               Back to the site
@@ -313,8 +325,24 @@ export default function EnquiryPopup() {
                 onChange={(e) => setMessage(e.target.value)}
               />
             </div>
-            <button className="eqp-btn" type="submit">
-              {tour ? 'Book my live tour' : nri && days.length ? 'Confirm my booking' : 'Send enquiry'}{' '}
+            {failed && (
+              <p className="eqp-fail" role="alert">
+                Sorry, we could not send your details. Please try again, call{' '}
+                <a href={`tel:${site.phone}`}>{site.phoneLabel}</a> or{' '}
+                <a href={failed} target="_blank" rel="noopener">
+                  send them on WhatsApp
+                </a>
+                .
+              </p>
+            )}
+            <button className="eqp-btn" type="submit" aria-disabled={sending}>
+              {sending
+                ? 'Sending…'
+                : tour
+                  ? 'Book my live tour'
+                  : nri && days.length
+                    ? 'Confirm my booking'
+                    : 'Send enquiry'}{' '}
               <span aria-hidden="true">→</span>
             </button>
           </form>
