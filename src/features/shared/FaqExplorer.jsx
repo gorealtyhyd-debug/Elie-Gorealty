@@ -15,7 +15,7 @@ const pad = (n) => String(n).padStart(2, '0');
  * The help centre (frozen design: round topic photos on the hero's edge, no cards): a dark hero with search, one row of
  * eight round topic photos sitting on the hero's bottom edge, then the chosen topic's
  * numbered questions beside a "Still have a question?" card. A topic can be linked to directly, e.g.
- * /faqs#home-loans. Every answer is in the page for search engines; the ones not shown are only hidden.
+ * /faqs#home-loans, and so can one question by its number, e.g. /faqs#nri-investment-4. Every answer is in the page for search engines; the ones not shown are only hidden.
  */
 export default function FaqExplorer({ hero }) {
   const [q, setQ] = useState('');
@@ -25,11 +25,15 @@ export default function FaqExplorer({ hero }) {
 
   useEffect(() => {
     const h = location.hash.slice(1);
-    if (faqTopics.some((t) => t.id === h)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only state, read after the static HTML loads
-      setCur(h);
-      setOpen(new Set([`${h}-0`]));
-    }
+    const [, id, n] = h.match(/^(.*?)(?:-(\d+))?$/);
+    const topic = faqTopics.find((t) => t.id === id);
+    if (!topic) return;
+    const qi = n && topic.questions[n - 1] ? n - 1 : 0;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser-only state, read after the static HTML loads
+    setCur(id);
+    setOpen(new Set([`${id}-${qi}`]));
+    if (n)
+      requestAnimationFrame(() => document.getElementById(`q-${id}-${qi + 1}`)?.scrollIntoView({ block: 'center' }));
   }, []);
   useEffect(() => {
     const t = setTimeout(() => setQuery(q), 90);
