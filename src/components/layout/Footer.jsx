@@ -76,9 +76,9 @@ export default function Footer({ home = false }) {
             <div key={col.title}>
               <h4>{col.title}</h4>
               <ul>
-                {col.links.map(([label, href, interest]) => (
+                {col.links.map(([label, href]) => (
                   <li key={label + href}>
-                    <Link href={h(href)} data-project={interest}>
+                    <Link href={h(href)}>
                       {label}
                     </Link>
                   </li>

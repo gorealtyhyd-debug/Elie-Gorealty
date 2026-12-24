@@ -77,7 +77,6 @@ export default function MobileMenu({ open, onClose, home = false, active }) {
               key={r.id}
               className={`mn-row${active === r.id ? ' on' : ''}`}
               href={to(r)}
-              data-project={r.interest}
               onClick={onClose}
             >
               <span className="mn-ic">

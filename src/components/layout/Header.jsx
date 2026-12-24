@@ -154,7 +154,6 @@ export default function Header({ home = false, active, onOpenMenu }) {
               href={href(item)}
               className={isOn(item) ? 'on' : undefined}
               aria-current={!home && active === item.id ? 'page' : undefined}
-              data-project={item.interest}
             >
               {item.icon && <Icon name={item.icon} />}
               {item.label}

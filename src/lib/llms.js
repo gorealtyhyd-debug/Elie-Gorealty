@@ -52,6 +52,7 @@ const mainPages = () => `## Main pages
 - [Villas in Hyderabad](${absolute('/villas')}): gated villa communities
 - [Open plots in Hyderabad](${absolute('/open-plots')}): coming soon, early access list
 - [Services](${absolute('/services')}): advisory, shortlisting, site visits, negotiation, legal checks, home loans, NRI desk, after-sales
+- [NRI Connect](${absolute('/nri-connect')}): end-to-end help for buyers living abroad: video tours, documentation, Power of Attorney and webinars
 - [About GoRealty](${absolute('/about')}): the team and its four promises
 - [FAQs](${absolute('/faqs')}): buying, selling, RERA, legal, loans, taxes and GST, NRI investment, Vastu
 `;
