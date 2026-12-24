@@ -1,260 +1,232 @@
 import Link from 'next/link';
 import Img from '@/components/ui/Img';
 import Icon from '@/components/ui/Icon';
-import WebinarVideo from '@/components/forms/WebinarVideo';
-import { NriCity, NriClock, NriSlots } from '@/features/nri/NriClock';
-import { faqTopics } from '@/data/faqs';
+import { NriCity, NriClocks, TimeIn } from '@/features/nri/NriClock';
+import NriBooking from '@/features/nri/NriBooking';
+import NriSteps from '@/features/nri/NriSteps';
 import { nriInterest } from '@/data/home';
-import { nriDocuments, nriHelp, nriPoa, nriSteps, nriTours } from '@/data/nri';
-import { projects } from '@/data/projects';
-import { projectPlace } from '@/lib/projectSeo';
+import { nriCall, nriConnectPhoto, nriHelp, nriHero, nriPapers, nriWebinarPhoto } from '@/data/nri';
 import { whatsapp } from '@/lib/whatsapp';
 
-const chat = whatsapp('Hello GoRealty, I am an NRI and would like help buying a home in Hyderabad.');
-const tours = nriTours.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p?.walk);
-const tourCount = projects.filter((p) => p.walk).length;
-// the questions about buying; selling and its taxes stay on the FAQs page
-const questions = faqTopics.find((t) => t.id === 'nri-investment').questions.filter((x) => !/TDS/.test(x.q));
+const Arrow = () => <span aria-hidden="true">→</span>;
 
-/** Opens the Enquire now popup on "I'm an NRI", with the webinar video and calendar. */
-const Book = ({ className, children }) => (
-  <Link className={className} href="/#enquire" data-project={nriInterest}>
+/** A link that opens WhatsApp with a ready message. */
+const Chat = ({ text, className, children }) => (
+  <a className={className} href={whatsapp(text)} target="_blank" rel="noopener">
     {children}
-  </Link>
+  </a>
 );
 
-/** NRI Connect: how GoRealty helps a buyer who lives abroad, end to end. The words are in data/nri.js. */
+/** NRI Connect: how GoRealty helps a buyer who lives abroad, end to end. The words and pictures are in data/nri.js. */
 export default function NriContent() {
   return (
     <NriCity>
-      <section className="nr-hero" data-dark>
-        <Img src="/assets/video/gorealty-hyderabad-city-skyline-at-sunset.webp" alt="" fetchPriority="high" />
-        <div className="nr-in">
-          <nav className="nr-crumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            {' · NRI Connect'}
-          </nav>
-          <h1 className="sv-d">
-            <span>You live abroad. </span>
-            <span>
-              {'We handle '}
-              <em>Hyderabad.</em>
-            </span>
+      <section className="nr nr-hero">
+        <p className="nr-lb">NRI Connect</p>
+        <div>
+          <div className="nr-word" role="img" aria-label="Home">
+            <div className="ho">
+              <Img src={nriHero.day} alt="" sizes="(max-width: 760px) 100vw, 50vw" fetchPriority="high" />
+            </div>
+            <div className="me">
+              <Img src={nriHero.evening} alt="" sizes="(max-width: 760px) 100vw, 50vw" fetchPriority="high" />
+            </div>
+          </div>
+          <NriClocks />
+        </div>
+        <div className="nr-hft">
+          <h1>
+            {'Your morning there. '}
+            <em>Your home here.</em>
           </h1>
           <p>
-            Buy a home here without flying in for every step. We guide you, show you the homes on video, handle the
-            documentation and stay with you from the first call to the keys.
+            We guide you, show you homes on video, handle the documentation and stay with you until you hold the keys.
           </p>
-          <div className="sv-acts">
-            <Book className="sv-btn sv-pap">Book a webinar slot</Book>
-            <a className="sv-btn sv-ln" href={chat} target="_blank" rel="noopener">
-              WhatsApp our NRI desk
+          <div className="nr-acts">
+            <a className="sv-btn nr-ink" href="#webinars">
+              Book a webinar <Arrow />
             </a>
+            <Chat
+              className="sv-btn nr-out"
+              text="Hello GoRealty, I am an NRI and would like help buying a home in Hyderabad."
+            >
+              Talk to our NRI desk
+            </Chat>
           </div>
-          <NriClock />
         </div>
       </section>
 
-      <section className="sv-sec nr-help">
-        <h2 className="sv-d">
-          {'Everything you need, '}
-          <em>from one team.</em>
-        </h2>
-        <ul>
-          {nriHelp.map(([href, title, text]) => (
-            <li key={href}>
-              <a href={href}>
-                <h3 className="sv-d">{title}</h3>
-                <p>{text}</p>
-                <Icon name="arrowRight" />
-              </a>
+      <section className="nr nr-over" id="overview">
+        <div className="nr-ring">
+          <div className="nr-mid">
+            <p className="nr-lb">Overview</p>
+            <h2>
+              {'Everything you need, '}
+              <em>from one team.</em>
+            </h2>
+            <p>
+              You live abroad. We do the walking, the asking and the paperwork in Hyderabad, and we keep you informed at
+              every step.
+            </p>
+          </div>
+          <ul>
+            {nriHelp.map((x) => (
+              <li key={x.href}>
+                <div className="nr-cir">
+                  <Img src={x.img} alt="" loading="lazy" sizes="260px" />
+                  <Icon d={x.d} />
+                </div>
+                <div className="nr-ct">
+                  <h3>
+                    <a href={x.href}>{x.title}</a>
+                  </h3>
+                  <p>{x.text}</p>
+                  <small>{x.points}</small>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="nr nr-how" id="how-it-works">
+        <div className="nr-hd">
+          <div>
+            <p className="nr-lb">How it works</p>
+            <h2>
+              {'From first call '}
+              <em>to the keys.</em>
+            </h2>
+          </div>
+          <p>Seven clear steps. You always know what you do, and what we do for you.</p>
+        </div>
+        <NriSteps />
+      </section>
+
+      <section className="nr nr-tour" id="virtual-tours">
+        <div className="nr-hd">
+          <div>
+            <p className="nr-lb">Virtual tours</p>
+            <h2>
+              {'One link. '}
+              <em>The whole family.</em>
+            </h2>
+          </div>
+          <p>We take you there on a live video call. You ask, we show, and your parents join from home.</p>
+        </div>
+        <div className="nr-call">
+          <div className="nr-home">
+            <Img
+              src={nriCall.home}
+              alt="A double height living room shown on a live video tour"
+              loading="lazy"
+              sizes="(max-width: 760px) 100vw, 70vw"
+            />
+            <span className="nr-live">Live from the home</span>
+            <div className="nr-say">
+              <q>{nriCall.quote.slice(1, -1)}</q>
+              <Chat
+                className="sv-btn sv-pap"
+                text="Hello GoRealty, I am an NRI and would like to book a live video tour."
+              >
+                Book a live tour <Arrow />
+              </Chat>
+            </div>
+          </div>
+          {nriCall.people.map((x) => (
+            <div className="nr-face" key={x.name}>
+              <Img
+                src={x.img}
+                alt=""
+                loading="lazy"
+                sizes="(max-width: 760px) 50vw, 26vw"
+                style={{ objectPosition: x.at }}
+              />
+              <p>
+                <b>{x.name}</b>
+                <span>
+                  <TimeIn zone={x.zone} /> there now
+                </span>
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="nr nr-docs" id="documentation">
+        <div className="nr-hd ce">
+          <p className="nr-lb">Documentation</p>
+          <h2>
+            {'The paperwork, '}
+            <em>handled for you.</em>
+          </h2>
+          <p>You send a few papers once. We prepare, check and follow up the rest.</p>
+        </div>
+        <ul className="nr-fan">
+          {nriPapers.map((x) => (
+            <li key={x.title}>
+              <div className="nr-pic">
+                <Img
+                  src={x.img}
+                  alt=""
+                  loading="lazy"
+                  sizes="(max-width: 760px) 50vw, 340px"
+                  style={{ objectPosition: x.at }}
+                />
+              </div>
+              <div className="nr-ptx">
+                <small>{x.tag}</small>
+                <h3>{x.title}</h3>
+                <p>{x.text}</p>
+              </div>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="nr-steps" id="guidance">
-        <div className="sv-sec">
-          <div className="sv-top">
-            <h2 className="sv-d">
-              {'From first call '}
-              <em>to the keys.</em>
-            </h2>
-            <p>Seven steps. At each one, your part is short and ours is clear.</p>
-          </div>
-          <div className="nr-cols" aria-hidden="true">
-            <span>Your part</span>
-            <span>Our part</span>
-          </div>
-          <ol>
-            {nriSteps.map((s) => (
-              <li key={s.title}>
-                <h3 className="sv-d">{s.title}</h3>
-                <p>
-                  <span>You</span>
-                  {s.you}
-                </p>
-                <p className="we">
-                  <span>GoRealty</span>
-                  {s.we}
-                </p>
-              </li>
-            ))}
-          </ol>
+      <section className="nr nr-web" id="webinars" data-dark>
+        <Img className="nr-bg" src={nriWebinarPhoto} alt="" loading="lazy" />
+        <div className="nr-hd ce">
+          <p className="nr-lb">Webinars</p>
+          <h2>
+            {'You choose the day. '}
+            <em>We go live.</em>
+          </h2>
+          <p>Pick any date and any time that suits your city. There are no fixed slots.</p>
         </div>
+        <NriBooking />
       </section>
 
-      <section className="nr-tour" id="virtual-tour" data-dark>
-        <div className="sv-sec">
-          <div className="sv-top">
-            <h2 className="sv-d">
-              {'See it before '}
-              <em>you fly.</em>
-            </h2>
-            <p>
-              {`Our team takes you through the site live on a video call. Before that, walk through ${tourCount} homes in 3D on this website, at any hour.`}
-            </p>
-          </div>
-          <div className="nr-tg">
-            {tours.map((p, i) => {
-              const { name, place } = projectPlace(p);
-              return (
-                <Link key={p.slug} href={`/projects/${p.slug}#walk`}>
-                  <Img
-                    src={p.walk.poster}
-                    alt={`3D walkthrough of a home at ${name}`}
-                    sizes={i ? '(max-width: 900px) 100vw, 33vw' : '(max-width: 900px) 100vw, 66vw'}
-                    loading="lazy"
-                  />
-                  <span>
-                    <b className="sv-d">{name}</b>
-                    <small>{place}</small>
-                  </span>
-                  <i>
-                    <Icon name="play" />
-                    Walk through
-                  </i>
-                </Link>
-              );
-            })}
-          </div>
-          <div className="sv-acts">
-            <a
-              className="sv-btn sv-br"
-              href={whatsapp('Hello GoRealty, I am an NRI and would like to book a live video tour.')}
-              target="_blank"
-              rel="noopener"
-            >
-              Book a live video tour
-            </a>
-            <Link className="sv-btn sv-ln" href="/apartments">
-              See all projects
+      <section className="nr nr-con" id="connect">
+        <div className="nr-ctx">
+          <p className="nr-lb">Contact us</p>
+          <h2>
+            {'Get connected '}
+            <em>with us.</em>
+          </h2>
+          <p>
+            Tell us the home you have in mind. One advisor calls you back at a time that suits your city, and stays with
+            you until you hold the keys.
+          </p>
+          <div className="nr-acts">
+            <Link className="sv-btn nr-ink" href="/#enquire" data-project={nriInterest}>
+              Enquire now <Arrow />
+            </Link>
+            <Link className="sv-btn nr-out" href="/apartments">
+              Explore more
             </Link>
           </div>
+          <p className="nr-desk">
+            Our team is in Nanakramguda, Hyderabad, with NRI desks in Dubai and Cumming, GA, USA.
+          </p>
         </div>
-      </section>
-
-      <section className="sv-sec nr-docs" id="documents">
-        <div className="sv-top">
-          <h2 className="sv-d">
-            {'We handle '}
-            <em>the documentation.</em>
-          </h2>
-          <p>You send a few papers once. We prepare, check and follow up the rest.</p>
-        </div>
-        <div className="nr-dg">
-          <div>
-            <h3>You keep ready</h3>
-            <ul>
-              {nriDocuments.you.map((d) => (
-                <li key={d}>{d}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="we">
-            <h3>We take care of</h3>
-            <ul>
-              {nriDocuments.we.map((d) => (
-                <li key={d}>
-                  <Icon d="m5 12.5 4.5 4.5L19 7.5" />
-                  {d}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-        <div className="nr-poa">
-          <h3 className="sv-d">Cannot travel to sign?</h3>
-          <ol>
-            {nriPoa.map(([t, d]) => (
-              <li key={t}>
-                <b>{t}</b>
-                <p>{d}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="nr-web" id="webinars">
-        <div className="sv-sec">
-          <div>
-            <h2 className="sv-d">
-              {'Join a webinar '}
-              <em>from your city.</em>
-            </h2>
-            <p>
-              Meet our team live, hear about the projects and localities, and ask your questions. These are the next
-              sessions, in your time and in India time.
-            </p>
-            <NriSlots />
-            <Book className="sv-btn nr-ink">Book a webinar slot</Book>
-          </div>
-          <div>
-            <WebinarVideo />
-            <p className="nr-cap">Watch a past webinar: villa communities in South Hyderabad.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="sv-sec nr-faq">
-        <div>
-          <h2 className="sv-d">
-            {'Questions NRIs '}
-            <em>ask us.</em>
-          </h2>
-          <Link className="nr-more" href="/faqs">
-            Read all FAQs
-          </Link>
-        </div>
-        <div>
-          {questions.map((x) => (
-            <details key={x.q} name="nri-faq">
-              <summary>
-                {x.q}
-                <Icon name="plus" />
-              </summary>
-              <div dangerouslySetInnerHTML={{ __html: x.a }} />
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className="sv-cta" data-dark>
-        <div className="sv-sec">
-          <div>
-            <h2 className="sv-d">
-              {'Your home in Hyderabad starts with '}
-              <em>one call.</em>
-            </h2>
-            <p>Our team is in Nanakramguda, Hyderabad, with NRI desks in Dubai and Cumming, GA, USA.</p>
-          </div>
-          <div className="sv-acts">
-            <Book className="sv-btn sv-br">Book a webinar slot</Book>
-            <a className="sv-btn sv-ln" href={chat} target="_blank" rel="noopener">
-              WhatsApp us
-            </a>
-          </div>
+        <div className="nr-cph">
+          <Img
+            src={nriConnectPhoto}
+            alt="A row of villas in Hyderabad at sunset"
+            loading="lazy"
+            sizes="(max-width: 760px) 100vw, 55vw"
+          />
         </div>
       </section>
     </NriCity>

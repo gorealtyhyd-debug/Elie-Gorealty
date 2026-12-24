@@ -53,3 +53,38 @@ export const visitorZone = () => {
     return '';
   }
 };
+
+/** The date in that time zone, 'YYYY-MM-DD' */
+export const dateIn = (d, timeZone) => {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-GB', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(d)
+      .map((x) => [x.type, x.value])
+  );
+  return `${p.year}-${p.month}-${p.day}`;
+};
+
+/** How far that time zone is ahead of UTC at that moment, in milliseconds. */
+const offset = (d, timeZone) => {
+  const p = Object.fromEntries(
+    new Intl.DateTimeFormat('en-US', {
+      timeZone,
+      hourCycle: 'h23',
+      year: 'numeric',
+      month: 'numeric',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+    })
+      .formatToParts(d)
+      .map((x) => [x.type, Number(x.value)])
+  );
+  return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - Math.floor(d.getTime() / 60000) * 60000;
+};
+
+/** The moment when a clock in that time zone shows this date and time: momentIn('2027-01-09', '08:30', 'America/New_York') */
+export const momentIn = (date, time, timeZone) => {
+  const wall = Date.parse(`${date}T${time}:00Z`);
+  const guess = wall - offset(new Date(wall), timeZone);
+  return new Date(wall - offset(new Date(guess), timeZone));
+};
