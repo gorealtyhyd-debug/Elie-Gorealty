@@ -1,6 +1,6 @@
 # GoRealty site (Next.js + Tailwind, plain JavaScript)
 
-The GoRealty Property Hub website: 8 main pages and 75 project pages, built as a plain static site (HTML, CSS, JS and
+The GoRealty Property Hub website: the main pages, 75 project pages and the search pages, built as a plain static site (HTML, CSS, JS and
 images) with no server code, ready for Hostinger or any web host.
 
 ## Run it
@@ -103,6 +103,15 @@ listed in `sitemap.xml`, and in `image-sitemap.xml` in both formats with a title
 - `robots.txt` welcomes search engines and AI crawlers (ChatGPT, Claude, Perplexity, Gemini, Apple, Bing) by name.
 - `llms.txt` and `llms-full.txt` describe the business, every project and every FAQ in plain text for AI assistants.
   They are built from the same data as the pages.
+
+- Search pages (`/hyderabad/...`, listed in `src/data/collections.js`): one page for each real kind of search, such as
+  apartments in Kokapet, 4 BHK, high-rise, under ₹5 crore or a builder's projects. Their projects, tables and answers
+  come from the project data. Keep the list short: Google treats many near-identical keyword pages as spam.
+- Every project page ends with questions and answers made from its own facts (`src/lib/projectAnswers.js`). They never
+  quote a price from the sample rate.
+- `sitemap.xml` takes each page's "last changed" date from git, so build from a full clone.
+- `npm run indexnow` tells Bing and the other IndexNow engines which live pages changed. A GitHub Action runs it daily.
+  Google does not use IndexNow: it reads the sitemap, which is submitted in Search Console.
 
 ## Add a new project
 

@@ -3,8 +3,10 @@ import PageShell from '@/components/layout/PageShell';
 import Film from '@/components/ui/Film';
 import ListingExplorer from '@/features/listings/ListingExplorer';
 import { poster } from '@/lib/media';
-import { site } from '@/data/site';
 import Img from '@/components/ui/Img';
+import CollectionLinks from '@/sections/collections/CollectionLinks';
+import ProjectIndex from '@/sections/collections/ProjectIndex';
+import ShortlistBand from './ShortlistBand';
 
 /** Copy for the two listing pages. */
 export const LISTING_COPY = {
@@ -51,25 +53,9 @@ export default function ListingPage({ type }) {
         with our team before you decide. Some photographs are illustrative and do not show the named
         project.
       </p>
-      <section className="lcta" data-dark>
-        <div>
-          <h2>
-            Not sure where to <em>start?</em>
-          </h2>
-          <p>
-            Tell us the budget and the part of the city you like. We will send back a shortlist of three, with the
-            reasons for each.
-          </p>
-        </div>
-        <div className="acts">
-          <Link className="pill pill-paper" href="/#enquire">
-            Get a shortlist
-          </Link>
-          <a className="pill pill-line" href={`tel:${site.phone}`}>
-            {site.phoneLabel}
-          </a>
-        </div>
-      </section>
+      <ProjectIndex type={type} />
+      <CollectionLinks />
+      <ShortlistBand />
     </PageShell>
   );
 }

@@ -1,3 +1,5 @@
+import { allCollections } from '@/lib/collections';
+import { lastModified } from '@/lib/lastModified';
 import { pagesWithImages } from '@/lib/pageImages';
 import { absolute } from '@/lib/seo';
 
@@ -8,15 +10,41 @@ import { absolute } from '@/lib/seo';
  */
 export const dynamic = 'force-static';
 
-const priority = (path) => (path === '/' ? 1 : path.startsWith('/projects/') ? 0.9 : 0.8);
+const LISTS = ['src/data/listings.js', 'src/data/collections.js', 'src/lib/collections.js', 'src/sections/collections'];
+
+/* The files whose changes change a page. */
+const SOURCES = {
+  '/': ['src/app/(home)', 'src/sections/home', 'src/data/home.js', 'src/data/listings.js'],
+  '/apartments': [...LISTS, 'src/app/(site)/apartments', 'src/sections/listings'],
+  '/villas': [...LISTS, 'src/app/(site)/villas', 'src/sections/listings'],
+  '/open-plots': ['src/app/(site)/open-plots', 'src/sections/open-plots'],
+  '/services': ['src/app/(site)/services', 'src/sections/services'],
+  '/about': ['src/app/(site)/about', 'src/sections/about'],
+  '/faqs': ['src/app/(site)/faqs', 'src/data/faqs.js'],
+  '/projects/eka-one': ['src/app/(site)/projects/eka-one'],
+};
+const sourcesOf = (path) => {
+  const slug = path.split('/projects/')[1];
+  return (
+    SOURCES[path] || [
+      `src/data/projects/${slug}.js`,
+      `src/data/plans/${slug}.js`,
+      'src/lib/projectAnswers.js',
+      'src/sections/project/ProjectQuestions.jsx',
+    ]
+  );
+};
 
 export default function sitemap() {
-  const now = new Date();
-  return pagesWithImages().map(({ path, images }) => ({
+  const pages = pagesWithImages().map(({ path, images }) => ({
     url: absolute(path),
-    lastModified: now,
-    changeFrequency: 'weekly',
-    priority: priority(path),
+    lastModified: lastModified(sourcesOf(path)),
     images: images.map((i) => absolute(i.src)),
   }));
+  const lists = lastModified(LISTS);
+  const searches = ['/hyderabad', ...allCollections.map((c) => c.href)].map((path) => ({
+    url: absolute(path),
+    lastModified: lists,
+  }));
+  return [...pages, ...searches];
 }

@@ -12,10 +12,11 @@ import Similar from './Similar';
 import KeepLooking from './KeepLooking';
 import Location from './Location';
 import ProjectExtras from './ProjectExtras';
+import ProjectQuestions from './ProjectQuestions';
 
 /**
  * One project's page, built from its data file. Sections appear in the order the data lists them
- * (most pages: hero, overview with price, master plan, walkthrough, gallery, amenities, keep looking, location).
+ * (most pages: hero, overview with price, master plan, walkthrough, gallery, amenities, keep looking, location). The questions and answers always come last.
  */
 export default function ProjectPage({ p }) {
   const name = p.project?.name || p.similarCfg?.me || p.hero.h1;
@@ -38,6 +39,7 @@ export default function ProjectPage({ p }) {
         const S = SECTIONS[k];
         return S ? <S key={k} /> : null;
       })}
+      <ProjectQuestions p={p} />
       {p.project && <ProjectBehaviour slug={p.slug} data={p.project} />}
     </PageShell>
   );

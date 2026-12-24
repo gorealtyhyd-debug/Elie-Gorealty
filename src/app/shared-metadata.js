@@ -13,7 +13,7 @@ export const icons = {
 /** Settings every page shares. Each page adds its own title, description and canonical address. */
 export const baseMetadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} · Hyderabad`, template: `%s — ${site.name}` },
+  title: { default: `${site.name} · Hyderabad`, template: `%s | ${site.shortName}` },
   description: site.description,
   applicationName: site.name,
   icons,

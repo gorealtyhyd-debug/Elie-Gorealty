@@ -145,6 +145,17 @@ export const footerLinks = [
       ['Book a site visit', '/#enquire'],
     ],
   },
+  {
+    title: 'Popular searches',
+    links: [
+      ['Apartments in Kokapet', '/hyderabad/apartments-in-kokapet'],
+      ['Financial District homes', '/hyderabad/apartments-in-financial-district'],
+      ['High-rise apartments', '/hyderabad/high-rise-apartments'],
+      ['Luxury and elite properties', '/hyderabad/luxury-properties'],
+      ['Under ₹5 crore', '/hyderabad/properties-under-5-crore'],
+      ['All searches', '/hyderabad'],
+    ],
+  },
 ];
 
 export const offices = [
