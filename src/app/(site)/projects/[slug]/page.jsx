@@ -3,7 +3,7 @@ import ProjectPage from '@/sections/project/ProjectPage';
 import JsonLd from '@/components/seo/JsonLd';
 import { projectBySlug, projects } from '@/data/projects';
 import { pageMeta } from '@/lib/seo';
-import { projectKeywords, projectLd, projectPlace, withSeoAlts } from '@/lib/projectSeo';
+import { projectKeywords, projectLd, projectPlace, projectTitle, withSeoAlts } from '@/lib/projectSeo';
 import { seo } from '@/data/site';
 
 /* Every project page is built ahead of time as plain HTML (no server needed to show it). */
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
   if (!p) return {};
   const { place } = projectPlace(p);
   return pageMeta({
-    title: p.title,
+    title: projectTitle(p),
     description: p.description,
     path: `/projects/${slug}`,
     image: p.hero.img,

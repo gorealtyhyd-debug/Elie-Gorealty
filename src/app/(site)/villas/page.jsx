@@ -3,7 +3,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbLd, pageMeta } from '@/lib/seo';
 
 export const metadata = pageMeta({
-  title: 'Villas in Hyderabad',
+  title: 'Luxury Villas in Hyderabad: Gated Communities',
   description:
     'Gated villa communities and triplex homes across West Hyderabad, shortlisted by GoRealty Property Hub. Search by community, builder, size or BHK.',
   path: '/villas',

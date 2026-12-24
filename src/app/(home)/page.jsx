@@ -13,14 +13,14 @@ import { pageMeta } from '@/lib/seo';
 
 export const metadata = {
   ...pageMeta({
-    title: 'GoRealty Property Hub — Premium Real Estate Advisory, Hyderabad',
+    title: 'Luxury Apartments & Villas in Hyderabad | GoRealty Property Hub',
     description:
-      "GoRealty Property Hub — Hyderabad's leading real estate investment destination. Curated premium apartments, villas and land parcels for families, NRIs and investors.",
+      'GoRealty Property Hub helps families, NRIs and investors choose elite apartments, high-rise homes and villas in Hyderabad, with floor plans, 3D walkthroughs and TS RERA details.',
     path: '/',
     keywords: ['real estate in Hyderabad', 'luxury homes in Hyderabad', 'new launch projects in Hyderabad', 'apartments in Kokapet', 'apartments in Financial District Hyderabad', 'villas in Hyderabad', 'NRI investment Hyderabad', 'best real estate advisor Hyderabad'],
     image: '/assets/video/gorealty-hyderabad-high-rise-skyline-at-dusk.webp',
   }),
-  title: { absolute: 'GoRealty Property Hub — Premium Real Estate Advisory, Hyderabad' },
+  title: { absolute: 'Luxury Apartments & Villas in Hyderabad | GoRealty Property Hub' },
 };
 
 export default function HomePage() {

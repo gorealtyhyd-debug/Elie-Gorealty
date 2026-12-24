@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "images": "node scripts/build-images.mjs",
-    "icons": "node scripts/build-icons.mjs"
+    "icons": "node scripts/build-icons.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
