@@ -38,6 +38,11 @@ export default function NriBooking() {
 
   return (
     <div className="nr-book">
+      <div className="nr-date" aria-hidden="true">
+        {label(date, { weekday: 'long' })}
+        <b>{Number(date.slice(8))}</b>
+        {label(date, { month: 'long', year: 'numeric' })}
+      </div>
       <div className="nr-cal">
         <div className="nr-mon">
           <button
@@ -112,7 +117,7 @@ export default function NriBooking() {
         </p>
         {slot && !tooSoon ? (
           <Link
-            className="sv-btn sv-pap"
+            className="sv-btn nr-ink"
             href="/#enquire"
             data-project={nriInterest}
             data-slot={slot.toISOString()}
@@ -121,7 +126,7 @@ export default function NriBooking() {
             Book this time <span aria-hidden="true">→</span>
           </Link>
         ) : (
-          <button type="button" className="sv-btn sv-pap" disabled>
+          <button type="button" className="sv-btn nr-ink" disabled>
             Book this time
           </button>
         )}

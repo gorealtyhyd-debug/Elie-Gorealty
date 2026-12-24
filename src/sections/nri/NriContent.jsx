@@ -1,11 +1,9 @@
 import Link from 'next/link';
 import Img from '@/components/ui/Img';
-import Icon from '@/components/ui/Icon';
 import { NriCity, NriClocks, TimeIn } from '@/features/nri/NriClock';
 import NriBooking from '@/features/nri/NriBooking';
-import NriSteps from '@/features/nri/NriSteps';
 import { nriInterest } from '@/data/home';
-import { nriCall, nriConnectPhoto, nriHelp, nriHero, nriPapers, nriWebinarPhoto } from '@/data/nri';
+import { nriCall, nriConnectPhoto, nriHelp, nriHero, nriPapers, nriSteps, nriWebinarPhoto } from '@/data/nri';
 import { whatsapp } from '@/lib/whatsapp';
 
 const Arrow = () => <span aria-hidden="true">→</span>;
@@ -57,31 +55,30 @@ export default function NriContent() {
       </section>
 
       <section className="nr nr-over" id="overview">
+        <div className="nr-ot">
+          <p className="nr-lb">What we do for you</p>
+          <h2>Overview</h2>
+        </div>
         <div className="nr-ring">
           <div className="nr-mid">
-            <p className="nr-lb">Overview</p>
-            <h2>
-              {'Everything you need, '}
+            <h3>
+              <span>Everything </span>
+              <span>you need, </span>
               <em>from one team.</em>
-            </h2>
-            <p>
-              You live abroad. We do the walking, the asking and the paperwork in Hyderabad, and we keep you informed at
-              every step.
-            </p>
+            </h3>
+            <p>You live abroad. We do the walking, the asking and the paperwork in Hyderabad.</p>
           </div>
           <ul>
             {nriHelp.map((x) => (
               <li key={x.href}>
                 <div className="nr-cir">
-                  <Img src={x.img} alt="" loading="lazy" sizes="260px" />
-                  <Icon d={x.d} />
+                  <Img src={x.img} alt="" loading="lazy" sizes="300px" />
                 </div>
                 <div className="nr-ct">
                   <h3>
                     <a href={x.href}>{x.title}</a>
                   </h3>
                   <p>{x.text}</p>
-                  <small>{x.points}</small>
                 </div>
               </li>
             ))}
@@ -94,13 +91,38 @@ export default function NriContent() {
           <div>
             <p className="nr-lb">How it works</p>
             <h2>
-              {'From first call '}
-              <em>to the keys.</em>
+              {'A clear path '}
+              <em>home.</em>
             </h2>
           </div>
           <p>Seven clear steps. You always know what you do, and what we do for you.</p>
         </div>
-        <NriSteps />
+        <div className="nr-stage">
+          <svg className="nr-road" viewBox="-100 -50 200 100" aria-hidden="true">
+            <path d="M-100-22H72Q92-22 92-2T72 20H-100" stroke="#e8decd" strokeWidth="9" />
+            <path d="M-100-22H72Q92-22 92-2T72 20H-100" stroke="#a98b5d" strokeWidth=".5" strokeDasharray="3 2.4" />
+          </svg>
+          <ol className="nr-steps">
+            {nriSteps.map((x, i) => (
+              <li key={x.title}>
+                <div className="nr-pic">
+                  <Img
+                    src={x.img}
+                    alt=""
+                    loading="lazy"
+                    sizes="(max-width: 760px) 120px, 240px"
+                    style={{ objectPosition: x.at }}
+                  />
+                  <span aria-hidden="true">{i + 1}</span>
+                </div>
+                <div className="nr-stx">
+                  <h3>{x.title}</h3>
+                  <p>{x.we}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section className="nr nr-tour" id="virtual-tours">
@@ -184,13 +206,13 @@ export default function NriContent() {
         </ul>
       </section>
 
-      <section className="nr nr-web" id="webinars" data-dark>
+      <section className="nr nr-web" id="webinars">
         <Img className="nr-bg" src={nriWebinarPhoto} alt="" loading="lazy" />
         <div className="nr-hd ce">
           <p className="nr-lb">Webinars</p>
           <h2>
-            {'You choose the day. '}
-            <em>We go live.</em>
+            {'Your evening. '}
+            <em>Our live session.</em>
           </h2>
           <p>Pick any date and any time that suits your city. There are no fixed slots.</p>
         </div>
