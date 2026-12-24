@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { site } from '@/data/site';
 import { interests, nriInterest } from '@/data/home';
-import { country as byIso } from '@/data/countries';
+import { country as byIso, countryOfZone } from '@/data/countries';
 import { whatsapp } from '@/lib/whatsapp';
 import { sendLead } from '@/lib/leads';
 import { PREFILL_EVENT } from '@/lib/enquiry';
@@ -23,6 +23,7 @@ const zoneFor = (c) => (c.iso === 'IN' ? '' : c.zones.includes(visitorZone()) ? 
  * Any link to #enquire (or /#enquire) on any page opens it instead of scrolling. A link can name a project with
  * data-project="Western Marina" to pre-select it. Sending opens WhatsApp with the details filled in, and the same
  * details go to the CRM (Privyr) with the lead source and UTM parameters.
+ * An NRI link can also carry a webinar time the visitor already chose: data-slot (ISO date) and data-zone (their city).
  * "I'm an NRI" swaps the left side for the webinar video and adds a button that opens the webinar calendar (days and times: data/webinar.js).
  */
 export default function EnquiryPopup() {
@@ -41,6 +42,7 @@ export default function EnquiryPopup() {
   const [days, setDays] = useState([]);
   const [slot, setSlot] = useState(null);
   const [picking, setPicking] = useState(false);
+  const [ownTime, setOwnTime] = useState(false); // the slot was chosen on the page, at a time of the visitor's own
 
   const pickCountry = (c) => {
     setCountry(c);
@@ -60,13 +62,15 @@ export default function EnquiryPopup() {
       if (!a) return;
       e.preventDefault();
       const abroad = a.dataset.project === nriInterest;
-      const c = startCountry(abroad);
+      const own = abroad && a.dataset.slot ? new Date(a.dataset.slot) : null;
+      const c = (own && countryOfZone(a.dataset.zone)) || startCountry(abroad);
       setProject(abroad ? null : a.dataset.project || null);
       setNri(abroad);
       setCountry(c);
-      setZone(zoneFor(c));
+      setZone(own ? a.dataset.zone : zoneFor(c));
       setDays(openDays());
-      setSlot(null);
+      setSlot(own);
+      setOwnTime(Boolean(own));
       setPicking(false);
       setName('');
       setPhone('');
@@ -234,7 +238,12 @@ export default function EnquiryPopup() {
                   Join our <i>webinar</i>
                 </h3>
                 {days.length ? (
-                  <SlotButton slot={slot} zone={zone} bad={bad === 'slot'} onOpen={() => setPicking(true)} />
+                  <SlotButton
+                    slot={slot}
+                    zone={zone}
+                    bad={bad === 'slot'}
+                    onOpen={() => (ownTime ? setOpen(false) : setPicking(true))}
+                  />
                 ) : (
                   <p className="eqp-note">
                     New webinar dates are coming soon. Leave your details and we&rsquo;ll share them.

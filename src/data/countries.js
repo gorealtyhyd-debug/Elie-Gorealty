@@ -264,3 +264,6 @@ export const countries = rows.map(([iso, name, dial, min, max, trunk, zones], i)
 }));
 
 export const country = (iso) => countries.find((c) => c.iso === iso);
+
+/** The country a time zone belongs to, 'Europe/London' -> United Kingdom */
+export const countryOfZone = (zone) => countries.find((c) => c.zones.includes(zone));

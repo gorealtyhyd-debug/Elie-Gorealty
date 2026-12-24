@@ -290,6 +290,26 @@ export const faqTopics = [
         q: 'How does GoRealty support NRIs buying property in Hyderabad?',
         a: '<p>With dedicated NRI desks in Dubai and Cumming, GA (USA) alongside our Nanakramguda head office, GoRealty assigns one accountable advisor in your time zone. We conduct live video tours of sites, views, and model flats, complete RERA and title checks, coordinate NRI home loans and PoA SRO registration, inspect snags prior to handover, and manage interiors, tenant placement, and future resale.</p>',
       },
+      {
+        q: 'Can I see a home on a live video tour before I book it from abroad?',
+        a: '<p>Yes. A GoRealty advisor walks the site, the model home, the view and the surroundings with you on a live video call. You can ask them to stop, go back or show something again, and many projects also have a 3D walkthrough on our website that you can open at any time.</p>',
+      },
+      {
+        q: 'Can my parents or family in India join the video tour with me?',
+        a: '<p>Yes. We send one link, and everyone can join from wherever they are. Your parents can watch from their home town while you join from abroad. If they are in Hyderabad, they can also visit the site in person with our advisor while you stay on the call.</p>',
+      },
+      {
+        q: 'How do GoRealty’s NRI webinars work, and can I choose the date and time?',
+        a: '<p>Pick any date and any time that suits your city. There are no fixed slots. We confirm the time with you, then answer your questions live on areas, prices, home loans, documentation, registration, renting and resale.</p>',
+      },
+      {
+        q: 'Which documents does an NRI need to buy property in India?',
+        a: '<p>Keep these ready: your passport and visa, or your OCI card; your PAN card; recent photographs; proof of your overseas address; and your NRE or NRO account details. If someone signs for you in India, you also need a Power of Attorney. A home loan needs extra papers, such as your employment contract, salary slips and bank statements. Your advisor gives you the exact list for your country and project.</p>',
+      },
+      {
+        q: 'Can I rent out or sell my Hyderabad home while I live abroad?',
+        a: '<p>Yes. You can rent the home out, and the rent is usually paid into your NRO account. Rental income from India is taxable in India, and a tenant who pays rent to an NRI has to deduct tax (TDS) first. You can also sell the home later. GoRealty helps you find tenants and handle resale. Please confirm the current tax rules with a chartered accountant.</p>',
+      },
     ],
   },
   {

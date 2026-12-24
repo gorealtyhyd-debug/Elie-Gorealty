@@ -18,6 +18,7 @@
 @import './site/collections.css' layer(components);
 @import './site/plots.css' layer(components);
 @import './site/services.css' layer(components);
+@import './site/nri.css' layer(components);
 @import './site/footer.css' layer(components);
 @import './shared.css' layer(components);
 

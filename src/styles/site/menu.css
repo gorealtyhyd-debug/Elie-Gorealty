@@ -3,9 +3,10 @@
   position:fixed;inset:0;z-index:60;background:var(--m-paper);color:var(--m-ink);display:flex;flex-direction:column;
   overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   visibility:hidden;opacity:0;transform:translateY(-10px);transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),visibility 0s .5s}
+.sheet{overscroll-behavior:contain}
 .sheet.open{visibility:visible;opacity:1;transform:none;transition:opacity .4s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
 .sheet svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.sheet .mn-top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 0;min-height:68px;flex:none}
+.sheet .mn-top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 0;min-height:68px;flex:none;position:sticky;top:0;z-index:2;background:var(--m-paper)}
 .sheet .mn-top img{height:22px;display:block}
 .sheet .mn-x{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--m-line);background:#fff;color:var(--m-ink);cursor:pointer;padding:0}
 .sheet .mn-x svg.i{width:16px;height:16px}
@@ -21,7 +22,8 @@
 .sheet .mn-pj[aria-expanded="false"] .cv{transform:rotate(-90deg)}
 .sheet .mn-subs{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.22,1,.36,1)}
 .sheet .mn-pj[aria-expanded="false"]+.mn-subs{grid-template-rows:0fr}
-.sheet .mn-subs>div{overflow:hidden}
+.sheet .mn-subs>div{overflow:hidden;visibility:visible;transition:visibility .4s}
+.sheet .mn-pj[aria-expanded="false"]+.mn-subs>div{visibility:hidden}
 .sheet .mn-sub{display:flex;align-items:center;gap:10px;padding:11px 0 11px 52px;font-family:Jost,"Jost Extra",sans-serif;font-size:14px;color:var(--m-mid);border-bottom:1px solid var(--m-line)}
 .sheet .mn-sub svg.i{width:16px;height:16px;color:var(--m-brass)}
 .sheet .mn-sub em{font-style:normal;color:var(--m-soft)}
