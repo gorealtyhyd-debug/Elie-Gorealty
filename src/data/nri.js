@@ -15,32 +15,36 @@ export const nriCities = [
   ['Sydney', 'Australia/Sydney'],
 ];
 
-/** The two pictures inside the word HOME: a day picture in HO, an evening picture in ME. */
-export const nriHero = { day: luxury('modern-villa-with-pool'), evening: luxury('villa-infinity-pool-at-dusk') };
+/** The opening photo, on laptops and phones. */
+export const nriHeroPhoto = nri('couple-on-a-live-video-tour');
 
-/** The four circles of the Overview, clockwise from the top. */
+/** The four services: the line at the foot of the opening (with `icon`), and the circles of the Overview, clockwise from the top. */
 export const nriHelp = [
   {
     href: '#how-it-works',
     title: 'Guidance',
+    icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.5 8.5l-2 5-5 2 2-5z',
     text: 'One advisor from the first call to the keys, and after.',
     img: luxury('living-and-dining-with-chandelier'),
   },
   {
     href: '#virtual-tours',
     title: 'Virtual tours',
+    icon: 'M3 6h12.5v12H3zM15.5 10.8l5.5-3v8.4l-5.5-3',
     text: 'See the site, the view and the home live on video.',
     img: '/assets/projects/myscape-otomo/gallery/myscape-otomo-apartments-financial-district-patio-sky-garden.webp',
   },
   {
     href: '#documentation',
     title: 'Documentation',
+    icon: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
     text: 'We prepare, check and follow up the paperwork.',
     img: nri('power-of-attorney-letter'),
   },
   {
     href: '#webinars',
     title: 'Webinars',
+    icon: 'M3 4h18v12H3zM12 16v4M8 20h8M10.3 7.6v4.8l4-2.4z',
     text: 'Live sessions, on the day and time you choose.',
     img: '/assets/projects/fortune-sonthalia-sky-villas/gallery/fortune-sonthalia-sky-villas-apartments-kokapet-photo.webp',
   },
@@ -148,9 +152,8 @@ export const nriPapers = [
   },
 ];
 
-/** Pictures used only in the phone design: the opening, and the evening villa behind Webinars and Get connected. */
+/** Used only in the phone design: the evening villa behind Webinars and Get connected. */
 export const nriPhone = {
-  hero: nri('couple-on-a-live-video-tour'),
   dusk: luxury('villa-infinity-pool-at-dusk'),
 };
 

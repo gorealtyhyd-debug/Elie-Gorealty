@@ -1,11 +1,6 @@
 /* NRI Connect page. Buttons come from services.css (sv-btn). On laptops every section fills one screen; --fh is that height. */
 .nri-pg {
   --fh: clamp(580px, 100svh, 1000px);
-  /* the letters of HOME, 1080 units tall; the widths used below are width / 1080 */
-  --nr-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='883' height='1080' viewBox='0 -51 883 1080'%3E%3Cpath d='M671 0V373H211V0H0V1000H211V564H671V1000H883V0Z'/%3E%3C/svg%3E");
-  --nr-o: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1061' height='1080' viewBox='0 -51 1061 1080'%3E%3Cpath d='M224 500Q224 405 263 332Q302 259 371 218Q440 176 531 176Q624 176 692 218Q760 259 799 332Q837 405 837 500Q837 594 798 667Q759 741 690 782Q622 824 531 824Q440 824 371 782Q302 741 263 667Q224 594 224 500ZM0 500Q0 614 39 711Q78 807 150 878Q221 949 318 988Q415 1028 531 1028Q647 1028 743 988Q840 949 911 878Q983 807 1022 711Q1061 614 1061 500Q1061 385 1021 290Q982 195 910 125Q838 56 742 17Q645 -21 531 -21Q418 -21 321 17Q224 56 152 125Q80 195 40 290Q0 385 0 500Z'/%3E%3C/svg%3E");
-  --nr-m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1143' height='1080' viewBox='0 -51 1143 1080'%3E%3Cpath d='M285 449 571 907 858 449 921 1000H1143L992 -50L571 588L151 -50L0 1000H222Z'/%3E%3C/svg%3E");
-  --nr-e: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='641' height='1080' viewBox='0 -51 641 1080'%3E%3Cpath d='M0 0V1000H641V823H206V557H613V383H206V177H641V0Z'/%3E%3C/svg%3E");
 }
 .nri-pg svg.i {
   fill: none;
@@ -115,7 +110,6 @@
 .nr-pic img,
 .nr-home img,
 .nr-face img,
-.nr-word img,
 .nr-cir img,
 .nr-cph img,
 .nr-bg {
@@ -134,110 +128,111 @@
   }
 }
 
-/* opening: HO holds a morning picture, ME an evening one; the gaps between letters stretch so the word fills the width */
+/* opening: the words on navy at the left, the photo fading in from the right, the four services along the foot */
 .nr-hero {
-  min-height: var(--fh);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding-top: 100px;
-  padding-bottom: 36px;
+  --mu: rgba(251, 248, 242, 0.88);
+  --nm: var(--brass-lt);
+  overflow: hidden;
+  background: var(--ink-deep);
+  color: var(--paper);
 }
-.nr-hero > div:nth-child(2) {
-  container-type: inline-size;
-}
-.nr-word {
-  --h: min(calc(100cqw/3.62), max(170px, calc(var(--fh) - 375px)));
-  --g: calc((100cqw - 3.452 * var(--h)) / 3);
-  display: flex;
-  justify-content: space-between;
-  height: var(--h);
-}
-.nr-word > div {
-  position: relative;
+.nr-hpic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: auto 100%;
-  mask-size: auto 100%;
-  -webkit-mask-position:
-    0 0,
-    100% 0;
-  mask-position:
-    0 0,
-    100% 0;
+  object-fit: cover;
 }
-.nr-word .ho {
-  width: calc(1.8 * var(--h) + var(--g));
-  -webkit-mask-image: var(--nr-h), var(--nr-o);
-  mask-image: var(--nr-h), var(--nr-o);
-}
-.nr-word .me {
-  width: calc(1.652 * var(--h) + var(--g));
-  -webkit-mask-image: var(--nr-m), var(--nr-e);
-  mask-image: var(--nr-m), var(--nr-e);
-}
-.nr-word .ho img {
-  object-position: 30% 60%;
-}
-.nr-word .me img {
-  object-position: 50% 60%;
-}
-.nr-clk {
-  display: grid;
-  grid-template-columns: 1.09fr 1fr;
-  gap: 30px;
-  margin-top: 14px;
-}
-.nr-clk p {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-size: 12px;
-  line-height: 1;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-.nr-clk b {
-  font-family: var(--display);
-  font-weight: 400;
-  font-size: clamp(24px, 2vw, 32px);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--ink);
-  white-space: nowrap;
-}
-.nr-clk p::before {
+.nr-hpic::after {
   content: '';
-  order: 1;
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, var(--nm), transparent);
+  position: absolute;
+  inset: 0;
 }
-.nr-clk span {
-  order: 2;
+.nr-hero :is(.nr-lb, em) {
+  color: #e2c797;
+}
+.nr-hero .nr-ink {
+  background: var(--paper);
+  color: var(--ink);
+}
+.nr-hero .nr-ink:hover {
+  background: #e2c797;
+}
+.nr-hero .nr-out {
+  color: var(--paper);
+  border-color: rgba(251, 248, 242, 0.6);
+}
+.nr-hero .nr-out:hover {
+  background: rgba(251, 248, 242, 0.12);
 }
 .nr-hft {
-  display: grid;
-  grid-template-columns: auto minmax(240px, 42ch) auto;
-  justify-content: space-between;
-  align-items: end;
-  gap: 44px;
+  position: relative;
 }
-.nr-hero h1 {
-  font-size: clamp(36px, min(3.9vw, calc(var(--fh) * 0.082)), 66px);
-  line-height: 1.04;
-  white-space: nowrap;
-}
-.nr-hero h1 em {
-  display: block;
-}
-.nr-hft > p {
-  font-size: clamp(15px, 1.15vw, 18px);
-}
-.nr-hft .nr-acts {
-  flex-direction: column;
+@media (min-width: 761px) {
+  .nr-hero {
+    min-height: var(--fh);
+    display: flex;
+    flex-direction: column;
+    padding-top: 100px;
+    padding-bottom: 26px;
+  }
+  .nr-hpic {
+    position: absolute;
+    inset: 0 0 0 14%;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 36%);
+    mask: linear-gradient(90deg, transparent, #000 36%);
+  }
+  .nr-hpic img {
+    object-position: 50% 34%;
+  }
+  .nr-hpic::after {
+    background:
+      linear-gradient(90deg, rgba(12, 22, 40, 0.86), rgba(12, 22, 40, 0.5) 34%, transparent 66%),
+      linear-gradient(rgba(12, 22, 40, 0.55), transparent 24%, transparent 58%, rgba(12, 22, 40, 0.82));
+  }
+  .nr-hft {
+    margin: auto 0;
+    padding-bottom: 20px;
+  }
+  .nr-hero h1 {
+    margin-top: 18px;
+    font-size: clamp(46px, min(6.5vw, calc(var(--fh) * 0.13)), 118px);
+    line-height: 0.98;
+    white-space: nowrap;
+  }
+  .nr-hero h1 em {
+    display: block;
+  }
+  .nr-hft > p:not(.nr-lb) {
+    max-width: 31em;
+    margin: 20px 0 30px;
+    font-size: clamp(16px, 1.25vw, 20px);
+  }
+  .nr-hnav {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(251, 248, 242, 0.28);
+    list-style: none;
+  }
+  .nr-hnav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 32px;
+    font: 400 clamp(19px, 1.7vw, 27px) / 1.2 var(--display);
+    transition: color 0.3s;
+  }
+  .nr-hnav a:hover {
+    color: #e2c797;
+  }
+  .nr-hnav svg {
+    width: clamp(20px, 1.7vw, 27px);
+    flex: none;
+    color: #e2c797;
+  }
 }
 
 /* overview: a ring of four pictures on a 190 by 100 stage that always fits the screen */
@@ -931,19 +926,6 @@
   .nri-pg {
     --fh: clamp(580px, 100svh, 760px);
   }
-  .nr-hero {
-    min-height: 0;
-    gap: 26px;
-    padding-bottom: 52px;
-  }
-  .nr-hft {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 26px 36px;
-  }
-  .nr-hft .nr-acts {
-    grid-column: 1/-1;
-    flex-direction: row;
-  }
   .nr-book {
     grid-template-columns: 1.2fr 1fr;
   }
@@ -962,7 +944,6 @@
 /* phones */
 @media (max-width: 760px) {
   .nri-pg .nr-lap,
-  .nr-hero > div:nth-child(3),
   .nr-cph,
   .nr-desk,
   .nr-ptx small {
@@ -1001,14 +982,12 @@
 
   /* a dark opening: the photo fades into navy */
   .nr-hero {
-    --mu: rgba(251, 248, 242, 0.88);
-    --nm: var(--brass-lt);
+    display: flex;
+    flex-direction: column;
     min-height: clamp(700px, 100svh, 860px);
     justify-content: flex-end;
     gap: 12px;
     padding: 0 20px 104px; /* the contact bar sits over the last 90px */
-    background: var(--ink-deep);
-    color: var(--paper);
   }
   .nr-hpic {
     position: absolute;
@@ -1018,12 +997,8 @@
     mask: linear-gradient(#000 55%, transparent);
   }
   .nr-hpic::after {
-    content: '';
-    position: absolute;
-    inset: 0;
     background: linear-gradient(rgba(12, 22, 40, 0.5), rgba(12, 22, 40, 0.02) 34%, rgba(12, 22, 40, 0.45));
   }
-  .nr-hpic img,
   .nr-wpic img {
     position: absolute;
     inset: 0;
@@ -1035,34 +1010,26 @@
     object-position: 52% 40%;
   }
   .nr-hero .nr-lb {
-    position: relative;
-    color: #e2c797;
-  }
-  .nr-hft {
-    position: relative;
-    display: block;
+    margin-bottom: 12px;
   }
   .nr-hero h1 {
     font-size: clamp(38px, 11.3vw, 46px);
     line-height: 1;
   }
-  .nr-hero em,
   .nr-con em {
     color: #e2c797;
   }
-  .nr-hft > p {
+  .nr-hft > p:not(.nr-lb) {
     font-size: 16.5px;
     margin: 14px 0 22px;
   }
   .nr-hft .nr-acts {
     gap: 10px;
   }
-  .nr-hero .nr-ink,
   .nr-con .nr-ink {
     background: var(--paper);
     color: var(--ink);
   }
-  .nr-hero .nr-out,
   .nr-con .nr-out {
     color: var(--paper);
     border-color: rgba(251, 248, 242, 0.55);

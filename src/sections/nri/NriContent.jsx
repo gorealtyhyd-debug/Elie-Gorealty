@@ -1,9 +1,18 @@
 import Link from 'next/link';
 import Img from '@/components/ui/Img';
-import { NriCity, NriClocks, TimeIn } from '@/features/nri/NriClock';
+import { NriCity, TimeIn } from '@/features/nri/NriClock';
 import NriBooking from '@/features/nri/NriBooking';
 import { nriInterest } from '@/data/home';
-import { nriCall, nriConnectPhoto, nriHelp, nriHero, nriPapers, nriPhone, nriSteps, nriWebinarPhoto } from '@/data/nri';
+import {
+  nriCall,
+  nriConnectPhoto,
+  nriHelp,
+  nriHeroPhoto,
+  nriPapers,
+  nriPhone,
+  nriSteps,
+  nriWebinarPhoto,
+} from '@/data/nri';
 import { whatsapp } from '@/lib/whatsapp';
 
 const DESK = 'Hello GoRealty, I am an NRI and would like help buying a home in Hyderabad.';
@@ -33,50 +42,19 @@ const Two = ({ laptop, phone }) => (
 export default function NriContent() {
   return (
     <NriCity>
-      <section className="nr nr-hero">
-        <div className="nr-hpic nr-ph">
-          <Img src={nriPhone.hero} alt="" loading="lazy" sizes="210vw" />
-        </div>
-        <p className="nr-lb">NRI Connect</p>
-        <div>
-          <div className="nr-word" role="img" aria-label="Home">
-            <div className="ho">
-              <Img src={nriHero.day} alt="" sizes="(max-width: 760px) 100vw, 50vw" fetchPriority="high" />
-            </div>
-            <div className="me">
-              <Img src={nriHero.evening} alt="" sizes="(max-width: 760px) 100vw, 50vw" fetchPriority="high" />
-            </div>
-          </div>
-          <NriClocks />
+      <section className="nr nr-hero" data-dark>
+        <div className="nr-hpic">
+          <Img src={nriHeroPhoto} alt="" sizes="(max-width: 760px) 150vw, 90vw" fetchPriority="high" />
         </div>
         <div className="nr-hft">
+          <p className="nr-lb">NRI Connect</p>
           <h1>
-            <Two
-              laptop={
-                <>
-                  {'Your morning there. '}
-                  <em>Your home here.</em>
-                </>
-              }
-              phone={
-                <>
-                  {'See the home live, '}
-                  <em>from your sofa.</em>
-                </>
-              }
-            />
+            {'See the home live, '}
+            <em>from your sofa.</em>
           </h1>
-          <p>
-            <Two
-              laptop="We guide you, show you homes on video, handle the documentation and stay with you until you hold the keys."
-              phone="Walk through the site, the view and the rooms with our team on a live video tour."
-            />
-          </p>
+          <p>Walk through the site, the view and the rooms with our team on a live video tour.</p>
           <div className="nr-acts">
-            <a className="sv-btn nr-ink nr-lap" href="#webinars">
-              Book a webinar <Arrow />
-            </a>
-            <Chat className="sv-btn nr-ink nr-ph" text={TOUR}>
+            <Chat className="sv-btn nr-ink" text={TOUR}>
               Book a live tour
             </Chat>
             <Chat className="sv-btn nr-out" text={DESK}>
@@ -84,6 +62,18 @@ export default function NriContent() {
             </Chat>
           </div>
         </div>
+        <ul className="nr-hnav nr-lap">
+          {nriHelp.map((x) => (
+            <li key={x.href}>
+              <a href={x.href}>
+                <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={x.icon} />
+                </svg>
+                {x.title}
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="nr nr-over" id="overview">
