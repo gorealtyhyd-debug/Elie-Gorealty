@@ -41,8 +41,11 @@ const urlList = has('--all')
 console.log(`${Object.keys(pages).length} pages live, ${urlList.length} to send.`);
 if (urlList.length && has('--dry')) console.log(urlList.join('\n'));
 else if (urlList.length) {
-  if ((await get(`/${KEY}.txt`)).trim() !== KEY)
-    throw new Error('The key file is not on the live site yet: upload the new build first.');
+  const live = await get(`/${KEY}.txt`).catch(() => '');
+  if (live.trim() !== KEY) {
+    console.log('Nothing sent: the key file is not on the live site yet. Upload a new build first.');
+    process.exit(0);
+  }
   const r = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
