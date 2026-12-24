@@ -1,4 +1,4 @@
-import { seo, site } from '@/data/site';
+import { site } from '@/data/site';
 import EnquiryForm from '@/components/forms/EnquiryForm';
 
 /** Contact details and the enquiry form (which opens WhatsApp with the details filled in). */
@@ -32,9 +32,7 @@ export default function Enquire() {
             <div>
               <dt>Visit</dt>
               <dd>
-                <a href={seo.mapUrl} target="_blank" rel="noopener" title="Open our office on Google Maps">
-                  {site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}
-                </a>
+                {site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}
               </dd>
             </div>
             <div>

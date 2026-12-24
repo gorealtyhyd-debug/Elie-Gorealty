@@ -109,7 +109,7 @@ export const organizationLd = () => ({
           availableLanguage: ['English', 'Telugu', 'Hindi'],
         },
       ],
-      sameAs: [seo.profileUrl, ...Object.values(site.social)],
+      sameAs: Object.values(site.social),
     },
     {
       '@type': 'WebSite',
