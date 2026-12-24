@@ -156,10 +156,10 @@ export const collections = [
     slug: '4-bhk-apartments',
     group: 'size',
     label: '4 BHK apartments',
-    h1: '4 BHK apartments in <em>Hyderabad.</em>',
-    title: '4 BHK Luxury Apartments in Hyderabad: Compare Projects',
+    h1: 'Luxury 4 BHK apartments in <em>Hyderabad.</em>',
+    title: 'Luxury 4 BHK Apartments in Hyderabad: Compare Projects',
     description:
-      '4 BHK luxury apartments and sky homes in Hyderabad, compared by area, builder, size, completion date and TS RERA number, with floor plans for each project.',
+      'Luxury 4 BHK apartments and sky homes in Hyderabad, compared by area, builder, size, completion date and TS RERA number, with floor plans for each project.',
     intro: 'Family homes and sky residences with four bedrooms, across the city.',
     about:
       'A 4 BHK can be a large family flat or a whole floor of a tower. The table shows the size range of each project, so you can see quickly which kind it is.',
@@ -178,16 +178,88 @@ export const collections = [
       'Only a few projects on our list go to five bedrooms or more. Ask early which floors and facings are still available.',
     bhk: 5,
   },
+  {
+    slug: '4-bhk-apartments-in-kokapet',
+    group: 'size',
+    label: 'Luxury 4 BHK apartments in Kokapet',
+    h1: 'Luxury 4 BHK apartments in <em>Kokapet.</em>',
+    title: 'Luxury 4 BHK Apartments in Kokapet & Neopolis',
+    description:
+      'Kokapet and Neopolis projects with 4 BHK apartments and sizes from 3,000 sft: compare builder, size, number of floors, completion date and TS RERA number.',
+    intro: 'Kokapet projects with 4 BHK homes, where even the smallest plan is 3,000 sft or more.',
+    about:
+      'Many Kokapet projects have a 4 BHK plan, but in some it is one of the few large homes among smaller ones. This page leaves those out and keeps to projects planned around large homes.',
+    place: /Kokapet/,
+    bhk: 4,
+    pick: 'large',
+  },
+  {
+    slug: '3-bhk-apartments-in-kokapet',
+    group: 'size',
+    label: '3 BHK apartments in Kokapet',
+    h1: '3 BHK apartments in <em>Kokapet.</em>',
+    title: '3 BHK Apartments in Kokapet, Hyderabad: Sizes & RERA',
+    description:
+      'Compare Kokapet and Neopolis projects that have 3 BHK apartments: builder, size range, number of floors, completion date and TS RERA number, side by side.',
+    intro: 'The Kokapet and Neopolis projects that have a 3 BHK plan.',
+    about:
+      'A 3 BHK in Kokapet can be under 2,000 sft or over 3,000. The table shows the size range of each project; the 3 BHK homes are usually at the lower end of it.',
+    place: /Kokapet/,
+    bhk: 3,
+  },
+  {
+    slug: '4-bhk-apartments-in-financial-district',
+    group: 'size',
+    label: '4 BHK apartments in Financial District',
+    h1: '4 BHK apartments around the <em>Financial District.</em>',
+    title: '4 BHK Apartments in Financial District & Puppalaguda',
+    description:
+      'Luxury 4 BHK apartments in the Financial District, Nanakramguda and Puppalaguda, Hyderabad, compared by builder, size, completion date and TS RERA number.',
+    intro: 'Four-bedroom homes in the Financial District, Nanakramguda and Puppalaguda.',
+    about:
+      'These three areas are next to one another, so buyers usually compare them together. They hold some of the largest apartments on our list, including projects with only one kind of home, the 4 BHK.',
+    place: /Financial District|Nanakramguda|Puppalaguda/,
+    bhk: 4,
+  },
+  {
+    slug: '3-bhk-apartments-in-financial-district',
+    group: 'size',
+    label: '3 BHK apartments in Financial District',
+    h1: '3 BHK apartments around the <em>Financial District.</em>',
+    title: '3 BHK Apartments in Financial District & Puppalaguda',
+    description:
+      '3 BHK apartments in the Financial District, Nanakramguda and Puppalaguda, Hyderabad, compared by builder, size, completion date and TS RERA number.',
+    intro: 'Three-bedroom homes close to the offices of the Financial District.',
+    about:
+      'Fewer projects here offer a 3 BHK than a 4 BHK, and the sizes differ widely. If you work in the Financial District and want a smaller home, start with this list.',
+    place: /Financial District|Nanakramguda|Puppalaguda/,
+    bhk: 3,
+  },
 
   /* ---------- budget and type ---------- */
   {
+    slug: 'elite-properties',
+    group: 'need',
+    label: 'Elite and ultra-luxury properties',
+    h1: 'Elite properties in <em>Hyderabad.</em>',
+    title: 'Elite Properties in Hyderabad: Ultra-Luxury Homes ₹6 Cr+',
+    description:
+      'Elite and ultra-luxury properties in Hyderabad: apartments, sky villas and villas advertised from ₹6 crore upwards, compared by area, builder, size and TS RERA number.',
+    intro: 'Ultra-luxury apartments, sky villas and villas advertised from ₹6 crore upwards.',
+    about:
+      'These are the projects where even the lowest advertised price is ₹6 crore or more. At this level, compare what you share as well as what you own: homes on a floor, lifts, parking bays and the yearly maintenance.',
+    note: 'Based on advertised prices seen on property portals on 22 December 2026, not confirmed by the developers. Projects without a published price are left out: ask us for the rest.',
+    pick: 'elite',
+    types: ['apartments', 'villas'],
+  },
+  {
     slug: 'luxury-properties',
     group: 'need',
-    label: 'Luxury and elite properties',
-    h1: 'Luxury and elite <em>properties.</em>',
-    title: 'Luxury & Elite Properties in Hyderabad: Apartments, Villas',
+    label: 'Luxury properties',
+    h1: 'Luxury properties in <em>Hyderabad.</em>',
+    title: 'Luxury Properties in Hyderabad: Apartments & Villas',
     description:
-      'Elite and luxury properties in Hyderabad: apartments and villas with sizes from 3,000 sft upwards, compared by area, builder, completion and TS RERA number.',
+      'Luxury properties in Hyderabad: apartments and villas with sizes from 3,000 sft upwards, compared by area, builder, completion and TS RERA number.',
     intro: 'Apartments and villas with sizes that start at 3,000 sft or more.',
     about:
       '“Luxury” is on every brochure, so we use a plain test for this page: the published sizes of the project start at 3,000 sft or more. That leaves projects planned around large homes.',
@@ -247,6 +319,19 @@ export const collections = [
     about:
       'A completion date is not the same as a home you can move into. Before you book, ask to see the occupancy certificate for your tower. GST does not apply to a home sold after the completion certificate is issued, which can change the total price.',
     pick: 'ready',
+  },
+  {
+    slug: 'apartments-ready-in-2027',
+    group: 'need',
+    label: 'Apartments ready in 2027',
+    h1: 'Apartments ready in <em>2027.</em>',
+    title: 'Apartments With Possession in 2027, Hyderabad',
+    description:
+      'Under-construction apartments in Hyderabad with a published completion date in 2027, compared by area, builder, BHK, size and TS RERA number.',
+    intro: 'Under construction now, with a published completion date in 2027.',
+    about:
+      'By this stage the towers can be visited, so you can judge the real view, light and build quality. Dates can move: check the project’s TS RERA page for any extension, and ask when your own tower will be handed over.',
+    pick: 'in2027',
   },
   {
     slug: 'new-launch-apartments',

@@ -116,6 +116,12 @@ export const projectMenu = [
     icon: 'plot',
   },
   {
+    label: 'By area & budget',
+    href: '/hyderabad',
+    img: '/assets/img/gorealty-hyderabad-luxury-apartment-balconies-facade.webp',
+    icon: 'journey',
+  },
+  {
     label: 'Commercial',
     href: '#enquire',
     img: '/assets/img/gorealty-hyderabad-luxury-glass-high-rise-towers-at-night.webp',
@@ -151,7 +157,9 @@ export const footerLinks = [
       ['Apartments in Kokapet', '/hyderabad/apartments-in-kokapet'],
       ['Financial District homes', '/hyderabad/apartments-in-financial-district'],
       ['High-rise apartments', '/hyderabad/high-rise-apartments'],
-      ['Luxury and elite properties', '/hyderabad/luxury-properties'],
+      ['Luxury 4 BHK apartments', '/hyderabad/4-bhk-apartments'],
+      ['Elite properties', '/hyderabad/elite-properties'],
+      ['Luxury properties', '/hyderabad/luxury-properties'],
       ['Under ₹5 crore', '/hyderabad/properties-under-5-crore'],
       ['All searches', '/hyderabad'],
     ],

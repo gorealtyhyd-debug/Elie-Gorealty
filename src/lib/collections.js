@@ -59,6 +59,8 @@ const PICKS = {
   sky: (r) => r.min >= 5000,
   tall: (r) => r.floors >= 35,
   under5: (r) => r.listing.price?.[0] < 5,
+  elite: (r) => r.listing.price?.[0] >= 6,
+  in2027: (r) => /2027/.test(r.listing.completion),
   /* the month of the published date must be over */
   ready: (r) => r.done || (r.ready !== null && matchPossession({ ready: r.ready + 1 }, 'now')),
   early: (r) => /20[3-9]\d/.test(r.listing.completion),
@@ -88,8 +90,22 @@ const some = (list, max = 6) =>
 
 /** Questions people ask about a list, answered from the list itself. */
 function answers(c, list) {
-  const what = c.label.replace(/^(Apartments|Properties|Luxury|High|Sky|Ready|New)/, (w) => w.toLowerCase());
+  const what = c.label.replace(/^(Apartments|Properties|Luxury|Elite|High|Sky|Ready|New)/, (w) => w.toLowerCase());
   const out = [[`Which ${what} does GoRealty list?`, `We list ${list.length}: ${some(list, 12)}.`]];
+  /* city-wide pages: where to look first */
+  if (!c.place && !c.builder && list.length >= 8) {
+    const by = {};
+    list.filter((r) => r.area).forEach((r) => (by[r.area.split(', ').pop()] ||= []).push(r));
+    const top = Object.entries(by)
+      .sort(([, a], [, b]) => b.length - a.length)
+      .filter(([, l]) => l.length > 1)
+      .slice(0, 3);
+    if (top.length > 1)
+      out.push([
+        'Which areas have the most choice?',
+        `On this page, ${join(top.map(([area, l]) => `${area} (${l.length} projects)`))}.`,
+      ]);
+  }
   const sized = list.filter((r) => r.min).sort((a, b) => a.min - b.min);
   if (sized.length > 2) {
     const [a, z] = [sized[0], sized.at(-1)];
