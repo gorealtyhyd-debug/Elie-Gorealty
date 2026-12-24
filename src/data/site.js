@@ -14,9 +14,8 @@ export const site = {
   email: '', // no public email for now; set one here to show it again
   // Every website form sends its lead here (Privyr generic webhook), from the visitor's browser.
   leadWebhook: 'https://www.privyr.com/api/v1/incoming-leads/0vZfjMQw/bKY9JFdX',
-  // As on the Google Business Profile of the Financial District office: change both together.
   address: {
-    street: '408 Regus, 4th Floor, AVK Sri Harsha Icon, Nanakramguda, Ranga Reddy District',
+    street: '408, 4th Floor, AVK Sri Harsha Icon, Nanakramguda, Ranga Reddy District',
     city: 'Hyderabad',
     region: 'Telangana',
     postalCode: '500032',
@@ -36,12 +35,10 @@ export const site = {
 
 /* Search settings: the place the business serves, the words people search with, and the default social picture. */
 export const seo = {
-  geo: { region: 'IN-TG', placename: 'Financial District, Nanakramguda, Hyderabad, Telangana', lat: 17.41593, lng: 78.35502 },
-  // Opens the Google Business Profile of the Financial District office (GoRealty Property Hub LLP) on Google Maps.
+  geo: { region: 'IN-TG', placename: 'Nanakramguda, Hyderabad, Telangana', lat: 17.41589, lng: 78.35498 },
+  // Opens the AVK Sri Harsha Icon building on Google Maps.
   mapUrl:
-    'https://www.google.com/maps/search/?api=1&query=GoRealty%20Property%20Hub%20LLP%2C%20AVK%20Sri%20Harsha%20Icon%2C%20Hyderabad&query_place_id=ChIJyVad6e-VyzsRK4BYzl69ON0',
-  // The same profile's permanent address, for search engines.
-  profileUrl: 'https://www.google.com/maps?cid=15940699095964352555',
+    'https://www.google.com/maps/search/?api=1&query=AVK%20Sri%20Harsha%20Icon%2C%20Nanakramguda%2C%20Hyderabad%20500032&query_place_id=ChIJd5YFACKVyzsRVz68B9HhKKw',
   defaultImage: '/assets/video/gorealty-hyderabad-high-rise-skyline-at-dusk.webp',
   localities: [
     'Financial District',
@@ -170,7 +167,7 @@ export const footerLinks = [
 ];
 
 export const offices = [
-  ['Hyderabad', 'Financial District'],
+  ['Hyderabad', 'Nanakramguda'],
   ['Bangalore', 'Electronic City'],
   ['Dubai', 'NRI desk'],
   ['USA', 'Cumming, GA'],
