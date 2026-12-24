@@ -16,7 +16,6 @@ import {
 import { whatsapp } from '@/lib/whatsapp';
 
 const DESK = 'Hello GoRealty, I am an NRI and would like help buying a home in Hyderabad.';
-const TOUR = 'Hello GoRealty, I am an NRI and would like to book a live video tour.';
 /** The phone's road, winding past the seven steps. */
 const WIND =
   'M92 0V69C92 160 298 116 298 207S92 254 92 345 298 392 298 483 92 530 92 621 298 668 298 759 92 806 92 897V966';
@@ -28,6 +27,13 @@ const Chat = ({ text, className, children }) => (
   <a className={className} href={whatsapp(text)} target="_blank" rel="noopener">
     {children}
   </a>
+);
+
+/** Opens the enquiry form on "I'm an NRI", asking for a live video tour. */
+const Tour = ({ className, children }) => (
+  <Link className={className} href="/#enquire" data-project={nriInterest} data-tour="">
+    {children}
+  </Link>
 );
 
 /** Words that differ between the laptop design and the phone design. */
@@ -54,9 +60,7 @@ export default function NriContent() {
           </h1>
           <p>Walk through the site, the view and the rooms with our team on a live video tour.</p>
           <div className="nr-acts">
-            <Chat className="sv-btn nr-ink" text={TOUR}>
-              Book a live tour
-            </Chat>
+            <Tour className="sv-btn nr-ink">Book a live tour</Tour>
             <Chat className="sv-btn nr-out" text={DESK}>
               Talk to our NRI desk
             </Chat>
@@ -188,9 +192,9 @@ export default function NriContent() {
             <span className="nr-live">Live from the home</span>
             <div className="nr-say nr-lap">
               <q>{nriCall.quote.slice(1, -1)}</q>
-              <Chat className="sv-btn sv-pap" text={TOUR}>
+              <Tour className="sv-btn sv-pap">
                 Book a live tour <Arrow />
-              </Chat>
+              </Tour>
             </div>
           </div>
           {nriCall.people.map((x) => (
@@ -213,9 +217,9 @@ export default function NriContent() {
         </div>
         <div className="nr-ask nr-ph">
           <q>{nriCall.quote.slice(1, -1)}</q>
-          <Chat className="sv-btn nr-ink" text={TOUR}>
+          <Tour className="sv-btn nr-ink">
             Book a live tour <Arrow />
-          </Chat>
+          </Tour>
         </div>
       </section>
 
