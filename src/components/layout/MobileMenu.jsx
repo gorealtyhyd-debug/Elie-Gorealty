@@ -18,7 +18,7 @@ const ROWS = [
 
 /** Full-screen menu for phones and tablets. */
 export default function MobileMenu({ open, onClose, home = false, active }) {
-  const [subs, setSubs] = useState(true);
+  const [subs, setSubs] = useState(false);
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     const l = window.__lenis;
@@ -29,10 +29,17 @@ export default function MobileMenu({ open, onClose, home = false, active }) {
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, [open, onClose]);
+  /* Projects is closed each time the menu opens */
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setSubs(false);
+  }
   const to = (r) => (home && r.home ? r.home : r.href);
 
   return (
-    <div className={`sheet${open ? ' open' : ''}`} id="sheet" aria-hidden={!open}>
+    /* data-lenis-prevent: smooth scrolling is paused behind the menu and would otherwise block the menu's own scrolling */
+    <div className={`sheet${open ? ' open' : ''}`} id="sheet" aria-hidden={!open} data-lenis-prevent>
       <div className="mn-top">
         <Link href={home ? '#top' : '/'} aria-label="GoRealty home" onClick={onClose}>
           <Picture sizes="200px" src={site.logo.navy} alt="GoRealty" />
@@ -73,12 +80,7 @@ export default function MobileMenu({ open, onClose, home = false, active }) {
               </div>
             </Fragment>
           ) : (
-            <Link
-              key={r.id}
-              className={`mn-row${active === r.id ? ' on' : ''}`}
-              href={to(r)}
-              onClick={onClose}
-            >
+            <Link key={r.id} className={`mn-row${active === r.id ? ' on' : ''}`} href={to(r)} onClick={onClose}>
               <span className="mn-ic">
                 <Icon name={r.icon} />
               </span>
