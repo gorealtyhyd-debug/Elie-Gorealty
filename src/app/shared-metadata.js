@@ -15,7 +15,7 @@ export const baseMetadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name} · Hyderabad`, template: `%s | ${site.shortName}` },
   description: site.description,
-  applicationName: site.name,
+  applicationName: site.legalName,
   icons,
   formatDetection: { telephone: false },
 };

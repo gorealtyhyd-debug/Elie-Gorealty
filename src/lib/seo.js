@@ -30,7 +30,7 @@ export function pageMeta({ title, description, path = '/', image, imageAlt, keyw
         'max-video-preview': -1,
       },
     },
-    openGraph: { title, description, url: path, siteName: site.name, type: 'website', locale: 'en_IN', images },
+    openGraph: { title, description, url: path, siteName: site.legalName, type: 'website', locale: 'en_IN', images },
     twitter: { card: 'summary_large_image', title, description, images: images.map((i) => i.url) },
     other: {
       'geo.region': geo.region,
@@ -116,8 +116,8 @@ export const organizationLd = () => ({
       '@id': absolute('/#website'),
       url: absolute('/'),
       // the site name Google shows above the address; the alternatives are in order of preference
-      name: site.name,
-      alternateName: [site.shortName, new URL(site.url).hostname],
+      name: site.legalName,
+      alternateName: [site.name, site.shortName, new URL(site.url).hostname],
       inLanguage: 'en-IN',
       publisher: { '@id': absolute('/#organization') },
     },
