@@ -148,6 +148,12 @@ export const nriPapers = [
   },
 ];
 
+/** Pictures used only in the phone design: the opening, and the evening villa behind Webinars and Get connected. */
+export const nriPhone = {
+  hero: nri('couple-on-a-live-video-tour'),
+  dusk: luxury('villa-infinity-pool-at-dusk'),
+};
+
 export const nriWebinarPhoto = luxury('living-room-with-garden-view');
 export const nriConnectPhoto =
   '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-villas-at-sunset.webp';
