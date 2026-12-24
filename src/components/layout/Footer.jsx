@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { footerLinks, offices, site } from '@/data/site';
+import { footerLinks, offices, seo, site } from '@/data/site';
 import Img from '@/components/ui/Img';
 
 const SOCIAL = [
@@ -106,10 +106,10 @@ export default function Footer({ home = false }) {
                 <span className="nf">{site.phone2Label}</span>
               </a>
               {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
-              <span>
+              <a href={seo.mapUrl} target="_blank" rel="noopener" title="Open our office on Google Maps">
                 {site.address.street}, {site.address.city}, {site.address.region}{' '}
                 <span className="nf">{site.address.postalCode}</span>
-              </span>
+              </a>
               <span>
                 Mon – Sun, <span className="nf">9</span> am – <span className="nf">10:30</span> pm
               </span>
