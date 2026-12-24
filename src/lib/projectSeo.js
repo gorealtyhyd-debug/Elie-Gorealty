@@ -1,6 +1,9 @@
 import { site } from '@/data/site';
 import { absolute } from './seo';
 
+/** "by Builder · Area". With no builder on record the hero line is only the area. */
+const byLine = ({ hero }) => (/·|^by /.test(hero.by || '') ? hero.by : `· ${hero.by || ''}`);
+
 /**
  * Structured data for a project page: the residence with its builder and place, its photos and, for each home
  * type, a floor plan with BHK and size, so search engines (and image search) understand what each picture is.
@@ -8,7 +11,7 @@ import { absolute } from './seo';
 export function projectLd(p) {
   const P = p.project || {};
   const name = P.name || p.hero.crumbName || p.hero.h1;
-  const [, by = '', place = ''] = (p.hero.by || '').match(/^(?:by )?([^·]*)(?:·\s*(.*))?$/) || [];
+  const [, by = '', place = ''] = byLine(p).match(/^(?:by )?([^·]*)(?:·\s*(.*))?$/) || [];
   const images = [p.hero.img, ...(p.gallery || []).map((g) => g.src)].filter(Boolean);
   const plans = (P.units || []).map((u) => ({
     '@type': 'FloorPlan',
@@ -68,12 +71,24 @@ export function projectLd(p) {
 /** Name, builder and area of a project, read from its hero line ("by Raghava · Financial District, Hyderabad"). */
 export function projectPlace(p) {
   const name = p.project?.name || p.hero.crumbName || p.hero.h1;
-  const [, by = '', place = 'Hyderabad'] = (p.hero.by || '').match(/^(?:by )?([^·]*)(?:·\s*(.*))?$/) || [];
+  const [, by = '', place = 'Hyderabad'] = byLine(p).match(/^(?:by )?([^·]*)(?:·\s*(.*))?$/) || [];
   const area = place.trim() || 'Hyderabad';
   const crumb = p.hero.crumb?.[1] || '';
   const typology = crumb.startsWith('/villas') || (!crumb.startsWith('/apartments') && /villa/i.test(p.project?.cfg || '')) ? 'villas' : 'apartments';
   const locality = area.replace(/\(.*?\)/g, '').split(',')[0].trim();
   return { name, by: by.trim(), place: /hyderabad/i.test(area) ? area : `${area}, Hyderabad`, locality, typology };
+}
+
+/**
+ * The title search results show: "DSR Valar, Kokapet: 4 BHK Price & Floor Plans". The name and area come from the
+ * page's own title, and the part people search for comes first, because Google cuts titles at about 60 characters.
+ */
+export function projectTitle(p) {
+  const [name] = p.title.split(':');
+  const homes = p.hero?.facts?.find(([k]) => k === 'Homes')?.[1] || '';
+  const bhk = /BHK/.test(homes) ? homes.replace(/ and /g, ' & ').replace(/(BHK).*/, '$1') : '';
+  const kind = projectPlace(p).typology === 'villas' ? 'Villas, ' : '';
+  return `${name}: ${bhk ? `${bhk} ` : ''}${kind}Price & ${p.overview?.type === 'brief' ? 'RERA' : 'Floor Plans'}`;
 }
 
 /**

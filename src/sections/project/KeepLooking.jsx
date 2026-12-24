@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { keepLooking } from '@/data/keepLooking';
+import { groupedCollections } from '@/lib/collections';
 
-/** "Keep looking": ready-made searches by locality, size, possession and builder. */
+/** "Keep looking": the search pages by area, size, need and builder, with how many projects each lists. */
 export default function KeepLooking() {
   return (
     <section className="rl">
@@ -10,15 +10,15 @@ export default function KeepLooking() {
           Keep <em>looking.</em>
         </h2>
         <div className="rl-g">
-          {keepLooking.map((g) => (
+          {groupedCollections.map((g) => (
             <div key={g.title}>
               <h3>{g.title}</h3>
               <ul>
-                {g.links.map(([label, href, n]) => (
-                  <li key={href}>
-                    <Link href={href}>
-                      {label}
-                      <i>{n}</i>
+                {g.items.map((c) => (
+                  <li key={c.slug}>
+                    <Link href={c.href}>
+                      {c.label}
+                      <i>{c.count}</i>
                     </Link>
                   </li>
                 ))}

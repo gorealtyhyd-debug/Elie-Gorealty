@@ -1,0 +1,32 @@
+# Every day: tell Bing and the other IndexNow search engines which live pages are new or changed (scripts/indexnow.mjs).
+name: Tell search engines about new pages
+on:
+  schedule:
+    - cron: '30 3 * * *' # 9 am in Hyderabad
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Send every page, not only the changed ones
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency: indexnow
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # the pages sent last time
+      - uses: actions/cache@v4
+        with:
+          path: .indexnow.json
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - run: node scripts/indexnow.mjs ${{ inputs.all && '--all' || '' }}

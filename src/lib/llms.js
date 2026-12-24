@@ -2,6 +2,8 @@ import { faqTopics } from '@/data/faqs';
 import { listings } from '@/data/listings';
 import { projects } from '@/data/projects';
 import { offices, seo, site } from '@/data/site';
+import { allCollections } from '@/lib/collections';
+import { projectAnswers } from '@/lib/projectAnswers';
 import { projectPlace } from '@/lib/projectSeo';
 import { absolute } from '@/lib/seo';
 
@@ -56,9 +58,15 @@ const mainPages = () => `## Main pages
 - [FAQs](${absolute('/faqs')}): buying, selling, RERA, legal, loans, taxes and GST, NRI investment, Vastu
 `;
 
+const searches = () => `## Lists by area, size, budget and builder
+
+${allCollections.map((c) => `- [${c.label}](${absolute(c.href)}): ${c.count} projects. ${c.intro}`).join('\n')}
+`;
+
 export function llmsTxt() {
   return `${header()}
 ${mainPages()}
+${searches()}
 ## Projects
 
 ${projects.map(projectLine).join('\n')}
@@ -79,13 +87,16 @@ export function llmsFullTxt() {
       .filter((l, i, a) => a.indexOf(l) === i);
     const about = text(p.overview?.p || '');
     const address = p.location?.p ? `\nAddress: ${text(p.location.p)}` : '';
-    return `### ${name}\n\nPage: ${absolute(`/projects/${p.slug}`)}\n\n${text(p.description)}${about ? `\n\n${about}` : ''}${address}\n\n${facts.join('\n')}`;
+    return `### ${name}\n\nPage: ${absolute(`/projects/${p.slug}`)}\n\n${text(p.description)}${about ? `\n\n${about}` : ''}${address}\n\n${facts.join('\n')}\n\n${projectAnswers(p)
+      .map(([q, a]) => `**${q}**\n${a}`)
+      .join('\n\n')}`;
   });
   const faqBlocks = faqTopics.map(
     (t) => `### ${t.title}\n\n${t.questions.map((q) => `**${text(q.q)}**\n${text(q.a)}`).join('\n\n')}`
   );
   return `${header()}
 ${mainPages()}
+${searches()}
 ## Projects in detail
 
 ${projectBlocks.join('\n\n')}

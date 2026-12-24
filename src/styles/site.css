@@ -15,6 +15,7 @@
 @import './site/glass.css' layer(components);
 @import './site/finder.css' layer(components);
 @import './site/faqs.css' layer(components);
+@import './site/collections.css' layer(components);
 @import './site/plots.css' layer(components);
 @import './site/services.css' layer(components);
 @import './site/footer.css' layer(components);
