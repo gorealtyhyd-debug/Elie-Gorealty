@@ -344,7 +344,7 @@
 .pa-tiles a:hover img {
   transform: scale(1.05);
 }
-.pa-tiles :is(span, i) {
+.pa-tiles span {
   position: relative;
   z-index: 1;
 }
@@ -359,20 +359,24 @@
   line-height: 1.4;
 }
 .pa-tiles i {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
   display: grid;
-  flex: none;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid rgba(251, 248, 242, 0.65);
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
+  color: var(--ink-deep);
+  background: var(--paper);
   font-style: normal;
-  font-size: 20px;
+  font-size: 21px;
   transition: 0.3s;
 }
 .pa-tiles a:hover i {
-  color: var(--ink-deep);
-  background: var(--paper);
+  color: var(--paper);
+  background: var(--ink-deep);
 }
 
 /* ---------- laptops: one screen each ---------- */
@@ -633,7 +637,11 @@
     font-size: 15px;
   }
   .pa-tiles i {
-    display: none;
+    top: 10px;
+    right: 10px;
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
   }
   .nr.pa-next {
     padding-top: 0;
@@ -683,12 +691,5 @@
   }
   to {
     transform: rotate(7deg);
-  }
-}
-
-/* tablets: the words need the arrow's room */
-@media (min-width: 761px) and (max-width: 1100px) {
-  .pa-tiles i {
-    display: none;
   }
 }
