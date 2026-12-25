@@ -2,7 +2,7 @@
 const project = {
   title: 'Grupe Lios, Tukkuguda: 4 & 5 BHK villas on 31 acres',
   description:
-    'Grupe Lios in Tukkuguda, Hyderabad: 156 4 & 5 BHK villas, 6,957 to 10,152 sft, on 31 acres. See photos, sizes and a price and EMI calculator.',
+    'Grupe Lios in Tukkuguda, Hyderabad: 156 4 & 5 BHK villas, 6,957 to 10,152 sft, on 31 acres. See photos, a 3D walkthrough, sizes and a price and EMI calculator.',
   project: {
     name: 'Grupe Lios',
     sample: true,
@@ -26,6 +26,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/grupe-lios/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living", "order": ["living", "drawing-room", "dining", "dry-kitchen", "wet-kitchen", "guest-bedroom", "deck"], "film": ["living", "drawing-room", "dining", "dry-kitchen", "wet-kitchen", "guest-bedroom", "deck"], "stops": {"living": {"name": "Living", "x": 30.25, "z": 35.75, "yaw": 35}, "drawing-room": {"name": "Drawing room", "x": 29.5, "z": 40.5, "yaw": 125}, "dining": {"name": "Dining", "x": 16.0, "z": 34.25, "yaw": 235}, "dry-kitchen": {"name": "Dry kitchen", "x": 15.75, "z": 51.0, "yaw": 285}, "wet-kitchen": {"name": "Wet kitchen", "x": 13.25, "z": 59.5, "yaw": 210}, "guest-bedroom": {"name": "Guest bedroom", "x": 26.75, "z": 19.25, "yaw": 315}, "deck": {"name": "Deck", "x": 36.0, "z": 13.0, "yaw": 320}}, "links": {"living": [["drawing-room", 30.5, 38.0], ["dining", 21.25, 35.25], ["guest-bedroom", 26.25, 23.75], ["deck", 31.25, 14.75]], "drawing-room": [["living", 30.5, 38.0]], "dining": [["living", 21.25, 35.25], ["dry-kitchen", 15.75, 47.5]], "dry-kitchen": [["dining", 15.75, 47.5], ["wet-kitchen", 15.75, 55.75]], "wet-kitchen": [["dry-kitchen", 15.75, 55.75]], "guest-bedroom": [["living", 26.25, 23.75]], "deck": [["living", 31.25, 14.75]]}, "cube": [22.8, 5.6, 33.9]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -46,10 +47,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Grupe Lios',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/grupe-lios/gallery/grupe-lios-villas-tukkuguda-the-double-height-drawing-room.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/grupe-lios/walkthrough/grupe-lios-villas-tukkuguda-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -65,6 +66,14 @@ const project = {
         label: 'Price',
         cls: 'bt o',
         icon: 'M6 3h12v18H6zM9 7h6M9 12h0M12 12h0M15 12h0M9 16h0M12 16h0M15 16h0',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -189,6 +198,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/grupe-lios/walkthrough/grupe-lios-villas-tukkuguda-3d-walkthrough-poster.webp", "first": "Living", "note": "Ground floor of the 477 sq yd east facing 4 BHK villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. The drawing room is shown at single height. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/grupe-lios/gallery/grupe-lios-villas-tukkuguda-a-villa-at-dusk.webp',
@@ -284,7 +294,7 @@ const project = {
     loc: 'Tukkuguda',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'grupe-lios',
 };
 

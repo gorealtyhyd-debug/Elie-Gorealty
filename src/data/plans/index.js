@@ -83,4 +83,5 @@ export const planLoaders = {
   'siva-sai-myra': () => import('./siva-sai-myra'),
   'greenmark-mayfair-sunrise': () => import('./greenmark-mayfair-sunrise'),
   's-square-urban-greens': () => import('./s-square-urban-greens'),
+  'grupe-lios': () => import('./grupe-lios'),
 };
