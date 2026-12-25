@@ -70,4 +70,6 @@ export const planLoaders = {
   'hallmark-floresta': () => import('./hallmark-floresta'),
   'hallmark-5a': () => import('./hallmark-5a'),
   'supadha-geethika': () => import('./supadha-geethika'),
+  'sr-the-nisarga': () => import('./sr-the-nisarga'),
+  'speed-constella': () => import('./speed-constella'),
 };

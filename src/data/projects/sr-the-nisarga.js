@@ -2,7 +2,7 @@
 const project = {
   title: 'SR The Nisarga, Patighanpur: 4 & 5 BHK villas on 17 acres',
   description:
-    'SR The Nisarga in Patighanpur, Hyderabad: 197 4 & 5 BHK villas, 3,540 to 4,985 sft, on 17 acres. See photos, floor plans and master plan, sizes and a price and EMI calculator.',
+    'SR The Nisarga in Patighanpur, Hyderabad: 197 4 & 5 BHK villas, 3,540 to 4,985 sft, on 17 acres. See photos, a 3D walkthrough, floor plans and master plan, sizes and a price and EMI calculator.',
   project: {
     name: 'SR The Nisarga',
     sample: true,
@@ -36,6 +36,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/sr-the-nisarga/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "drawing", "order": ["drawing", "dining", "kitchen", "bedroom", "sit-out"], "film": ["drawing", "dining", "kitchen", "bedroom", "sit-out"], "stops": {"drawing": {"name": "Drawing", "x": 21.75, "z": 29.5, "yaw": 35}, "dining": {"name": "Dining", "x": 18.0, "z": 23.75, "yaw": 205}, "kitchen": {"name": "Kitchen", "x": 16.0, "z": 36.75, "yaw": 215}, "bedroom": {"name": "Bedroom", "x": 17.75, "z": 14.5, "yaw": 318}, "sit-out": {"name": "Sit-out", "x": 22.25, "z": 2.5, "yaw": 112}}, "links": {"drawing": [["dining", 19.75, 24.75], ["sit-out", 24.0, 10.25]], "dining": [["drawing", 19.75, 24.75], ["kitchen", 16.75, 36.0], ["bedroom", 17.75, 17.0]], "kitchen": [["dining", 16.75, 36.0]], "bedroom": [["dining", 17.75, 17.0]], "sit-out": [["drawing", 24.0, 10.25]]}, "cube": [18.5, 5.6, 25.5]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -56,10 +57,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'SR The Nisarga',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/sr-the-nisarga/gallery/sr-the-nisarga-villas-patighanpur-the-villa-street-after-rain.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/sr-the-nisarga/walkthrough/sr-the-nisarga-villas-patighanpur-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -75,6 +76,14 @@ const project = {
         label: 'Floor plans',
         cls: 'bt o',
         icon: 'M4 4h16v16H4zM4 12h8M12 4v16M12 15h8',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -193,6 +202,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/sr-the-nisarga/walkthrough/sr-the-nisarga-villas-patighanpur-3d-walkthrough-poster.webp", "first": "Drawing", "note": "Ground floor of the 200 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/sr-the-nisarga/gallery/sr-the-nisarga-villas-patighanpur-a-row-of-villas-at-dusk.webp',
@@ -273,7 +283,7 @@ const project = {
     loc: 'Patighanpur',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'sr-the-nisarga',
 };
 

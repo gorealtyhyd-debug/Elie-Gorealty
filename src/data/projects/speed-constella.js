@@ -2,7 +2,7 @@
 const project = {
   title: 'Speed Constella, Tukkuguda: 4 & 5 BHK villas on 27 acres',
   description:
-    'Speed Constella in Tukkuguda, Hyderabad: 183 4 & 5 BHK villas, 3,400 to 5,200 sft, on 27 acres. See photos, floor plans and master plan, sizes and a price and EMI calculator.',
+    'Speed Constella in Tukkuguda, Hyderabad: 183 4 & 5 BHK villas, 3,400 to 5,200 sft, on 27 acres. See photos, a 3D walkthrough, floor plans and master plan, sizes and a price and EMI calculator.',
   project: {
     name: 'Speed Constella',
     sample: true,
@@ -31,6 +31,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/speed-constella/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living", "order": ["living", "dining", "dry-kitchen", "wet-kitchen", "foyer", "guest-bedroom"], "film": ["living", "dining", "dry-kitchen", "wet-kitchen", "foyer", "guest-bedroom"], "stops": {"living": {"name": "Living", "x": 21.25, "z": 13.25, "yaw": 35}, "dining": {"name": "Dining", "x": 17.5, "z": 27.5, "yaw": 45}, "foyer": {"name": "Foyer", "x": 21.5, "z": 32.25, "yaw": 15}, "dry-kitchen": {"name": "Dry kitchen", "x": 16.75, "z": 32.75, "yaw": 250}, "wet-kitchen": {"name": "Wet kitchen", "x": 13.5, "z": 40.0, "yaw": 290}, "guest-bedroom": {"name": "Guest bedroom", "x": 15.75, "z": 9.75, "yaw": 315}}, "links": {"living": [["dining", 21.0, 15.5]], "dining": [["living", 21.0, 15.5], ["foyer", 21.75, 28.75], ["dry-kitchen", 17.0, 29.25], ["guest-bedroom", 16.25, 15.5]], "foyer": [["dining", 21.75, 28.75]], "dry-kitchen": [["dining", 17.0, 29.25], ["wet-kitchen", 9.75, 36.75]], "wet-kitchen": [["dry-kitchen", 9.75, 36.75]], "guest-bedroom": [["dining", 16.25, 15.5]]}, "cube": [16.0, 5.6, 22.6]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -51,10 +52,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Speed Constella',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/speed-constella/gallery/speed-constella-villas-tukkuguda-a-row-of-villas-from-the-street.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/speed-constella/walkthrough/speed-constella-villas-tukkuguda-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -70,6 +71,14 @@ const project = {
         label: 'Floor plans',
         cls: 'bt o',
         icon: 'M4 4h16v16H4zM4 12h8M12 4v16M12 15h8',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -188,6 +197,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/speed-constella/walkthrough/speed-constella-villas-tukkuguda-3d-walkthrough-poster.webp", "first": "Living", "note": "Ground floor of the 220 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/speed-constella/gallery/speed-constella-villas-tukkuguda-villas-around-a-shared-garden.webp',
@@ -268,7 +278,7 @@ const project = {
     loc: 'Tukkuguda',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'speed-constella',
 };
 
