@@ -116,12 +116,6 @@ export const projectMenu = [
     icon: 'plot',
   },
   {
-    label: 'By area & budget',
-    href: '/hyderabad',
-    img: '/assets/img/gorealty-hyderabad-luxury-apartment-balconies-facade.webp',
-    icon: 'journey',
-  },
-  {
     label: 'Commercial',
     href: '#enquire',
     img: '/assets/img/gorealty-hyderabad-luxury-glass-high-rise-towers-at-night.webp',
