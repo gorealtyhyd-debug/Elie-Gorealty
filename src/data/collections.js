@@ -124,64 +124,6 @@ export const collections = [
       'These neighbourhoods run along the Mumbai Highway and the Red Line of the metro, which starts at Miyapur. They suit buyers who want the metro and an established area more than a new district.',
     place: /Kukatpally|Miyapur|Moosapet|Hydernagar/,
   },
-  {
-    slug: 'new-projects-in-west-hyderabad',
-    group: 'area',
-    label: 'New projects in West Hyderabad',
-    h1: 'New projects in <em>West Hyderabad.</em>',
-    title: 'New Projects in West Hyderabad: Launches & Upcoming Homes',
-    description:
-      'New launch and under-construction projects in West Hyderabad, from Kokapet and the Financial District to Kondapur, Tellapur and Kollur, with sizes, completion and TS RERA.',
-    intro: 'New launches and projects still being built, from Kondapur to Kollur.',
-    about:
-      'By West Hyderabad we mean the side of the city around HITEC City, the Financial District and the western Outer Ring Road: Kokapet, Neopolis, Nanakramguda, Puppalaguda, Narsingi, Manchirevula, Kondapur, Tellapur, Gopanpally, Miyapur and Kollur. Finished projects are left out, so every home here has a completion date still ahead.',
-    place:
-      /Kokapet|Neopolis|Financial District|Nanakramguda|Puppalaguda|Narsingi|Manchirevula|Kondapur|HITEC City|Khanam|Tellapur|Gopanpally|Miyapur|Hydernagar|Kollur/,
-    pick: 'building',
-    types: ['apartments', 'villas'],
-  },
-  {
-    slug: 'new-launch-projects-in-kokapet',
-    group: 'area',
-    label: 'New launch projects in Kokapet',
-    h1: 'New launch projects in <em>Kokapet.</em>',
-    title: 'New Launch Projects in Kokapet & Neopolis, Hyderabad',
-    description:
-      'New launch and early-stage apartments in Kokapet and Neopolis, Hyderabad, compared by builder, BHK, size, number of floors, completion date and TS RERA number.',
-    intro: 'The newest towers in Kokapet and Neopolis, with completion in 2030 or later.',
-    about:
-      'Most of the early-stage projects we list in Kokapet are in Neopolis, often on neighbouring plots. Ask what is planned on the plots around the tower you like, because it decides which views stay open.',
-    place: /Kokapet|Neopolis/,
-    pick: 'early',
-  },
-  {
-    slug: 'new-launch-projects-in-financial-district',
-    group: 'area',
-    label: 'New launch projects in Financial District',
-    h1: 'New launch projects around the <em>Financial District.</em>',
-    title: 'New Launch Projects in Financial District & Puppalaguda',
-    description:
-      'New launch and early-stage apartments in the Financial District, Nanakramguda and Puppalaguda, Hyderabad: builders, BHK, sizes, completion dates and TS RERA numbers.',
-    intro: 'Early-stage projects in the Financial District and Puppalaguda, with completion in 2030 or later.',
-    about:
-      'Most projects we list around the offices are already well under construction, so this is a short list. If you need a home sooner, compare it with the projects nearby that finish in 2027 and 2028.',
-    place: /Financial District|Nanakramguda|Puppalaguda/,
-    pick: 'early',
-  },
-  {
-    slug: 'properties-in-rajendranagar',
-    group: 'area',
-    label: 'Properties in Rajendranagar and Bandlaguda',
-    h1: 'Properties in Rajendranagar and <em>Bandlaguda.</em>',
-    title: 'Rajendranagar & Bandlaguda Jagir Projects, Hyderabad',
-    description:
-      'Apartments and villas in Rajendranagar (Rajendra Nagar) and Bandlaguda Jagir, Hyderabad, compared by builder, BHK, size, completion and TS RERA number.',
-    intro: 'Apartments and villas on the south-western side of the city.',
-    about:
-      'Rajendranagar and Bandlaguda Jagir lie south of the Financial District, on the way to the airport. The choice is small but wide: a finished apartment community, a new high-rise project and a villa community that is launching soon.',
-    place: /Rajendra ?[Nn]agar|Bandlaguda/,
-    types: ['apartments', 'villas'],
-  },
 
   /* ---------- sizes ---------- */
   {
@@ -394,16 +336,15 @@ export const collections = [
   {
     slug: 'new-launch-apartments',
     group: 'need',
-    label: 'New launch projects',
-    h1: 'New launch projects in <em>Hyderabad.</em>',
-    title: 'New Launch Projects in Hyderabad: Apartments & Villas',
+    label: 'New launch apartments',
+    h1: 'New launch and early-stage <em>projects.</em>',
+    title: 'New Launch Apartments in Hyderabad: Completion 2030 Onwards',
     description:
-      'New launch and upcoming projects in Hyderabad: apartments and villas at an early stage, compared by area, builder, BHK, size, completion date and TS RERA number.',
-    intro: 'New launches, projects launching soon, and those with completion in 2030 or later.',
+      'New launch and early-stage apartment projects in Hyderabad with completion in 2030 or later, compared by area, builder, BHK, size and TS RERA number.',
+    intro: 'Projects at an early stage, with completion in 2030 or later.',
     about:
-      'Buying early usually means more choice of floor and facing, and a longer wait. Check the project’s own TS RERA page for the registered completion date and the quarterly progress before you pay a booking amount. A project without a TS RERA number cannot take bookings yet.',
+      'Buying early usually means more choice of floor and facing, and a longer wait. Check the project’s own TS RERA page for the registered completion date and the quarterly progress before you pay a booking amount.',
     pick: 'early',
-    types: ['apartments', 'villas'],
   },
 
   /* ---------- builders ---------- */
