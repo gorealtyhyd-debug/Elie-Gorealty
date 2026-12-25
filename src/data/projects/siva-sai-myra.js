@@ -2,7 +2,7 @@
 const project = {
   title: 'Myra Villas, Pati: 3 BHK villas on 8.7 acres',
   description:
-    'Myra Villas in Pati, Hyderabad: 133 3 BHK villas, 2,688 to 3,192 sft, on 8.7 acres. See photos, floor plans and master plan, sizes and a price and EMI calculator.',
+    'Myra Villas in Pati, Hyderabad: 133 3 BHK villas, 2,688 to 3,192 sft, on 8.7 acres. See photos, a 3D walkthrough, floor plans and master plan, sizes and a price and EMI calculator.',
   project: {
     name: 'Myra Villas',
     sample: true,
@@ -31,6 +31,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/siva-sai-myra/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living-room", "order": ["living-room", "drawing-room", "dining", "kitchen", "hall", "bedroom", "deck"], "film": ["living-room", "drawing-room", "dining", "kitchen", "hall", "bedroom", "deck"], "stops": {"living-room": {"name": "Living room", "x": 17.5, "z": 14.25, "yaw": 38}, "hall": {"name": "Hall", "x": 17.5, "z": 23.0, "yaw": 15}, "drawing-room": {"name": "Drawing room", "x": 17.25, "z": 27.0, "yaw": 130}, "dining": {"name": "Dining", "x": 12.75, "z": 33.5, "yaw": 305}, "kitchen": {"name": "Kitchen", "x": 10.75, "z": 37.5, "yaw": 215}, "bedroom": {"name": "Bedroom", "x": 13.5, "z": 10.5, "yaw": 300}, "deck": {"name": "Deck", "x": 23.25, "z": 23.0, "yaw": 60}}, "links": {"living-room": [["hall", 18.0, 16.0]], "hall": [["living-room", 18.0, 16.0], ["drawing-room", 18.0, 25.0], ["bedroom", 13.5, 16.5], ["deck", 20.5, 22.0]], "drawing-room": [["hall", 18.0, 25.0], ["dining", 15.0, 29.5]], "dining": [["drawing-room", 15.0, 29.5], ["kitchen", 10.75, 35.5]], "kitchen": [["dining", 10.75, 35.5]], "bedroom": [["hall", 13.5, 16.5]], "deck": [["hall", 20.5, 22.0]]}, "cube": [15.6, 5.6, 23.2]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -51,10 +52,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Myra Villas',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/siva-sai-myra/gallery/siva-sai-myra-villas-pati-villas-at-dusk.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/siva-sai-myra/walkthrough/siva-sai-myra-villas-pati-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -70,6 +71,14 @@ const project = {
         label: 'Floor plans',
         cls: 'bt o',
         icon: 'M4 4h16v16H4zM4 12h8M12 4v16M12 15h8',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -174,6 +183,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/siva-sai-myra/walkthrough/siva-sai-myra-villas-pati-3d-walkthrough-poster.webp", "first": "Living room", "note": "Ground floor of the 180 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/siva-sai-myra/gallery/siva-sai-myra-villas-pati-the-villa-street.webp',
@@ -254,7 +264,7 @@ const project = {
     loc: 'Pati',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'siva-sai-myra',
 };
 

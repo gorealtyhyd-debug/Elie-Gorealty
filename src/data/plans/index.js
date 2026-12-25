@@ -80,4 +80,5 @@ export const planLoaders = {
   'ghr-trivana': () => import('./ghr-trivana'),
   'eipl-treasure-trove': () => import('./eipl-treasure-trove'),
   'sslr-suprabhatha': () => import('./sslr-suprabhatha'),
+  'siva-sai-myra': () => import('./siva-sai-myra'),
 };
