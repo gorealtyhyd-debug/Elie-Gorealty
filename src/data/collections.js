@@ -9,13 +9,28 @@
  * Each page: slug, group, label (links), h1 (<em> allowed), title and description (search results), intro (shown under
  * the heading), about (a short paragraph with facts of its own), note (optional small print), and what it lists:
  *   place: a pattern for the project's area · builder: a pattern for its builder · bhk: a BHK count · pick: a named rule
- *   in lib/collections.js · types: which listings to look in (apartments only, unless stated).
+ *   in lib/collections.js · types: which listings to look in (apartments only, unless stated)
+ *   · tabs: true splits the cards into New launch and Prelaunch tabs, and adds the
+ *   pageCards below the table.
  */
 export const collectionGroups = [
   ['area', 'By area'],
   ['size', 'By size'],
   ['need', 'By budget and type'],
   ['builder', 'By builder'],
+];
+
+/** Photo cards to the site's other pages, on the New launches page. A search page shows its project count, not `text`. */
+const photo = (name) => `/assets/img/gorealty-hyderabad-${name}.webp`;
+export const pageCards = [
+  { label: 'Apartments', text: 'All our apartment projects', href: '/apartments', img: photo('luxury-residential-towers-at-dusk') },
+  { label: 'Villas', text: 'Gated villa communities', href: '/villas', img: photo('luxury-modern-villa-with-pool') },
+  { label: 'Open plots', text: 'Coming soon: early access', href: '/open-plots', img: photo('luxury-villa-infinity-pool-at-dusk') },
+  { label: 'Homes in Kokapet', href: '/hyderabad/apartments-in-kokapet', img: photo('luxury-high-rise-community-at-dusk') },
+  { label: 'Financial District', href: '/hyderabad/apartments-in-financial-district', img: photo('luxury-towers-in-evening-light') },
+  { label: 'Ready to move', href: '/hyderabad/ready-to-move-apartments', img: photo('luxury-living-room-with-garden-view') },
+  { label: 'Luxury properties', href: '/hyderabad/luxury-properties', img: photo('luxury-penthouse-terrace-pool') },
+  { label: 'NRI Connect', text: 'Buying from abroad', href: '/nri-connect', img: photo('nri-couple-on-a-live-video-tour') },
 ];
 
 export const collections = [
@@ -336,15 +351,17 @@ export const collections = [
   {
     slug: 'new-launch-apartments',
     group: 'need',
-    label: 'New launch apartments',
-    h1: 'New launch and early-stage <em>projects.</em>',
-    title: 'New Launch Apartments in Hyderabad: Completion 2030 Onwards',
+    label: 'New launch projects',
+    h1: 'New launch projects in <em>Hyderabad.</em>',
+    title: 'New Launch & Prelaunch Projects in Hyderabad',
     description:
-      'New launch and early-stage apartment projects in Hyderabad with completion in 2030 or later, compared by area, builder, BHK, size and TS RERA number.',
-    intro: 'Projects at an early stage, with completion in 2030 or later.',
+      'New launch and prelaunch projects in Hyderabad in one place: apartments and villas compared by area, builder, BHK, size, completion date and TS RERA number.',
+    intro: 'New launches and prelaunch projects, apartments and villas, all in one place.',
     about:
-      'Buying early usually means more choice of floor and facing, and a longer wait. Check the project’s own TS RERA page for the registered completion date and the quarterly progress before you pay a booking amount.',
+      'Projects at an early stage: launched recently, launching soon, or with completion in 2030 or later. Buying early usually means more choice of floor and facing, and a longer wait. Check the project’s own TS RERA page before you pay a booking amount. A project without a TS RERA number cannot take bookings yet.',
     pick: 'early',
+    types: ['apartments', 'villas'],
+    tabs: true,
   },
 
   /* ---------- builders ---------- */

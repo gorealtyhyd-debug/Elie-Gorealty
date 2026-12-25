@@ -9,6 +9,7 @@ const PATHS = {
   building: ['M5 21V4.5h9V21M14 9h5v12M3 21h18', 'M8 8h3M8 11.5h3M8 15h3'],
   villa: ['M3.5 11 12 4l8.5 7', 'M5.5 9.5V20h13V9.5', 'M10 20v-5h4v5'],
   plot: ['M3 17l5-10 8 3 5 7z', 'M8 7v10M16 10v7'],
+  launch: ['M12 3c3 2.4 4.5 5.6 4.5 9.5V16h-9v-3.5C7.5 8.6 9 5.4 12 3z', 'M7.5 12l-3 3v3.5l3-2M16.5 12l3 3v3.5l-3-2M10.5 19v2M13.5 19v2'],
   office: ['M3 21h18M6 21V4h12v17', 'M9 8h2M13 8h2M9 12h2M13 12h2M10 21v-4h4v4'],
   services: ['M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17v3h3l5.2-5.2a4 4 0 0 0 5.3-5.3l-2.6 2.6-2.4-.4-.4-2.4z'],
   faq: ['M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.2'],
@@ -52,6 +53,7 @@ const EXTRA = {
   globe: <circle cx="12" cy="12" r="8.6" />,
   faq: <circle cx="12" cy="12" r="8.5" />,
   about: <circle cx="12" cy="8" r="3.6" />,
+  launch: <circle cx="12" cy="10" r="1.6" />,
   mail: <rect x="3.5" y="5.5" width="17" height="13" rx="2" />,
 };
 
