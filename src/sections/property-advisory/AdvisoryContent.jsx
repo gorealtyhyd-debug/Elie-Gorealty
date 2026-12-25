@@ -1,7 +1,16 @@
 import Link from 'next/link';
 import Img from '@/components/ui/Img';
 import { projects } from '@/data/projects';
-import { advisoryInterest, advisoryPhotos, brief, checks, nextPages, shortlist, visits } from '@/data/propertyAdvisory';
+import {
+  advisoryInterest,
+  advisoryPhotos,
+  brief,
+  checks,
+  homeTypes,
+  nextPages,
+  shortlist,
+  visits,
+} from '@/data/propertyAdvisory';
 import { whatsapp } from '@/lib/whatsapp';
 import ConnectSection from '@/sections/shared/ConnectSection';
 
@@ -203,6 +212,28 @@ export default function AdvisoryContent() {
                 {x.cta} <Arrow />
               </Link>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="nr iv pa-types" id="find-your-home">
+        <Head label="Our projects" title="What are you" em="looking for?" text="Choose one to open its page." />
+        <div className="pa-tiles">
+          {homeTypes.map((x) => (
+            <Link key={x.href} href={x.href}>
+              <Img
+                src={x.img}
+                alt=""
+                loading="lazy"
+                sizes="(max-width: 760px) 100vw, 40vw"
+                style={{ objectPosition: x.at }}
+              />
+              <span>
+                <b>{x.title}</b>
+                <small>{x.note || `${x.count} projects`}</small>
+              </span>
+              <i aria-hidden="true">→</i>
+            </Link>
           ))}
         </div>
       </section>

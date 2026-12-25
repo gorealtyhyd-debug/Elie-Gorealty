@@ -1,4 +1,7 @@
 /* The words and pictures of the Property Advisory page. */
+import { collectionBySlug } from '@/lib/collections';
+import { listings } from './listings';
+
 const img = (name) => `/assets/img/gorealty-hyderabad-${name}.webp`;
 
 export const advisoryInterest = 'Property Advisory';
@@ -91,5 +94,36 @@ export const nextPages = [
     cta: 'Visit NRI Connect',
     img: img('nri-couple-on-a-live-video-tour'),
     at: '50% 30%',
+  },
+];
+
+/** The cards that open the property pages. `count` shows how many projects that page has; `note` shows words instead. */
+export const homeTypes = [
+  {
+    href: '/apartments',
+    title: 'Apartments',
+    count: listings.apartments.length,
+    img: img('luxury-high-rise-community-at-dusk'),
+    at: '60% 40%',
+  },
+  {
+    href: '/villas',
+    title: 'Villas',
+    count: listings.villas.length,
+    img: img('luxury-villa-in-tropical-garden'),
+    at: '62% 50%',
+  },
+  {
+    href: '/hyderabad/new-launch-apartments',
+    title: 'New launches',
+    count: collectionBySlug['new-launch-apartments'].count,
+    img: img('luxury-high-rise-tower-from-below'),
+  },
+  {
+    href: '/open-plots',
+    title: 'Open plots',
+    note: 'Coming soon',
+    img: img('luxury-villa-with-wide-lawn'),
+    at: '34% 50%',
   },
 ];
