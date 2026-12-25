@@ -225,7 +225,7 @@ export default function AdvisoryContent() {
                 src={x.img}
                 alt=""
                 loading="lazy"
-                sizes="(max-width: 760px) 100vw, 40vw"
+                sizes="(max-width: 760px) 50vw, 25vw"
                 style={{ objectPosition: x.at }}
               />
               <span>

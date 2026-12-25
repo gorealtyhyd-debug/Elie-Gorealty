@@ -104,7 +104,7 @@ export const homeTypes = [
     title: 'Apartments',
     count: listings.apartments.length,
     img: img('luxury-high-rise-community-at-dusk'),
-    at: '60% 40%',
+    at: '50% 42%',
   },
   {
     href: '/villas',
@@ -117,7 +117,7 @@ export const homeTypes = [
     href: '/hyderabad/new-launch-apartments',
     title: 'New launches',
     count: collectionBySlug['new-launch-apartments'].count,
-    img: img('luxury-high-rise-tower-from-below'),
+    img: img('luxury-sky-garden-towers'),
   },
   {
     href: '/open-plots',
