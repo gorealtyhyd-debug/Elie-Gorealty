@@ -77,4 +77,5 @@ export const planLoaders = {
   'yashoda-fiora': () => import('./yashoda-fiora'),
   'vaishnaoi-southwoods': () => import('./vaishnaoi-southwoods'),
   'auri-tranqville': () => import('./auri-tranqville'),
+  'ghr-trivana': () => import('./ghr-trivana'),
 };
