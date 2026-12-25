@@ -129,7 +129,8 @@
 
 /* ---- real plan: 3D and 2D ---- */
 .pj .ov-plan{margin:14px -4% 0;aspect-ratio:1.06}.pj .ov-plan .d2{padding:1%}.pj .ov-plan .d2 svg{width:100%;height:100%}
-.ov-big{position:absolute;right:16px;bottom:16px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(251,248,242,.9);color:var(--ink);box-shadow:0 12px 26px -12px rgba(12,22,40,.55)}
+.ov-big,
+.fp-big{position:absolute;right:16px;bottom:16px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(251,248,242,.9);color:var(--ink);box-shadow:0 12px 26px -12px rgba(12,22,40,.55)}
 .ov-sz1{display:flex;gap:10px 28px;align-items:center;margin-top:20px}.ov-sz1 b{font-family:var(--display);font-weight:300;font-size:clamp(46px,4.6vw,66px);line-height:1;white-space:nowrap;font-feature-settings:"lnum" 1}.ov-sz1 small{font-family:var(--sans);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-left:.4em}.ov-sz1 span{font-size:14px;line-height:1.55;color:var(--ink-mid)}
 .pz{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff;color:var(--ink)}.pz::backdrop{background:var(--ink-deep)}.pz-in{width:100%;height:100%;overflow:auto;overscroll-behavior:contain;display:flex}.pz-in>*{margin:auto;flex:none;width:max(min(92vw,96dvh),860px)!important;height:auto!important}.pz-x{position:fixed;right:16px;top:16px;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:28px;line-height:1}
 /* ---- location ---- */
@@ -141,9 +142,9 @@
 .fp-l{display:grid;gap:8px;max-height:min(72vh,720px);overflow:auto;padding:2px}.fp-l button{display:grid;gap:2px;text-align:left;padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:#fff;transition:border-color .3s,box-shadow .3s}
 .fp-l b{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.1}.fp-l span{font-size:14px;color:var(--ink-mid)}.fp-l button[aria-pressed=true]{border-color:var(--brass);box-shadow:inset 3px 0 0 var(--brass)}
 .fp-v{position:relative;border-radius:28px;background:#fff;border:1px solid var(--line);aspect-ratio:4/3;overflow:hidden}.fp-v figure{position:absolute;inset:0;margin:0;padding:3%;display:grid;place-items:center;opacity:0;transition:opacity .45s;pointer-events:none}.fp-v figure.on{opacity:1;pointer-events:auto}
-.fp-v img{max-width:100%;max-height:100%;object-fit:contain}.fp-x{position:absolute;inset:0;padding:3% 3% 64px;display:none;place-items:center}.fp-x.on{display:grid}.fp-x svg{width:100%;height:100%}.fp-t{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,255,255,.9)}.fp-t button{min-height:36px;padding:0 14px;font-size:13px}.fp-v figure{padding:0}.fp .note{margin-top:18px}
+.fp-v figure img{position:absolute;inset:0;width:100%;height:100%;padding:clamp(8px,1.4vw,20px);object-fit:contain}.pz-in>img{max-width:none}.fp-x{position:absolute;inset:0;padding:3% 3% 64px;display:none;place-items:center}.fp-x.on{display:grid}.fp-x svg{width:100%;height:100%}.fp-t{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(255,255,255,.9)}.fp-t button{min-height:36px;padding:0 14px;font-size:13px}.fp-v figure{padding:0}.fp .note{margin-top:18px}
 .amx{background:var(--paper-2);padding:var(--gap) 0}.amx-l{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 34px}.amx-l li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}.amx-l svg.i{color:var(--brass)}
-.mp-g.one{grid-template-columns:1fr}.mp-g.one .mp-b{aspect-ratio:16/10}.mp-g.one .mp-in{height:auto}.mp-g.one .mp-in>img,.mp-g.one .mp-in>picture>img{object-fit:contain}
+.mp-g.one{grid-template-columns:1fr}.mp-g.one .mp-b{aspect-ratio:16/10}.mp-g.one .mp-in{height:100%;aspect-ratio:auto}.mp-g.one .mp-in>img,.mp-g.one .mp-in>picture>img{object-fit:contain}
 @media (max-width:900px){.fp-g{grid-template-columns:1fr}.fp-l{display:flex;overflow-x:auto;max-height:none;padding-bottom:6px}.fp-l button{flex:none;min-width:190px}.fp-v{margin:0 calc(var(--gx)*-1);border-radius:0;aspect-ratio:1}}
 
 /* ---- master plan ---- */

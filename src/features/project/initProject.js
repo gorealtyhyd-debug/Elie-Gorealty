@@ -406,7 +406,7 @@ export default function initProject(env, C, PLAN) {
       big = $('[data-fpbig]', fp);
     if (pz && big && pz.showModal) {
       big.addEventListener('click', () => {
-        const im = $('.fp-v figure.on .fp-x.on img, .fp-v figure.on .fp-x.on svg, .fp-v figure.on > img', fp);
+        const im = $('.fp-v figure.on .fp-x.on img, .fp-v figure.on .fp-x.on svg, .fp-v figure.on > img, .fp-v figure.on > picture > img', fp);
         if (!im) return;
         const c = im.cloneNode();
         c.removeAttribute('loading');

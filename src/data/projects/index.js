@@ -75,6 +75,35 @@ import p_the_cascades from './the-cascades';
 import p_vasavi_atlantis from './vasavi-atlantis';
 import p_vision_arsha from './vision-arsha';
 import p_western_springs from './western-springs';
+import p_lumbini_vana from './lumbini-vana';
+import p_hallmark_floresta from './hallmark-floresta';
+import p_hallmark_nature_nest from './hallmark-nature-nest';
+import p_hallmark_5a from './hallmark-5a';
+import p_bhavya_evora from './bhavya-evora';
+import p_greenmark_mayfair_sunrise from './greenmark-mayfair-sunrise';
+import p_radhey_raaga from './radhey-raaga';
+import p_manju_mythri_opus_greens from './manju-mythri-opus-greens';
+import p_supadha_geethika from './supadha-geethika';
+import p_elegant_celosia from './elegant-celosia';
+import p_aditi_urban_ville from './aditi-urban-ville';
+import p_preston_amari from './preston-amari';
+import p_s_square_urban_greens from './s-square-urban-greens';
+import p_sr_the_nisarga from './sr-the-nisarga';
+import p_sslr_suprabhatha from './sslr-suprabhatha';
+import p_siva_sai_myra from './siva-sai-myra';
+import p_bridge_epsilon from './bridge-epsilon';
+import p_speed_constella from './speed-constella';
+import p_grupe_lios from './grupe-lios';
+import p_yashoda_fiora from './yashoda-fiora';
+import p_five_elements_altilia from './five-elements-altilia';
+import p_auri_tranqville from './auri-tranqville';
+import p_ghr_trivana from './ghr-trivana';
+import p_eipl_treasure_trove from './eipl-treasure-trove';
+import p_ramky_the_reserve from './ramky-the-reserve';
+import p_vaishnaoi_southwoods from './vaishnaoi-southwoods';
+import p_siaa_by_hallmark_yula from './siaa-by-hallmark-yula';
+import p_globus_vantara from './globus-vantara';
+import p_eloria_by_myra from './eloria-by-myra';
 
 export const projects = [
   p_alekhya_rise,
@@ -152,6 +181,35 @@ export const projects = [
   p_vasavi_atlantis,
   p_vision_arsha,
   p_western_springs,
+  p_lumbini_vana,
+  p_hallmark_floresta,
+  p_hallmark_nature_nest,
+  p_hallmark_5a,
+  p_bhavya_evora,
+  p_greenmark_mayfair_sunrise,
+  p_radhey_raaga,
+  p_manju_mythri_opus_greens,
+  p_supadha_geethika,
+  p_elegant_celosia,
+  p_aditi_urban_ville,
+  p_preston_amari,
+  p_s_square_urban_greens,
+  p_sr_the_nisarga,
+  p_sslr_suprabhatha,
+  p_siva_sai_myra,
+  p_bridge_epsilon,
+  p_speed_constella,
+  p_grupe_lios,
+  p_yashoda_fiora,
+  p_five_elements_altilia,
+  p_auri_tranqville,
+  p_ghr_trivana,
+  p_eipl_treasure_trove,
+  p_ramky_the_reserve,
+  p_vaishnaoi_southwoods,
+  p_siaa_by_hallmark_yula,
+  p_globus_vantara,
+  p_eloria_by_myra,
 ];
 
 /* Every project gets a location section with a live map (see lib/projectLocation). */

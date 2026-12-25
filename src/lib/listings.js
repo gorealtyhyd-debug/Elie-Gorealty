@@ -1,8 +1,11 @@
 import { interiors, listings, ownPhotos, standInPhotos, stock } from '@/data/listings';
 import { AREAS, SIZES } from '@/data/filters';
+import { MONTHS, monthNo, monthOf, readyOn } from './dates';
+import { STAGES, stageOf } from './launchStage';
 import { buildIndex, searchIndex, wordsOf } from './search';
 import { projectEnquiry } from './whatsapp';
 
+export { readyOn };
 export const projectHref = (slug) => `/projects/${slug}`;
 const stockPhoto = (name) => `/assets/img/${name}.webp`;
 
@@ -15,13 +18,26 @@ function standIns(type, n) {
 /** Everything a project card shows. `n` is the project's place in its list (picks the stand-in photos). */
 export function cardItem(p, type, n) {
   const own = ownPhotos[p.name];
+  const stage = stageOf(p);
   const dated = /\d{4}/.test(p.completion);
   return {
     name: p.name,
     by: p.by,
     config: p.config || 'Configuration on request',
-    chips: [p.tag, p.soon && 'Launching soon', p.size && `${p.size} sq ft`, p.completion && (dated ? `Completion ${p.completion}` : p.completion)].filter(Boolean),
-    reg: p.soon && !p.rera ? 'RERA to be announced' : p.reraNo ? `RERA ${p.reraNo}` : p.rera ? 'RERA registered' : 'RERA on request',
+    chips: [
+      p.tag,
+      (stage === 'pre' || stage === 'new') && STAGES[stage],
+      p.size && `${p.size} sq ft`,
+      p.completion && (dated ? `Completion ${p.completion}` : p.completion),
+    ].filter(Boolean),
+    reg:
+      stage === 'pre'
+        ? 'RERA to be announced'
+        : p.reraNo
+          ? `RERA ${p.reraNo}`
+          : p.rera
+            ? 'RERA registered'
+            : 'RERA on request',
     href: p.slug ? projectHref(p.slug) : null,
     ask: projectEnquiry(p.name),
     photos: own || (p.photo ? [p.photo] : standInPhotos[p.name] || standIns(type, n)),
@@ -43,17 +59,6 @@ export function bhks(cfg) {
   return [...out];
 }
 
-const MONTHS = 'january february march april may june july august september october november december'.split(' ');
-const monthOf = (name) => MONTHS.findIndex((m) => m.startsWith(name.slice(0, 3).toLowerCase()));
-const monthNo = (y, m) => y * 12 + m;
-
-/** The completion month as a running number, 0 when ready to move, null when it is not published. */
-export function readyOn(completion) {
-  if (/ready/i.test(completion)) return 0;
-  const m = /([a-z]{3})[a-z]*\s+(\d{4})/i.exec(completion || '');
-  return m ? monthNo(+m[2], monthOf(m[1])) : null;
-}
-
 /** Possession filter. Projects without a published date only show under "Any time". */
 export function matchPossession(o, poss, today = new Date()) {
   if (poss === 'all') return true;
@@ -65,13 +70,8 @@ export function matchPossession(o, poss, today = new Date()) {
   return left > 36;
 }
 
-/** Status filter. "New launch" needs `launch: true` on the listing. */
-export function matchStatus(o, status, today) {
-  if (status === 'all') return true;
-  if (status === 'new') return o.launch;
-  const ready = matchPossession(o, 'now', today);
-  return status === 'ready' ? ready : !ready && !o.soon && o.ready !== null;
-}
+/** Status filter: every project is in one stage only (lib/launchStage.js). */
+export const matchStatus = (o, status) => status === 'all' || o.stage === status;
 
 /** Unit type filter: "2", "3", "4" BHK, and "5" for five or more. */
 export function matchUnit(o, unit) {
@@ -111,18 +111,15 @@ export function searchable(type) {
       bhk: bhks(p.config),
       ready: readyOn(p.completion),
       price: p.price || null,
-      launch: !!p.launch,
-      soon: !!p.soon,
+      stage: stageOf(p),
     };
     item.text = [
       TYPE_WORDS[type],
       ...[p.by, p.config, p.size, p.completion, p.reraNo, place.replace(' ', '')],
       p.completion && MONTHS[monthOf(p.completion)],
       p.rera && 'rera approved registered',
-      p.soon && 'launching soon upcoming',
-      p.launch && 'new launch',
-      matchStatus(item, 'ready') && 'ready to move',
-      matchStatus(item, 'uc') && 'under construction',
+      STAGES[item.stage],
+      item.stage === 'pre' && 'pre launch launching soon upcoming',
     ]
       .filter(Boolean)
       .join(' ');
@@ -217,8 +214,9 @@ export function plotChoices(q) {
   if (yards) out.unit = SIZES[yards <= 200 ? 1 : yards <= 300 ? 2 : yards < 500 ? 3 : 4][0];
   return out;
 }
-const PLOT_WORDS =
-  'open plot land site villa hyderabad under above below yard yd gaj size cr crore lakh lac bhk'.split(' ');
+const PLOT_WORDS = 'open plot land site villa hyderabad under above below yard yd gaj size cr crore lakh lac bhk'.split(
+  ' '
+);
 
 /** Up to four other projects for a project page: same locality first, then the rest of its type. */
 export function similarProjects({ me, loc, type }) {
