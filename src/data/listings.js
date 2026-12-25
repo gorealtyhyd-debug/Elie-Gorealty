@@ -3,22 +3,21 @@
  *
  * Apartments: the GoRealty elite list, from each project's TS-RERA filing as shown in Atlas (read 28 Nov 2026).
  * Sizes are the range of the main BHK types. "completion" is the RERA building-completion date.
- * Villas: from the developers' brochures and copies of the TS-RERA filings (read 25 Dec 2026). The ones marked "soon"
- * have no RERA number yet; two of them are also under "Launching soon" on the home page (upcoming in home.js).
+ * Villas: from the developers' brochures and copies of the TS-RERA filings (read 25 Dec 2026). The ones with
+ * "rera": false have no RERA number yet; two of them are also under "Launching soon" on the home page (upcoming in home.js).
  *
  * Each project: name, config, size (sft), completion, rera (registered?), photo (own photo or null),
  * price ([lowest, highest] in ₹ crore; the Budget filter uses it, and a project without it stays in the list under
  * every budget). Indicative only: the lowest and highest figures on property portals (22 Dec 2026), some before taxes
  * and charges, not confirmed by the developers. Never shown as a price on the site,
- * launch (optional: true for a new launch, used by the Status filter: work began in the last two years and a portal
- * lists it as a new launch),
- * tag (optional: an extra first chip on the card, such as "New launch"),
- * soon (optional: true before the launch: the card says "Launching soon", and it is not "under construction"),
+ * launch (optional: true or false. The site works out each project's launch stage from "rera" and "completion", see
+ * lib/launchStage.js. Set this only when the real launch date says otherwise, or when there is no completion date),
+ * tag (optional: an extra first chip on the card. Not for the launch stage: the card shows that by itself),
  * by ("Builder · Locality"), reraNo, slug (its page under /projects, or null when it has no page yet).
  */
 export const listings = {
   apartments: [
-    {"name": "Godrej Epoque", "config": "3, 3.5 & 4 BHK Apartments", "size": "1,960 – 3,236", "completion": "Aug 2031", "rera": true, "photo": "/assets/projects/godrej-epoque/gallery/godrej-epoque-apartments-neopolis-the-crown-of-the-towers-at-sunset.webp", "by": "Godrej Properties · Neopolis, Kokapet", "reraNo": "P02400011291", "slug": "godrej-epoque", "launch": true, "tag": "New launch"},
+    {"name": "Godrej Epoque", "config": "3, 3.5 & 4 BHK Apartments", "size": "1,960 – 3,236", "completion": "Aug 2031", "rera": true, "photo": "/assets/projects/godrej-epoque/gallery/godrej-epoque-apartments-neopolis-the-crown-of-the-towers-at-sunset.webp", "by": "Godrej Properties · Neopolis, Kokapet", "reraNo": "P02400011291", "slug": "godrej-epoque"},
     {
       name: 'Prestige Clairemont',
       config: '3 & 4 BHK Apartments',
@@ -39,7 +38,6 @@ export const listings = {
       rera: true,
       photo: '/assets/projects/raghava-cinq/gallery/raghava-cinq-apartments-financial-district-clubhouse.webp',
       price: [3.6, 4.31],
-      launch: true,
       by: 'Raghava · Financial District',
       reraNo: 'P02400009341',
       slug: 'raghava-cinq',
@@ -64,7 +62,6 @@ export const listings = {
       rera: true,
       photo: null,
       price: [5.94, 7.87],
-      launch: true,
       by: 'Elegantea Infra · Kokapet',
       reraNo: 'P02400009501',
       slug: 'skyven',
@@ -363,6 +360,7 @@ export const listings = {
       size: '',
       completion: 'On request',
       rera: true,
+      launch: false,
       photo: null,
       price: [5.19, 6.82],
       by: 'Kondapur',
@@ -381,10 +379,10 @@ export const listings = {
     {"name": "Kohinoor", "config": "2, 3 & 4 BHK Apartments", "size": "1,296 – 3,094", "completion": "Jul 2027", "rera": true, "photo": "/assets/projects/auro-kohinoor/gallery/auro-kohinoor-apartments-hitec-city-the-towers-from-the-entrance-road.webp", "by": "Auro Realty · HITEC City", "reraNo": "P02400001822, P02400002867", "slug": "auro-kohinoor"},
     {"name": "The Regent", "config": "3 BHK Apartments", "size": "1,497 – 2,191", "completion": "Jul 2028", "rera": true, "photo": "/assets/projects/auro-the-regent/gallery/auro-the-regent-apartments-kondapur-the-five-towers.webp", "by": "Auro Realty · Kondapur", "reraNo": "P02500003587, P02400006675", "slug": "auro-the-regent"},
     {"name": "Tulasivanam Avani", "config": "2 & 3 BHK Apartments", "size": "1,268 – 1,988", "completion": "Mar 2028", "rera": true, "photo": "/assets/projects/bhavya-tulasivanam-avani/gallery/bhavya-tulasivanam-avani-apartments-kukatpally-tulasivanam-avani.webp", "by": "Bhavya Constructions · Kukatpally", "reraNo": "P02200004672, P02200005370", "slug": "bhavya-tulasivanam-avani"},
-    {"name": "Brigade Barcelona", "config": "3 & 4 BHK Apartments", "size": "2,790 – 3,764", "completion": "", "rera": true, "photo": "/assets/projects/brigade-barcelona/gallery/brigade-barcelona-apartments-neopolis-the-clubhouse-at-sunset.webp", "by": "Brigade Group · Neopolis, Kokapet", "reraNo": "P02400011156", "slug": "brigade-barcelona"},
+    {"name": "Brigade Barcelona", "config": "3 & 4 BHK Apartments", "size": "2,790 – 3,764", "completion": "", "rera": true, "launch": true, "photo": "/assets/projects/brigade-barcelona/gallery/brigade-barcelona-apartments-neopolis-the-clubhouse-at-sunset.webp", "by": "Brigade Group · Neopolis, Kokapet", "reraNo": "P02400011156", "slug": "brigade-barcelona"},
     {"name": "Candeur Lakescape", "config": "2, 2.5, 3 & 3.5 BHK Apartments", "size": "1,296 – 2,416", "completion": "Apr 2029", "rera": true, "photo": "/assets/projects/candeur-lakescape/gallery/candeur-lakescape-apartments-kondapur-the-west-elevation.webp", "by": "Candeur Constructions · Kondapur", "reraNo": "P02400005724", "slug": "candeur-lakescape"},
     {"name": "Stone Ridge", "config": "2, 3 & 4 BHK Apartments", "size": "1,300 – 3,805", "completion": "May 2030", "rera": true, "photo": "/assets/projects/cybercity-stone-ridge/gallery/cybercity-stone-ridge-apartments-moosapet-stone-ridge.webp", "by": "Cybercity · Moosapet", "reraNo": "P02200009747, P02200009748", "slug": "cybercity-stone-ridge"},
-    {"name": "DSR Ciel", "config": "3 BHK Apartments", "size": "1,905 – 2,800", "completion": "", "rera": true, "photo": "/assets/projects/dsr-ciel/gallery/dsr-ciel-apartments-gopanpally-dsr-ciel-from-above.webp", "by": "DSR Prime Spaces · Gopanpally", "reraNo": "P02400010929", "slug": "dsr-ciel"},
+    {"name": "DSR Ciel", "config": "3 BHK Apartments", "size": "1,905 – 2,800", "completion": "", "rera": true, "launch": true, "photo": "/assets/projects/dsr-ciel/gallery/dsr-ciel-apartments-gopanpally-dsr-ciel-from-above.webp", "by": "DSR Prime Spaces · Gopanpally", "reraNo": "P02400010929", "slug": "dsr-ciel"},
     {"name": "Fortune Suraj Bhan Grande", "config": "3.5 & 4 BHK Apartments", "size": "2,909 – 4,339", "completion": "Dec 2030", "rera": true, "photo": "/assets/projects/fortune-suraj-bhan-grande/gallery/fortune-suraj-bhan-grande-apartments-neopolis-the-six-towers.webp", "by": "Sri Sreenivasa Infra · Neopolis, Kokapet", "reraNo": "P02400010031", "slug": "fortune-suraj-bhan-grande"},
     {"name": "Godrej Brooklyn Avenue", "config": "3 & 4 BHK Apartments", "size": "", "completion": "Jun 2031", "rera": true, "photo": "/assets/projects/godrej-brooklyn-avenue/gallery/godrej-brooklyn-avenue-apartments-kukatpally-the-towers.webp", "by": "Godrej Properties · Kukatpally", "reraNo": "P02200010981", "slug": "godrej-brooklyn-avenue"},
     {"name": "Godrej Regal Pavilion", "config": "2, 3, 3.5 & 4 BHK Apartments", "size": "1,352 – 3,571", "completion": "Jul 2030", "rera": true, "photo": "/assets/projects/godrej-regal-pavilion/gallery/godrej-regal-pavilion-apartments-rajendranagar-the-entrance.webp", "by": "Godrej Properties · Rajendranagar", "reraNo": "P02400009910", "slug": "godrej-regal-pavilion"},
@@ -405,9 +403,9 @@ export const listings = {
     {"name": "Sumadhura Palais Royale", "config": "4 & 5 BHK Apartments", "size": "3,800 – 6,610", "completion": "Apr 2030", "rera": true, "photo": "/assets/projects/sumadhura-palais-royale/gallery/sumadhura-palais-royale-apartments-puppalaguda-the-three-wings-from-the-outer-ring-road.webp", "by": "Sumadhura Group · Puppalaguda", "reraNo": "P02400008107", "slug": "sumadhura-palais-royale"},
     {"name": "Sumadhura The Olympus", "config": "2.5, 3 & 3.5 BHK Apartments", "size": "1,670 – 3,000", "completion": "Jan 2027", "rera": true, "photo": "/assets/projects/sumadhura-the-olympus/gallery/sumadhura-the-olympus-apartments-nanakramguda-the-two-towers.webp", "by": "Sumadhura and Vasavi · Nanakramguda", "reraNo": "P02400003072", "slug": "sumadhura-the-olympus"},
     {"name": "Team4 Aria", "config": "3 & 4 BHK Apartments", "size": "1,655 – 2,650", "completion": "May 2031", "rera": true, "photo": "/assets/projects/team4-aria/gallery/team4-aria-apartments-miyapur-the-aria-gateway.webp", "by": "Team4 Lifespaces · Miyapur", "reraNo": "P02400010543", "slug": "team4-aria"},
-    {"name": "The Cascades", "config": "3 & 4 BHK Apartments, Triplex Penthouses", "size": "2,560 – 4,825", "completion": "", "rera": true, "photo": "/assets/projects/the-cascades/gallery/the-cascades-apartments-neopolis-the-towers-and-their-sky-bridges.webp", "by": "GHR Infra, Laxmi Infra and Urbanblocks · Neopolis, Kokapet", "reraNo": "P02400009538", "slug": "the-cascades"},
+    {"name": "The Cascades", "config": "3 & 4 BHK Apartments, Triplex Penthouses", "size": "2,560 – 4,825", "completion": "", "rera": true, "launch": true, "photo": "/assets/projects/the-cascades/gallery/the-cascades-apartments-neopolis-the-towers-and-their-sky-bridges.webp", "by": "GHR Infra, Laxmi Infra and Urbanblocks · Neopolis, Kokapet", "reraNo": "P02400009538", "slug": "the-cascades"},
     {"name": "Vasavi Atlantis", "config": "Apartments and Sky Villas", "size": "1,250 – 6,500", "completion": "Aug 2028", "rera": true, "photo": "/assets/projects/vasavi-atlantis/gallery/vasavi-atlantis-apartments-narsingi-the-towers-across-the-lake.webp", "by": "Vasavi Group · Narsingi", "reraNo": "P02400003398", "slug": "vasavi-atlantis"},
-    {"name": "Vision Arsha", "config": "2, 2.5, 3 & 3.5 BHK Apartments", "size": "1,390 – 2,700", "completion": "", "rera": true, "photo": "/assets/projects/vision-arsha/gallery/vision-arsha-apartments-tellapur-vision-arsha-at-dusk.webp", "by": "Vision Infra · Tellapur", "reraNo": "P01100005595", "slug": "vision-arsha"},
+    {"name": "Vision Arsha", "config": "2, 2.5, 3 & 3.5 BHK Apartments", "size": "1,390 – 2,700", "completion": "", "rera": true, "launch": false, "photo": "/assets/projects/vision-arsha/gallery/vision-arsha-apartments-tellapur-vision-arsha-at-dusk.webp", "by": "Vision Infra · Tellapur", "reraNo": "P01100005595", "slug": "vision-arsha"},
     {"name": "Western Springs", "config": "3 BHK Apartments", "size": "2,130 – 3,400", "completion": "Apr 2028", "rera": true, "photo": "/assets/projects/western-springs/gallery/western-springs-apartments-puppalaguda-the-living-room-from-our-3d-walkthrough.webp", "by": "Western Constructions · Puppalaguda", "reraNo": "P02400005326", "slug": "western-springs"},
   ],
   villas: [
@@ -440,7 +438,7 @@ export const listings = {
     {"name": "Hallmark Nature Nest", "config": "3 & 4 BHK Triplex Villas", "size": "2,745 – 6,435", "completion": "Jul 2028", "rera": true, "photo": "/assets/projects/hallmark-nature-nest/gallery/hallmark-nature-nest-villas-pati-villa-among-trees.webp", "price": [3.43, 8.04], "by": "Hallmark Builders · Pati, Kollur", "reraNo": "P01100008243", "slug": "hallmark-nature-nest"},
     {"name": "Hallmark 5A", "config": "3 BHK Triplex Villas", "size": "2,830 – 3,440", "completion": "Mar 2025", "rera": true, "photo": "/assets/projects/hallmark-5a/gallery/hallmark-5a-villas-velimela-villas-along-the-street.webp", "price": [3.36, 4.12], "by": "Hallmark Builders · Velimela", "reraNo": "P01100004115", "slug": "hallmark-5a"},
     {"name": "Bhavya Evora", "config": "4 & 5 BHK Triplex Villas", "size": "3,739 – 6,103", "completion": "Apr 2029", "rera": true, "photo": "/assets/projects/bhavya-evora/gallery/bhavya-evora-villas-kollur-the-villa-street.webp", "price": [4.6, 7.26], "by": "Bhavya Constructions and Aspire Spaces · Kollur", "reraNo": "P01100006350, P01100007743, P01100010878", "slug": "bhavya-evora"},
-    {"name": "Greenmark Mayfair Sunrise", "config": "4 & 5 BHK Triplex Villas", "size": "3,888 – 6,111", "completion": "", "rera": true, "photo": "/assets/projects/greenmark-mayfair-sunrise/gallery/greenmark-mayfair-sunrise-villas-ghanpur-the-villa-street.webp", "price": [4.33, 6.81], "by": "Greenmark Developers · Ghanpur, Kollur", "reraNo": "P01100005727", "slug": "greenmark-mayfair-sunrise"},
+    {"name": "Greenmark Mayfair Sunrise", "config": "4 & 5 BHK Triplex Villas", "size": "3,888 – 6,111", "completion": "", "rera": true, "launch": false, "photo": "/assets/projects/greenmark-mayfair-sunrise/gallery/greenmark-mayfair-sunrise-villas-ghanpur-the-villa-street.webp", "price": [4.33, 6.81], "by": "Greenmark Developers · Ghanpur, Kollur", "reraNo": "P01100005727", "slug": "greenmark-mayfair-sunrise"},
     {"name": "Radhey Raaga", "config": "4 & 5 BHK Triplex Villas", "size": "3,778 – 6,500", "completion": "Nov 2027", "rera": true, "photo": "/assets/projects/radhey-raaga/gallery/radhey-raaga-villas-pati-a-street-of-west-facing-villas.webp", "price": [5.65, 6.88], "by": "Radhey Constructions · Pati, Velimela", "reraNo": "P01100006135, P01100004172", "slug": "radhey-raaga"},
     {"name": "Manju Mythri Opus Greens", "config": "4 BHK Triplex Villas", "size": "4,049 – 4,980", "completion": "Jun 2029", "rera": true, "photo": "/assets/projects/manju-mythri-opus-greens/gallery/manju-mythri-opus-greens-villas-nagulapalli-villa-with-wide-lawn.webp", "price": [5.75, 7.59], "by": "Manju Mythri Infra · Nagulapalli, Kollur", "reraNo": "P01100008234", "slug": "manju-mythri-opus-greens"},
     {"name": "Supadha Geethika", "config": "5 BHK Triplex Villas", "size": "5,320 – 6,390", "completion": "Jan 2028", "rera": true, "photo": "/assets/projects/supadha-geethika/gallery/supadha-geethika-villas-velimela-a-row-of-villas-at-sunset.webp", "price": [11.25, 13.45], "by": "Supadha Infra · Velimela", "reraNo": "P01100005949", "slug": "supadha-geethika"},
@@ -469,8 +467,6 @@ export const listings = {
       rera: false,
       photo: '/assets/projects/urbanrise-paradise-on-earth/gallery/urbanrise-paradise-on-earth-villas-kothur-villas-at-sunset.webp',
       price: [4, 5.8],
-      launch: true,
-      soon: true,
       by: 'Urbanrise · Kothur',
       reraNo: '',
       slug: 'urbanrise-paradise-on-earth',
@@ -483,15 +479,13 @@ export const listings = {
       rera: false,
       photo: '/assets/projects/urbanrise-the-lifescape/gallery/urbanrise-the-lifescape-villas-rajendra-nagar-villa-in-daylight.webp',
       price: [8, 15.8],
-      launch: true,
-      soon: true,
       by: 'Urbanrise · Rajendranagar',
       reraNo: '',
       slug: 'urbanrise-the-lifescape',
     },
-    {"name": "SIAA by Hallmark Yula", "config": "Triplex Villas", "size": "4,052 – 7,855", "completion": "", "rera": false, "photo": "/assets/projects/siaa-by-hallmark-yula/gallery/siaa-by-hallmark-yula-villas-patighanpur-east-facing-villas-on-267-sq-yd-plots.webp", "launch": true, "soon": true, "by": "Hallmark Builders · Patighanpur", "reraNo": "", "slug": "siaa-by-hallmark-yula"},
-    {"name": "Globus Vantara", "config": "Triplex Villas", "size": "2,773 – 6,500", "completion": "", "rera": false, "photo": "/assets/projects/globus-vantara/gallery/globus-vantara-villas-harshaguda-villa-contemporary.webp", "launch": true, "soon": true, "by": "Globus Developers · Harshaguda, Tukkuguda", "reraNo": "", "slug": "globus-vantara"},
-    {"name": "Eloria by Myra", "config": "4 BHK Triplex Villas", "size": "3,238 – 4,427", "completion": "", "rera": false, "photo": "/assets/projects/eloria-by-myra/gallery/eloria-by-myra-villas-patancheru-the-avenue-and-the-raised-walkway.webp", "launch": true, "soon": true, "by": "Myra Homes · Patancheru", "reraNo": "", "slug": "eloria-by-myra"},
+    {"name": "SIAA by Hallmark Yula", "config": "Triplex Villas", "size": "4,052 – 7,855", "completion": "", "rera": false, "photo": "/assets/projects/siaa-by-hallmark-yula/gallery/siaa-by-hallmark-yula-villas-patighanpur-east-facing-villas-on-267-sq-yd-plots.webp", "by": "Hallmark Builders · Patighanpur", "reraNo": "", "slug": "siaa-by-hallmark-yula"},
+    {"name": "Globus Vantara", "config": "Triplex Villas", "size": "2,773 – 6,500", "completion": "", "rera": false, "photo": "/assets/projects/globus-vantara/gallery/globus-vantara-villas-harshaguda-villa-contemporary.webp", "by": "Globus Developers · Harshaguda, Tukkuguda", "reraNo": "", "slug": "globus-vantara"},
+    {"name": "Eloria by Myra", "config": "4 BHK Triplex Villas", "size": "3,238 – 4,427", "completion": "", "rera": false, "photo": "/assets/projects/eloria-by-myra/gallery/eloria-by-myra-villas-patancheru-the-avenue-and-the-raised-walkway.webp", "by": "Myra Homes · Patancheru", "reraNo": "", "slug": "eloria-by-myra"},
   ],
 };
 

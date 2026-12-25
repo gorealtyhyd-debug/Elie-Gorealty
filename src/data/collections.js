@@ -358,7 +358,7 @@ export const collections = [
       'New launch and prelaunch projects in Hyderabad in one place: apartments and villas compared by area, builder, BHK, size, completion date and TS RERA number.',
     intro: 'New launches and prelaunch projects, apartments and villas, all in one place.',
     about:
-      'Projects at an early stage: launched recently, launching soon, or with completion in 2030 or later. Buying early usually means more choice of floor and facing, and a longer wait. Check the project’s own TS RERA page before you pay a booking amount. A project without a TS RERA number cannot take bookings yet.',
+      'New launches are registered with TS RERA and complete in 2030 or later, or launched recently. Prelaunch projects have no TS RERA number yet. Buying early usually means more choice of floor and facing, and a longer wait. Check the project’s own TS RERA page before you pay a booking amount. A project without a TS RERA number cannot take bookings yet.',
     pick: 'early',
     types: ['apartments', 'villas'],
     tabs: true,

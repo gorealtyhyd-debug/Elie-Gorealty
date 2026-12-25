@@ -2,6 +2,7 @@ import { listings } from '@/data/listings';
 import { collectionGroups, collectionHref, collections } from '@/data/collections';
 import { projects } from '@/data/projects';
 import { bhks, cardItem, matchPossession, readyOn } from './listings';
+import { stageOf } from './launchStage';
 import { projectPlace } from './projectSeo';
 
 /** The search pages (data/collections.js) worked out from the project data. Build time only: it reads every project. */
@@ -54,6 +55,14 @@ const rows = ['apartments', 'villas'].flatMap((type) =>
     .filter((r) => r.listing.slug)
 );
 
+/* Older pages kept for their links, not offered in the lists. Do not add new projects here. */
+const UNLISTED = ['hallmark-vesta', 'prestige-beverly-hills'];
+const unlisted = projects.find((p) => !UNLISTED.includes(p.slug) && !rows.some((r) => r.listing.slug === p.slug));
+if (unlisted)
+  throw new Error(
+    `Project "${unlisted.slug}" is not in data/listings.js, so no filter can show it (README, "Launch stage").`
+  );
+
 const PICKS = {
   large: (r) => r.min >= 3000,
   sky: (r) => r.min >= 5000,
@@ -63,7 +72,7 @@ const PICKS = {
   in2027: (r) => /2027/.test(r.listing.completion),
   /* the month of the published date must be over */
   ready: (r) => r.done || (r.ready !== null && matchPossession({ ready: r.ready + 1 }, 'now')),
-  early: (r) => /20[3-9]\d/.test(r.listing.completion) || r.listing.launch || r.listing.soon,
+  early: (r) => ['pre', 'new'].includes(stageOf(r.listing)),
 };
 
 function rowsOf(c) {

@@ -119,11 +119,32 @@ listed in `sitemap.xml`, and in `image-sitemap.xml` in both formats with a title
    In the data file, refer to each picture as `/assets/projects/<slug>/<folder>/<name>.webp`.
 2. Copy a file in `src/data/projects/` to `<slug>.js` and change the content.
 3. Add it to `src/data/projects/index.js`.
+4. Add its line to `src/data/listings.js` and check its launch stage (below). This is required for every project.
 
 Two optional sections need only data: `plans` shows the developer's floor plans with a viewer, and `amenityList` shows amenities
 as a plain list. A `master` with no `pins` and `items` shows the plan at full width. Add the names to `order` where they belong.
 
 The page, its listing card, its structured data and its sitemap entry all appear automatically.
+
+## Launch stage
+
+Every project is in one stage, worked out in `src/lib/launchStage.js` and nowhere else. The Status filter, the chips on
+the cards, the search, the New launches page and `llms.txt` all follow it.
+
+| Stage | When | Status filter |
+| --- | --- | --- |
+| Prelaunch | `rera: false`: no TS RERA number yet | Prelaunch |
+| New launch | registered, completion in 2030 or later (`NEW_FROM_YEAR`) | New launch |
+| Already launched | registered, completion before that | Under construction |
+| Ready | "Ready to move", or the completion date has passed | Ready to move |
+
+When you add a project:
+
+1. Look up its TS RERA number and its completion date, and fill in `rera`, `reraNo` and `completion`.
+2. If you know the real launch date and it does not match the table, add `launch: true` (launched in the last two years)
+   or `launch: false`.
+3. Without a completion date you must add `launch`. `npm run build` stops with the project's name until you do.
+4. When a prelaunch project gets its number, set `rera: true`, `reraNo` and `completion`. It moves by itself.
 
 ## Old links
 

@@ -3,17 +3,18 @@ import { useState } from 'react';
 import ProjectCard from '@/components/cards/ProjectCard';
 
 /**
- * The cards of the New launches page, with tabs: all, new launches, and prelaunch (before the launch, `soon` on the
- * listing). Opens on "All", so every project is in the page for search engines. `items` are { card, soon }.
+ * The cards of the New launches page, with tabs: all, new launches, and prelaunch (no TS RERA number yet), as
+ * lib/launchStage.js decides. Opens on "All", so every project is in the page for search engines. `items` are
+ * { card, stage }.
  */
 export default function LaunchCards({ items, label }) {
   const [tab, setTab] = useState('all');
-  const launched = items.filter((o) => !o.soon);
-  const soon = items.filter((o) => o.soon);
+  const launched = items.filter((o) => o.stage === 'new');
+  const pre = items.filter((o) => o.stage === 'pre');
   const tabs = [
     ['all', 'All', items],
     ['new', 'New launch', launched],
-    ['pre', 'Prelaunch', soon],
+    ['pre', 'Prelaunch', pre],
   ].filter(([, , list]) => list.length);
   const list = tabs.find(([id]) => id === tab)[2];
 

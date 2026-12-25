@@ -5,6 +5,7 @@ import LaunchCards from '@/features/listings/LaunchCards';
 import ShortlistBand from '@/sections/listings/ShortlistBand';
 import Img from '@/components/ui/Img';
 import { cardsOf } from '@/lib/collections';
+import { stageOf } from '@/lib/launchStage';
 import { poster } from '@/lib/media';
 import Answers from './Answers';
 import CollectionLinks from './CollectionLinks';
@@ -76,7 +77,10 @@ export default function CollectionPage({ c }) {
         <p>{c.about}</p>
       </section>
       {c.tabs ? (
-        <LaunchCards label={c.label} items={cardsOf(c).map((card, i) => ({ card, soon: !!c.rows[i].listing.soon }))} />
+        <LaunchCards
+          label={c.label}
+          items={cardsOf(c).map((card, i) => ({ card, stage: stageOf(c.rows[i].listing) }))}
+        />
       ) : (
         <section className="lgrid gc-grid" aria-label={c.label}>
           {cardsOf(c).map((card, i) => (

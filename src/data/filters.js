@@ -1,9 +1,10 @@
 /** The Status, Budget and Possession choices, shared by the finder on every page. */
 export const STATUS = [
   ['all', 'Any status'],
-  ['ready', 'Ready to move'],
-  ['uc', 'Under construction'],
+  ['pre', 'Prelaunch'],
   ['new', 'New launch'],
+  ['launched', 'Under construction'],
+  ['ready', 'Ready to move'],
 ];
 export const BUDGETS = [
   ['all', 'Any budget'],
