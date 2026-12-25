@@ -74,4 +74,7 @@ export const planLoaders = {
   'speed-constella': () => import('./speed-constella'),
   'five-elements-altilia': () => import('./five-elements-altilia'),
   'bhavya-evora': () => import('./bhavya-evora'),
+  'yashoda-fiora': () => import('./yashoda-fiora'),
+  'vaishnaoi-southwoods': () => import('./vaishnaoi-southwoods'),
+  'auri-tranqville': () => import('./auri-tranqville'),
 };
