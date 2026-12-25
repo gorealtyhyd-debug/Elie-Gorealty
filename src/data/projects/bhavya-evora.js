@@ -2,7 +2,7 @@
 const project = {
   title: 'Bhavya Evora, Kollur: 4 & 5 BHK villas on 73 acres',
   description:
-    'Bhavya Evora in Kollur, Hyderabad: 585 4 & 5 BHK villas, 3,739 to 6,103 sft, on 73 acres. See photos, floor plans and master plan, sizes and a price and EMI calculator.',
+    'Bhavya Evora in Kollur, Hyderabad: 585 4 & 5 BHK villas, 3,739 to 6,103 sft, on 73 acres. See photos, a 3D walkthrough, floor plans and master plan, sizes and a price and EMI calculator.',
   project: {
     name: 'Bhavya Evora',
     sample: true,
@@ -41,6 +41,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/bhavya-evora/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living-lounge", "order": ["living-lounge", "dining", "kitchen", "bedroom"], "film": ["living-lounge", "dining", "kitchen", "bedroom"], "stops": {"living-lounge": {"name": "Living lounge", "x": 21.0, "z": 17.5, "yaw": 140}, "dining": {"name": "Dining", "x": 16.75, "z": 29.5, "yaw": 225}, "kitchen": {"name": "Kitchen", "x": 14.75, "z": 43.75, "yaw": 238}, "bedroom": {"name": "Bedroom", "x": 21.0, "z": 10.5, "yaw": 302}}, "links": {"living-lounge": [["dining", 21.75, 30.0], ["bedroom", 21.0, 14.5]], "dining": [["living-lounge", 21.75, 30.0], ["kitchen", 15.75, 39.25]], "bedroom": [["living-lounge", 21.0, 14.5]], "kitchen": [["dining", 15.75, 39.25]]}, "cube": [20.4, 5.6, 25.0]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -61,10 +62,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Bhavya Evora',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/bhavya-evora/gallery/bhavya-evora-villas-kollur-villas-at-dusk.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/bhavya-evora/walkthrough/bhavya-evora-villas-kollur-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -80,6 +81,14 @@ const project = {
         label: 'Floor plans',
         cls: 'bt o',
         icon: 'M4 4h16v16H4zM4 12h8M12 4v16M12 15h8',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -200,6 +209,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/bhavya-evora/walkthrough/bhavya-evora-villas-kollur-3d-walkthrough-poster.webp", "first": "Living lounge", "note": "Ground floor of the 267 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/bhavya-evora/gallery/bhavya-evora-villas-kollur-the-villa-street.webp',
@@ -280,7 +290,7 @@ const project = {
     loc: 'Kollur',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'bhavya-evora',
 };
 

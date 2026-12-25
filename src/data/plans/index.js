@@ -73,4 +73,5 @@ export const planLoaders = {
   'sr-the-nisarga': () => import('./sr-the-nisarga'),
   'speed-constella': () => import('./speed-constella'),
   'five-elements-altilia': () => import('./five-elements-altilia'),
+  'bhavya-evora': () => import('./bhavya-evora'),
 };
