@@ -234,7 +234,7 @@
   z-index: 2;
 }
 
-/* before you pay: photo cards with gold corners */
+/* before you pay: photo cards */
 .iv.pa-check {
   background: linear-gradient(130deg, #22365c, #0c1628 60%);
 }
@@ -262,28 +262,8 @@
 }
 .pa-check li p {
   margin-top: 4px;
-  padding-right: 34px;
   font-size: 16px;
   line-height: 1.42;
-}
-.pa-check li::before,
-.pa-check li::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  width: 58px;
-  height: 58px;
-  background: var(--rim);
-}
-.pa-check li::before {
-  top: 0;
-  left: 0;
-  clip-path: polygon(0 0, 100% 0, 0 100%);
-}
-.pa-check li::after {
-  right: 0;
-  bottom: 0;
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 
 /* more ways we help: two photos, cut by a gold line */
@@ -487,7 +467,6 @@
     font-size: 23px;
   }
   .pa-check li p {
-    padding-right: 20px;
     font-size: 14.5px;
   }
   .pa-check li > div {
