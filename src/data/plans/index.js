@@ -78,4 +78,6 @@ export const planLoaders = {
   'vaishnaoi-southwoods': () => import('./vaishnaoi-southwoods'),
   'auri-tranqville': () => import('./auri-tranqville'),
   'ghr-trivana': () => import('./ghr-trivana'),
+  'eipl-treasure-trove': () => import('./eipl-treasure-trove'),
+  'sslr-suprabhatha': () => import('./sslr-suprabhatha'),
 };
