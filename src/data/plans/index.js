@@ -72,4 +72,5 @@ export const planLoaders = {
   'supadha-geethika': () => import('./supadha-geethika'),
   'sr-the-nisarga': () => import('./sr-the-nisarga'),
   'speed-constella': () => import('./speed-constella'),
+  'five-elements-altilia': () => import('./five-elements-altilia'),
 };
