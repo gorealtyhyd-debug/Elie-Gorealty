@@ -2,7 +2,7 @@
 const project = {
   title: 'Hallmark Nature Nest, Pati: 3 & 4 BHK villas on 45 acres',
   description:
-    'Hallmark Nature Nest in Pati, Kollur, Hyderabad: 447 3 & 4 BHK villas, 2,745 to 6,435 sft, on 45 acres. See photos, sizes and a price and EMI calculator.',
+    'Hallmark Nature Nest in Pati, Kollur, Hyderabad: 447 3 & 4 BHK villas, 2,745 to 6,435 sft, on 45 acres. See photos, a 3D walkthrough, sizes and a price and EMI calculator.',
   project: {
     name: 'Hallmark Nature Nest',
     sample: true,
@@ -36,6 +36,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/hallmark-nature-nest/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living", "order": ["living", "dining", "kitchen", "lift-lobby", "entrance", "parents-bedroom"], "film": ["living", "dining", "kitchen", "lift-lobby", "entrance", "parents-bedroom"], "stops": {"living": {"name": "Living", "x": 16.0, "z": 8.5, "yaw": 305}, "entrance": {"name": "Entrance", "x": 25.0, "z": 2.75, "yaw": 168}, "lift-lobby": {"name": "Lift lobby", "x": 19.25, "z": 7.75, "yaw": 112}, "dining": {"name": "Dining", "x": 28.5, "z": 23.75, "yaw": 322}, "kitchen": {"name": "Kitchen", "x": 34.5, "z": 20.0, "yaw": 125}, "parents-bedroom": {"name": "Parents bedroom", "x": 15.25, "z": 19.25, "yaw": 238}}, "links": {"living": [["lift-lobby", 17.25, 7.75]], "lift-lobby": [["living", 17.25, 7.75], ["entrance", 24.5, 6.0], ["dining", 25.0, 11.25]], "entrance": [["lift-lobby", 24.5, 6.0]], "dining": [["lift-lobby", 25.0, 11.25], ["kitchen", 31.75, 21.5], ["parents-bedroom", 17.75, 19.25]], "kitchen": [["dining", 31.75, 21.5]], "parents-bedroom": [["dining", 17.75, 19.25]]}, "cube": [21.5, 5.6, 16.8]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -56,10 +57,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Hallmark Nature Nest',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/hallmark-nature-nest/gallery/hallmark-nature-nest-villas-pati-villas-side-by-side.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/hallmark-nature-nest/walkthrough/hallmark-nature-nest-villas-pati-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -75,6 +76,14 @@ const project = {
         label: 'Price',
         cls: 'bt o',
         icon: 'M6 3h12v18H6zM9 7h6M9 12h0M12 12h0M15 12h0M9 16h0M12 16h0M15 16h0',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -214,6 +223,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/hallmark-nature-nest/walkthrough/hallmark-nature-nest-villas-pati-3d-walkthrough-poster.webp", "first": "Living", "note": "Ground floor of the 184 sq yd east facing 3 BHK villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/hallmark-nature-nest/gallery/hallmark-nature-nest-villas-pati-the-villa-street.webp',
@@ -299,7 +309,7 @@ const project = {
     loc: 'Kollur',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'hallmark-nature-nest',
 };
 

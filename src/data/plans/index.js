@@ -85,4 +85,5 @@ export const planLoaders = {
   's-square-urban-greens': () => import('./s-square-urban-greens'),
   'grupe-lios': () => import('./grupe-lios'),
   'bridge-epsilon': () => import('./bridge-epsilon'),
+  'hallmark-nature-nest': () => import('./hallmark-nature-nest'),
 };
