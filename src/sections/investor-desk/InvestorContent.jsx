@@ -9,7 +9,7 @@ import GoldScale from './GoldScale';
 import GoldTree from './GoldTree';
 
 const DESK = 'Hello GoRealty, I would like to talk to the Investor Desk.';
-const CARE = 'Hello GoRealty, I own a home in Hyderabad and would like to know about property care.';
+const CARE = 'Hello GoRealty, I would like to know about property care.';
 const Arrow = () => <span aria-hidden="true">→</span>;
 const Chat = ({ text, className, children }) => (
   <a className={className} href={whatsapp(text)} target="_blank" rel="noopener">
@@ -178,7 +178,7 @@ export default function InvestorContent() {
             {'You own it. '}
             <em>We look after it.</em>
           </h2>
-          <p>After registration, a home still needs someone nearby. That someone is us.</p>
+          <p>From booking to handover and after, a home needs someone nearby. That someone is us.</p>
           <Chat className="sv-btn nr-ink nr-lap" text={CARE}>
             Ask about property care <Arrow />
           </Chat>

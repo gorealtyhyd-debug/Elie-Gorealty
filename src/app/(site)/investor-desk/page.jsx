@@ -6,13 +6,12 @@ import InvestorContent from '@/sections/investor-desk/InvestorContent';
 export const metadata = pageMeta({
   title: 'Investor Desk: know what a Hyderabad property really earns',
   description:
-    'Property investment help in Hyderabad for buyers in India and NRIs: the real rental return after costs, papers checked, tenants, property care and resale, with one team.',
+    'Property investment help in Hyderabad for buyers in India and NRIs: the real return after costs, papers checked, registration, handover and property care, with one team.',
   path: '/investor-desk',
   keywords: [
     'property investment Hyderabad',
     'rental yield Hyderabad',
     'NRI property investment Hyderabad',
-    'property management for NRIs Hyderabad',
     'invest in Hyderabad real estate',
     'rental return calculator',
   ],

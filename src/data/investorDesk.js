@@ -28,10 +28,10 @@ export const owners = [
     title: 'You live in India',
     line: 'You can visit. You still shouldn’t have to chase.',
     points: [
-      'See rent and resale numbers before the site visit',
+      'See the full cost and real return before the site visit',
       'Compare a ready home with one still being built',
-      'Plan the loan around the rent it can earn',
-      'Get help with tenants and resale',
+      'Compare home loan offers from leading banks',
+      'Get help with handover and interiors',
     ],
     cta: 'I live in India',
     img: img('investor-couple-at-home-in-india'),
@@ -44,8 +44,8 @@ export const owners = [
     points: [
       'See every home live on video',
       'Sign through a Power of Attorney',
-      'Have a tenant found and the home checked',
-      'Know the tax and bank steps before you sell',
+      'Have the home checked at handover',
+      'Know the tax and bank steps before you buy',
     ],
     cta: 'I live abroad',
     img: img('investor-abroad-reading-a-report'),
@@ -86,7 +86,7 @@ export const refusals = [
 export const deskSteps = [
   {
     title: 'Choose your exit',
-    text: 'Rent, resale or family use. Your goal picks the property.',
+    text: 'Rent it out, sell it later or keep it for family. Your goal picks the property.',
     img: img('investor-discussing-a-goal'),
   },
   {
@@ -112,28 +112,28 @@ export const deskSteps = [
     img: img('investor-handshake-on-a-purchase'),
   },
   {
-    title: 'Look after it, then sell',
-    text: 'Tenants and upkeep now. Resale when the time is right.',
+    title: 'Take the keys',
+    text: 'We inspect the home at handover, then help with interiors.',
     img: img('investor-handing-over-the-keys'),
   },
 ];
 
+/** What we do after booking. GoRealty does not find tenants, collect rent or handle resale, so never list them here. */
 export const care = [
   {
-    title: 'Make it ready',
-    text: 'Snag check, interiors and cleaning, before anyone moves in.',
-    img: img('investor-home-being-made-ready'),
+    title: 'Follow the build',
+    text: 'We track the builder’s dates and remind you before each payment.',
+    img: img('investor-new-apartment-balconies'),
   },
   {
-    title: 'Find the tenant',
-    text: 'We show the home, check the tenant and arrange the agreement.',
-    img: img('investor-couple-at-home-in-india'),
-    at: '62% 40%',
+    title: 'Register it',
+    text: 'We arrange the documents, stamp duty and appointment.',
+    img: img('nri-signing-property-documents'),
   },
   {
-    title: 'Follow up the rent',
-    text: 'We remind the tenant, and tell you if it is late.',
-    img: img('investor-advisors-on-a-call'),
+    title: 'Take the keys',
+    text: 'We inspect the home and list what the builder must fix.',
+    img: img('investor-handing-over-the-keys'),
   },
   {
     title: 'Visit the home',
@@ -147,9 +147,9 @@ export const care = [
     at: '100% 50%',
   },
   {
-    title: 'Sell when you’re ready',
-    text: 'We price it, show it and manage the paperwork.',
-    img: img('investor-keys-at-resale'),
+    title: 'Make it ready',
+    text: 'We help with interiors, so the home is ready to live in.',
+    img: img('investor-home-being-made-ready'),
   },
 ];
 
