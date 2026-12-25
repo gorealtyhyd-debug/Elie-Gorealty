@@ -2,7 +2,7 @@
 const project = {
   title: 'Radhey Raaga, Pati: 4 & 5 BHK villas on 28 acres',
   description:
-    'Radhey Raaga in Pati, Velimela, Hyderabad: 292 4 & 5 BHK villas, 3,778 to 6,500 sft, on 28 acres. See photos, floor plans and master plan, sizes and a price and EMI calculator.',
+    'Radhey Raaga in Pati, Velimela, Hyderabad: 292 4 & 5 BHK villas, 3,778 to 6,500 sft, on 28 acres. See photos, a 3D walkthrough, floor plans and master plan, sizes and a price and EMI calculator.',
   project: {
     name: 'Radhey Raaga',
     sample: true,
@@ -36,6 +36,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/radhey-raaga/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living-lounge", "order": ["living-lounge", "foyer", "dining", "kitchen", "bedroom"], "film": ["living-lounge", "foyer", "dining", "kitchen", "bedroom"], "stops": {"living-lounge": {"name": "Living lounge", "x": 19.25, "z": 3.25, "yaw": 245}, "foyer": {"name": "Foyer", "x": 22.0, "z": 2.75, "yaw": 125}, "dining": {"name": "Dining", "x": 22.0, "z": 17.75, "yaw": 35}, "kitchen": {"name": "Kitchen", "x": 34.5, "z": 25.5, "yaw": 62}, "bedroom": {"name": "Bedroom", "x": 3.0, "z": 16.0, "yaw": 125}}, "links": {"living-lounge": [["foyer", 20.75, 3.25], ["dining", 20.75, 12.75]], "foyer": [["living-lounge", 20.75, 3.25], ["dining", 22.0, 6.25]], "dining": [["foyer", 22.0, 6.25], ["living-lounge", 20.75, 12.75], ["kitchen", 32.5, 17.75], ["bedroom", 14.0, 16.5]], "kitchen": [["dining", 32.5, 17.75]], "bedroom": [["dining", 14.0, 16.5]]}, "cube": [23.0, 5.6, 17.0]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -56,10 +57,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Radhey Raaga',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/radhey-raaga/gallery/radhey-raaga-villas-pati-a-street-of-east-facing-villas.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/radhey-raaga/walkthrough/radhey-raaga-villas-pati-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -75,6 +76,14 @@ const project = {
         label: 'Floor plans',
         cls: 'bt o',
         icon: 'M4 4h16v16H4zM4 12h8M12 4v16M12 15h8',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -180,6 +189,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/radhey-raaga/walkthrough/radhey-raaga-villas-pati-3d-walkthrough-poster.webp", "first": "Living lounge", "note": "Ground floor of the 220 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/radhey-raaga/gallery/radhey-raaga-villas-pati-a-street-of-west-facing-villas.webp',
@@ -260,7 +270,7 @@ const project = {
     loc: 'Velimela',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'radhey-raaga',
 };
 

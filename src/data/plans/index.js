@@ -65,4 +65,8 @@ export const planLoaders = {
   'vision-arsha': () => import('./vision-arsha'),
   'western-springs': () => import('./western-springs'),
   'lumbini-vana': () => import('./lumbini-vana'),
+  'radhey-raaga': () => import('./radhey-raaga'),
+  'siaa-by-hallmark-yula': () => import('./siaa-by-hallmark-yula'),
+  'hallmark-floresta': () => import('./hallmark-floresta'),
+  'hallmark-5a': () => import('./hallmark-5a'),
 };

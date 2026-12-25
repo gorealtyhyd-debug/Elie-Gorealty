@@ -2,7 +2,7 @@
 const project = {
   title: 'Hallmark Floresta, Kollur: 3 & 4 BHK villas on 13.46 acres',
   description:
-    'Hallmark Floresta in Kollur, Hyderabad: 166 3 & 4 BHK villas, 2,700 to 4,605 sft, on 13.46 acres. See photos, floor plans and master plan, sizes and a price and EMI calculator.',
+    'Hallmark Floresta in Kollur, Hyderabad: 166 3 & 4 BHK villas, 2,700 to 4,605 sft, on 13.46 acres. See photos, a 3D walkthrough, floor plans and master plan, sizes and a price and EMI calculator.',
   project: {
     name: 'Hallmark Floresta',
     sample: true,
@@ -41,6 +41,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/hallmark-floresta/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "drawing-room", "order": ["drawing-room", "dining", "kitchen", "guest-bedroom", "lobby"], "film": ["drawing-room", "dining", "kitchen", "guest-bedroom", "lobby"], "stops": {"drawing-room": {"name": "Drawing room", "x": 18.75, "z": 26.0, "yaw": 35}, "dining": {"name": "Dining", "x": 14.5, "z": 28.0, "yaw": 320}, "kitchen": {"name": "Kitchen", "x": 13.5, "z": 33.25, "yaw": 228}, "guest-bedroom": {"name": "Guest bedroom", "x": 14.25, "z": 10.5, "yaw": 310}, "lobby": {"name": "Lobby", "x": 18.75, "z": 11.25, "yaw": 160}}, "links": {"drawing-room": [["dining", 16.25, 26.0], ["lobby", 18.75, 13.25]], "dining": [["drawing-room", 16.25, 26.0], ["kitchen", 12.25, 29.5]], "kitchen": [["dining", 12.25, 29.5]], "lobby": [["drawing-room", 18.75, 13.25], ["guest-bedroom", 16.25, 11.0]], "guest-bedroom": [["lobby", 16.25, 11.0]]}, "cube": [14.9, 5.6, 19.8]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -61,10 +62,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Hallmark Floresta',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/hallmark-floresta/gallery/hallmark-floresta-villas-kollur-a-villa-from-the-front.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/hallmark-floresta/walkthrough/hallmark-floresta-villas-kollur-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -80,6 +81,14 @@ const project = {
         label: 'Floor plans',
         cls: 'bt o',
         icon: 'M4 4h16v16H4zM4 12h8M12 4v16M12 15h8',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -200,6 +209,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/hallmark-floresta/walkthrough/hallmark-floresta-villas-kollur-3d-walkthrough-poster.webp", "first": "Drawing room", "note": "Ground floor of the 170 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/hallmark-floresta/gallery/hallmark-floresta-villas-kollur-the-villa-street.webp',
@@ -280,7 +290,7 @@ const project = {
     loc: 'Kollur',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'hallmark-floresta',
 };
 

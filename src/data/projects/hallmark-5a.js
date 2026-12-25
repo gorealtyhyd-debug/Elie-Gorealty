@@ -2,7 +2,7 @@
 const project = {
   title: 'Hallmark 5A, Velimela: 3 BHK villas on 5.35 acres',
   description:
-    'Hallmark 5A in Velimela, Hyderabad: 67 3 BHK villas, 2,830 to 3,440 sft, on 5.35 acres. See photos, floor plans and master plan, sizes and a price and EMI calculator.',
+    'Hallmark 5A in Velimela, Hyderabad: 67 3 BHK villas, 2,830 to 3,440 sft, on 5.35 acres. See photos, a 3D walkthrough, floor plans and master plan, sizes and a price and EMI calculator.',
   project: {
     name: 'Hallmark 5A',
     sample: true,
@@ -31,6 +31,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/hallmark-5a/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living", "order": ["living", "dining", "kitchen", "bedroom", "lobby", "deck"], "film": ["living", "dining", "kitchen", "bedroom", "lobby", "deck"], "stops": {"living": {"name": "Living", "x": 21.25, "z": 16.5, "yaw": 305}, "lobby": {"name": "Lobby", "x": 27.25, "z": 17.0, "yaw": 345}, "dining": {"name": "Dining", "x": 21.25, "z": 20.0, "yaw": 125}, "kitchen": {"name": "Kitchen", "x": 37.0, "z": 28.0, "yaw": 45}, "bedroom": {"name": "Bedroom", "x": 17.25, "z": 21.0, "yaw": 245}, "deck": {"name": "Deck", "x": 2.25, "z": 16.75, "yaw": 25}}, "links": {"living": [["lobby", 22.25, 16.75], ["deck", 4.25, 14.75]], "lobby": [["living", 22.25, 16.75], ["dining", 24.25, 18.5]], "dining": [["lobby", 24.25, 18.5], ["kitchen", 36.0, 21.5], ["bedroom", 19.25, 21.5]], "kitchen": [["dining", 36.0, 21.5]], "bedroom": [["dining", 19.25, 21.5]], "deck": [["living", 4.25, 14.75]]}, "cube": [22.8, 5.6, 18.6]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -51,10 +52,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Hallmark 5A',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/hallmark-5a/gallery/hallmark-5a-villas-velimela-the-entrance-gate.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/hallmark-5a/walkthrough/hallmark-5a-villas-velimela-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -70,6 +71,14 @@ const project = {
         label: 'Floor plans',
         cls: 'bt o',
         icon: 'M4 4h16v16H4zM4 12h8M12 4v16M12 15h8',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -173,6 +182,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/hallmark-5a/walkthrough/hallmark-5a-villas-velimela-3d-walkthrough-poster.webp", "first": "Living", "note": "Ground floor of the 200 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/hallmark-5a/gallery/hallmark-5a-villas-velimela-villas-along-the-street.webp',
@@ -223,7 +233,7 @@ const project = {
     loc: 'Velimela',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'hallmark-5a',
 };
 

@@ -2,7 +2,7 @@
 const project = {
   title: 'SIAA by Hallmark Yula, Patighanpur: Triplex villas on 22.26 acres',
   description:
-    'SIAA by Hallmark Yula in Patighanpur, Hyderabad: 183 planned triplex villas, 4,052 to 7,855 sft, on 22.26 acres. See photos and floor plans, sizes and a price and EMI calculator.',
+    'SIAA by Hallmark Yula in Patighanpur, Hyderabad: 183 planned triplex villas, 4,052 to 7,855 sft, on 22.26 acres. See photos, a 3D walkthrough and floor plans, sizes and a price and EMI calculator.',
   project: {
     name: 'SIAA by Hallmark Yula',
     sample: true,
@@ -41,6 +41,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/siaa-by-hallmark-yula/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living", "order": ["living", "drawing-room", "dining", "kitchen", "guest-bedroom", "hall", "deck"], "film": ["living", "drawing-room", "dining", "kitchen", "guest-bedroom", "hall", "deck"], "stops": {"living": {"name": "Living", "x": 23.0, "z": 15.5, "yaw": 308}, "drawing-room": {"name": "Drawing room", "x": 40.0, "z": 16.25, "yaw": 318}, "dining": {"name": "Dining", "x": 34.75, "z": 23.0, "yaw": 145}, "kitchen": {"name": "Kitchen", "x": 46.25, "z": 32.75, "yaw": 45}, "hall": {"name": "Hall", "x": 27.0, "z": 21.25, "yaw": 40}, "guest-bedroom": {"name": "Guest bedroom", "x": 17.5, "z": 25.0, "yaw": 232}, "deck": {"name": "Deck", "x": 7.25, "z": 2.75, "yaw": 212}}, "links": {"living": [["hall", 25.0, 15.25], ["deck", 9.5, 15.0]], "hall": [["living", 25.0, 15.25], ["drawing-room", 31.25, 16.0], ["dining", 32.25, 22.0], ["guest-bedroom", 19.75, 25.5]], "drawing-room": [["hall", 31.25, 16.0]], "dining": [["hall", 32.25, 22.0], ["kitchen", 42.75, 27.5]], "kitchen": [["dining", 42.75, 27.5]], "guest-bedroom": [["hall", 19.75, 25.5]], "deck": [["living", 9.5, 15.0]]}, "cube": [27.1, 5.6, 20.5]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -61,10 +62,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'SIAA by Hallmark Yula',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/siaa-by-hallmark-yula/gallery/siaa-by-hallmark-yula-villas-patighanpur-a-villa-on-a-597-sq-yd-plot.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/siaa-by-hallmark-yula/walkthrough/siaa-by-hallmark-yula-villas-patighanpur-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -80,6 +81,14 @@ const project = {
         label: 'Floor plans',
         cls: 'bt o',
         icon: 'M4 4h16v16H4zM4 12h8M12 4v16M12 15h8',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -195,6 +204,7 @@ const project = {
     ],
     note: 'The developer’s plans. Sizes are built-up area, and details can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/siaa-by-hallmark-yula/walkthrough/siaa-by-hallmark-yula-villas-patighanpur-3d-walkthrough-poster.webp", "first": "Living", "note": "Ground floor of the 267 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/siaa-by-hallmark-yula/gallery/siaa-by-hallmark-yula-villas-patighanpur-east-facing-villas-on-267-sq-yd-plots.webp',
@@ -262,7 +272,7 @@ const project = {
     loc: 'Patighanpur',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'siaa-by-hallmark-yula',
 };
 
