@@ -197,6 +197,18 @@ export default function InvestorContent() {
             ))}
           </ul>
         </div>
+        <div className="iv-jobs nr-ph">
+          {care.map((x, i) => (
+            <details key={x.title} name="property-care" open={i === 0}>
+              <summary>
+                <Round item={x} sizes="54px" />
+                <span>{x.title}</span>
+              </summary>
+              <p>{x.text}</p>
+              <Round item={x} sizes="86vw" />
+            </details>
+          ))}
+        </div>
         <Chat className="sv-btn nr-ink nr-ph" text={CARE}>
           Ask about property care <Arrow />
         </Chat>
