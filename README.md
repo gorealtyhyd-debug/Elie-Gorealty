@@ -1,6 +1,6 @@
 # GoRealty site (Next.js + Tailwind, plain JavaScript)
 
-The GoRealty Property Hub website: the main pages, 75 project pages and the search pages, built as a plain static site (HTML, CSS, JS and
+The GoRealty Property Hub website: the main pages, 104 project pages and the search pages, built as a plain static site (HTML, CSS, JS and
 images) with no server code, ready for Hostinger or any web host.
 
 ## Run it
@@ -119,6 +119,9 @@ listed in `sitemap.xml`, and in `image-sitemap.xml` in both formats with a title
    In the data file, refer to each picture as `/assets/projects/<slug>/<folder>/<name>.webp`.
 2. Copy a file in `src/data/projects/` to `<slug>.js` and change the content.
 3. Add it to `src/data/projects/index.js`.
+
+Two optional sections need only data: `plans` shows the developer's floor plans with a viewer, and `amenityList` shows amenities
+as a plain list. A `master` with no `pins` and `items` shows the plan at full width. Add the names to `order` where they belong.
 
 The page, its listing card, its structured data and its sitemap entry all appear automatically.
 
