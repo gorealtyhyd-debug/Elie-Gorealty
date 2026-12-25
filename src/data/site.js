@@ -116,6 +116,12 @@ export const projectMenu = [
     icon: 'plot',
   },
   {
+    label: 'New launches',
+    href: '/hyderabad/new-launch-apartments',
+    img: '/assets/img/gorealty-hyderabad-luxury-high-rise-tower-from-below.webp',
+    icon: 'launch',
+  },
+  {
     label: 'Commercial',
     href: '#enquire',
     img: '/assets/img/gorealty-hyderabad-luxury-glass-high-rise-towers-at-night.webp',

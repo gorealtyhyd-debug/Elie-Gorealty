@@ -9,7 +9,8 @@
  * Each page: slug, group, label (links), h1 (<em> allowed), title and description (search results), intro (shown under
  * the heading), about (a short paragraph with facts of its own), note (optional small print), and what it lists:
  *   place: a pattern for the project's area · builder: a pattern for its builder · bhk: a BHK count · pick: a named rule
- *   in lib/collections.js · types: which listings to look in (apartments only, unless stated).
+ *   in lib/collections.js · types: which listings to look in (apartments only, unless stated)
+ *   · tabs: true splits the cards into New launch and Prelaunch tabs.
  */
 export const collectionGroups = [
   ['area', 'By area'],
@@ -336,15 +337,17 @@ export const collections = [
   {
     slug: 'new-launch-apartments',
     group: 'need',
-    label: 'New launch apartments',
-    h1: 'New launch and early-stage <em>projects.</em>',
-    title: 'New Launch Apartments in Hyderabad: Completion 2030 Onwards',
+    label: 'New launch projects',
+    h1: 'New launch projects in <em>Hyderabad.</em>',
+    title: 'New Launch & Prelaunch Projects in Hyderabad',
     description:
-      'New launch and early-stage apartment projects in Hyderabad with completion in 2030 or later, compared by area, builder, BHK, size and TS RERA number.',
-    intro: 'Projects at an early stage, with completion in 2030 or later.',
+      'New launch and prelaunch projects in Hyderabad in one place: apartments and villas compared by area, builder, BHK, size, completion date and TS RERA number.',
+    intro: 'New launches and prelaunch projects, apartments and villas, all in one place.',
     about:
-      'Buying early usually means more choice of floor and facing, and a longer wait. Check the project’s own TS RERA page for the registered completion date and the quarterly progress before you pay a booking amount.',
+      'Projects at an early stage: launched recently, launching soon, or with completion in 2030 or later. Buying early usually means more choice of floor and facing, and a longer wait. Check the project’s own TS RERA page before you pay a booking amount. A project without a TS RERA number cannot take bookings yet.',
     pick: 'early',
+    types: ['apartments', 'villas'],
+    tabs: true,
   },
 
   /* ---------- builders ---------- */

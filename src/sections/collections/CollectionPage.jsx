@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import ProjectCard from '@/components/cards/ProjectCard';
+import LaunchCards from '@/features/listings/LaunchCards';
 import ShortlistBand from '@/sections/listings/ShortlistBand';
 import Img from '@/components/ui/Img';
 import { cardsOf } from '@/lib/collections';
@@ -73,11 +74,15 @@ export default function CollectionPage({ c }) {
         </p>
         <p>{c.about}</p>
       </section>
-      <section className="lgrid gc-grid" aria-label={c.label}>
-        {cardsOf(c).map((card, i) => (
-          <ProjectCard key={card.name} card={card} eager={i < 4} />
-        ))}
-      </section>
+      {c.tabs ? (
+        <LaunchCards label={c.label} items={cardsOf(c).map((card, i) => ({ card, soon: !!c.rows[i].listing.soon }))} />
+      ) : (
+        <section className="lgrid gc-grid" aria-label={c.label}>
+          {cardsOf(c).map((card, i) => (
+            <ProjectCard key={card.name} card={card} eager={i < 4} />
+          ))}
+        </section>
+      )}
       <Compare c={c} />
       <p className="lnote">
         {c.note && <>{c.note} </>}
