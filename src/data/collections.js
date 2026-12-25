@@ -10,13 +10,27 @@
  * the heading), about (a short paragraph with facts of its own), note (optional small print), and what it lists:
  *   place: a pattern for the project's area · builder: a pattern for its builder · bhk: a BHK count · pick: a named rule
  *   in lib/collections.js · types: which listings to look in (apartments only, unless stated)
- *   · tabs: true splits the cards into New launch and Prelaunch tabs.
+ *   · tabs: true splits the cards into New launch and Prelaunch tabs, and adds the
+ *   pageCards below the table.
  */
 export const collectionGroups = [
   ['area', 'By area'],
   ['size', 'By size'],
   ['need', 'By budget and type'],
   ['builder', 'By builder'],
+];
+
+/** Photo cards to the site's other pages, on the New launches page. A search page shows its project count, not `text`. */
+const photo = (name) => `/assets/img/gorealty-hyderabad-${name}.webp`;
+export const pageCards = [
+  { label: 'Apartments', text: 'All our apartment projects', href: '/apartments', img: photo('luxury-residential-towers-at-dusk') },
+  { label: 'Villas', text: 'Gated villa communities', href: '/villas', img: photo('luxury-modern-villa-with-pool') },
+  { label: 'Open plots', text: 'Coming soon: early access', href: '/open-plots', img: photo('luxury-villa-infinity-pool-at-dusk') },
+  { label: 'Homes in Kokapet', href: '/hyderabad/apartments-in-kokapet', img: photo('luxury-high-rise-community-at-dusk') },
+  { label: 'Financial District', href: '/hyderabad/apartments-in-financial-district', img: photo('luxury-towers-in-evening-light') },
+  { label: 'Ready to move', href: '/hyderabad/ready-to-move-apartments', img: photo('luxury-living-room-with-garden-view') },
+  { label: 'Luxury properties', href: '/hyderabad/luxury-properties', img: photo('luxury-penthouse-terrace-pool') },
+  { label: 'NRI Connect', text: 'Buying from abroad', href: '/nri-connect', img: photo('nri-couple-on-a-live-video-tour') },
 ];
 
 export const collections = [

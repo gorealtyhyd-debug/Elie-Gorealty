@@ -8,6 +8,7 @@ import { cardsOf } from '@/lib/collections';
 import { poster } from '@/lib/media';
 import Answers from './Answers';
 import CollectionLinks from './CollectionLinks';
+import PageCards from './PageCards';
 
 const FILM = { area: 'skyline', size: 'towers', need: 'project', builder: 'hero' };
 
@@ -90,6 +91,7 @@ export default function CollectionPage({ c }) {
         change; please confirm with our team before you decide. Some photographs are illustrative and do not show the
         named project.
       </p>
+      {c.tabs && <PageCards />}
       <Answers h2="Good to <em>know.</em>" items={c.answers} />
       <CollectionLinks h2="More ways to <em>look.</em>" skip={c.slug} />
       <ShortlistBand />

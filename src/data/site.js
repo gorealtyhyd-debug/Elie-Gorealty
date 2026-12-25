@@ -144,6 +144,7 @@ export const footerLinks = [
   {
     title: 'Projects',
     links: [
+      ['New launches', '/hyderabad/new-launch-apartments'],
       ['Upcoming launches', '/#upcoming'],
       ['Apartments', '/apartments'],
       ['Villas', '/villas'],
