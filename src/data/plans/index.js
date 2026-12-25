@@ -64,4 +64,5 @@ export const planLoaders = {
   'team4-aria': () => import('./team4-aria'),
   'vision-arsha': () => import('./vision-arsha'),
   'western-springs': () => import('./western-springs'),
+  'lumbini-vana': () => import('./lumbini-vana'),
 };
