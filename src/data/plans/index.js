@@ -87,4 +87,5 @@ export const planLoaders = {
   'bridge-epsilon': () => import('./bridge-epsilon'),
   'hallmark-nature-nest': () => import('./hallmark-nature-nest'),
   'elegant-celosia': () => import('./elegant-celosia'),
+  'preston-amari': () => import('./preston-amari'),
 };

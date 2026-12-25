@@ -2,7 +2,7 @@
 const project = {
   title: 'Preston Amari Villas, Kollur: 3 & 4 BHK villas on 22 acres',
   description:
-    'Preston Amari Villas in Kollur, Hyderabad: 174 3 & 4 BHK villas, 2,911 to 4,201 sft, on 22 acres. See photos, sizes and a price and EMI calculator.',
+    'Preston Amari Villas in Kollur, Hyderabad: 174 3 & 4 BHK villas, 2,911 to 4,201 sft, on 22 acres. See photos, a 3D walkthrough, sizes and a price and EMI calculator.',
   project: {
     name: 'Preston Amari Villas',
     sample: true,
@@ -31,6 +31,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/preston-amari/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "drawing-room", "order": ["drawing-room", "dining", "kitchen", "entry", "bedroom"], "film": ["drawing-room", "dining", "kitchen", "entry", "bedroom"], "stops": {"drawing-room": {"name": "Drawing room", "x": 24.0, "z": 15.75, "yaw": 145}, "dining": {"name": "Dining", "x": 20.25, "z": 32.0, "yaw": 305}, "kitchen": {"name": "Kitchen", "x": 8.75, "z": 37.5, "yaw": 132}, "entry": {"name": "Entry", "x": 20.0, "z": 35.25, "yaw": 350}, "bedroom": {"name": "Bedroom", "x": 20.0, "z": 11.5, "yaw": 320}}, "links": {"entry": [["dining", 20.0, 33.75]], "dining": [["entry", 20.0, 33.75], ["bedroom", 19.5, 14.0], ["drawing-room", 22.0, 31.0], ["kitchen", 13.0, 33.75]], "bedroom": [["dining", 19.5, 14.0]], "drawing-room": [["dining", 22.0, 31.0]], "kitchen": [["dining", 13.0, 33.75]]}, "cube": [19.0, 5.6, 23.0]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -51,10 +52,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Preston Amari Villas',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-a-row-of-villas.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/preston-amari/walkthrough/preston-amari-villas-kollur-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -70,6 +71,14 @@ const project = {
         label: 'Price',
         cls: 'bt o',
         icon: 'M6 3h12v18H6zM9 7h6M9 12h0M12 12h0M15 12h0M9 16h0M12 16h0M15 16h0',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -174,6 +183,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/preston-amari/walkthrough/preston-amari-villas-kollur-3d-walkthrough-poster.webp", "first": "Drawing room", "note": "Ground floor of the 267 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-a-villa-on-a-267-sq-yd-plot.webp',
@@ -254,7 +264,7 @@ const project = {
     loc: 'Kollur',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'preston-amari',
 };
 
