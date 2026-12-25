@@ -88,4 +88,5 @@ export const planLoaders = {
   'hallmark-nature-nest': () => import('./hallmark-nature-nest'),
   'elegant-celosia': () => import('./elegant-celosia'),
   'preston-amari': () => import('./preston-amari'),
+  'aditi-urban-ville': () => import('./aditi-urban-ville'),
 };

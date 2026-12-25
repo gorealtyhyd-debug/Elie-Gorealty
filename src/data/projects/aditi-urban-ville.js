@@ -2,7 +2,7 @@
 const project = {
   title: 'Aditi Urban Ville, Tellapur: 4 BHK villas on 5.94 acres',
   description:
-    'Aditi Urban Ville in Tellapur, Hyderabad: 63 4 BHK villas, 5,140 to 7,650 sft, on 5.94 acres. See photos, sizes and a price and EMI calculator.',
+    'Aditi Urban Ville in Tellapur, Hyderabad: 63 4 BHK villas, 5,140 to 7,650 sft, on 5.94 acres. See photos, a 3D walkthrough, sizes and a price and EMI calculator.',
   project: {
     name: 'Aditi Urban Ville',
     sample: true,
@@ -36,6 +36,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/aditi-urban-ville/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living", "order": ["living", "dining", "kitchen", "breakfast-bar", "deck", "bedroom"], "film": ["living", "dining", "kitchen", "breakfast-bar", "deck", "bedroom"], "stops": {"living": {"name": "Living", "x": 18.5, "z": 17.25, "yaw": 28}, "dining": {"name": "Dining", "x": 14.75, "z": 28.5, "yaw": 55}, "kitchen": {"name": "Kitchen", "x": 14.25, "z": 30.75, "yaw": 215}, "breakfast-bar": {"name": "Breakfast bar", "x": 21.0, "z": 34.25, "yaw": 325}, "bedroom": {"name": "Bedroom", "x": 14.5, "z": 16.0, "yaw": 305}, "deck": {"name": "Deck", "x": 24.25, "z": 37.5, "yaw": 218}}, "links": {"living": [["dining", 19.25, 18.0]], "dining": [["living", 19.25, 18.0], ["kitchen", 14.25, 29.75], ["breakfast-bar", 20.25, 29.75], ["bedroom", 14.25, 17.75]], "kitchen": [["dining", 14.25, 29.75]], "breakfast-bar": [["dining", 20.25, 29.75], ["deck", 20.0, 36.0]], "deck": [["breakfast-bar", 20.0, 36.0]], "bedroom": [["dining", 14.25, 17.75]]}, "cube": [13.9, 5.6, 21.2]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -56,10 +57,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Aditi Urban Ville',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/aditi-urban-ville/gallery/aditi-urban-ville-villas-tellapur-the-living-room.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/aditi-urban-ville/walkthrough/aditi-urban-ville-villas-tellapur-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -75,6 +76,14 @@ const project = {
         label: 'Price',
         cls: 'bt o',
         icon: 'M6 3h12v18H6zM9 7h6M9 12h0M12 12h0M15 12h0M9 16h0M12 16h0M15 16h0',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -213,6 +222,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/aditi-urban-ville/walkthrough/aditi-urban-ville-villas-tellapur-3d-walkthrough-poster.webp", "first": "Living", "note": "Living level (first floor) of the 278 sq yd east facing villa, traced from the developer’s floor plan. The staircase, lift and the other three levels are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/aditi-urban-ville/gallery/aditi-urban-ville-villas-tellapur-a-villa-in-the-evening.webp',
@@ -308,7 +318,7 @@ const project = {
     loc: 'Tellapur',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'aditi-urban-ville',
 };
 
