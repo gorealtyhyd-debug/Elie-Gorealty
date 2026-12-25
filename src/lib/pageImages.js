@@ -58,6 +58,8 @@ const STATIC_PAGES = {
   '/villas': ['src/sections/listings/ListingPage.jsx', 'src/data/listings.js'],
   '/open-plots': ['src/sections/open-plots/OpenPlotsContent.jsx'],
   '/services': ['src/sections/services/ServicesContent.jsx'],
+  '/property-advisory': ['src/sections/property-advisory/AdvisoryContent.jsx', 'src/data/propertyAdvisory.js'],
+  '/investor-desk': ['src/sections/investor-desk/InvestorContent.jsx', 'src/data/investorDesk.js'],
   '/nri-connect': ['src/sections/nri/NriContent.jsx', 'src/data/nri.js'],
   '/about': ['src/sections/about/AboutContent.jsx'],
   '/faqs': ['src/app/(site)/faqs/page.jsx', 'src/data/faqs.js'],

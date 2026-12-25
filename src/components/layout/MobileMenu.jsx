@@ -2,13 +2,13 @@
 import Link from 'next/link';
 import { Fragment, useEffect, useState } from 'react';
 import Icon from '@/components/ui/Icon';
-import { nav, projectMenu, site } from '@/data/site';
+import { menus, nav, site } from '@/data/site';
 import Picture from '@/components/ui/Picture';
 
 const ROWS = [
   { id: 'home', label: 'Home', href: '/', home: '#top', icon: 'home' },
-  { id: 'projects' },
-  { id: 'services', label: 'Services', href: '/services', icon: 'services' },
+  { id: 'projects', label: 'Projects', icon: 'grid', menu: 'projects' },
+  { id: 'services', label: 'Services', icon: 'services', menu: 'services' },
   { id: 'journey', label: 'Our Journey', href: '/#process', home: '#process', icon: 'journey' },
   { id: 'faqs', label: 'FAQs', href: '/faqs', icon: 'faq' },
   { id: 'about', label: 'About us', href: '/about', icon: 'about' },
@@ -18,7 +18,7 @@ const ROWS = [
 
 /** Full-screen menu for phones and tablets. */
 export default function MobileMenu({ open, onClose, home = false, active }) {
-  const [subs, setSubs] = useState(false);
+  const [subs, setSubs] = useState(null); // which group is open: projects, services or none
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     const l = window.__lenis;
@@ -29,11 +29,11 @@ export default function MobileMenu({ open, onClose, home = false, active }) {
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, [open, onClose]);
-  /* Projects is closed each time the menu opens */
+  /* Projects and Services are closed each time the menu opens */
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
-    if (open) setSubs(false);
+    if (open) setSubs(null);
   }
   const to = (r) => (home && r.home ? r.home : r.href);
 
@@ -51,26 +51,26 @@ export default function MobileMenu({ open, onClose, home = false, active }) {
       <nav className="mn-bd" aria-label="Menu">
         <div className="mn-k">Menu</div>
         {ROWS.map((r) =>
-          r.id === 'projects' ? (
-            <Fragment key="projects">
+          r.menu ? (
+            <Fragment key={r.id}>
               <button
-                className={`mn-row mn-pj${active === 'projects' ? ' on' : ''}`}
+                className={`mn-row mn-pj${active === r.id ? ' on' : ''}`}
                 type="button"
-                aria-expanded={subs}
-                aria-controls="mnSubs"
-                onClick={() => setSubs((v) => !v)}
+                aria-expanded={subs === r.id}
+                aria-controls={`mnSubs-${r.id}`}
+                onClick={() => setSubs((v) => (v === r.id ? null : r.id))}
               >
                 <span className="mn-ic">
-                  <Icon name="grid" />
+                  <Icon name={r.icon} />
                 </span>
-                <b>Projects</b>
+                <b>{r.label}</b>
                 <span className="cv">
                   <Icon name="chevronDown" />
                 </span>
               </button>
-              <div className="mn-subs" id="mnSubs">
+              <div className="mn-subs" id={`mnSubs-${r.id}`}>
                 <div>
-                  {projectMenu.map((p) => (
+                  {menus[r.menu].map((p) => (
                     <Link key={p.label} className="mn-sub" href={home && p.home ? p.home : p.href} onClick={onClose}>
                       <Icon name={p.icon} />
                       {p.label}

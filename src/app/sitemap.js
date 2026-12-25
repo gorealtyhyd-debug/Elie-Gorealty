@@ -19,6 +19,12 @@ const SOURCES = {
   '/villas': [...LISTS, 'src/app/(site)/villas', 'src/sections/listings'],
   '/open-plots': ['src/app/(site)/open-plots', 'src/sections/open-plots'],
   '/services': ['src/app/(site)/services', 'src/sections/services'],
+  '/property-advisory': [
+    'src/app/(site)/property-advisory',
+    'src/sections/property-advisory',
+    'src/data/propertyAdvisory.js',
+  ],
+  '/investor-desk': ['src/app/(site)/investor-desk', 'src/sections/investor-desk', 'src/data/investorDesk.js'],
   '/about': ['src/app/(site)/about', 'src/sections/about'],
   '/faqs': ['src/app/(site)/faqs', 'src/data/faqs.js'],
   '/projects/eka-one': ['src/app/(site)/projects/eka-one'],
