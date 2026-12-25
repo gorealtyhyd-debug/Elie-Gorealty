@@ -63,7 +63,7 @@ const PICKS = {
   in2027: (r) => /2027/.test(r.listing.completion),
   /* the month of the published date must be over */
   ready: (r) => r.done || (r.ready !== null && matchPossession({ ready: r.ready + 1 }, 'now')),
-  early: (r) => /20[3-9]\d/.test(r.listing.completion),
+  early: (r) => /20[3-9]\d/.test(r.listing.completion) || r.listing.launch || r.listing.soon,
   /* still being built: a published date that is ahead, or a launch */
   building: (r) => !PICKS.ready(r) && (r.ready !== null || r.listing.launch || r.listing.soon),
 };

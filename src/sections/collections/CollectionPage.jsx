@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import PageShell from '@/components/layout/PageShell';
 import ProjectCard from '@/components/cards/ProjectCard';
+import LaunchCards from '@/features/listings/LaunchCards';
 import ShortlistBand from '@/sections/listings/ShortlistBand';
 import Img from '@/components/ui/Img';
 import { cardsOf } from '@/lib/collections';
 import { poster } from '@/lib/media';
 import Answers from './Answers';
 import CollectionLinks from './CollectionLinks';
+import PageCards from './PageCards';
 
 const FILM = { area: 'skyline', size: 'towers', need: 'project', builder: 'hero' };
 
@@ -73,11 +75,15 @@ export default function CollectionPage({ c }) {
         </p>
         <p>{c.about}</p>
       </section>
-      <section className="lgrid gc-grid" aria-label={c.label}>
-        {cardsOf(c).map((card, i) => (
-          <ProjectCard key={card.name} card={card} eager={i < 4} />
-        ))}
-      </section>
+      {c.tabs ? (
+        <LaunchCards label={c.label} items={cardsOf(c).map((card, i) => ({ card, soon: !!c.rows[i].listing.soon }))} />
+      ) : (
+        <section className="lgrid gc-grid" aria-label={c.label}>
+          {cardsOf(c).map((card, i) => (
+            <ProjectCard key={card.name} card={card} eager={i < 4} />
+          ))}
+        </section>
+      )}
       <Compare c={c} />
       <p className="lnote">
         {c.note && <>{c.note} </>}
@@ -85,6 +91,7 @@ export default function CollectionPage({ c }) {
         change; please confirm with our team before you decide. Some photographs are illustrative and do not show the
         named project.
       </p>
+      {c.tabs && <PageCards />}
       <Answers h2="Good to <em>know.</em>" items={c.answers} />
       <CollectionLinks h2="More ways to <em>look.</em>" skip={c.slug} />
       <ShortlistBand />
