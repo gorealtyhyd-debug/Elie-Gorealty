@@ -81,4 +81,5 @@ export const planLoaders = {
   'eipl-treasure-trove': () => import('./eipl-treasure-trove'),
   'sslr-suprabhatha': () => import('./sslr-suprabhatha'),
   'siva-sai-myra': () => import('./siva-sai-myra'),
+  'greenmark-mayfair-sunrise': () => import('./greenmark-mayfair-sunrise'),
 };
