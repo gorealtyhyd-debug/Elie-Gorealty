@@ -86,4 +86,5 @@ export const planLoaders = {
   'grupe-lios': () => import('./grupe-lios'),
   'bridge-epsilon': () => import('./bridge-epsilon'),
   'hallmark-nature-nest': () => import('./hallmark-nature-nest'),
+  'elegant-celosia': () => import('./elegant-celosia'),
 };
