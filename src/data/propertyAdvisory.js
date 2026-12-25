@@ -6,7 +6,6 @@ export const advisoryInterest = 'Property Advisory';
 export const advisoryPhotos = {
   hero: img('property-advisory-family-walking-home'),
   brief: img('nri-couple-reading-the-sale-agreement'),
-  room: img('investor-desk-cream-marble-room'),
   day: img('property-advisory-villa-by-day'),
   evening: img('property-advisory-villa-in-the-evening'),
 };

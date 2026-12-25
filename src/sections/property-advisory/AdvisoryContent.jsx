@@ -110,7 +110,6 @@ export default function AdvisoryContent() {
       </section>
 
       <section className="nr iv pa-three" id="your-shortlist">
-        <Img className="iv-bg" src={advisoryPhotos.room} alt="" loading="lazy" />
         <Head
           label="Your shortlist"
           title={`${projects.length} projects on our site.`}
@@ -138,7 +137,6 @@ export default function AdvisoryContent() {
       </section>
 
       <section className="nr iv pa-visit" id="the-visit">
-        <Img className="iv-bg" src={advisoryPhotos.room} alt="" loading="lazy" />
         <Head
           label="The visit"
           title="See it twice."
