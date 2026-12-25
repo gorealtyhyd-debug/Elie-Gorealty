@@ -69,4 +69,5 @@ export const planLoaders = {
   'siaa-by-hallmark-yula': () => import('./siaa-by-hallmark-yula'),
   'hallmark-floresta': () => import('./hallmark-floresta'),
   'hallmark-5a': () => import('./hallmark-5a'),
+  'supadha-geethika': () => import('./supadha-geethika'),
 };

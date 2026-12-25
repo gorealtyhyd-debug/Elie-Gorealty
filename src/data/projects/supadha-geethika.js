@@ -2,7 +2,7 @@
 const project = {
   title: 'Supadha Geethika, Velimela: 5 BHK villas on 42.9 acres',
   description:
-    'Supadha Geethika in Velimela, Hyderabad: 257 5 BHK villas, 5,320 to 6,390 sft, on 42.9 acres. See photos and floor plans, sizes and a price and EMI calculator.',
+    'Supadha Geethika in Velimela, Hyderabad: 257 5 BHK villas, 5,320 to 6,390 sft, on 42.9 acres. See photos, a 3D walkthrough and floor plans, sizes and a price and EMI calculator.',
   project: {
     name: 'Supadha Geethika',
     sample: true,
@@ -21,6 +21,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/supadha-geethika/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living", "order": ["living", "dining", "kitchen", "bedroom", "deck"], "film": ["living", "dining", "kitchen", "bedroom", "deck"], "stops": {"living": {"name": "Living", "x": 42.75, "z": 21.75, "yaw": 30}, "dining": {"name": "Dining", "x": 38.5, "z": 35.25, "yaw": 320}, "kitchen": {"name": "Kitchen", "x": 15.0, "z": 27.75, "yaw": 120}, "bedroom": {"name": "Bedroom", "x": 24.25, "z": 10.75, "yaw": 292}, "deck": {"name": "Deck", "x": 33.25, "z": 43.75, "yaw": 35}}, "links": {"living": [["dining", 40.5, 19.75]], "dining": [["living", 40.5, 19.75], ["kitchen", 26.25, 28.25], ["bedroom", 24.0, 15.25], ["deck", 33.25, 37.5]], "kitchen": [["dining", 26.25, 28.25]], "bedroom": [["dining", 24.0, 15.25]], "deck": [["dining", 33.25, 37.5]]}, "cube": [28.0, 5.6, 23.1]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -41,10 +42,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Supadha Geethika',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/supadha-geethika/gallery/supadha-geethika-villas-velimela-west-facing-villas-along-the-street.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/supadha-geethika/walkthrough/supadha-geethika-villas-velimela-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -60,6 +61,14 @@ const project = {
         label: 'Floor plans',
         cls: 'bt o',
         icon: 'M4 4h16v16H4zM4 12h8M12 4v16M12 15h8',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -151,6 +160,7 @@ const project = {
     ],
     note: 'The developer’s plans. Sizes are built-up area, and details can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/supadha-geethika/walkthrough/supadha-geethika-villas-velimela-3d-walkthrough-poster.webp", "first": "Living", "note": "Ground floor of the 358 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/supadha-geethika/gallery/supadha-geethika-villas-velimela-a-row-of-villas-at-sunset.webp',
@@ -216,7 +226,7 @@ const project = {
     loc: 'Velimela',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'supadha-geethika',
 };
 
