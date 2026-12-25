@@ -43,6 +43,8 @@ window.WALK_CORE = (() => {
     parts.forEach(p => { const uv2 = new Float32Array(p.n * 2); if (p.lit) { const a = p.g.attributes.position.array; for (let t = 0; t < p.n / 3; t++) { const c = p.ch[p.face[t]]; for (let k = 0; k < 3; k++) { const q = t * 9 + k * 3, u = c.ax === 0 ? a[q + 2] : a[q], v = c.ax === 1 ? a[q + 2] : a[q + 1]; uv2[(t * 3 + k) * 2] = (c.x + 2 + (u - c.u0) / Math.max(1e-4, c.u1 - c.u0) * (c.w - 4)) / SIZE; uv2[(t * 3 + k) * 2 + 1] = (c.y + 2 + (v - c.v0) / Math.max(1e-4, c.v1 - c.v0) * (c.h - 4)) / SIZE; } } } p.uv2 = uv2; });
     /* curtains and bed-head panels stop at the end of their own room. Done after the light map layout, so finished light maps stay valid. */
     parts.forEach(p => { const c = p.o.userData.clip; if (!c) return; const q = p.g.attributes.position.array; for (let i = c[0]; i < q.length; i += 3) q[i] = Math.min(c[2], Math.max(c[1], q[i])); });
+    /* a flat ceiling slab (9.4 to 9.9 ft) reaches up to its neighbour's tray ceiling at 10 ft, or a slit of sky shows where two rooms meet. Also done after the layout. */
+    parts.forEach(p => { if (!p.lit || p.n !== 36) return; const q = p.g.attributes.position.array; let lo = 1e9, hi = -1e9; for (let i = 1; i < q.length; i += 3) { if (q[i] < lo) lo = q[i]; if (q[i] > hi) hi = q[i]; } if (Math.abs(lo - 9.4) < .001 && Math.abs(hi - 9.9) < .001) for (let i = 1; i < q.length; i += 3) if (q[i] > 9.8) q[i] = 10.01; });
     return { parts, density: lo };
   }
   function merge(THREE, parts, colour, index) {
