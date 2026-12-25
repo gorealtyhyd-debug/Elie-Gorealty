@@ -394,16 +394,15 @@ export const collections = [
   {
     slug: 'new-launch-apartments',
     group: 'need',
-    label: 'New launch projects',
-    h1: 'New launch projects in <em>Hyderabad.</em>',
-    title: 'New Launch Projects in Hyderabad: Apartments & Villas',
+    label: 'New launch apartments',
+    h1: 'New launch and early-stage <em>projects.</em>',
+    title: 'New Launch Apartments in Hyderabad: Completion 2030 Onwards',
     description:
-      'New launch and upcoming projects in Hyderabad: apartments and villas at an early stage, compared by area, builder, BHK, size, completion date and TS RERA number.',
-    intro: 'New launches, projects launching soon, and those with completion in 2030 or later.',
+      'New launch and early-stage apartment projects in Hyderabad with completion in 2030 or later, compared by area, builder, BHK, size and TS RERA number.',
+    intro: 'Projects at an early stage, with completion in 2030 or later.',
     about:
-      'Buying early usually means more choice of floor and facing, and a longer wait. Check the project’s own TS RERA page for the registered completion date and the quarterly progress before you pay a booking amount. A project without a TS RERA number cannot take bookings yet.',
+      'Buying early usually means more choice of floor and facing, and a longer wait. Check the project’s own TS RERA page for the registered completion date and the quarterly progress before you pay a booking amount.',
     pick: 'early',
-    types: ['apartments', 'villas'],
   },
 
   /* ---------- builders ---------- */
