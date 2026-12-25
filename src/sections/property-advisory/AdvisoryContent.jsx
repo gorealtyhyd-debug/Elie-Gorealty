@@ -12,7 +12,6 @@ import {
   visits,
 } from '@/data/propertyAdvisory';
 import { whatsapp } from '@/lib/whatsapp';
-import ConnectSection from '@/sections/shared/ConnectSection';
 
 const ADVISOR = 'Hello GoRealty, I am looking for a home in Hyderabad and would like to talk to an advisor.';
 const Arrow = () => <span aria-hidden="true">→</span>;
@@ -237,8 +236,6 @@ export default function AdvisoryContent() {
           ))}
         </div>
       </section>
-
-      <ConnectSection interest={advisoryInterest} />
     </>
   );
 }

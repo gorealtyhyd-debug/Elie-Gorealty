@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Img from '@/components/ui/Img';
 import { nriConnectPhoto, nriPhone } from '@/data/nri';
 
-/** "Get connected with us": the closing section of NRI Connect, Investor Desk and Property Advisory. Styles: nri.css. */
+/** "Get connected with us": the closing section of NRI Connect and Investor Desk. Styles: nri.css. */
 export default function ConnectSection({ interest }) {
   return (
     <section className="nr nr-con" id="connect">
