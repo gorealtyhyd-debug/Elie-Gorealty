@@ -4,9 +4,9 @@ const img = (name) => `/assets/img/gorealty-hyderabad-${name}.webp`;
 export const advisoryInterest = 'Property Advisory';
 
 export const advisoryPhotos = {
-  hero: img('property-advisory-couple-planning-a-home'),
-  desk: img('investor-desk-panelled-room'),
-  marble: img('property-advisory-green-marble'),
+  hero: img('property-advisory-family-walking-home'),
+  brief: img('nri-couple-reading-the-sale-agreement'),
+  room: img('investor-desk-cream-marble-room'),
   day: img('property-advisory-villa-by-day'),
   evening: img('property-advisory-villa-in-the-evening'),
 };
@@ -50,13 +50,30 @@ export const visits = [
   },
 ];
 
+/** What we check, why, and its photo. */
 export const checks = [
-  ['RERA number', 'We look it up on the Telangana RERA site, not on the brochure.'],
-  ['Title', 'Who owns the land, and whether anyone else has a claim on it.'],
-  ['Approvals', 'The approved plan should match the home you were shown.'],
-  ['Carpet area', 'The space you can really use, and what you pay for each foot of it.'],
-  ['Handover date', 'The date in the agreement, and what you are owed if it slips.'],
-  ['Every extra charge', 'Parking, club, floor rise and maintenance, in one total.'],
+  [
+    'RERA number',
+    'We look it up on the Telangana RERA site, not on the brochure.',
+    img('nri-checking-property-papers'),
+  ],
+  ['Title', 'Who owns the land, and whether anyone else has a claim on it.', img('nri-power-of-attorney-letter')],
+  [
+    'Approvals',
+    'The approved plan should match the home you were shown.',
+    img('property-advisory-tower-in-golden-light'),
+  ],
+  [
+    'Carpet area',
+    'The space you can really use, and what you pay for each foot of it.',
+    img('investor-furnished-living-room'),
+  ],
+  ['Handover date', 'The date in the agreement, and what you are owed if it slips.', img('investor-keys-at-resale')],
+  [
+    'Every extra charge',
+    'Parking, club, floor rise and maintenance, in one total.',
+    img('investor-reading-loan-charts'),
+  ],
 ];
 
 export const nextPages = [

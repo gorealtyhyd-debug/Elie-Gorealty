@@ -15,7 +15,7 @@ export const metadata = pageMeta({
     'buy a flat in Hyderabad checklist',
     'property legal check Hyderabad',
   ],
-  image: '/assets/img/gorealty-hyderabad-property-advisory-couple-planning-a-home.webp',
+  image: '/assets/img/gorealty-hyderabad-property-advisory-family-walking-home.webp',
 });
 
 /* "nri-pg" brings the shared section styles and the contact section from NRI Connect. */

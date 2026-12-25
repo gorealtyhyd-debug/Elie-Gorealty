@@ -2,7 +2,6 @@ import Link from 'next/link';
 import Img from '@/components/ui/Img';
 import { projects } from '@/data/projects';
 import { advisoryInterest, advisoryPhotos, brief, checks, nextPages, shortlist, visits } from '@/data/propertyAdvisory';
-import DayAndNight from '@/features/advisory/DayAndNight';
 import { whatsapp } from '@/lib/whatsapp';
 import ConnectSection from '@/sections/shared/ConnectSection';
 
@@ -14,11 +13,56 @@ const Start = ({ className, children }) => (
   </Link>
 );
 
+/** The heading of a section. On phones the sentence and the button sit under it. */
+const Head = ({ label, title, em, text, cta, wide }) => (
+  <div className={wide ? 'pa-hd wide' : 'pa-hd'}>
+    <p className="nr-lb">{label}</p>
+    <h2>
+      {`${title} `}
+      <em>{em}</em>
+    </h2>
+    <p className="nr-ph">{text}</p>
+    {cta && <Start className={wide ? 'sv-btn sv-pap' : 'sv-btn nr-ink nr-ph'}>{cta}</Start>}
+  </div>
+);
+const Visit = ({ title, points }) => (
+  <div>
+    <h3>{title}</h3>
+    <ul>
+      {points.map((p) => (
+        <li key={p}>{p}</li>
+      ))}
+    </ul>
+  </div>
+);
+
+/** A gold pendulum clock at nine: the villa in the morning on its face, the same villa at night on its pendulum. */
+const Clock = () => (
+  <div className="pa-clock">
+    <div className="pa-swing">
+      <Img src={advisoryPhotos.evening} alt="The same villa at night" loading="lazy" sizes="240px" />
+    </div>
+    <div className="pa-dial">
+      <Img src={advisoryPhotos.day} alt="A villa in the morning" loading="lazy" sizes="640px" />
+      <i className="pa-ticks" aria-hidden="true" />
+      <i className="pa-hour" aria-hidden="true" />
+      <i className="pa-min" aria-hidden="true" />
+    </div>
+  </div>
+);
+
 /** Property Advisory: finding a home to live in. The words and pictures are in data/propertyAdvisory.js. */
 export default function AdvisoryContent() {
   return (
     <>
-      <section className="nr iv pa-hero">
+      <section className="nr iv pa-hero" data-dark>
+        <Img
+          className="iv-bg"
+          src={advisoryPhotos.hero}
+          alt="A family of four walking home, hand in hand"
+          sizes="(max-width: 760px) 200vw, 100vw"
+          fetchPriority="high"
+        />
         <div className="pa-tx">
           <p className="nr-lb">Property Advisory</p>
           <h1>
@@ -29,38 +73,32 @@ export default function AdvisoryContent() {
             We start with your family, your budget and your drive to work. Then we show you three homes, not thirty.
           </p>
           <div className="nr-acts">
-            <Start className="sv-btn nr-ink">Start my brief</Start>
-            <a className="sv-btn nr-out" href={whatsapp(ADVISOR)} target="_blank" rel="noopener">
+            <Start className="sv-btn sv-pap">Start my brief</Start>
+            <a className="sv-btn pa-out" href={whatsapp(ADVISOR)} target="_blank" rel="noopener">
               Talk to an advisor
             </a>
           </div>
         </div>
-        <div className="pa-arch">
-          <Img
-            src={advisoryPhotos.hero}
-            alt="A couple planning their new home together"
-            sizes="(max-width: 760px) 100vw, 55vw"
-            fetchPriority="high"
-          />
-        </div>
       </section>
 
-      <section className="nr iv pa-brief" id="your-brief" data-dark>
-        <Img className="iv-bg" src={advisoryPhotos.desk} alt="" loading="lazy" />
-        <div className="pa-tx">
-          <p className="nr-lb">Your brief</p>
-          <h2>
-            {'One page, '}
-            <em>before one brochure.</em>
-          </h2>
-          <p>
-            We write down what your home has to do, and you agree it. Every home we show you is measured against it.
-          </p>
-          <Start className="sv-btn sv-pap">Start my brief</Start>
-        </div>
-        <div className="pa-letter">
-          <p className="pa-ex">An example brief</p>
-          <dl>
+      <section className="nr iv pa-brief" id="your-brief">
+        <Head
+          label="Your brief"
+          title="One page,"
+          em="before one brochure."
+          text="We write down what your home has to do, and you agree it. Every home we show you is measured against it."
+          cta="Start my brief"
+        />
+        <div className="pa-round">
+          <div className="pa-rim">
+            <Img
+              src={advisoryPhotos.brief}
+              alt="A couple working out what they need from their home"
+              loading="lazy"
+              sizes="(max-width: 760px) 400px, 760px"
+            />
+          </div>
+          <dl aria-label="An example brief">
             {brief.map(([ask, answer]) => (
               <div key={ask}>
                 <dt>{ask}</dt>
@@ -68,30 +106,27 @@ export default function AdvisoryContent() {
               </div>
             ))}
           </dl>
-          <span className="pa-seal" aria-hidden="true">
-            G
-          </span>
         </div>
       </section>
 
-      <section className="nr iv pa-three" id="your-shortlist" data-dark>
-        <div className="iv-hd">
-          <p className="nr-lb">Your shortlist</p>
-          <h2>
-            {`${projects.length} projects on our site. `}
-            <em>Three on your list.</em>
-          </h2>
-          <p>Each one is there for a different reason, and we give you that reason in writing.</p>
-        </div>
+      <section className="nr iv pa-three" id="your-shortlist">
+        <Img className="iv-bg" src={advisoryPhotos.room} alt="" loading="lazy" />
+        <Head
+          label="Your shortlist"
+          title={`${projects.length} projects on our site.`}
+          em="Three on your list."
+          text="Each one is there for a different reason, and we give you that reason in writing."
+          cta="Get my three"
+        />
         <ul>
           {shortlist.map((x) => (
             <li key={x.title}>
-              <div className="pa-win">
+              <div className="pa-rim pa-medal">
                 <Img
                   src={x.img}
                   alt=""
                   loading="lazy"
-                  sizes="(max-width: 760px) 80vw, 30vw"
+                  sizes="(max-width: 760px) 340px, 560px"
                   style={{ objectPosition: x.at }}
                 />
               </div>
@@ -102,75 +137,74 @@ export default function AdvisoryContent() {
         </ul>
       </section>
 
-      <section className="nr iv pa-visit" id="the-visit" data-dark>
-        <DayAndNight />
-        <div className="iv-hd">
-          <p className="nr-lb">The visit</p>
-          <h2>
-            {'See it twice. '}
-            <em>Once after dark.</em>
-          </h2>
-        </div>
+      <section className="nr iv pa-visit" id="the-visit">
+        <Img className="iv-bg" src={advisoryPhotos.room} alt="" loading="lazy" />
+        <Head
+          label="The visit"
+          title="See it twice."
+          em="Once after dark."
+          text="A home at 9 in the morning is not the same home at 9 at night."
+          cta="Plan my visits"
+        />
         <div className="pa-two">
-          {visits.map((x) => (
-            <div key={x.title}>
-              <h3>{x.title}</h3>
-              <ul>
-                {x.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <Visit {...visits[0]} />
+          <Clock />
+          <Visit {...visits[1]} />
         </div>
       </section>
 
       <section className="nr iv pa-check" id="before-you-pay" data-dark>
-        <Img className="iv-bg" src={advisoryPhotos.marble} alt="" loading="lazy" />
-        <div className="iv-hd">
-          <p className="nr-lb">Before you pay</p>
-          <h2>
-            {'Six checks, '}
-            <em>then your signature.</em>
-          </h2>
-        </div>
+        <Head
+          wide
+          label="Before you pay"
+          title="Six checks,"
+          em="then your signature."
+          text="We go through all six with you before you pay the builder."
+          cta="Ask us to check a home"
+        />
         <ul>
-          {checks.map(([title, text]) => (
+          {checks.map(([title, text, img]) => (
             <li key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
+              <Img src={img} alt="" loading="lazy" sizes="(max-width: 760px) 100vw, 33vw" />
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
             </li>
           ))}
         </ul>
-        <Start className="sv-btn sv-pap">Ask us to check a home</Start>
       </section>
 
-      <section className="nr iv pa-next" id="more-from-gorealty">
-        <div className="iv-hd">
-          <p className="nr-lb">More ways we help</p>
-          <h2>
-            {'Not buying it '}
-            <em>to live in?</em>
-          </h2>
-        </div>
-        <div className="pa-links">
+      <section className="nr iv pa-next" id="more-from-gorealty" data-dark>
+        <div className="pa-cut" aria-hidden="true">
           {nextPages.map((x) => (
-            <Link key={x.href} href={x.href}>
+            <div key={x.href}>
               <Img
                 src={x.img}
                 alt=""
                 loading="lazy"
-                sizes="(max-width: 760px) 150vw, 48vw"
+                sizes="(max-width: 760px) 150vw, 66vw"
                 style={{ objectPosition: x.at }}
               />
-              <span>
-                <b>{x.title}</b>
-                <small>{x.text}</small>
-                <u>
-                  {x.cta} <Arrow />
-                </u>
-              </span>
-            </Link>
+            </div>
+          ))}
+          <i />
+        </div>
+        <Head
+          label="More ways we help"
+          title="Not buying it"
+          em="to live in?"
+          text="Two more desks, for two other kinds of buyer."
+        />
+        <div className="pa-links">
+          {nextPages.map((x) => (
+            <div key={x.href}>
+              <h3>{x.title}</h3>
+              <p>{x.text}</p>
+              <Link className="sv-btn sv-pap" href={x.href}>
+                {x.cta} <Arrow />
+              </Link>
+            </div>
           ))}
         </div>
       </section>
