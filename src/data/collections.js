@@ -23,14 +23,41 @@ export const collectionGroups = [
 /** Photo cards to the site's other pages, on the New launches page. A search page shows its project count, not `text`. */
 const photo = (name) => `/assets/img/gorealty-hyderabad-${name}.webp`;
 export const pageCards = [
-  { label: 'Apartments', text: 'All our apartment projects', href: '/apartments', img: photo('luxury-residential-towers-at-dusk') },
+  {
+    label: 'Apartments',
+    text: 'All our apartment projects',
+    href: '/apartments',
+    img: photo('luxury-residential-towers-at-dusk'),
+  },
   { label: 'Villas', text: 'Gated villa communities', href: '/villas', img: photo('luxury-modern-villa-with-pool') },
-  { label: 'Open plots', text: 'Coming soon: early access', href: '/open-plots', img: photo('luxury-villa-infinity-pool-at-dusk') },
-  { label: 'Homes in Kokapet', href: '/hyderabad/apartments-in-kokapet', img: photo('luxury-high-rise-community-at-dusk') },
-  { label: 'Financial District', href: '/hyderabad/apartments-in-financial-district', img: photo('luxury-towers-in-evening-light') },
-  { label: 'Ready to move', href: '/hyderabad/ready-to-move-apartments', img: photo('luxury-living-room-with-garden-view') },
+  {
+    label: 'Open plots',
+    text: 'Coming soon: early access',
+    href: '/open-plots',
+    img: photo('luxury-villa-infinity-pool-at-dusk'),
+  },
+  {
+    label: 'Homes in Kokapet',
+    href: '/hyderabad/apartments-in-kokapet',
+    img: photo('luxury-high-rise-community-at-dusk'),
+  },
+  {
+    label: 'Financial District',
+    href: '/hyderabad/apartments-in-financial-district',
+    img: photo('luxury-towers-in-evening-light'),
+  },
+  {
+    label: 'Ready to move',
+    href: '/hyderabad/ready-to-move-apartments',
+    img: photo('luxury-living-room-with-garden-view'),
+  },
   { label: 'Luxury properties', href: '/hyderabad/luxury-properties', img: photo('luxury-penthouse-terrace-pool') },
-  { label: 'NRI Connect', text: 'Buying from abroad', href: '/nri-connect', img: photo('nri-couple-on-a-live-video-tour') },
+  {
+    label: 'NRI Connect',
+    text: 'Buying from abroad',
+    href: '/nri-connect',
+    img: photo('nri-couple-on-a-live-video-tour'),
+  },
 ];
 
 export const collections = [
@@ -147,11 +174,11 @@ export const collections = [
     title: 'New Projects in West Hyderabad: Launches & Upcoming Homes',
     description:
       'New launch and under-construction projects in West Hyderabad, from Kokapet and the Financial District to Kondapur, Tellapur and Kollur, with sizes, completion and TS RERA.',
-    intro: 'New launches and projects still being built, from Kondapur to Kollur.',
+    intro: 'New launches and projects still being built, from Kondapur to Patancheru.',
     about:
-      'By West Hyderabad we mean the side of the city around HITEC City, the Financial District and the western Outer Ring Road: Kokapet, Neopolis, Nanakramguda, Puppalaguda, Narsingi, Manchirevula, Kondapur, Tellapur, Gopanpally, Miyapur and Kollur. Finished projects are left out, so every home here has a completion date still ahead.',
+      'By West Hyderabad we mean the side of the city around HITEC City, the Financial District and the western Outer Ring Road: Kokapet, Neopolis, Nanakramguda, Puppalaguda, Narsingi, Manchirevula, Kondapur, Tellapur, Gopanpally, Miyapur, Kollur and Patancheru. Finished projects are left out: nothing on this page is ready to move into yet.',
     place:
-      /Kokapet|Neopolis|Financial District|Nanakramguda|Puppalaguda|Narsingi|Manchirevula|Kondapur|HITEC City|Khanam|Tellapur|Gopanpally|Miyapur|Hydernagar|Kollur/,
+      /Kokapet|Neopolis|Financial District|Nanakramguda|Puppalaguda|Narsingi|Manchirevula|Kondapur|HITEC City|Khanam|Tellapur|Gopanpally|Miyapur|Hydernagar|Kollur|Patancheru|Patighanpur/,
     pick: 'building',
     types: ['apartments', 'villas'],
   },
@@ -163,7 +190,7 @@ export const collections = [
     title: 'New Launch Projects in Kokapet & Neopolis, Hyderabad',
     description:
       'New launch and early-stage apartments in Kokapet and Neopolis, Hyderabad, compared by builder, BHK, size, number of floors, completion date and TS RERA number.',
-    intro: 'The newest towers in Kokapet and Neopolis, with completion in 2030 or later.',
+    intro: 'The newest towers in Kokapet and Neopolis, compared in one place.',
     about:
       'Most of the early-stage projects we list in Kokapet are in Neopolis, often on neighbouring plots. Ask what is planned on the plots around the tower you like, because it decides which views stay open.',
     place: /Kokapet|Neopolis/,
@@ -177,7 +204,7 @@ export const collections = [
     title: 'New Launch Projects in Financial District & Puppalaguda',
     description:
       'New launch and early-stage apartments in the Financial District, Nanakramguda and Puppalaguda, Hyderabad: builders, BHK, sizes, completion dates and TS RERA numbers.',
-    intro: 'Early-stage projects in the Financial District and Puppalaguda, with completion in 2030 or later.',
+    intro: 'Early-stage projects in the Financial District and Puppalaguda, compared in one place.',
     about:
       'Most projects we list around the offices are already well under construction, so this is a short list. If you need a home sooner, compare it with the projects nearby that finish in 2027 and 2028.',
     place: /Financial District|Nanakramguda|Puppalaguda/,
@@ -416,7 +443,7 @@ export const collections = [
       'New launch and prelaunch projects in Hyderabad in one place: apartments and villas compared by area, builder, BHK, size, completion date and TS RERA number.',
     intro: 'New launches and prelaunch projects, apartments and villas, all in one place.',
     about:
-      'Projects at an early stage: launched recently, launching soon, or with completion in 2030 or later. Buying early usually means more choice of floor and facing, and a longer wait. Check the project’s own TS RERA page before you pay a booking amount. A project without a TS RERA number cannot take bookings yet.',
+      'New launches are registered with TS RERA and complete in 2030 or later, or launched recently. Prelaunch projects have no TS RERA number yet. Buying early usually means more choice of floor and facing, and a longer wait. Check the project’s own TS RERA page before you pay a booking amount. A project without a TS RERA number cannot take bookings yet.',
     pick: 'early',
     types: ['apartments', 'villas'],
     tabs: true,

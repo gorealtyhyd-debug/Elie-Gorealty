@@ -21,7 +21,7 @@ export function projectLd(p) {
     layoutImage: u.img3d ? absolute(u.img3d) : P.plan2d ? absolute(P.plan2d) : undefined,
   }));
   const { place: area, typology } = projectPlace(p);
-  const amenities = (p.amenities?.pins || []).map((x) => ({ '@type': 'LocationFeatureSpecification', name: x.label, value: true }));
+  const amenities = (p.amenityList || (p.amenities?.pins || []).map((x) => x.label)).map((x) => ({ '@type': 'LocationFeatureSpecification', name: x, value: true }));
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -88,7 +88,9 @@ export function projectTitle(p) {
   const homes = p.hero?.facts?.find(([k]) => k === 'Homes')?.[1] || '';
   const bhk = /BHK/.test(homes) ? homes.replace(/ and /g, ' & ').replace(/(BHK).*/, '$1') : '';
   const kind = projectPlace(p).typology === 'villas' ? 'Villas, ' : '';
-  return `${name}: ${bhk ? `${bhk} ` : ''}${kind}Price & ${p.overview?.type === 'brief' ? 'RERA' : 'Floor Plans'}`;
+  const rera = p.overview?.facts?.some(([k, v]) => /RERA/.test(k) && /P0\d/.test(v));
+  const last = p.plans || p.overview?.type !== 'brief' ? 'Floor Plans' : rera ? 'RERA' : 'Sizes';
+  return `${name}: ${bhk ? `${bhk} ` : ''}${kind}Price & ${last}`;
 }
 
 /**

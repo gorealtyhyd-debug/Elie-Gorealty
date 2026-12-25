@@ -4,7 +4,7 @@ import Img from '@/components/ui/Img';
 
 /**
  * Master plan: numbered towers and marked places on the developer's plan, with zoom and drag (page script),
- * and a list where each tower opens to its homes.
+ * and a list where each tower opens to its homes. A plan without marked places takes the full width.
  */
 export default function MasterPlan({ m }) {
   let n = 0;
@@ -18,7 +18,7 @@ export default function MasterPlan({ m }) {
           </div>
           <p>{m.p}</p>
         </div>
-        <div className="mp-g">
+        <div className={m.items.length ? 'mp-g' : 'mp-g one'}>
           <div className="mp-b">
             <div className="mp-in">
               <Img src={m.img} width={m.w} height={m.h} loading="lazy" decoding="async" draggable="false" alt={m.alt} />
@@ -57,33 +57,35 @@ export default function MasterPlan({ m }) {
               Whole plan
             </button>
           </div>
-          <div className="mp-l">
-            {m.items.map((it, i) => (
-              <div key={i} className={it.spot ? 'mp-i s' : 'mp-i'}>
-                <button type="button" data-mp={it.mp ?? i} aria-expanded="false">
-                  <i>{it.spot ? <Ico d={it.icon} /> : i + 1}</i>
-                  <span>{it.title}</span>
-                  {it.sub && <small>{it.sub}</small>}
-                </button>
-                <div className="mp-d">
-                  <div>
-                    {it.units && (
-                      <ul>
-                        {it.units.map(([u, k, s], j) => (
-                          <li key={j}>
-                            <b>{u}</b>
-                            <span>{k}</span>
-                            <em>{s}</em>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    {it.p && <p>{it.p}</p>}
+          {m.items.length > 0 && (
+            <div className="mp-l">
+              {m.items.map((it, i) => (
+                <div key={i} className={it.spot ? 'mp-i s' : 'mp-i'}>
+                  <button type="button" data-mp={it.mp ?? i} aria-expanded="false">
+                    <i>{it.spot ? <Ico d={it.icon} /> : i + 1}</i>
+                    <span>{it.title}</span>
+                    {it.sub && <small>{it.sub}</small>}
+                  </button>
+                  <div className="mp-d">
+                    <div>
+                      {it.units && (
+                        <ul>
+                          {it.units.map(([u, k, s], j) => (
+                            <li key={j}>
+                              <b>{u}</b>
+                              <span>{k}</span>
+                              <em>{s}</em>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {it.p && <p>{it.p}</p>}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
         <p className="note">{m.note}</p>
       </div>

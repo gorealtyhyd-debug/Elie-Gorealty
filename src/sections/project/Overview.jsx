@@ -165,7 +165,11 @@ function BriefOverview({ p }) {
                   <b>{o.plans.title}</b>
                   <span>{o.plans.text}</span>
                 </div>
-                <a className="bt o" href={o.plans.href} target="_blank" rel="noopener">
+                <a
+                  className="bt o"
+                  href={o.plans.href}
+                  {...(o.plans.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' })}
+                >
                   {o.plans.label}
                 </a>
               </div>

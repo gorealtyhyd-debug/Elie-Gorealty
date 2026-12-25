@@ -3,6 +3,7 @@ import { listings } from '@/data/listings';
 import { projects } from '@/data/projects';
 import { offices, seo, site } from '@/data/site';
 import { allCollections } from '@/lib/collections';
+import { stageOf } from '@/lib/launchStage';
 import { projectAnswers } from '@/lib/projectAnswers';
 import { projectPlace } from '@/lib/projectSeo';
 import { absolute } from '@/lib/seo';
@@ -34,7 +35,8 @@ function projectLine(p) {
     by && `by ${by}`,
     place,
     (l.reraNo || l.rera) && `TS RERA ${l.reraNo || 'registered'}`,
-    l.soon && 'launching soon',
+    l.name && stageOf(l) === 'pre' && 'prelaunch, TS RERA number to be announced',
+    l.name && stageOf(l) === 'new' && 'new launch',
     l.completion && `completion ${l.completion}`,
   ].filter(Boolean);
   return `- [${name}](${absolute(`/projects/${p.slug}`)}): ${bits.join(' · ')}`;
@@ -88,7 +90,9 @@ export function llmsFullTxt() {
       .filter((l, i, a) => a.indexOf(l) === i);
     const about = text(p.overview?.p || '');
     const address = p.location?.p ? `\nAddress: ${text(p.location.p)}` : '';
-    return `### ${name}\n\nPage: ${absolute(`/projects/${p.slug}`)}\n\n${text(p.description)}${about ? `\n\n${about}` : ''}${address}\n\n${facts.join('\n')}\n\n${projectAnswers(p)
+    return `### ${name}\n\nPage: ${absolute(`/projects/${p.slug}`)}\n\n${text(p.description)}${about ? `\n\n${about}` : ''}${address}\n\n${facts.join('\n')}\n\n${projectAnswers(
+      p
+    )
       .map(([q, a]) => `**${q}**\n${a}`)
       .join('\n\n')}`;
   });
