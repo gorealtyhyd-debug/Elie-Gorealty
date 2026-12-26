@@ -90,10 +90,10 @@ export const nav = [
   { id: 'home', label: 'Home', href: '/', home: '#top' },
   { id: 'projects', label: 'Projects', href: '/apartments', home: '#projects', menu: 'projects' },
   { id: 'services', label: 'Services', href: '/services', menu: 'services' },
-  { id: 'journey', label: 'Our Journey', href: '/#process', home: '#process' },
   { id: 'faqs', label: 'FAQs', href: '/faqs' },
   { id: 'about', label: 'About', href: '/about' },
   { id: 'blogs', label: 'Blogs', href: '/blogs' },
+  { id: 'hni', label: 'HNI Connect', href: '/elite-hni-ultrahni-private-client-advisory', icon: 'briefcase' },
   { id: 'nri', label: 'NRI Connect', href: '/nri-connect', icon: 'globe' },
 ];
 
@@ -146,6 +146,13 @@ export const serviceMenu = [
     icon: 'calc',
   },
   {
+    label: 'HNI Connect',
+    note: 'For homes above ₹5 crore',
+    href: '/elite-hni-ultrahni-private-client-advisory',
+    img: '/assets/img/gorealty-hyderabad-hni-glass-residence-at-dusk.webp',
+    icon: 'briefcase',
+  },
+  {
     label: 'All services',
     note: 'Everything we help with',
     href: '/services',
@@ -178,6 +185,7 @@ export const footerLinks = [
       ['Upcoming launches', '/#upcoming'],
       ['Apartments', '/apartments'],
       ['Villas', '/villas'],
+      ['HNI Connect', '/elite-hni-ultrahni-private-client-advisory'],
       ['NRI Connect', '/nri-connect'],
       ['Book a site visit', '/#enquire'],
     ],
