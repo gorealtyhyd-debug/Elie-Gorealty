@@ -1,7 +1,6 @@
 import Img from '@/components/ui/Img';
-import { hniTitle, photos, principles, services, statements, steps, topics } from '@/data/hni';
-import HniIcon from './HniIcon';
-import PrivacyDial from './PrivacyDial';
+import { hniTitle, photos, principles, promises, services, steps } from '@/data/hni';
+import ConsultationRooms from './ConsultationRooms';
 import PrivateEnquiry from './PrivateEnquiry';
 
 /* The buttons link to anchors that PrivateEnquiry listens to: it opens the right form, then scrolls to it. */
@@ -13,11 +12,16 @@ const Ring = ({ src, at, sizes = '400px' }) => (
   </div>
 );
 
+const HOUSES = { sale: [photos.sale, '55% 50%'], acquire: [photos.acquire, '70% 50%'] };
+const House = ({ kind }) => <Ring src={HOUSES[kind][0]} at={HOUSES[kind][1]} sizes="300px" />;
+
+/* On phones the two services are the pages of a book, each with its own ring; on laptops the rings meet in the middle. */
 const Service = ({ item }) => (
   <div>
+    <House kind={item.kind} />
     <p>{item.who}</p>
     <h3>{item.title}</h3>
-    <p>{item.text}</p>
+    <p className="hn-more">{item.text}</p>
     <ul>
       {item.points.map((p) => (
         <li key={p}>{p}</li>
@@ -29,16 +33,6 @@ const Service = ({ item }) => (
   </div>
 );
 
-const Step = ({ n }) => (
-  <li className={`hn-card${n > 1 ? ' navy' : ''}`}>
-    <b className="hn-num">{n + 1}</b>
-    <div>
-      <h3>{steps[n][0]}</h3>
-      <p>{steps[n][1]}</p>
-    </div>
-  </li>
-);
-
 /** HNI Connect: a private advisory for homes above ₹5 crore. The words and pictures are in data/hni.js. */
 export default function HniContent() {
   return (
@@ -48,17 +42,17 @@ export default function HniContent() {
           className="hn-bg"
           src={photos.hero}
           alt="Grand staircase at night with candles lit"
-          sizes="(max-width: 760px) 100vw, 60vw"
+          sizes="100vw"
           fetchPriority="high"
         />
-        <div className="hn-tx">
+        <div className="hn-hd">
           <p className="hn-lb">{hniTitle}</p>
           <h1>
             {'Exceptional properties. '}
             <em>Exceptional discretion.</em>
           </h1>
           <p className="hn-sb">
-            A more private way to buy and sell extraordinary real estate, typically valued at ₹5 crore and above.
+            A more private way to buy and sell extraordinary real estate, typically valued at ₹5 crore and above.
           </p>
           <div className="hn-acts">
             <a className="hn-btn" href={TO.sale}>
@@ -95,6 +89,7 @@ export default function HniContent() {
       </section>
 
       <section className="hn hn-two cream" id="private-services">
+        <Img className="hn-bg" src={photos.library} alt="" loading="lazy" sizes="100vw" />
         <div className="hn-hd">
           <p className="hn-lb">Two private services</p>
           <h2>
@@ -105,8 +100,8 @@ export default function HniContent() {
         <div className="hn-pair">
           <Service item={services[0]} />
           <div className="hn-venn" aria-hidden="true">
-            <Ring src={photos.sale} at="55% 50%" sizes="300px" />
-            <Ring src={photos.acquire} at="70% 50%" sizes="300px" />
+            <House kind="sale" />
+            <House kind="acquire" />
             <b>
               Private
               <br />
@@ -118,7 +113,33 @@ export default function HniContent() {
       </section>
 
       <section className="hn hn-promise dark" id="privacy" data-dark>
-        <PrivacyDial />
+        <div className="hn-row">
+          <div>
+            <p className="hn-lb">The privacy promise</p>
+            <h2>
+              {'Your privacy is not a feature. '}
+              <em>It is our operating principle.</em>
+            </h2>
+          </div>
+          <p className="hn-sb">
+            A conversation only when you choose. We understand that sharing your contact details is a matter of trust.
+          </p>
+        </div>
+        <ul className="hn-six">
+          {promises.map((p) => (
+            <li key={p.title}>
+              <Img
+                src={p.img}
+                alt=""
+                loading="lazy"
+                sizes="(max-width: 760px) 100vw, 33vw"
+                style={{ objectPosition: p.at }}
+              />
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="hn hn-how cream" id="how-we-connect">
@@ -128,59 +149,34 @@ export default function HniContent() {
             {'Not every conversation '}
             <em>starts with a phone call.</em>
           </h2>
-        </div>
-        <div className="hn-meet">
-          <ol>
-            <Step n={0} />
-            <Step n={1} />
-          </ol>
-          <Ring src={photos.meet} at="50% 50%" />
-          <ol start="3">
-            <Step n={2} />
-            <Step n={3} />
-          </ol>
-        </div>
-        <a className="hn-btn" href={TO.time}>
-          Choose my time
-        </a>
-      </section>
-
-      <section className="hn hn-room dark" id="consultation-rooms" data-dark>
-        <Img
-          className="hn-bg"
-          src={photos.room}
-          alt="Two people talking at a private table in a panelled room"
-          loading="lazy"
-          sizes="(max-width: 760px) 200vw, 100vw"
-        />
-        <div className="hn-hd">
-          <p className="hn-lb">Private consultation rooms</p>
-          <h2>
-            {'Important decisions deserve '}
-            <em>the right setting.</em>
-          </h2>
           <p className="hn-sb">
-            If you prefer to meet face to face, we arrange a private consultation in a dedicated meeting space.
+            You decide when and how we connect. The process is simple, private and respectful of your schedule.
           </p>
-          <a className="hn-btn" href={TO.meet}>
-            Request a meeting
-          </a>
         </div>
-        <ul className="hn-topics">
-          {topics.map(([icon, t, p]) => (
-            <li className="hn-card" key={t}>
-              <HniIcon name={icon} />
-              <h3>{t}</h3>
-              <p>{p}</p>
+        <ol className="hn-line">
+          {steps.map((s) => (
+            <li key={s.title}>
+              <Ring src={s.img} at={s.at} sizes="220px" />
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
+
+      <ConsultationRooms meeting={TO.meet} />
 
       <PrivateEnquiry />
 
-      <section className="hn hn-end" id="our-position">
-        <div>
+      <section className="hn hn-end dark" id="our-position" data-dark>
+        <Img
+          className="hn-bg"
+          src={photos.end}
+          alt="Stone villa with a pool at dusk, its lights on"
+          loading="lazy"
+          sizes="(max-width: 760px) 270vw, 100vw"
+        />
+        <div className="hn-hd">
           <p className="hn-lb">Our position</p>
           <h2>
             {'Beyond property. '}
@@ -190,29 +186,10 @@ export default function HniContent() {
             A private real estate advisory for those who value exceptional residences, meaningful relationships and
             absolute discretion.
           </p>
-          <div className="hn-acts">
-            <a className="hn-btn" href={TO.time}>
-              Request a private consultation
-            </a>
-          </div>
+          <a className="hn-btn" href={TO.time}>
+            Request a private consultation
+          </a>
           <p className="hn-nt">Private by approach. Personal by design.</p>
-        </div>
-        <div className="hn-arch">
-          <Img
-            src={photos.entrance}
-            alt="Lit entrance of a private villa at night"
-            loading="lazy"
-            sizes="390px"
-            style={{ objectPosition: '50% 60%' }}
-          />
-        </div>
-        <div className="hn-say">
-          {statements.map(([who, text]) => (
-            <blockquote key={who}>
-              <small>{who}</small>
-              {text}
-            </blockquote>
-          ))}
         </div>
       </section>
     </>

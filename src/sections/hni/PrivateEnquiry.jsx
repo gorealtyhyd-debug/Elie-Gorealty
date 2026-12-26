@@ -1,11 +1,10 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Picture from '@/components/ui/Picture';
-import { consent, enquiries, modes, OTHER_TIME, slots } from '@/data/hni';
+import { consent, enquiries, modes, OTHER_TIME, photos, slots } from '@/data/hni';
 import { site } from '@/data/site';
 import { sendLead } from '@/lib/leads';
 import DayPicker, { dayLabel } from './DayPicker';
-import Gold from './Gold';
 
 const KINDS = ['sale', 'acquire'];
 /* What each link on the page opens. "to" is the section it scrolls to. */
@@ -20,20 +19,14 @@ function scrollToId(id) {
   const el = document.getElementById(id);
   const lenis = window.__lenis;
   if (!lenis) return el.scrollIntoView();
-  lenis.resize(); // the page may just have grown (a form replaced the envelopes)
+  lenis.resize(); // the page may just have grown (a form replaced the choice)
   lenis.scrollTo(el);
 }
 
-const Seal = ({ id }) => (
-  <svg className="hn-seal" viewBox="0 0 100 100" aria-hidden="true">
-    <Gold id={id} />
-    <path
-      d="M50 3c9 0 14 6 22 9s17 5 19 14-2 15 0 24 6 15 2 23-14 8-21 14-12 12-21 11-14-8-23-10-17-3-21-12 1-15-1-24S1 38 5 29s14-9 21-14S41 3 50 3Z"
-      fill={`url(#${id})`}
-    />
-    <circle cx="50" cy="51" r="31" fill="none" stroke="#6d512a" strokeWidth="1.6" opacity=".7" />
-    <path d="M62 37H41v28h21M41 51h17" fill="none" stroke="#5a4120" strokeWidth="3.4" opacity=".8" />
-  </svg>
+const Oval = ({ src, at }) => (
+  <div className="hn-oval">
+    <Picture src={src} alt="" loading="lazy" sizes="300px" style={{ objectPosition: at }} />
+  </div>
 );
 
 const Pills = ({ label, options, value, onChange }) => (
@@ -57,7 +50,7 @@ const same = (list) => list.map((x) => [x, x]);
  */
 export default function PrivateEnquiry() {
   const [kind, setKind] = useState(null);
-  const [open, setOpen] = useState(false); // false: the two envelopes; true: the form of `kind`
+  const [open, setOpen] = useState(false); // false: the choice between the two; true: the form of `kind`
   const [details, setDetails] = useState({ sale: {}, acquire: {} });
   const [day, setDay] = useState(null);
   const [slot, setSlot] = useState(null);
@@ -79,7 +72,7 @@ export default function PrivateEnquiry() {
       if (!link) return false;
       if (link.kind) openForm(link.kind);
       if (link.mode) setMode(link.mode);
-      /* after the form has replaced the envelopes */
+      /* after the form has replaced the choice */
       requestAnimationFrame(() => scrollToId(link.to));
       return true;
     };
@@ -142,7 +135,7 @@ export default function PrivateEnquiry() {
 
   return (
     <>
-      <section className="hn hn-ask2 dark" id="private-enquiry" data-dark>
+      <section className="hn hn-ask2" id="private-enquiry">
         {open ? (
           <div className="hn-form">
             <div className="hn-frame">
@@ -196,7 +189,8 @@ export default function PrivateEnquiry() {
             </form>
           </div>
         ) : (
-          <>
+          <div className="hn-ovals">
+            <Oval src={photos.owners} at="50% 35%" />
             <div className="hn-hd">
               <p className="hn-lb">Begin in confidence</p>
               <h2>
@@ -204,26 +198,19 @@ export default function PrivateEnquiry() {
                 <em>Which is yours?</em>
               </h2>
               <p className="hn-sb">Share only what you are comfortable sharing. We connect at the time you choose.</p>
-            </div>
-            <div className="hn-envs">
               {KINDS.map((k) => (
-                <button key={k} type="button" className={`hn-env ${k}`} onClick={() => openForm(k)}>
-                  <span />
-                  <Seal id={`hn-seal-${k}`} />
-                  <b>{enquiries[k].choice}</b>
-                  <small>{enquiries[k].begin}</small>
+                <button key={k} type="button" className={`hn-btn ${k}`} onClick={() => openForm(k)}>
+                  {enquiries[k].choice}
                 </button>
               ))}
             </div>
-          </>
+            <Oval src={photos.buyers} at="50% 30%" />
+          </div>
         )}
       </section>
 
-      <section
-        className={`hn hn-when ${status === 'sent' ? 'dark' : 'cream'}`}
-        id="appointment"
-        data-dark={status === 'sent' ? '' : undefined}
-      >
+      <section className="hn hn-when dark" id="appointment" data-dark>
+        <Picture className="hn-bg" src={photos.library} alt="" loading="lazy" sizes="(max-width: 760px) 300vw, 100vw" />
         {status === 'sent' ? (
           <div className="hn-hd" ref={thanks} tabIndex={-1} role="status">
             <p className="hn-lb">Thank you for reaching out</p>
@@ -251,13 +238,11 @@ export default function PrivateEnquiry() {
               </h2>
               <p className="hn-sb">We will be happy to speak with you at a time that works for you.</p>
             </div>
-            <form className="hn-three" onSubmit={submit} noValidate>
-              <div className="hn-card">
-                <h3>When</h3>
+            <form className="hn-three hn-card" onSubmit={submit} noValidate>
+              <div>
                 <DayPicker value={day} onChange={setDay} bad={missing.includes('a date')} />
               </div>
-              <div className="hn-card navy">
-                <h3>How</h3>
+              <div>
                 <Pills
                   label="Your enquiry"
                   options={KINDS.map((k) => [k, enquiries[k].short])}
@@ -278,8 +263,7 @@ export default function PrivateEnquiry() {
                 )}
                 <Pills label="How we speak" options={same(modes)} value={mode} onChange={setMode} />
               </div>
-              <div className="hn-card gold">
-                <h3>Who</h3>
+              <div>
                 {given.length > 0 && <p className="hn-sum">{given.map(([, v]) => v).join(', ')}</p>}
                 <div className="hn-fields">
                   <label>

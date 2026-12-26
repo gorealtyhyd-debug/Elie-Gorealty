@@ -7,9 +7,10 @@ export const photos = {
   talk: '/assets/img/gorealty-hyderabad-investor-discussing-a-goal.webp',
   sale: '/assets/img/gorealty-hyderabad-hni-glass-residence-at-dusk.webp',
   acquire: '/assets/img/gorealty-hyderabad-property-advisory-living-room-with-a-view.webp',
-  meet: '/assets/img/gorealty-hyderabad-investor-handshake-on-a-purchase.webp',
-  room: '/assets/img/gorealty-hyderabad-hni-private-consultation-room.webp',
-  entrance: '/assets/img/gorealty-hyderabad-hni-private-villa-entrance-at-night.webp',
+  library: '/assets/img/gorealty-hyderabad-hni-meeting-library.webp',
+  owners: '/assets/img/gorealty-hyderabad-nri-parents-in-their-home-town.webp',
+  buyers: '/assets/img/gorealty-hyderabad-hni-couple-looking-for-a-home.webp',
+  end: '/assets/img/gorealty-hyderabad-hni-stone-villa-with-pool-at-dusk.webp',
 };
 
 export const principles = [
@@ -49,32 +50,88 @@ export const services = [
   },
 ];
 
+/* `at` is the part of the picture to keep in view. */
 export const promises = [
-  ['call', 'No unsolicited calls', 'We contact you only after you request a call or choose an appointment.'],
-  ['bell', 'No unnecessary follow-ups', 'We respect your time and how you prefer to communicate.'],
-  ['lock', 'Confidential enquiries', 'Your details and requirements are handled in strict confidence.'],
-  ['eye', 'Controlled exposure', 'Your property is never advertised publicly without your authorisation.'],
-  ['person', 'Personal attention', 'One dedicated advisory representative handles your enquiry.'],
-  ['door', 'Private consultations', 'Your requirements are discussed in a discreet, appointment-only setting.'],
+  {
+    title: 'No unsolicited calls',
+    text: 'We contact you only after you request a call or choose an appointment.',
+    img: '/assets/img/gorealty-hyderabad-hni-gold-watch-face.webp',
+  },
+  {
+    title: 'No unnecessary follow-ups',
+    text: 'We respect your time and how you prefer to communicate.',
+    img: '/assets/img/gorealty-hyderabad-hni-silver-tea-service.webp',
+    at: '50% 40%',
+  },
+  {
+    title: 'Confidential enquiries',
+    text: 'Your details and requirements are handled in strict confidence.',
+    img: '/assets/img/gorealty-hyderabad-nri-power-of-attorney-letter.webp',
+  },
+  {
+    title: 'Controlled exposure',
+    text: 'Your property is never advertised publicly without your authorisation.',
+    img: '/assets/img/gorealty-hyderabad-hni-private-villa-entrance-at-night.webp',
+    at: '50% 60%',
+  },
+  {
+    title: 'Personal attention',
+    text: 'One dedicated advisory representative handles your enquiry.',
+    img: '/assets/img/gorealty-hyderabad-hni-dedicated-advisor.webp',
+    at: '64% 25%',
+  },
+  {
+    title: 'Private consultations',
+    text: 'Your requirements are discussed in a discreet, appointment-only setting.',
+    img: '/assets/img/gorealty-hyderabad-hni-private-consultation-room.webp',
+    at: '50% 55%',
+  },
 ];
 
 export const steps = [
-  ['Share your interest', 'Tell us whether you are considering a sale or exploring an acquisition.'],
-  ['Choose your time', 'Select a date and time for a private conversation, or ask to meet in person.'],
-  ['We connect', 'Our representative contacts you only within the window you authorised.'],
-  ['A personal advisory', 'We understand your objectives and shape our approach around them.'],
+  {
+    title: 'Share your interest',
+    text: 'Tell us whether you are considering a sale or exploring an acquisition.',
+    img: '/assets/img/gorealty-hyderabad-hni-pen-and-notebook.webp',
+    at: '60% 60%',
+  },
+  {
+    title: 'Choose your time',
+    text: 'Select a date and time for a private conversation, or ask to meet in person.',
+    img: '/assets/img/gorealty-hyderabad-hni-gold-watch-face.webp',
+  },
+  {
+    title: 'We connect',
+    text: 'Our representative contacts you only within the window you authorised.',
+    img: '/assets/img/gorealty-hyderabad-investor-discussing-a-goal.webp',
+    at: '50% 40%',
+  },
+  {
+    title: 'A personal advisory',
+    text: 'We understand your objectives and shape our approach around them.',
+    img: '/assets/img/gorealty-hyderabad-investor-handshake-on-a-purchase.webp',
+  },
 ];
 
-export const topics = [
-  ['house', 'Your property', 'Ownership and selling objectives'],
-  ['key', 'Your next home', 'Acquisition preferences and lifestyle requirements'],
-  ['calendar', 'Your portfolio', 'Investment opportunities and what to hold'],
-  ['chat', 'Your strategy', 'Valuation and how the transaction should run'],
-];
-
-export const statements = [
-  ['For owners', 'We don’t bring your property to the market. We bring the right market to your property.'],
-  ['For buyers', 'You don’t need to search thousands of properties. We help you find the few that matter.'],
+export const rooms = [
+  {
+    title: 'The library',
+    text: 'For quiet thought',
+    img: '/assets/img/gorealty-hyderabad-hni-meeting-library.webp',
+    at: '30% 50%',
+  },
+  {
+    title: 'The round table',
+    text: 'For a family',
+    img: '/assets/img/gorealty-hyderabad-hni-meeting-round-table.webp',
+    at: '50% 60%',
+  },
+  {
+    title: 'The lounge',
+    text: 'For an unhurried hour',
+    img: '/assets/img/gorealty-hyderabad-hni-meeting-lounge.webp',
+    at: '50% 60%',
+  },
 ];
 
 /* ---------- the two enquiries and the appointment ---------- */
@@ -87,7 +144,6 @@ const timelines = ['Within 3 months', '3 to 6 months', '6 to 12 months', 'No fix
 export const enquiries = {
   sale: {
     choice: 'I am considering a sale',
-    begin: 'Begin as an owner',
     short: 'Private sale',
     title: 'Considering the sale of an exceptional property?',
     text: 'Share your property details privately. Our team will review them and connect with you only at your chosen time.',
@@ -104,7 +160,6 @@ export const enquiries = {
   },
   acquire: {
     choice: 'I am looking to acquire',
-    begin: 'Begin as a buyer',
     short: 'Private acquisition',
     title: 'Looking for a residence beyond the ordinary?',
     text: 'Tell us what exceptional living means to you. We will curate opportunities aligned with your expectations.',
