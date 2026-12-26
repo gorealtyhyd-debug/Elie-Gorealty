@@ -2,7 +2,7 @@
 const project = {
   title: 'Elegant Celosia, Kollur: 4 & 5 BHK villas on 15.3 acres',
   description:
-    'Elegant Celosia in Kollur, Hyderabad: 102 4 & 5 BHK villas, 5,590 to 7,050 sft, on 15.3 acres. See photos, sizes and a price and EMI calculator.',
+    'Elegant Celosia in Kollur, Hyderabad: 102 4 & 5 BHK villas, 5,590 to 7,050 sft, on 15.3 acres. See photos, a 3D walkthrough, sizes and a price and EMI calculator.',
   project: {
     name: 'Elegant Celosia',
     sample: true,
@@ -21,6 +21,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/elegant-celosia/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living", "order": ["living", "dining", "kitchen", "lounge", "home-office", "guest-bedroom", "covered-deck"], "film": ["living", "dining", "kitchen", "lounge", "home-office", "guest-bedroom", "covered-deck"], "stops": {"living": {"name": "Living", "x": 13.25, "z": 18.25, "yaw": 318}, "home-office": {"name": "Home office", "x": 13.25, "z": 22.5, "yaw": 232}, "lounge": {"name": "Lounge", "x": 24.75, "z": 23.25, "yaw": 205}, "dining": {"name": "Dining", "x": 32.75, "z": 27.25, "yaw": 62}, "kitchen": {"name": "Kitchen", "x": 39.25, "z": 13.75, "yaw": 40}, "guest-bedroom": {"name": "Guest bedroom", "x": 39.5, "z": 31.5, "yaw": 222}, "covered-deck": {"name": "Covered deck", "x": 21.25, "z": 45.5, "yaw": 8}}, "links": {"living": [["home-office", 13.5, 20.75]], "home-office": [["living", 13.5, 20.75], ["lounge", 16.25, 25.0]], "lounge": [["home-office", 16.25, 25.0], ["dining", 28.75, 25.0], ["guest-bedroom", 27.0, 32.75], ["covered-deck", 23.25, 34.75]], "dining": [["lounge", 28.75, 25.0], ["kitchen", 39.25, 16.5]], "kitchen": [["dining", 39.25, 16.5]], "guest-bedroom": [["lounge", 27.0, 32.75]], "covered-deck": [["lounge", 23.25, 34.75]]}, "cube": [26.5, 5.6, 24.0]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -41,10 +42,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Elegant Celosia',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/elegant-celosia/gallery/elegant-celosia-villas-kollur-marble-living-room.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/elegant-celosia/walkthrough/elegant-celosia-villas-kollur-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -60,6 +61,14 @@ const project = {
         label: 'Price',
         cls: 'bt o',
         icon: 'M6 3h12v18H6zM9 7h6M9 12h0M12 12h0M15 12h0M9 16h0M12 16h0M15 16h0',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -113,6 +122,7 @@ const project = {
       cYrs: '20',
     },
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/elegant-celosia/walkthrough/elegant-celosia-villas-kollur-3d-walkthrough-poster.webp", "first": "Living", "note": "Ground floor of the 350 sq yd 4 BHK villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/elegant-celosia/gallery/elegant-celosia-villas-kollur-stone-and-glass-villa.webp',
@@ -161,7 +171,7 @@ const project = {
     loc: 'Kollur',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'walk', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'elegant-celosia',
 };
 

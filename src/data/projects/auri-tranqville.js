@@ -2,7 +2,7 @@
 const project = {
   title: 'TranqVille, Mansanpally: 3 BHK villas on 19.2 acres',
   description:
-    'TranqVille in Mansanpally, Maheshwaram, Hyderabad: 175 3 BHK villas, 3,095 to 3,850 sft, on 19.2 acres. See photos, floor plans and master plan, sizes and a price and EMI calculator.',
+    'TranqVille in Mansanpally, Maheshwaram, Hyderabad: 175 3 BHK villas, 3,095 to 3,850 sft, on 19.2 acres. See photos, a 3D walkthrough, floor plans and master plan, sizes and a price and EMI calculator.',
   project: {
     name: 'TranqVille',
     sample: true,
@@ -41,6 +41,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/auri-tranqville/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living", "order": ["living", "dining", "drawing-room", "kitchen", "hall", "guest-bedroom", "outdoor-deck", "front-deck"], "film": ["living", "dining", "drawing-room", "kitchen", "hall", "guest-bedroom", "outdoor-deck", "front-deck"], "stops": {"living": {"name": "Living", "x": 31.5, "z": 13.0, "yaw": 40}, "hall": {"name": "Hall", "x": 21.0, "z": 15.75, "yaw": 150}, "drawing-room": {"name": "Drawing room", "x": 31.0, "z": 21.5, "yaw": 140}, "dining": {"name": "Dining", "x": 27.25, "z": 22.75, "yaw": 215}, "kitchen": {"name": "Kitchen", "x": 17.0, "z": 29.75, "yaw": 225}, "guest-bedroom": {"name": "Guest bedroom", "x": 20.0, "z": 12.25, "yaw": 310}, "outdoor-deck": {"name": "Outdoor deck", "x": 44.0, "z": 18.75, "yaw": 35}, "front-deck": {"name": "Front deck", "x": 27.75, "z": 47.5, "yaw": 335}}, "links": {"living": [["hall", 32.25, 14.0], ["drawing-room", 32.5, 17.5], ["outdoor-deck", 42.0, 12.25]], "hall": [["living", 32.25, 14.0], ["dining", 24.25, 21.75], ["drawing-room", 32.5, 19.75], ["guest-bedroom", 20.75, 14.0]], "dining": [["hall", 24.25, 21.75], ["kitchen", 18.25, 31.5], ["front-deck", 26.5, 35.0]], "drawing-room": [["hall", 32.5, 19.75], ["living", 32.5, 17.5]], "kitchen": [["dining", 18.25, 31.5]], "guest-bedroom": [["hall", 20.75, 14.0]], "outdoor-deck": [["living", 42.0, 12.25]], "front-deck": [["dining", 26.5, 35.0]]}, "cube": [25.6, 5.6, 25.0]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -61,10 +62,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'TranqVille',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/auri-tranqville/gallery/auri-tranqville-villas-mansanpally-a-villa-from-the-street.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/auri-tranqville/walkthrough/auri-tranqville-villas-mansanpally-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -80,6 +81,14 @@ const project = {
         label: 'Floor plans',
         cls: 'bt o',
         icon: 'M4 4h16v16H4zM4 12h8M12 4v16M12 15h8',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -172,6 +181,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/auri-tranqville/walkthrough/auri-tranqville-villas-mansanpally-3d-walkthrough-poster.webp", "first": "Living", "note": "Ground floor of the 300 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/auri-tranqville/gallery/auri-tranqville-villas-mansanpally-the-villa-street-at-dusk.webp',
@@ -252,7 +262,7 @@ const project = {
     loc: 'Maheshwaram',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'auri-tranqville',
 };
 

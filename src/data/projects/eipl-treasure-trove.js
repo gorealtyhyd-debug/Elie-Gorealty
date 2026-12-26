@@ -2,7 +2,7 @@
 const project = {
   title: 'EIPL Treasure Trove, Baghmankhal: 4 BHK villas on 21.58 acres',
   description:
-    'EIPL Treasure Trove in Baghmankhal, Maheshwaram, Hyderabad: 72 4 BHK villas, 7,939 to 7,954 sft, on 21.58 acres. See photos, floor plans and master plan, sizes and a price and EMI calculator.',
+    'EIPL Treasure Trove in Baghmankhal, Maheshwaram, Hyderabad: 72 4 BHK villas, 7,939 to 7,954 sft, on 21.58 acres. See photos, a 3D walkthrough, floor plans and master plan, sizes and a price and EMI calculator.',
   project: {
     name: 'EIPL Treasure Trove',
     sample: true,
@@ -21,6 +21,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/eipl-treasure-trove/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "living", "order": ["living", "drawing-room", "dining", "dry-kitchen", "wet-kitchen", "bedroom", "living-sit-out", "dining-sit-out"], "film": ["living", "drawing-room", "dining", "dry-kitchen", "wet-kitchen", "bedroom", "living-sit-out", "dining-sit-out"], "stops": {"living": {"name": "Living", "x": 31.25, "z": 19.0, "yaw": 318}, "drawing-room": {"name": "Drawing room", "x": 43.5, "z": 19.0, "yaw": 28}, "dining": {"name": "Dining", "x": 55.5, "z": 25.0, "yaw": 238}, "dry-kitchen": {"name": "Dry kitchen", "x": 52.75, "z": 46.0, "yaw": 305}, "wet-kitchen": {"name": "Wet kitchen", "x": 56.0, "z": 44.75, "yaw": 112}, "bedroom": {"name": "Bedroom", "x": 19.5, "z": 42.75, "yaw": 222}, "living-sit-out": {"name": "Living sit-out", "x": 12.5, "z": 19.25, "yaw": 328}, "dining-sit-out": {"name": "Dining sit-out", "x": 63.75, "z": 37.75, "yaw": 335}}, "links": {"living": [["drawing-room", 41.25, 17.5], ["dining", 34.25, 21.25], ["living-sit-out", 14.5, 14.25]], "drawing-room": [["living", 41.25, 17.5], ["dining", 39.5, 21.25]], "dining": [["living", 34.25, 21.25], ["drawing-room", 39.5, 21.25], ["dry-kitchen", 52.5, 39.5], ["bedroom", 21.5, 39.75], ["dining-sit-out", 57.5, 35.75]], "dry-kitchen": [["dining", 52.5, 39.5], ["wet-kitchen", 54.25, 44.75]], "wet-kitchen": [["dry-kitchen", 54.25, 44.75]], "bedroom": [["dining", 21.5, 39.75]], "living-sit-out": [["living", 14.5, 14.25]], "dining-sit-out": [["dining", 57.5, 35.75]]}, "cube": [35.1, 5.6, 32.2]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -41,10 +42,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'EIPL Treasure Trove',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/eipl-treasure-trove/gallery/eipl-treasure-trove-villas-baghmankhal-a-west-facing-villa.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/eipl-treasure-trove/walkthrough/eipl-treasure-trove-villas-baghmankhal-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -60,6 +61,14 @@ const project = {
         label: 'Floor plans',
         cls: 'bt o',
         icon: 'M4 4h16v16H4zM4 12h8M12 4v16M12 15h8',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -161,6 +170,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/eipl-treasure-trove/walkthrough/eipl-treasure-trove-villas-baghmankhal-3d-walkthrough-poster.webp", "first": "Living", "note": "Ground floor of the east facing villa on a 90 x 80 ft plot, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/eipl-treasure-trove/gallery/eipl-treasure-trove-villas-baghmankhal-an-east-facing-villa.webp',
@@ -240,7 +250,7 @@ const project = {
     loc: 'Maheshwaram',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'eipl-treasure-trove',
 };
 

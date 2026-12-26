@@ -2,7 +2,7 @@
 const project = {
   title: 'Preston Amari Villas, Kollur: 3 & 4 BHK villas on 22 acres',
   description:
-    'Preston Amari Villas in Kollur, Hyderabad: 174 3 & 4 BHK villas, 2,911 to 4,201 sft, on 22 acres. See photos, sizes and a price and EMI calculator.',
+    'Preston Amari Villas in Kollur, Hyderabad: 174 3 & 4 BHK villas, 2,911 to 4,201 sft, on 22 acres. See photos, a 3D walkthrough, sizes and a price and EMI calculator.',
   project: {
     name: 'Preston Amari Villas',
     sample: true,
@@ -31,10 +31,11 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/preston-amari/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "drawing-room", "order": ["drawing-room", "dining", "kitchen", "entry", "bedroom"], "film": ["drawing-room", "dining", "kitchen", "entry", "bedroom"], "stops": {"drawing-room": {"name": "Drawing room", "x": 24.0, "z": 15.75, "yaw": 145}, "dining": {"name": "Dining", "x": 20.25, "z": 32.0, "yaw": 305}, "kitchen": {"name": "Kitchen", "x": 8.75, "z": 37.5, "yaw": 132}, "entry": {"name": "Entry", "x": 20.0, "z": 35.25, "yaw": 350}, "bedroom": {"name": "Bedroom", "x": 20.0, "z": 11.5, "yaw": 320}}, "links": {"entry": [["dining", 20.0, 33.75]], "dining": [["entry", 20.0, 33.75], ["bedroom", 19.5, 14.0], ["drawing-room", 22.0, 31.0], ["kitchen", 13.0, 33.75]], "bedroom": [["dining", 19.5, 14.0]], "drawing-room": [["dining", 22.0, 31.0]], "kitchen": [["dining", 13.0, 33.75]]}, "cube": [19.0, 5.6, 23.0]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
-    img: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-modern-villa-with-pool.webp',
+    img: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-a-villa-on-a-267-sq-yd-plot.webp',
     alt: '',
     pos: '50% 60%',
     h1: 'Preston Amari Villas',
@@ -51,10 +52,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Preston Amari Villas',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-double-height-living-room-interior.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/preston-amari/walkthrough/preston-amari-villas-kollur-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -73,12 +74,20 @@ const project = {
         up: null,
         target: null,
       },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
+        up: null,
+        target: null,
+      },
     ],
   },
   overview: {
     cls: 'ov',
     type: 'brief',
-    img: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-double-height-living-room-interior.webp',
+    img: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-a-row-of-villas.webp',
     h2: 'Preston Amari Villas, <em>in brief.</em>',
     p: 'Preston Amari, also sold as Anvita’s Amari, is a gated community of 174 villas on about 22 acres at Kollur. It offers 3 and 4 BHK villas, mostly on plots of 267 and 350 sq yd. The project was registered with Telangana RERA in December 2019 and the RERA record now shows it as completed.',
     facts: [
@@ -93,7 +102,7 @@ const project = {
       ['RERA', 'P01100001765'],
     ],
     brochure: {
-      img: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-modern-villa-with-pool.webp',
+      img: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-a-villa-on-a-267-sq-yd-plot.webp',
       pos: '50% 50%',
       name: 'Preston Amari Villas',
       fit: ['26px', '14.0cqw'],
@@ -106,9 +115,9 @@ const project = {
     },
     plans: {
       title: 'Floor plans',
-      text: 'Villa plans with sizes, sent on request.',
-      href: 'https://wa.me/919989860099?text=Hello%20GoRealty%2C%20please%20send%20me%20the%20floor%20plans%20for%20Preston%20Amari%20Villas.',
-      label: 'Get the plans',
+      text: 'See the plans on this page.',
+      href: '#plans',
+      label: 'See the plans',
     },
   },
   price: {
@@ -130,21 +139,96 @@ const project = {
       cYrs: '20',
     },
   },
+  plans: {
+    items: [
+      {
+        title: '267 sq yd',
+        sub: 'East facing',
+        img: '/assets/projects/preston-amari/floor-plans/preston-amari-villas-kollur-267-sq-yd-east-facing-floor-plan.webp',
+        w: 3000,
+        h: 2021,
+      },
+      {
+        title: '267 sq yd',
+        sub: 'West facing',
+        img: '/assets/projects/preston-amari/floor-plans/preston-amari-villas-kollur-267-sq-yd-west-facing-floor-plan.webp',
+        w: 3000,
+        h: 2021,
+      },
+      {
+        title: '350 sq yd',
+        sub: 'East facing',
+        img: '/assets/projects/preston-amari/floor-plans/preston-amari-villas-kollur-350-sq-yd-east-facing-floor-plan.webp',
+        w: 3000,
+        h: 2021,
+      },
+      {
+        title: '350 sq yd',
+        sub: 'West facing',
+        img: '/assets/projects/preston-amari/floor-plans/preston-amari-villas-kollur-350-sq-yd-west-facing-floor-plan.webp',
+        w: 3000,
+        h: 2021,
+      },
+    ],
+    note: 'The developer’s plans. Sizes are built-up area, and details can change, so please confirm with our team before booking.',
+  },
+  master: {
+    h2: 'The layout, <em>from above.</em>',
+    p: '174 villas on about 22 acres, on plots of 267 and 350 sq yd with some odd-shaped plots along the edges.',
+    img: '/assets/projects/preston-amari/master-plan/preston-amari-villas-kollur-master-plan.webp',
+    w: '2400',
+    h: '2010',
+    alt: 'Preston Amari master plan',
+    pins: [],
+    items: [],
+    note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
+  },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/preston-amari/walkthrough/preston-amari-villas-kollur-3d-walkthrough-poster.webp", "first": "Drawing room", "note": "Ground floor of the 267 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
-      src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-modern-villa-with-pool.webp',
-      cap: 'Representative image',
-      alt: 'Representative image',
+      src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-a-villa-on-a-267-sq-yd-plot.webp',
+      cap: 'A villa on a 267 sq yd plot',
+      alt: 'A villa on a 267 sq yd plot at Preston Amari',
     },
     {
-      src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-double-height-living-room-interior.webp',
-      cap: 'Representative image',
-      alt: 'Representative image',
+      src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-a-row-of-villas.webp',
+      cap: 'A row of villas',
+      alt: 'A row of villas at Preston Amari',
     },
     {
-      src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-living-room-with-garden-view.webp',
-      cap: 'Representative image',
-      alt: 'Representative image',
+      src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-a-villa-on-a-350-sq-yd-plot.webp',
+      cap: 'A villa on a 350 sq yd plot',
+      alt: 'A villa on a 350 sq yd plot at Preston Amari',
+    },
+    {
+      src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-the-entrance.webp',
+      cap: 'The entrance',
+      alt: 'The entrance at Preston Amari',
+    },
+    {
+      src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-the-villas-and-gardens.webp',
+      cap: 'The villas and gardens',
+      alt: 'The villas and gardens at Preston Amari',
+    },
+    {
+      src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-the-clubhouse.webp',
+      cap: 'The clubhouse',
+      alt: 'The clubhouse at Preston Amari',
+    },
+    {
+      src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-the-swimming-pool.webp',
+      cap: 'The swimming pool',
+      alt: 'The swimming pool at Preston Amari',
+    },
+    {
+      src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-a-living-room.webp',
+      cap: 'A living room',
+      alt: 'A living room at Preston Amari',
+    },
+    {
+      src: '/assets/projects/preston-amari/gallery/preston-amari-villas-kollur-a-bedroom.webp',
+      cap: 'A bedroom',
+      alt: 'A bedroom at Preston Amari',
     },
   ],
   amenityList: [
@@ -180,7 +264,7 @@ const project = {
     loc: 'Kollur',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'preston-amari',
 };
 
