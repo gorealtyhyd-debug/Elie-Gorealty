@@ -73,6 +73,8 @@ const PICKS = {
   /* the month of the published date must be over */
   ready: (r) => r.done || (r.ready !== null && matchPossession({ ready: r.ready + 1 }, 'now')),
   early: (r) => ['pre', 'new'].includes(stageOf(r.listing)),
+  /* still being built: a published date that is ahead, or an early stage */
+  building: (r) => !PICKS.ready(r) && (r.ready !== null || PICKS.early(r)),
 };
 
 function rowsOf(c) {
