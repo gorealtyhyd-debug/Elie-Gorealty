@@ -84,11 +84,12 @@ export const seo = {
   ],
 };
 
-/* Main menu. `id` marks the active item; `home` hrefs are used on the home page itself (in-page anchors). */
+/* Main menu. `id` marks the active item; `home` hrefs are used on the home page itself (in-page anchors). `menu` names
+   the dropdown in `menus` below. */
 export const nav = [
   { id: 'home', label: 'Home', href: '/', home: '#top' },
-  { id: 'projects', label: 'Projects', href: '/apartments', home: '#projects', dropdown: true },
-  { id: 'services', label: 'Services', href: '/services' },
+  { id: 'projects', label: 'Projects', href: '/apartments', home: '#projects', menu: 'projects' },
+  { id: 'services', label: 'Services', href: '/services', menu: 'services' },
   { id: 'journey', label: 'Our Journey', href: '/#process', home: '#process' },
   { id: 'faqs', label: 'FAQs', href: '/faqs' },
   { id: 'about', label: 'About', href: '/about' },
@@ -129,6 +130,33 @@ export const projectMenu = [
   },
 ];
 
+export const serviceMenu = [
+  {
+    label: 'Property Advisory',
+    note: 'Buy a home to live in',
+    href: '/property-advisory',
+    img: '/assets/img/gorealty-hyderabad-property-advisory-couple-planning-a-home.webp',
+    icon: 'home',
+  },
+  {
+    label: 'Investor Desk',
+    note: 'Buy a property that earns',
+    href: '/investor-desk',
+    img: '/assets/img/gorealty-hyderabad-investor-meeting-above-new-york.webp',
+    icon: 'calc',
+  },
+  {
+    label: 'All services',
+    note: 'Everything we help with',
+    href: '/services',
+    img: '/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp',
+    icon: 'services',
+  },
+];
+
+/* The dropdowns of the header and the phone menu. */
+export const menus = { projects: projectMenu, services: serviceMenu };
+
 export const footerLinks = [
   {
     title: 'Explore',
@@ -136,6 +164,8 @@ export const footerLinks = [
       ['Home', '/#top'],
       ['Apartments', '/apartments'],
       ['Villas', '/villas'],
+      ['Property Advisory', '/property-advisory'],
+      ['Investor Desk', '/investor-desk'],
       ['Our Journey', '/#process'],
       ['FAQs', '/faqs'],
       ['About', '/about'],

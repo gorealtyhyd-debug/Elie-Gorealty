@@ -1,19 +1,18 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { nav, projectMenu, site } from '@/data/site';
+import { nav, site } from '@/data/site';
+import NavMenu from './NavMenu';
 import Icon from '@/components/ui/Icon';
 import Picture from '@/components/ui/Picture';
 
 /**
- * Site header: logo, main menu with the Projects dropdown, call button and Enquire.
+ * Site header: logo, main menu with its dropdowns (NavMenu), call button and Enquire.
  * On the home page (`home`) the links point to in-page anchors. The glass turns light over paper
  * sections and dark over areas marked data-dark (the home page runs its own version of this in its behaviour file).
  */
 export default function Header({ home = false, active, onOpenMenu }) {
   const ref = useRef(null);
-  const ddRef = useRef(null);
-  const [open, setOpen] = useState(false);
   const href = (item) => (home && item.home ? item.home : item.href);
 
   /* glass theme on scroll: dark over the film and dark bands, light over paper */
@@ -67,30 +66,6 @@ export default function Header({ home = false, active, onOpenMenu }) {
   }, [home]);
   const isOn = (item) => (home ? item.home === '#' + inView : active === item.id);
 
-  /* Projects dropdown: hover, click, Escape, click outside */
-  useEffect(() => {
-    const dd = ddRef.current;
-    const onKey = (e) => {
-      if (e.key === 'Escape') setOpen(false);
-    };
-    const onClick = (e) => {
-      if (!dd.contains(e.target)) setOpen(false);
-    };
-    addEventListener('keydown', onKey);
-    addEventListener('click', onClick);
-    return () => {
-      removeEventListener('keydown', onKey);
-      removeEventListener('click', onClick);
-    };
-  }, [home]);
-  const timer = useRef(0);
-  const hover = (v) => {
-    if (!matchMedia('(hover: hover)').matches) return;
-    clearTimeout(timer.current);
-    if (v) setOpen(true);
-    else timer.current = setTimeout(() => setOpen(false), 180);
-  };
-
   return (
     <header className={home ? 'hdr' : 'hdr lt'} id="hdr" ref={ref}>
       <Link className="brand" href={home ? '#top' : '/'} aria-label="GoRealty Property Hub — home">
@@ -99,55 +74,8 @@ export default function Header({ home = false, active, onOpenMenu }) {
       </Link>
       <nav className="nav hg" aria-label="Primary">
         {nav.map((item) =>
-          item.dropdown ? (
-            <div
-              key={item.id}
-              ref={ddRef}
-              className={`dd${open ? ' open' : ''}`}
-              onMouseEnter={() => hover(true)}
-              onMouseLeave={() => hover(false)}
-            >
-              {home ? (
-                <a
-                  className={`dd-btn${isOn(item) ? ' on' : ''}`}
-                  href={href(item)}
-                  aria-haspopup="true"
-                  aria-expanded={open}
-                  onFocus={() => setOpen(true)}
-                >
-                  {item.label}
-                  <i aria-hidden="true"></i>
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  className={`dd-btn${isOn(item) ? ' on' : ''}`}
-                  aria-haspopup="true"
-                  aria-expanded={open}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setOpen((o) => !o);
-                  }}
-                >
-                  {item.label}
-                  <i aria-hidden="true"></i>
-                </button>
-              )}
-              <div className="dd-panel">
-                {projectMenu.map((p) => (
-                  <Link
-                    key={p.label}
-                    className="dd-row"
-                    href={home && p.home ? p.home : p.href}
-                    onClick={() => setOpen(false)}
-                  >
-                    <Picture sizes="128px" src={p.img} alt="" loading="lazy" />
-                    <b>{p.label}</b>
-                    <i aria-hidden="true">→</i>
-                  </Link>
-                ))}
-              </div>
-            </div>
+          item.menu ? (
+            <NavMenu key={item.id} item={item} home={home} on={isOn(item)} href={href(item)} />
           ) : (
             <Link
               key={item.id}
