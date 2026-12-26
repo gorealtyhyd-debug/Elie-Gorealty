@@ -9,10 +9,10 @@ const ROWS = [
   { id: 'home', label: 'Home', href: '/', home: '#top', icon: 'home' },
   { id: 'projects', label: 'Projects', icon: 'grid', menu: 'projects' },
   { id: 'services', label: 'Services', icon: 'services', menu: 'services' },
-  { id: 'journey', label: 'Our Journey', href: '/#process', home: '#process', icon: 'journey' },
   { id: 'faqs', label: 'FAQs', href: '/faqs', icon: 'faq' },
   { id: 'about', label: 'About us', href: '/about', icon: 'about' },
   { id: 'blogs', label: 'Blogs', href: '/blogs', icon: 'blog' },
+  nav.find((n) => n.id === 'hni'),
   nav.find((n) => n.id === 'nri'),
 ];
 

@@ -21,6 +21,7 @@
 @import './site/nri.css' layer(components);
 @import './site/investor.css' layer(components);
 @import './site/advisory.css' layer(components);
+@import './site/hni.css' layer(components);
 @import './site/footer.css' layer(components);
 @import './shared.css' layer(components);
 
