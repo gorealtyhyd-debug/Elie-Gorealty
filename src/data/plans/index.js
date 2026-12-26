@@ -84,7 +84,6 @@ export const planLoaders = {
   'greenmark-mayfair-sunrise': () => import('./greenmark-mayfair-sunrise'),
   's-square-urban-greens': () => import('./s-square-urban-greens'),
   'grupe-lios': () => import('./grupe-lios'),
-  'bridge-epsilon': () => import('./bridge-epsilon'),
   'hallmark-nature-nest': () => import('./hallmark-nature-nest'),
   'elegant-celosia': () => import('./elegant-celosia'),
   'preston-amari': () => import('./preston-amari'),

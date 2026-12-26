@@ -2,7 +2,7 @@
 const project = {
   title: 'Bridge Epsilon, Tukkuguda: 4 BHK villas on 19.75 acres',
   description:
-    'Bridge Epsilon in Tukkuguda, Hyderabad: 128 4 BHK villas, 6,105 to 6,175 sft, on 19.75 acres. See photos, a 3D walkthrough, sizes and a price and EMI calculator.',
+    'Bridge Epsilon in Tukkuguda, Hyderabad: 128 4 BHK villas, 6,105 to 6,175 sft, on 19.75 acres. See photos, sizes and a price and EMI calculator.',
   project: {
     name: 'Bridge Epsilon',
     sample: true,
@@ -21,7 +21,6 @@ const project = {
       },
     ],
     bands: [],
-    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/bridge-epsilon/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "family-living", "order": ["family-living", "dining", "open-kitchen", "lobby", "lounge", "guest-bedroom", "covered-deck"], "film": ["family-living", "dining", "open-kitchen", "lobby", "lounge", "guest-bedroom", "covered-deck"], "stops": {"family-living": {"name": "Family living", "x": 52.25, "z": 14.75, "yaw": 308}, "dining": {"name": "Dining", "x": 38.75, "z": 19.5, "yaw": 115}, "open-kitchen": {"name": "Open kitchen", "x": 40.5, "z": 27.0, "yaw": 125}, "lounge": {"name": "Lounge", "x": 14.5, "z": 16.75, "yaw": 320}, "lobby": {"name": "Lobby", "x": 18.0, "z": 17.0, "yaw": 50}, "guest-bedroom": {"name": "Guest bedroom", "x": 14.25, "z": 21.0, "yaw": 235}, "covered-deck": {"name": "Covered deck", "x": 57.5, "z": 29.25, "yaw": 350}}, "links": {"family-living": [["dining", 38.25, 18.25], ["lobby", 31.25, 16.0]], "dining": [["family-living", 38.25, 18.25], ["open-kitchen", 40.25, 26.0], ["covered-deck", 55.25, 20.0]], "open-kitchen": [["dining", 40.25, 26.0]], "lobby": [["family-living", 31.25, 16.0], ["lounge", 15.75, 15.5]], "lounge": [["lobby", 15.75, 15.5], ["guest-bedroom", 13.25, 18.5]], "guest-bedroom": [["lounge", 13.25, 18.5]], "covered-deck": [["dining", 55.25, 20.0]]}, "cube": [30.2, 5.6, 17.4]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -42,10 +41,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'Bridge Epsilon',
     badge: {
-      href: '#walk',
-      img: '/assets/projects/bridge-epsilon/walkthrough/bridge-epsilon-villas-tukkuguda-3d-walkthrough-preview.webp',
-      label: 'Step inside',
-      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
+      href: '#gallery',
+      img: '/assets/projects/bridge-epsilon/gallery/bridge-epsilon-villas-tukkuguda-living-room-with-garden-view.webp',
+      label: 'See photos',
+      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
     },
     actions: [
       {
@@ -61,14 +60,6 @@ const project = {
         label: 'Price',
         cls: 'bt o',
         icon: 'M6 3h12v18H6zM9 7h6M9 12h0M12 12h0M15 12h0M9 16h0M12 16h0M15 16h0',
-        up: null,
-        target: null,
-      },
-      {
-        href: '#walk',
-        label: 'Walk inside',
-        cls: 'bt o',
-        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -126,7 +117,6 @@ const project = {
       cYrs: '20',
     },
   },
-  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/bridge-epsilon/walkthrough/bridge-epsilon-villas-tukkuguda-3d-walkthrough-poster.webp", "first": "Family living", "note": "Ground floor of the 400 sq yd Type 2 villa, traced from the developer’s floor plan. The staircase, lift, parking level and upper floors are not modelled. The family living room is shown at single height. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/bridge-epsilon/gallery/bridge-epsilon-villas-tukkuguda-villa-with-paved-court.webp',
@@ -177,7 +167,7 @@ const project = {
     loc: 'Tukkuguda',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'walk', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'bridge-epsilon',
 };
 
