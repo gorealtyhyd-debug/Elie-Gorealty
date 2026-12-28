@@ -146,6 +146,11 @@ When you add a project:
 3. Without a completion date you must add `launch`. `npm run build` stops with the project's name until you do.
 4. When a prelaunch project gets its number, set `rera: true`, `reraNo` and `completion`. It moves by itself.
 
+## Add a blog article
+
+Copy a file in `src/data/blogs/` to `<slug>.js`, change the content, and add it at the top of the list in
+`src/data/blogs/index.js`. Its page, its card on `/blogs` and its sitemap entry appear automatically.
+
 ## Old links
 
 Every old page address (`cinq-by-raghava.html`, `apartments.html` and so on) forwards to its new address through

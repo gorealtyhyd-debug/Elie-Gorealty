@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
+import { blogs } from '@/data/blogs';
 import { projects } from '@/data/projects';
 import { site } from '@/data/site';
 import { poster } from '@/lib/media';
@@ -64,6 +65,7 @@ const STATIC_PAGES = {
   '/nri-connect': ['src/sections/nri/NriContent.jsx', 'src/data/nri.js'],
   '/about': ['src/sections/about/AboutContent.jsx'],
   '/faqs': ['src/app/(site)/faqs/page.jsx', 'src/data/faqs.js'],
+  '/blogs': ['src/sections/blogs/BlogsContent.jsx'],
   '/projects/eka-one': ['src/app/(site)/projects/eka-one/page.jsx'],
 };
 
@@ -104,7 +106,11 @@ export function pagesWithImages() {
     walk(p, found, `${name}, ${place}`);
     return { path: `/projects/${p.slug}`, images: dedupe(found.map(([s, alt]) => [s, alt || `${name}, ${place}`])) };
   });
-  return [...fixed, ...projectPages];
+  const articles = blogs.map((b) => ({
+    path: `/blogs/${b.slug}`,
+    images: dedupe([[b.img, b.alt], ...(b.body.match(ASSET) || []).map((s) => [s, titleFromName(s)])]),
+  }));
+  return [...fixed, ...projectPages, ...articles];
 }
 
 export const brandImages = () => [site.logo.navy, site.logo.white];
