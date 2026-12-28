@@ -2,7 +2,7 @@
 const project = {
   title: 'S Square Urban Greens, Pati: 3 BHK villas on 8 acres',
   description:
-    'S Square Urban Greens in Pati, Hyderabad: 109 3 BHK villas, 2,239 to 4,478 sft, on 8 acres. See photos, sizes and a price and EMI calculator.',
+    'S Square Urban Greens in Pati, Hyderabad: 109 3 BHK villas, 2,239 to 4,478 sft, on 8 acres. See photos, a 3D walkthrough, sizes and a price and EMI calculator.',
   project: {
     name: 'S Square Urban Greens',
     sample: true,
@@ -36,6 +36,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/s-square-urban-greens/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "drawing", "order": ["drawing", "dining", "kitchen", "guest-bedroom", "deck"], "film": ["drawing", "dining", "kitchen", "guest-bedroom", "deck"], "stops": {"drawing": {"name": "Drawing", "x": 20.0, "z": 28.25, "yaw": 48}, "dining": {"name": "Dining", "x": 16.0, "z": 30.25, "yaw": 318}, "kitchen": {"name": "Kitchen", "x": 14.0, "z": 33.75, "yaw": 212}, "guest-bedroom": {"name": "Guest bedroom", "x": 19.5, "z": 11.75, "yaw": 305}, "deck": {"name": "Deck", "x": 4.0, "z": 30.5, "yaw": 342}}, "links": {"drawing": [["dining", 17.75, 25.5], ["guest-bedroom", 19.75, 14.0]], "dining": [["drawing", 17.75, 25.5], ["kitchen", 14.25, 32.0], ["deck", 6.0, 29.0]], "kitchen": [["dining", 14.25, 32.0]], "deck": [["dining", 6.0, 29.0]], "guest-bedroom": [["drawing", 19.75, 14.0]]}, "cube": [17.0, 5.6, 21.1]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -56,10 +57,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'S Square Urban Greens',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/s-square-urban-greens/gallery/s-square-urban-greens-villas-pati-living-room-with-accent-lighting.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/s-square-urban-greens/walkthrough/s-square-urban-greens-villas-pati-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -75,6 +76,14 @@ const project = {
         label: 'Price',
         cls: 'bt o',
         icon: 'M6 3h12v18H6zM9 7h6M9 12h0M12 12h0M15 12h0M9 16h0M12 16h0M15 16h0',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -134,6 +143,7 @@ const project = {
       cYrs: '20',
     },
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/s-square-urban-greens/walkthrough/s-square-urban-greens-villas-pati-3d-walkthrough-poster.webp", "first": "Drawing", "note": "Ground floor of the 200 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/s-square-urban-greens/gallery/s-square-urban-greens-villas-pati-timber-villa-with-palms.webp',
@@ -182,7 +192,7 @@ const project = {
     loc: 'Pati',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'walk', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 's-square-urban-greens',
 };
 

@@ -1,3 +1,4 @@
+import { blogs } from '@/data/blogs';
 import { faqTopics } from '@/data/faqs';
 import { listings } from '@/data/listings';
 import { projects } from '@/data/projects';
@@ -56,9 +57,18 @@ const mainPages = () => `## Main pages
 - [Villas in Hyderabad](${absolute('/villas')}): gated villa communities
 - [Open plots in Hyderabad](${absolute('/open-plots')}): coming soon, early access list
 - [Services](${absolute('/services')}): advisory, shortlisting, site visits, negotiation, legal checks, home loans, NRI desk, after-sales
+- [Property Advisory](${absolute('/property-advisory')}): help finding a home to live in: a one-page brief, a shortlist of three, two visits and six checks before you pay
+- [Investor Desk](${absolute('/investor-desk')}): help buying a property that earns: the return after costs, papers, tenants, property care and resale, for buyers in India and NRIs
+- [HNI Connect](${absolute('/elite-hni-ultrahni-private-client-advisory')}): private advisory for owners and buyers of homes typically above ₹5 crore, by appointment only
 - [NRI Connect](${absolute('/nri-connect')}): end-to-end help for buyers living abroad: video tours, documentation, Power of Attorney and webinars
 - [About GoRealty](${absolute('/about')}): the team and its four promises
 - [FAQs](${absolute('/faqs')}): buying, selling, RERA, legal, loans, taxes and GST, NRI investment, Vastu
+- [Blogs](${absolute('/blogs')}): articles on buying property in Hyderabad
+`;
+
+const articles = () => `## Articles
+
+${blogs.map((b) => `- [${b.title}](${absolute(`/blogs/${b.slug}`)}): ${b.description}`).join('\n')}
 `;
 
 const searches = () => `## Lists by area, size, budget and builder
@@ -74,6 +84,7 @@ ${searches()}
 
 ${projects.map(projectLine).join('\n')}
 
+${articles()}
 ## Optional
 
 - [Full text for AI assistants](${absolute('/llms-full.txt')}): every project's facts and every FAQ answer

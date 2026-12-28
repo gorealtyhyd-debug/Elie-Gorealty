@@ -2,7 +2,7 @@
 const project = {
   title: 'SSLR Suprabhatha, Kollur: 3 & 4 BHK villas on 16.3 acres',
   description:
-    'SSLR Suprabhatha in Kollur, Hyderabad: 220 3 & 4 BHK villas, 2,830 to 3,690 sft, on 16.3 acres. See photos, floor plans and master plan, sizes and a price and EMI calculator.',
+    'SSLR Suprabhatha in Kollur, Hyderabad: 220 3 & 4 BHK villas, 2,830 to 3,690 sft, on 16.3 acres. See photos, a 3D walkthrough, floor plans and master plan, sizes and a price and EMI calculator.',
   project: {
     name: 'SSLR Suprabhatha',
     sample: true,
@@ -26,6 +26,7 @@ const project = {
       },
     ],
     bands: [],
+    walk: {"three": "/walkthrough/three.min.js", "scene": "/walkthrough/home3d-luxe.js", "core": "/walkthrough/walk-core-luxe.js", "light": 5, "exposure": 1.22, "style": "luxe3", "sky": "/assets/img/walk/villa-garden-view.jpg", "lightmap": "/assets/projects/sslr-suprabhatha/walkthrough/lightmap", "env": false, "mirrors": {}, "start": "drawing-room", "order": ["drawing-room", "dining", "kitchen", "drawing-room-entry", "bedroom"], "film": ["drawing-room", "dining", "kitchen", "drawing-room-entry", "bedroom"], "stops": {"drawing-room": {"name": "Drawing room", "x": 20.0, "z": 20.5, "yaw": 30}, "drawing-room-entry": {"name": "Drawing room entry", "x": 27.5, "z": 27.25, "yaw": 300}, "dining": {"name": "Dining", "x": 16.5, "z": 26.5, "yaw": 238}, "kitchen": {"name": "Kitchen", "x": 13.75, "z": 34.5, "yaw": 215}, "bedroom": {"name": "Bedroom", "x": 16.5, "z": 10.75, "yaw": 300}}, "links": {"drawing-room": [["drawing-room-entry", 22.0, 21.25]], "drawing-room-entry": [["drawing-room", 22.0, 21.25], ["dining", 18.0, 27.0], ["bedroom", 16.25, 12.5]], "dining": [["drawing-room-entry", 18.0, 27.0], ["kitchen", 14.25, 33.5], ["bedroom", 16.25, 12.5]], "kitchen": [["dining", 14.25, 33.5]], "bedroom": [["drawing-room-entry", 16.25, 12.5], ["dining", 16.25, 12.5]]}, "cube": [14.9, 5.6, 21.4]},
   },
   mainClass: ['pj', 'gen', 'pn'],
   hero: {
@@ -46,10 +47,10 @@ const project = {
     crumb: ['Villas', '/villas'],
     crumbName: 'SSLR Suprabhatha',
     badge: {
-      href: '#gallery',
-      img: '/assets/projects/sslr-suprabhatha/gallery/sslr-suprabhatha-villas-kollur-villas-along-the-internal-road.webp',
-      label: 'See photos',
-      icon: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+      href: '#walk',
+      img: '/assets/projects/sslr-suprabhatha/walkthrough/sslr-suprabhatha-villas-kollur-3d-walkthrough-preview.webp',
+      label: 'Step inside',
+      icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
     },
     actions: [
       {
@@ -65,6 +66,14 @@ const project = {
         label: 'Floor plans',
         cls: 'bt o',
         icon: 'M4 4h16v16H4zM4 12h8M12 4v16M12 15h8',
+        up: null,
+        target: null,
+      },
+      {
+        href: '#walk',
+        label: 'Walk inside',
+        cls: 'bt o',
+        icon: 'M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500',
         up: null,
         target: null,
       },
@@ -167,6 +176,7 @@ const project = {
     items: [],
     note: 'The developer’s layout. It can change, so please confirm with our team before booking.',
   },
+  walk: {"h2": "Walk through <em>the villa.</em>", "p": "You do the walking. Hold to move forward, slide left or right to turn, and let go to stop.", "poster": "/assets/projects/sslr-suprabhatha/walkthrough/sslr-suprabhatha-villas-kollur-3d-walkthrough-poster.webp", "first": "Drawing room", "note": "Ground floor of the 180 sq yd east facing villa, traced from the developer’s floor plan. The staircase, any lift and the upper floors are not modelled. Furniture, finishes, lighting and the garden outside are a design idea; the real home will differ."},
   gallery: [
     {
       src: '/assets/projects/sslr-suprabhatha/gallery/sslr-suprabhatha-villas-kollur-a-row-of-triplex-villas.webp',
@@ -247,7 +257,7 @@ const project = {
     loc: 'Kollur',
     type: 'villas',
   },
-  order: ['hx h7x', 'overview', 'price', 'plans', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
+  order: ['hx h7x', 'overview', 'price', 'plans', 'walk', 'master', 'gallery', 'amenity-list', 'sm', 'rl', 'location'],
   slug: 'sslr-suprabhatha',
 };
 

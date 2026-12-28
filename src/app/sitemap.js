@@ -19,11 +19,20 @@ const SOURCES = {
   '/villas': [...LISTS, 'src/app/(site)/villas', 'src/sections/listings'],
   '/open-plots': ['src/app/(site)/open-plots', 'src/sections/open-plots'],
   '/services': ['src/app/(site)/services', 'src/sections/services'],
+  '/property-advisory': [
+    'src/app/(site)/property-advisory',
+    'src/sections/property-advisory',
+    'src/data/propertyAdvisory.js',
+  ],
+  '/investor-desk': ['src/app/(site)/investor-desk', 'src/sections/investor-desk', 'src/data/investorDesk.js'],
+  '/elite-hni-ultrahni-private-client-advisory': ['src/app/(site)/elite-hni-ultrahni-private-client-advisory', 'src/sections/hni', 'src/data/hni.js'],
   '/about': ['src/app/(site)/about', 'src/sections/about'],
   '/faqs': ['src/app/(site)/faqs', 'src/data/faqs.js'],
+  '/blogs': ['src/app/(site)/blogs/page.jsx', 'src/sections/blogs', 'src/data/blogs'],
   '/projects/eka-one': ['src/app/(site)/projects/eka-one'],
 };
 const sourcesOf = (path) => {
+  if (path.startsWith('/blogs/')) return [`src/data/blogs/${path.split('/blogs/')[1]}.js`];
   const slug = path.split('/projects/')[1];
   return (
     SOURCES[path] || [

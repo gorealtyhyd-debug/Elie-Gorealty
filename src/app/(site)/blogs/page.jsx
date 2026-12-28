@@ -1,22 +1,27 @@
 import PageShell from '@/components/layout/PageShell';
-import BlogsComingSoon from '@/sections/blogs/BlogsComingSoon';
-import { pageMeta } from '@/lib/seo';
+import JsonLd from '@/components/seo/JsonLd';
+import BlogsContent from '@/sections/blogs/BlogsContent';
+import { breadcrumbLd, pageMeta } from '@/lib/seo';
 
-/* Coming soon: kept out of search results (and the sitemap) until there are articles to read. When the first one
-   is published, remove `robots` here and add '/blogs' to STATIC_PAGES in src/lib/pageImages.js. */
-export const metadata = {
-  ...pageMeta({
-    title: 'Blogs — coming soon',
-    description: 'The GoRealty blog is coming soon: clear, simple reads on buying property in Hyderabad.',
-    path: '/blogs',
-  }),
-  robots: { index: false, follow: true },
-};
+export const metadata = pageMeta({
+  title: 'Hyderabad property blog',
+  description:
+    'Clear, simple reads on buying property in Hyderabad, from GoRealty Property Hub: areas, projects, prices and what to check before you buy.',
+  path: '/blogs',
+  image: '/assets/img/gorealty-hyderabad-luxury-wood-panelled-living-room.webp',
+  keywords: ['Hyderabad real estate blog', 'buying property in Hyderabad', 'Hyderabad property guide'],
+});
 
 export default function BlogsPage() {
   return (
-    <PageShell variant="plots" active="blogs">
-      <BlogsComingSoon />
+    <PageShell variant="listing" active="blogs">
+      <BlogsContent />
+      <JsonLd
+        data={breadcrumbLd([
+          ['Home', '/'],
+          ['Blogs', '/blogs'],
+        ])}
+      />
     </PageShell>
   );
 }

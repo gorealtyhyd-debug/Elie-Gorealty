@@ -84,15 +84,16 @@ export const seo = {
   ],
 };
 
-/* Main menu. `id` marks the active item; `home` hrefs are used on the home page itself (in-page anchors). */
+/* Main menu. `id` marks the active item; `home` hrefs are used on the home page itself (in-page anchors). `menu` names
+   the dropdown in `menus` below. */
 export const nav = [
   { id: 'home', label: 'Home', href: '/', home: '#top' },
-  { id: 'projects', label: 'Projects', href: '/apartments', home: '#projects', dropdown: true },
-  { id: 'services', label: 'Services', href: '/services' },
-  { id: 'journey', label: 'Our Journey', href: '/#process', home: '#process' },
+  { id: 'projects', label: 'Projects', href: '/apartments', home: '#projects', menu: 'projects' },
+  { id: 'services', label: 'Services', href: '/services', menu: 'services' },
   { id: 'faqs', label: 'FAQs', href: '/faqs' },
   { id: 'about', label: 'About', href: '/about' },
   { id: 'blogs', label: 'Blogs', href: '/blogs' },
+  { id: 'hni', label: 'HNI Connect', href: '/elite-hni-ultrahni-private-client-advisory', icon: 'briefcase' },
   { id: 'nri', label: 'NRI Connect', href: '/nri-connect', icon: 'globe' },
 ];
 
@@ -129,6 +130,40 @@ export const projectMenu = [
   },
 ];
 
+export const serviceMenu = [
+  {
+    label: 'Property Advisory',
+    note: 'Buy a home to live in',
+    href: '/property-advisory',
+    img: '/assets/img/gorealty-hyderabad-property-advisory-couple-planning-a-home.webp',
+    icon: 'home',
+  },
+  {
+    label: 'Investor Desk',
+    note: 'Buy a property that earns',
+    href: '/investor-desk',
+    img: '/assets/img/gorealty-hyderabad-investor-meeting-above-new-york.webp',
+    icon: 'calc',
+  },
+  {
+    label: 'HNI Connect',
+    note: 'For homes above ₹5 crore',
+    href: '/elite-hni-ultrahni-private-client-advisory',
+    img: '/assets/img/gorealty-hyderabad-hni-glass-residence-at-dusk.webp',
+    icon: 'briefcase',
+  },
+  {
+    label: 'All services',
+    note: 'Everything we help with',
+    href: '/services',
+    img: '/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp',
+    icon: 'services',
+  },
+];
+
+/* The dropdowns of the header and the phone menu. */
+export const menus = { projects: projectMenu, services: serviceMenu };
+
 export const footerLinks = [
   {
     title: 'Explore',
@@ -136,6 +171,8 @@ export const footerLinks = [
       ['Home', '/#top'],
       ['Apartments', '/apartments'],
       ['Villas', '/villas'],
+      ['Property Advisory', '/property-advisory'],
+      ['Investor Desk', '/investor-desk'],
       ['Our Journey', '/#process'],
       ['FAQs', '/faqs'],
       ['About', '/about'],
@@ -148,6 +185,7 @@ export const footerLinks = [
       ['Upcoming launches', '/#upcoming'],
       ['Apartments', '/apartments'],
       ['Villas', '/villas'],
+      ['HNI Connect', '/elite-hni-ultrahni-private-client-advisory'],
       ['NRI Connect', '/nri-connect'],
       ['Book a site visit', '/#enquire'],
     ],

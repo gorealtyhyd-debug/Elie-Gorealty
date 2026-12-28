@@ -56,7 +56,7 @@ old address in `src/data/redirects.mjs` with a 301, sends visitors to `https://`
 src/
   app/            pages; each folder is a web address (app/about -> /about)
     (home)/       the home page, with its own layout
-    (site)/       every other page: apartments, villas, open-plots, services, nri-connect, about, faqs, projects/[slug]
+    (site)/       every other page: apartments, villas, open-plots, services, property-advisory, investor-desk, nri-connect, elite-hni-ultrahni-private-client-advisory (HNI Connect), about, faqs, projects/[slug]
     sitemap.js    sitemap.xml with every page and every photo and floor plan on it
     image-sitemap.xml/  every picture in WebP and AVIF with titles
     llms.txt/, llms-full.txt/  plain-text guides for AI answer engines
@@ -145,6 +145,11 @@ When you add a project:
    or `launch: false`.
 3. Without a completion date you must add `launch`. `npm run build` stops with the project's name until you do.
 4. When a prelaunch project gets its number, set `rera: true`, `reraNo` and `completion`. It moves by itself.
+
+## Add a blog article
+
+Copy a file in `src/data/blogs/` to `<slug>.js`, change the content, and add it at the top of the list in
+`src/data/blogs/index.js`. Its page, its card on `/blogs` and its sitemap entry appear automatically.
 
 ## Old links
 

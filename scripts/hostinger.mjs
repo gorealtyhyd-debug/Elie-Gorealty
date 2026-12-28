@@ -52,7 +52,9 @@ const lines = [
   '# https, and one spelling of the domain',
   'RewriteCond %{HTTPS} off [OR]',
   // send the other spelling (with or without www) to the main address
-  host.startsWith('www.') ? `RewriteCond %{HTTP_HOST} ^${esc(bare)}$ [NC]` : `RewriteCond %{HTTP_HOST} ^www\\.${esc(bare)}$ [NC]`,
+  host.startsWith('www.')
+    ? `RewriteCond %{HTTP_HOST} ^${esc(bare)}$ [NC]`
+    : `RewriteCond %{HTTP_HOST} ^www\\.${esc(bare)}$ [NC]`,
   `RewriteCond %{HTTP_HOST} ^(www\\.)?${esc(bare)}$ [NC]`,
   `RewriteRule ^(.*)$ https://${host}/$1 [R=301,L]`,
   '',
@@ -97,6 +99,10 @@ const lines = [
   '<IfModule mod_headers.c>',
   'Header always set X-Content-Type-Options "nosniff"',
   'Header always set Referrer-Policy "strict-origin-when-cross-origin"',
+  // Hostinger's CDN shrinks large pictures. The walkthroughs need their light maps at full size.
+  '<FilesMatch "^lightmap(-m)?\\.jpg$">',
+  'Header set Cache-Control "public, max-age=31536000, no-transform"',
+  '</FilesMatch>',
   '</IfModule>',
   '',
 ];

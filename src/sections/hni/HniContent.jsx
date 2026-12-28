@@ -1,0 +1,197 @@
+import Img from '@/components/ui/Img';
+import { hniTitle, photos, principles, promises, services, steps } from '@/data/hni';
+import ConsultationRooms from './ConsultationRooms';
+import PrivateEnquiry from './PrivateEnquiry';
+
+/* The buttons link to anchors that PrivateEnquiry listens to: it opens the right form, then scrolls to it. */
+const TO = { sale: '#private-sale', acquire: '#private-acquisition', time: '#appointment', meet: '#private-meeting' };
+
+const Ring = ({ src, at, sizes = '400px' }) => (
+  <div className="hn-ring">
+    <Img src={src} alt="" loading="lazy" sizes={sizes} style={{ objectPosition: at }} />
+  </div>
+);
+
+const HOUSES = { sale: [photos.sale, '55% 50%'], acquire: [photos.acquire, '70% 50%'] };
+const House = ({ kind }) => <Ring src={HOUSES[kind][0]} at={HOUSES[kind][1]} sizes="300px" />;
+
+/* On phones the two services are the pages of a book, each with its own ring; on laptops the rings meet in the middle. */
+const Service = ({ item }) => (
+  <div>
+    <House kind={item.kind} />
+    <p>{item.who}</p>
+    <h3>{item.title}</h3>
+    <p className="hn-more">{item.text}</p>
+    <ul>
+      {item.points.map((p) => (
+        <li key={p}>{p}</li>
+      ))}
+    </ul>
+    <a className="hn-btn" href={TO[item.kind]}>
+      {item.button}
+    </a>
+  </div>
+);
+
+/** HNI Connect: a private advisory for homes above ₹5 crore. The words and pictures are in data/hni.js. */
+export default function HniContent() {
+  return (
+    <>
+      <section className="hn hn-hero dark" data-dark>
+        <Img
+          className="hn-bg"
+          src={photos.hero}
+          alt="Grand staircase at night with candles lit"
+          sizes="100vw"
+          fetchPriority="high"
+        />
+        <div className="hn-hd">
+          <p className="hn-lb">{hniTitle}</p>
+          <h1>
+            {'Exceptional properties. '}
+            <em>Exceptional discretion.</em>
+          </h1>
+          <p className="hn-sb">
+            A more private way to buy and sell extraordinary real estate, typically valued at ₹5 crore and above.
+          </p>
+          <div className="hn-acts">
+            <a className="hn-btn" href={TO.sale}>
+              I’m considering selling
+            </a>
+            <a className="hn-btn line" href={TO.acquire}>
+              I’m looking to acquire
+            </a>
+          </div>
+          <p className="hn-nt">Private consultations by appointment. No unsolicited calls.</p>
+        </div>
+      </section>
+
+      <section className="hn hn-why cream" id="our-approach">
+        <div className="hn-hd">
+          <p className="hn-lb">Our philosophy</p>
+          <h2>
+            {'Discretion is '}
+            <em>our priority.</em>
+          </h2>
+        </div>
+        <div className="hn-orbit">
+          <Ring src={photos.talk} at="50% 40%" />
+          {principles.map(([t, p]) => (
+            <div key={t}>
+              <h3>{t}</h3>
+              <p>{p}</p>
+            </div>
+          ))}
+        </div>
+        <a className="hn-btn" href={TO.time}>
+          Private consultation
+        </a>
+      </section>
+
+      <section className="hn hn-two cream" id="private-services">
+        <Img className="hn-bg" src={photos.library} alt="" loading="lazy" sizes="100vw" />
+        <div className="hn-hd">
+          <p className="hn-lb">Two private services</p>
+          <h2>
+            {'For those who own. '}
+            <em>For those who seek.</em>
+          </h2>
+        </div>
+        <div className="hn-pair">
+          <Service item={services[0]} />
+          <div className="hn-venn" aria-hidden="true">
+            <House kind="sale" />
+            <House kind="acquire" />
+            <b>
+              Private
+              <br />
+              introduction
+            </b>
+          </div>
+          <Service item={services[1]} />
+        </div>
+      </section>
+
+      <section className="hn hn-promise dark" id="privacy" data-dark>
+        <div className="hn-row">
+          <div>
+            <p className="hn-lb">The privacy promise</p>
+            <h2>
+              {'Your privacy is not a feature. '}
+              <em>It is our operating principle.</em>
+            </h2>
+          </div>
+          <p className="hn-sb">
+            A conversation only when you choose. We understand that sharing your contact details is a matter of trust.
+          </p>
+        </div>
+        <ul className="hn-six">
+          {promises.map((p) => (
+            <li key={p.title}>
+              <Img
+                src={p.img}
+                alt=""
+                loading="lazy"
+                sizes="(max-width: 760px) 100vw, 33vw"
+                style={{ objectPosition: p.at }}
+              />
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="hn hn-how cream" id="how-we-connect">
+        <div className="hn-hd">
+          <p className="hn-lb">How we connect</p>
+          <h2>
+            {'Not every conversation '}
+            <em>starts with a phone call.</em>
+          </h2>
+          <p className="hn-sb">
+            You decide when and how we connect. The process is simple, private and respectful of your schedule.
+          </p>
+        </div>
+        <ol className="hn-line">
+          {steps.map((s) => (
+            <li key={s.title}>
+              <Ring src={s.img} at={s.at} sizes="220px" />
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <ConsultationRooms meeting={TO.meet} />
+
+      <PrivateEnquiry />
+
+      <section className="hn hn-end dark" id="our-position" data-dark>
+        <Img
+          className="hn-bg"
+          src={photos.end}
+          alt="Stone villa with a pool at dusk, its lights on"
+          loading="lazy"
+          sizes="(max-width: 760px) 270vw, 100vw"
+        />
+        <div className="hn-hd">
+          <p className="hn-lb">Our position</p>
+          <h2>
+            {'Beyond property. '}
+            <em>Beyond public listings.</em>
+          </h2>
+          <p className="hn-sb">
+            A private real estate advisory for those who value exceptional residences, meaningful relationships and
+            absolute discretion.
+          </p>
+          <a className="hn-btn" href={TO.time}>
+            Request a private consultation
+          </a>
+          <p className="hn-nt">Private by approach. Personal by design.</p>
+        </div>
+      </section>
+    </>
+  );
+}
