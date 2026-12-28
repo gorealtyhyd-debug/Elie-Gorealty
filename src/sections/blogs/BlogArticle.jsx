@@ -34,6 +34,16 @@ export default function BlogArticle({ b, more }) {
           them with our team before you decide.
         </p>
       </article>
+      {b.links?.length > 0 && (
+        <p className="qa-l bl-links">
+          <span>See the projects</span>
+          {b.links.map(([label, href]) => (
+            <Link key={href} href={href}>
+              {label}
+            </Link>
+          ))}
+        </p>
+      )}
       {more.length > 0 && (
         <section className="bl-more">
           <h2>

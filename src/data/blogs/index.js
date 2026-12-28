@@ -11,6 +11,7 @@ import top4ResidentialHotspotsInWest from './top-4-residential-hotspots-in-west-
  *   topic        a short label on the card
  *   date         the day it was first published (YYYY-MM-DD), or null when that is not known
  *   img, alt     the cover picture (add the original to media-src and run `npm run images`)
+ *   links        pages about the same areas, shown under the article: [label, address]
  *   body         the article as HTML: h2, h3, p, ul, ol, table, blockquote, figure
  */
 export const blogs = [

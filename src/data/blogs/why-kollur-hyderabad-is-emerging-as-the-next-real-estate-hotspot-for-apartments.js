@@ -7,6 +7,12 @@ const blog = {
   date: '2026-01-20',
   img: '/assets/img/gorealty-hyderabad-luxury-towers-with-pool-and-gardens.webp',
   alt: 'Apartment towers around a pool and gardens',
+  links: [
+    ['Hallmark Vesta', '/projects/hallmark-vesta'],
+    ['Villas in Hyderabad', '/villas'],
+    ['Apartments in Tellapur', '/hyderabad/apartments-in-tellapur'],
+    ['Projects in West Hyderabad', '/hyderabad/new-projects-in-west-hyderabad'],
+  ],
   body: `
 <p>Anyone who has explored the Hyderabad housing market in recent years has likely noticed a quiet shift in conversations. Increasingly, buyers find themselves discussing Kollur. Not loudly, not dramatically, but with growing curiosity. Kollur has not chased attention. Instead, it has evolved steadily, allowing infrastructure, accessibility, and lifestyle advantages to speak for themselves.</p>
 <p>Today, interest in residential apartments in Kollur Hyderabad is rising sharply, and many homebuyers come away with the same realisation: this locality is progressing faster and more thoughtfully than expected.</p>

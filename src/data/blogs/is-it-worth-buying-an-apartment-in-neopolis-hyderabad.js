@@ -7,6 +7,12 @@ const blog = {
   date: '2026-01-20',
   img: '/assets/img/gorealty-hyderabad-luxury-curved-glass-balcony-tower.webp',
   alt: 'Apartment tower with curved glass balconies',
+  links: [
+    ['Apartments in Neopolis', '/hyderabad/apartments-in-neopolis'],
+    ['Luxury 4 BHK in Kokapet', '/hyderabad/4-bhk-apartments-in-kokapet'],
+    ['3 BHK in Kokapet', '/hyderabad/3-bhk-apartments-in-kokapet'],
+    ['Rajapushpa projects', '/hyderabad/rajapushpa-projects'],
+  ],
   body: `
 <p>Hyderabad’s real estate landscape has undergone a remarkable transformation over the past few years, with West Hyderabad emerging as the city’s most powerful growth engine. Among the many micro-markets gaining attention, Neopolis has positioned itself as one of the most promising destinations for luxury residential investment.</p>
 <p>Located in close proximity to Gachibowli and the Financial District, Neopolis has captured the interest of both end-users and seasoned investors. The question many buyers are asking is simple yet critical: <em>Is investing in an apartment at Neopolis truly worth it?</em></p>
