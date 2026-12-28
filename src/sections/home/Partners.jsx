@@ -34,7 +34,7 @@ export default function Partners() {
               <span>Developers</span>
             </div>
             <div>
-              <b>70</b>
+              <b>72</b>
               <span>Elite projects</span>
             </div>
             <div>
@@ -55,7 +55,7 @@ export default function Partners() {
         </div>
       </div>
       <div className="pt-note px">
-        <span>Elite collection · 70 projects</span>
+        <span>Elite collection · 72 projects</span>
         <span>Logos are the developers’ own</span>
       </div>
     </section>

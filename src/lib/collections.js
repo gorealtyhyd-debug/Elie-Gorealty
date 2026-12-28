@@ -55,9 +55,7 @@ const rows = ['apartments', 'villas'].flatMap((type) =>
     .filter((r) => r.listing.slug)
 );
 
-/* Older pages kept for their links, not offered in the lists. Do not add new projects here. */
-const UNLISTED = ['hallmark-vesta', 'prestige-beverly-hills'];
-const unlisted = projects.find((p) => !UNLISTED.includes(p.slug) && !rows.some((r) => r.listing.slug === p.slug));
+const unlisted = projects.find((p) => !rows.some((r) => r.listing.slug === p.slug));
 if (unlisted)
   throw new Error(
     `Project "${unlisted.slug}" is not in data/listings.js, so no filter can show it (README, "Launch stage").`
