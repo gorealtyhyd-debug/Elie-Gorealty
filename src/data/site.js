@@ -146,6 +146,13 @@ export const serviceMenu = [
     icon: 'calc',
   },
   {
+    label: 'NRI Connect',
+    note: 'Buy a home from abroad',
+    href: '/nri-connect',
+    img: '/assets/img/gorealty-hyderabad-nri-couple-on-a-live-video-tour.webp',
+    icon: 'globe',
+  },
+  {
     label: 'HNI Connect',
     note: 'For homes above ₹5 crore',
     href: '/elite-hni-ultrahni-private-client-advisory',
