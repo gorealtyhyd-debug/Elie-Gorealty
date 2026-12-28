@@ -1,8 +1,7 @@
 /**
  * Project lists for the Apartments and Villas pages, the home page rows and the "similar projects" cards.
  *
- * Apartments: the GoRealty elite list, from each project's TS-RERA filing as shown in Atlas (read 28 Nov 2026), plus Prestige Beverly Hills
- * and Hallmark Vesta from their project pages.
+ * Apartments: the GoRealty elite list, from each project's TS-RERA filing as shown in Atlas (read 28 Nov 2026).
  * Sizes are the range of the main BHK types. "completion" is the RERA building-completion date.
  * Villas: from the developers' brochures and copies of the TS-RERA filings (read 25 Dec 2026). The ones with
  * "rera": false have no RERA number yet; two of them are also under "Launching soon" on the home page (upcoming in home.js).
@@ -408,8 +407,6 @@ export const listings = {
     {"name": "Vasavi Atlantis", "config": "Apartments and Sky Villas", "size": "1,250 – 6,500", "completion": "Aug 2028", "rera": true, "photo": "/assets/projects/vasavi-atlantis/gallery/vasavi-atlantis-apartments-narsingi-the-towers-across-the-lake.webp", "by": "Vasavi Group · Narsingi", "reraNo": "P02400003398", "slug": "vasavi-atlantis"},
     {"name": "Vision Arsha", "config": "2, 2.5, 3 & 3.5 BHK Apartments", "size": "1,390 – 2,700", "completion": "", "rera": true, "launch": false, "photo": "/assets/projects/vision-arsha/gallery/vision-arsha-apartments-tellapur-vision-arsha-at-dusk.webp", "by": "Vision Infra · Tellapur", "reraNo": "P01100005595", "slug": "vision-arsha"},
     {"name": "Western Springs", "config": "3 BHK Apartments", "size": "2,130 – 3,400", "completion": "Apr 2028", "rera": true, "photo": "/assets/projects/western-springs/gallery/western-springs-apartments-puppalaguda-the-living-room-from-our-3d-walkthrough.webp", "by": "Western Constructions · Puppalaguda", "reraNo": "P02400005326", "slug": "western-springs"},
-    {"name": "Prestige Beverly Hills", "config": "3 & 4 BHK Apartments", "size": "1,796 – 2,708", "completion": "Oct 2027", "rera": true, "photo": "/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-hero.webp", "by": "Prestige Group · Kokapet", "reraNo": "P02400003715", "slug": "prestige-beverly-hills"},
-    {"name": "Hallmark Vesta", "config": "2 & 3 BHK Apartments", "size": "1,266 – 1,706", "completion": "Dec 2023", "rera": true, "photo": "/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-photo.webp", "by": "Hallmark Builders · Pati, Kollur", "reraNo": "P01100002121", "slug": "hallmark-vesta"},
   ],
   villas: [
     {
@@ -517,8 +514,6 @@ export const interiors = ['gorealty-hyderabad-luxury-living-room-interior', 'gor
 
 /** The project's own photos and renders from its page, up to three per project, shown on its card. */
 export const ownPhotos = {
-  'Prestige Beverly Hills': ['/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-hero.webp', '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-towers-from-the-road.webp', '/assets/projects/prestige-beverly-hills/gallery/prestige-beverly-hills-apartments-kokapet-photo.webp'],
-  'Hallmark Vesta': ['/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-photo.webp', '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-indoor-pool.webp', '/assets/projects/hallmark-vesta/gallery/hallmark-vesta-apartments-pati-kollur-garden-walks-between-the-wings.webp'],
   'Skyven': ['/assets/projects/skyven/gallery/skyven-apartments-kokapet-hero.webp', '/assets/projects/skyven/gallery/skyven-apartments-kokapet-bar-and-lounge-on-floor-62.webp', '/assets/projects/skyven/gallery/skyven-apartments-kokapet-amphitheatre-on-clubhouse-floor-two.webp'],
   'The Pearl': ['/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-hero.webp', '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-clubhouse.webp', '/assets/projects/auro-the-pearl/gallery/auro-the-pearl-apartments-khanamet-central-plaza.webp'],
   'DSR Valar': ['/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-hero.webp', '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-clubhouse.webp', '/assets/projects/dsr-valar/gallery/dsr-valar-apartments-kokapet-infinity-pool.webp'],

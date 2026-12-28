@@ -55,7 +55,9 @@ const rows = ['apartments', 'villas'].flatMap((type) =>
     .filter((r) => r.listing.slug)
 );
 
-const unlisted = projects.find((p) => !rows.some((r) => r.listing.slug === p.slug));
+/* Kept online but not offered in the lists: Murali chose this on 28 Dec 2026. Do not add new projects here. */
+const UNLISTED = ['hallmark-vesta', 'prestige-beverly-hills'];
+const unlisted = projects.find((p) => !UNLISTED.includes(p.slug) && !rows.some((r) => r.listing.slug === p.slug));
 if (unlisted)
   throw new Error(
     `Project "${unlisted.slug}" is not in data/listings.js, so no filter can show it (README, "Launch stage").`
