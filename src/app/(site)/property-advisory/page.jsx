@@ -1,12 +1,12 @@
 import PageShell from '@/components/layout/PageShell';
 import JsonLd from '@/components/seo/JsonLd';
-import { breadcrumbLd, pageMeta } from '@/lib/seo';
+import { breadcrumbLd, pageMeta, serviceLd } from '@/lib/seo';
 import AdvisoryContent from '@/sections/property-advisory/AdvisoryContent';
 
 export const metadata = pageMeta({
   title: 'Property Advisory: find the right home in Hyderabad',
   description:
-    'A property advisor in Hyderabad who starts with your family, budget and commute: a one-page brief, a shortlist of three homes, morning and evening visits, and six checks before you pay.',
+    'A property advisor in Hyderabad who starts with your family, budget and commute: a one-page brief, three shortlisted homes and six checks before you pay.',
   path: '/property-advisory',
   keywords: [
     'property advisory Hyderabad',
@@ -23,6 +23,14 @@ export default function PropertyAdvisoryPage() {
   return (
     <PageShell variant="svcs nri-pg" active="services">
       <AdvisoryContent />
+      <JsonLd
+        data={serviceLd({
+          name: 'Property advisory',
+          description: metadata.description,
+          path: '/property-advisory',
+          audience: 'Home buyers',
+        })}
+      />
       <JsonLd
         data={breadcrumbLd([
           ['Home', '/'],

@@ -149,6 +149,7 @@ export default function ListingExplorer({ type, children }) {
         </Finder>
       </section>
       <section className="lfind" aria-label={`Search ${type}`}>
+        <h2 className="sr-only">Projects</h2>
         <p className="lcount" id="lCount" aria-live="polite">
           {filtering ? (
             <>

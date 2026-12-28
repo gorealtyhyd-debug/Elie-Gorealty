@@ -3,7 +3,7 @@ import CollectionPage from '@/sections/collections/CollectionPage';
 import JsonLd from '@/components/seo/JsonLd';
 import { ownPhotos } from '@/data/listings';
 import { allCollections, collectionBySlug } from '@/lib/collections';
-import { absolute, breadcrumbLd, pageMeta } from '@/lib/seo';
+import { absolute, breadcrumbLd, faqLd, pageMeta } from '@/lib/seo';
 
 /* The search pages ("apartments in Kokapet", "property under ₹5 crore"): see data/collections.js. */
 export const dynamicParams = false;
@@ -47,6 +47,7 @@ export default async function Page({ params }) {
     <>
       <CollectionPage c={c} />
       <JsonLd data={list} />
+      <JsonLd data={faqLd(c.href, c.answers)} />
       <JsonLd data={breadcrumbLd([['Home', '/'], ['Hyderabad', '/hyderabad'], [c.label, c.href]])} />
     </>
   );

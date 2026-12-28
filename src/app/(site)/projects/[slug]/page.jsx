@@ -2,8 +2,9 @@ import { notFound } from 'next/navigation';
 import ProjectPage from '@/sections/project/ProjectPage';
 import JsonLd from '@/components/seo/JsonLd';
 import { projectBySlug, projects } from '@/data/projects';
-import { pageMeta } from '@/lib/seo';
-import { projectKeywords, projectLd, projectPlace, projectTitle, withSeoAlts } from '@/lib/projectSeo';
+import { faqLd, pageMeta } from '@/lib/seo';
+import { projectAnswers } from '@/lib/projectAnswers';
+import { projectDescription, projectKeywords, projectLd, projectPlace, projectTitle, withSeoAlts } from '@/lib/projectSeo';
 import { seo } from '@/data/site';
 
 /* Every project page is built ahead of time as plain HTML (no server needed to show it). */
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }) {
   const { place } = projectPlace(p);
   return pageMeta({
     title: projectTitle(p),
-    description: p.description,
+    description: projectDescription(p),
     path: `/projects/${slug}`,
     image: p.hero.img,
     imageAlt: withSeoAlts(p).hero?.alt,
@@ -36,6 +37,7 @@ export default async function Page({ params }) {
     <>
       <ProjectPage p={p} />
       <JsonLd data={projectLd(p)} />
+      <JsonLd data={faqLd(`/projects/${slug}`, projectAnswers(p))} />
     </>
   );
 }

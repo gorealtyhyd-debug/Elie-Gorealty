@@ -1,5 +1,5 @@
 import { site } from '@/data/site';
-import { absolute } from './seo';
+import { absolute, brief } from './seo';
 
 /** "by Builder · Area". With no builder on record the hero line is only the area. */
 const byLine = ({ hero }) => (/·|^by /.test(hero.by || '') ? hero.by : `· ${hero.by || ''}`);
@@ -82,6 +82,7 @@ export function projectPlace(p) {
 /**
  * The title search results show: "DSR Valar, Kokapet: 4 BHK Price & Floor Plans". The name and area come from the
  * page's own title, and the part people search for comes first, because Google cuts titles at about 60 characters.
+ * A long title loses its second area first ("Neopolis, Kokapet" becomes "Neopolis"), then the word "Floor".
  */
 export function projectTitle(p) {
   const [name] = p.title.split(':');
@@ -90,7 +91,34 @@ export function projectTitle(p) {
   const kind = projectPlace(p).typology === 'villas' ? 'Villas, ' : '';
   const rera = p.overview?.facts?.some(([k, v]) => /RERA/.test(k) && /P0\d/.test(v));
   const last = p.plans || p.overview?.type !== 'brief' ? 'Floor Plans' : rera ? 'RERA' : 'Sizes';
-  return `${name}: ${bhk ? `${bhk} ` : ''}${kind}Price & ${last}`;
+  const line = (n, end) => `${n}: ${bhk ? `${bhk} ` : ''}${kind}Price & ${end}`;
+  const oneArea = name.split(', ').slice(0, 2).join(', ');
+  const options = [line(name, last), line(oneArea, last), line(oneArea, last.replace('Floor ', ''))];
+  return options.find((t) => t.length <= 65) || options.at(-1);
+}
+
+/**
+ * The description search results show: the project's own first sentences (with its homes and sizes when they do not
+ * say), then what the page offers.
+ */
+export function projectDescription(p) {
+  const has = (re) => re.test(p.description);
+  const fact = (key) => [...(p.hero?.facts || []), ...(p.overview?.facts || [])].find(([k]) => k === key)?.[1] || '';
+  const homes = fact('Homes');
+  const size = fact('Size');
+  const sizes = /BHK/.test(homes) && /\d sft/.test(size) ? ` ${homes}, ${size.replace(' – ', ' to ')}.` : '';
+  const first = brief(p.description);
+  const text = /BHK|sft/.test(first) || first.length + sizes.length > 165 ? first : first + sizes;
+  const parts = [
+    has(/floor plans/i) && 'floor plans',
+    has(/EMI calculator/i) && 'the EMI calculator',
+    has(/3D walkthrough/i) && 'a 3D walkthrough',
+  ].filter(Boolean);
+  const list = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
+  const extras = [parts, [parts[0], parts.at(-1)], [parts[0]]]
+    .filter((a) => a[0] && new Set(a).size === a.length)
+    .map((a) => `See ${list(a)}.`);
+  return brief(text, extras);
 }
 
 /**
