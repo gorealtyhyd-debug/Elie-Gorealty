@@ -98,10 +98,11 @@ listed in `sitemap.xml`, and in `image-sitemap.xml` in both formats with a title
 
 - Each page has a title, description, keywords, canonical address, social card and geo tags (`src/lib/seo.js`).
   Project pages get their keywords from the project data: name, builder, locality, BHK, "luxury villas in ..." and so on.
+- Descriptions are cut to whole sentences that fit in search results (`brief`), and long titles leave the brand name out.
 - Structured data: the business as a local real estate agent with its location and hours (every page), each project
-  as an apartment complex or gated villa community with floor plans, amenities and photos, breadcrumbs, and the FAQs.
+  as an apartment complex or gated villa community with floor plans, amenities and photos, breadcrumbs, services, articles, and every set of questions shown on a page.
 - `robots.txt` welcomes search engines and AI crawlers (ChatGPT, Claude, Perplexity, Gemini, Apple, Bing) by name.
-- `llms.txt` and `llms-full.txt` describe the business, every project and every FAQ in plain text for AI assistants.
+- `llms.txt` and `llms-full.txt` describe the business, every project, every article and every FAQ in plain text for AI assistants.
   They are built from the same data as the pages.
 
 - Search pages (`/hyderabad/...`, listed in `src/data/collections.js`): one page for each real kind of search, such as

@@ -11,7 +11,7 @@
 .gft-soc a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(21,35,61,.18);background:#fff;display:grid;place-items:center;color:var(--gft-ink);transition:background .2s,color .2s,border-color .2s}
 .gft-soc a:hover{background:var(--gft-ink);color:#fff;border-color:var(--gft-ink)}
 .gft-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(24px,3vw,44px)}
-.gft h4{margin:0 0 18px;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--gft-gold)}
+.gft .gft-h{margin:0 0 18px;font-family:inherit;line-height:inherit;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--gft-gold)}
 .gft ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px}
 .gft li{margin:0}
 .gft li b{font-weight:500;color:var(--gft-ink)}

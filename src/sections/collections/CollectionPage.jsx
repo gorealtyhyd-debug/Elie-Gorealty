@@ -76,6 +76,7 @@ export default function CollectionPage({ c }) {
         </p>
         <p>{c.about}</p>
       </section>
+      <h2 className="sr-only">Projects</h2>
       {c.tabs ? (
         <LaunchCards
           label={c.label}

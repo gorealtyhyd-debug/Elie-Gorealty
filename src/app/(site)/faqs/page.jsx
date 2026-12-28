@@ -7,7 +7,7 @@ import { breadcrumbLd, pageMeta } from '@/lib/seo';
 import Img from '@/components/ui/Img';
 
 export const metadata = pageMeta({
-  title: 'FAQs',
+  title: 'Home Buying FAQs: RERA, Loans, Taxes & NRI',
   description:
     'Answers to common questions on buying, selling, RERA, legal checks, home loans, taxes, NRI investment and Vastu, from GoRealty Property Hub, Hyderabad.',
   path: '/faqs',

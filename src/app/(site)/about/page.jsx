@@ -8,7 +8,7 @@ export const metadata = {
   ...pageMeta({
     title: 'About GoRealty — Four promises, kept every time',
     description:
-      'GoRealty Property Hub is a Hyderabad real estate advisory founded by FinTech professionals. Four promises: verified projects only, numbers before adjectives, fewer better options, and support after the sale.',
+      'GoRealty Property Hub is a Hyderabad real estate advisory founded by FinTech professionals: verified projects only, fewer better options, support after the sale.',
     path: '/about',
     keywords: ['about GoRealty', 'GoRealty Property Hub team', 'trusted real estate advisor Hyderabad', 'property advisory Nanakramguda'],
   }),

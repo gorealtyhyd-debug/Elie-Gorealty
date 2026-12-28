@@ -23,6 +23,14 @@ const text = (html = '') =>
     .replace(/\s+/g, ' ')
     .trim();
 
+/* An article as text, one line per paragraph, heading, list item or table row. */
+const article = (html) =>
+  html
+    .split(/<\/(?:p|h2|h3|li|tr|blockquote|figcaption)>/)
+    .map((part) => text(part.replace(/<\/t[hd]>\s*<t[hd][^>]*>/g, ': ')))
+    .filter(Boolean)
+    .join('\n');
+
 const listed = Object.fromEntries(
   [...listings.apartments, ...listings.villas].filter((l) => l.slug).map((l) => [l.slug, l])
 );
@@ -63,8 +71,25 @@ const mainPages = () => `## Main pages
 - [NRI Connect](${absolute('/nri-connect')}): end-to-end help for buyers living abroad: video tours, documentation, Power of Attorney and webinars
 - [About GoRealty](${absolute('/about')}): the team and its four promises
 - [FAQs](${absolute('/faqs')}): buying, selling, RERA, legal, loans, taxes and GST, NRI investment, Vastu
+- [Property in Hyderabad](${absolute('/hyderabad')}): every list below, by area, size, budget and builder
 - [Blogs](${absolute('/blogs')}): articles on buying property in Hyderabad
 `;
+
+/* Projects on our lists whose full page is still being made. */
+const comingSoon = () =>
+  [...listings.apartments, ...listings.villas]
+    .filter((l) => l.slug && !projects.some((p) => p.slug === l.slug))
+    .map((l) => {
+      const facts = [
+        l.config,
+        `${l.size} sft`,
+        `by ${l.by}`,
+        l.reraNo && `TS RERA ${l.reraNo}`,
+        l.completion && `completion ${l.completion}`,
+      ];
+      return `- [${l.name}](${absolute(`/projects/${l.slug}`)}): ${facts.filter(Boolean).join(' · ')} · full page coming soon`;
+    })
+    .join('\n');
 
 const articles = () => `## Articles
 
@@ -83,6 +108,7 @@ ${searches()}
 ## Projects
 
 ${projects.map(projectLine).join('\n')}
+${comingSoon()}
 
 ${articles()}
 ## Optional
@@ -110,6 +136,10 @@ export function llmsFullTxt() {
   const faqBlocks = faqTopics.map(
     (t) => `### ${t.title}\n\n${t.questions.map((q) => `**${text(q.q)}**\n${text(q.a)}`).join('\n\n')}`
   );
+  const blogBlocks = blogs.map(
+    (b) =>
+      `### ${b.title}\n\nPage: ${absolute(`/blogs/${b.slug}`)}${b.date ? `\nPublished: ${b.date}` : ''}\n\n${article(b.body)}`
+  );
   return `${header()}
 ${mainPages()}
 ${searches()}
@@ -117,8 +147,16 @@ ${searches()}
 
 ${projectBlocks.join('\n\n')}
 
+## More projects
+
+${comingSoon()}
+
 ## Frequently asked questions
 
 ${faqBlocks.join('\n\n')}
+
+## Articles in full
+
+${blogBlocks.join('\n\n')}
 `;
 }

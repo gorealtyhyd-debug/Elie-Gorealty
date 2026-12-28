@@ -2,6 +2,66 @@ import { site, seo } from '@/data/site';
 
 export const absolute = (path = '/') => new URL(path, site.url).toString();
 
+/**
+ * A description short enough for search results, which cut it at about 160 characters: as many whole sentences as
+ * fit, then the first extra that still fits. The full text stays in the structured data and in llms-full.txt.
+ */
+const LIMIT = 165;
+export function brief(text = '', extras = []) {
+  const sentences = text.match(/.+?(?<!\bNo)[.?!](?=\s|$)/g) || [text];
+  let out = sentences[0];
+  if (out.length > LIMIT) {
+    const cut = out.slice(0, LIMIT);
+    const comma = Math.max(cut.lastIndexOf(', '), cut.lastIndexOf(': '));
+    out = `${cut.slice(0, comma > 60 ? comma : cut.lastIndexOf(' '))}.`;
+  }
+  for (const s of sentences.slice(1)) {
+    if (`${out} ${s.trim()}`.length > LIMIT) break;
+    out += ` ${s.trim()}`;
+  }
+  const extra = extras.find((e) => `${out} ${e}`.length <= LIMIT && !out.includes(e));
+  return extra ? `${out} ${extra}` : out;
+}
+
+/** The brand is added after a title only when the whole line still fits in search results. */
+const TITLE = 65;
+const fitTitle = (title) => (`${title} | ${site.shortName}`.length > TITLE ? { absolute: title } : title);
+
+/** A service GoRealty offers, as structured data. */
+export const serviceLd = ({ name, description, path, audience, offers = [] }) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': absolute(`${path}#service`),
+  name,
+  description,
+  url: absolute(path),
+  serviceType: name,
+  provider: { '@id': absolute('/#organization') },
+  areaServed: { '@type': 'City', name: 'Hyderabad' },
+  ...(audience ? { audience: { '@type': 'Audience', audienceType: audience } } : {}),
+  ...(offers.length
+    ? {
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name,
+          itemListElement: offers.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o } })),
+        },
+      }
+    : {}),
+});
+
+/** Questions and answers that are shown on the page, as structured data. */
+export const faqLd = (path, items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': absolute(`${path}#faq`),
+  mainEntity: items.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+});
+
 const uniq = (list) => [...new Set(list.filter(Boolean).map((k) => k.trim().toLowerCase()))];
 
 /**
@@ -15,7 +75,7 @@ export function pageMeta({ title, description, path = '/', image, imageAlt, keyw
     : [{ url: seo.defaultImage, alt: site.name }];
   const geo = place || seo.geo;
   return {
-    title,
+    title: fitTitle(title),
     description,
     keywords: uniq([...keywords, ...seo.keywords]).slice(0, 30),
     alternates: { canonical: path, languages: { 'en-IN': path, 'x-default': path } },

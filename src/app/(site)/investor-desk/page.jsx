@@ -1,12 +1,12 @@
 import PageShell from '@/components/layout/PageShell';
 import JsonLd from '@/components/seo/JsonLd';
-import { breadcrumbLd, pageMeta } from '@/lib/seo';
+import { breadcrumbLd, pageMeta, serviceLd } from '@/lib/seo';
 import InvestorContent from '@/sections/investor-desk/InvestorContent';
 
 export const metadata = pageMeta({
   title: 'Investor Desk: know what a Hyderabad property really earns',
   description:
-    'Property investment help in Hyderabad for buyers in India and NRIs: the real rental return after costs, papers checked, tenants, property care and resale, with one team.',
+    'Property investment help in Hyderabad for residents and NRIs: the real rental return after costs, papers checked, tenants, property care and resale.',
   path: '/investor-desk',
   keywords: [
     'property investment Hyderabad',
@@ -24,6 +24,14 @@ export default function InvestorDeskPage() {
   return (
     <PageShell variant="svcs nri-pg" active="services">
       <InvestorContent />
+      <JsonLd
+        data={serviceLd({
+          name: 'Property investment advisory',
+          description: metadata.description,
+          path: '/investor-desk',
+          audience: 'Property investors and NRIs',
+        })}
+      />
       <JsonLd
         data={breadcrumbLd([
           ['Home', '/'],

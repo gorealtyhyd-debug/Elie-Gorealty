@@ -74,7 +74,7 @@ export default function Footer({ home = false }) {
         <div className="gft-cols">
           {footerLinks.map((col) => (
             <div key={col.title}>
-              <h4>{col.title}</h4>
+              <h2 className="gft-h">{col.title}</h2>
               <ul>
                 {col.links.map(([label, href]) => (
                   <li key={label + href}>
@@ -87,7 +87,7 @@ export default function Footer({ home = false }) {
             </div>
           ))}
           <div>
-            <h4>Offices</h4>
+            <h2 className="gft-h">Offices</h2>
             <ul>
               {offices.map(([city, place]) => (
                 <li key={city}>
@@ -97,7 +97,7 @@ export default function Footer({ home = false }) {
             </ul>
           </div>
           <div>
-            <h4>Contact</h4>
+            <h2 className="gft-h">Contact</h2>
             <div className="gft-con">
               <a className="gft-ph" href={`tel:${site.phone}`}>
                 <span className="nf">{site.phoneLabel}</span>
