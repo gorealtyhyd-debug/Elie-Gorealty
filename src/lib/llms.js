@@ -1,3 +1,4 @@
+import { blogs } from '@/data/blogs';
 import { faqTopics } from '@/data/faqs';
 import { listings } from '@/data/listings';
 import { projects } from '@/data/projects';
@@ -62,6 +63,12 @@ const mainPages = () => `## Main pages
 - [NRI Connect](${absolute('/nri-connect')}): end-to-end help for buyers living abroad: video tours, documentation, Power of Attorney and webinars
 - [About GoRealty](${absolute('/about')}): the team and its four promises
 - [FAQs](${absolute('/faqs')}): buying, selling, RERA, legal, loans, taxes and GST, NRI investment, Vastu
+- [Blogs](${absolute('/blogs')}): articles on buying property in Hyderabad
+`;
+
+const articles = () => `## Articles
+
+${blogs.map((b) => `- [${b.title}](${absolute(`/blogs/${b.slug}`)}): ${b.description}`).join('\n')}
 `;
 
 const searches = () => `## Lists by area, size, budget and builder
@@ -77,6 +84,7 @@ ${searches()}
 
 ${projects.map(projectLine).join('\n')}
 
+${articles()}
 ## Optional
 
 - [Full text for AI assistants](${absolute('/llms-full.txt')}): every project's facts and every FAQ answer

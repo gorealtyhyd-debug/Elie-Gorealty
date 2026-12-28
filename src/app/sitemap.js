@@ -28,9 +28,11 @@ const SOURCES = {
   '/elite-hni-ultrahni-private-client-advisory': ['src/app/(site)/elite-hni-ultrahni-private-client-advisory', 'src/sections/hni', 'src/data/hni.js'],
   '/about': ['src/app/(site)/about', 'src/sections/about'],
   '/faqs': ['src/app/(site)/faqs', 'src/data/faqs.js'],
+  '/blogs': ['src/app/(site)/blogs/page.jsx', 'src/sections/blogs', 'src/data/blogs'],
   '/projects/eka-one': ['src/app/(site)/projects/eka-one'],
 };
 const sourcesOf = (path) => {
+  if (path.startsWith('/blogs/')) return [`src/data/blogs/${path.split('/blogs/')[1]}.js`];
   const slug = path.split('/projects/')[1];
   return (
     SOURCES[path] || [
