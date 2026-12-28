@@ -23,14 +23,41 @@ export const collectionGroups = [
 /** Photo cards to the site's other pages, on the New launches page. A search page shows its project count, not `text`. */
 const photo = (name) => `/assets/img/gorealty-hyderabad-${name}.webp`;
 export const pageCards = [
-  { label: 'Apartments', text: 'All our apartment projects', href: '/apartments', img: photo('luxury-residential-towers-at-dusk') },
+  {
+    label: 'Apartments',
+    text: 'All our apartment projects',
+    href: '/apartments',
+    img: photo('luxury-residential-towers-at-dusk'),
+  },
   { label: 'Villas', text: 'Gated villa communities', href: '/villas', img: photo('luxury-modern-villa-with-pool') },
-  { label: 'Open plots', text: 'Coming soon: early access', href: '/open-plots', img: photo('luxury-villa-infinity-pool-at-dusk') },
-  { label: 'Homes in Kokapet', href: '/hyderabad/apartments-in-kokapet', img: photo('luxury-high-rise-community-at-dusk') },
-  { label: 'Financial District', href: '/hyderabad/apartments-in-financial-district', img: photo('luxury-towers-in-evening-light') },
-  { label: 'Ready to move', href: '/hyderabad/ready-to-move-apartments', img: photo('luxury-living-room-with-garden-view') },
+  {
+    label: 'Open plots',
+    text: 'Coming soon: early access',
+    href: '/open-plots',
+    img: photo('luxury-villa-infinity-pool-at-dusk'),
+  },
+  {
+    label: 'Homes in Kokapet',
+    href: '/hyderabad/apartments-in-kokapet',
+    img: photo('luxury-high-rise-community-at-dusk'),
+  },
+  {
+    label: 'Financial District',
+    href: '/hyderabad/apartments-in-financial-district',
+    img: photo('luxury-towers-in-evening-light'),
+  },
+  {
+    label: 'Ready to move',
+    href: '/hyderabad/ready-to-move-apartments',
+    img: photo('luxury-living-room-with-garden-view'),
+  },
   { label: 'Luxury properties', href: '/hyderabad/luxury-properties', img: photo('luxury-penthouse-terrace-pool') },
-  { label: 'NRI Connect', text: 'Buying from abroad', href: '/nri-connect', img: photo('nri-couple-on-a-live-video-tour') },
+  {
+    label: 'NRI Connect',
+    text: 'Buying from abroad',
+    href: '/nri-connect',
+    img: photo('nri-couple-on-a-live-video-tour'),
+  },
 ];
 
 export const collections = [
@@ -138,6 +165,64 @@ export const collections = [
     about:
       'These neighbourhoods run along the Mumbai Highway and the Red Line of the metro, which starts at Miyapur. They suit buyers who want the metro and an established area more than a new district.',
     place: /Kukatpally|Miyapur|Moosapet|Hydernagar/,
+  },
+  {
+    slug: 'new-projects-in-west-hyderabad',
+    group: 'area',
+    label: 'New projects in West Hyderabad',
+    h1: 'New projects in <em>West Hyderabad.</em>',
+    title: 'New Projects in West Hyderabad: Launches & Upcoming Homes',
+    description:
+      'New launch and under-construction projects in West Hyderabad, from Kokapet and the Financial District to Kondapur, Tellapur and Kollur, with sizes, completion and TS RERA.',
+    intro: 'New launches and projects still being built, from Kondapur to Patancheru.',
+    about:
+      'By West Hyderabad we mean the side of the city around HITEC City, the Financial District and the western Outer Ring Road: Kokapet, Neopolis, Nanakramguda, Puppalaguda, Narsingi, Manchirevula, Kondapur, Tellapur, Gopanpally, Miyapur, Kollur and Patancheru. Finished projects are left out: nothing on this page is ready to move into yet.',
+    place:
+      /Kokapet|Neopolis|Financial District|Nanakramguda|Puppalaguda|Narsingi|Manchirevula|Kondapur|HITEC City|Khanam|Tellapur|Gopanpally|Miyapur|Hydernagar|Kollur|Patancheru|Patighanpur/,
+    pick: 'building',
+    types: ['apartments', 'villas'],
+  },
+  {
+    slug: 'new-launch-projects-in-kokapet',
+    group: 'area',
+    label: 'New launch projects in Kokapet',
+    h1: 'New launch projects in <em>Kokapet.</em>',
+    title: 'New Launch Projects in Kokapet & Neopolis, Hyderabad',
+    description:
+      'New launch and early-stage apartments in Kokapet and Neopolis, Hyderabad, compared by builder, BHK, size, number of floors, completion date and TS RERA number.',
+    intro: 'The newest towers in Kokapet and Neopolis, compared in one place.',
+    about:
+      'Most of the early-stage projects we list in Kokapet are in Neopolis, often on neighbouring plots. Ask what is planned on the plots around the tower you like, because it decides which views stay open.',
+    place: /Kokapet|Neopolis/,
+    pick: 'early',
+  },
+  {
+    slug: 'new-launch-projects-in-financial-district',
+    group: 'area',
+    label: 'New launch projects in Financial District',
+    h1: 'New launch projects around the <em>Financial District.</em>',
+    title: 'New Launch Projects in Financial District & Puppalaguda',
+    description:
+      'New launch and early-stage apartments in the Financial District, Nanakramguda and Puppalaguda, Hyderabad: builders, BHK, sizes, completion dates and TS RERA numbers.',
+    intro: 'Early-stage projects in the Financial District and Puppalaguda, compared in one place.',
+    about:
+      'Most projects we list around the offices are already well under construction, so this is a short list. If you need a home sooner, compare it with the projects nearby that finish in 2027 and 2028.',
+    place: /Financial District|Nanakramguda|Puppalaguda/,
+    pick: 'early',
+  },
+  {
+    slug: 'properties-in-rajendranagar',
+    group: 'area',
+    label: 'Properties in Rajendranagar and Bandlaguda',
+    h1: 'Properties in Rajendranagar and <em>Bandlaguda.</em>',
+    title: 'Rajendranagar & Bandlaguda Jagir Projects, Hyderabad',
+    description:
+      'Apartments and villas in Rajendranagar (Rajendra Nagar) and Bandlaguda Jagir, Hyderabad, compared by builder, BHK, size, completion and TS RERA number.',
+    intro: 'Apartments and villas on the south-western side of the city.',
+    about:
+      'Rajendranagar and Bandlaguda Jagir lie south of the Financial District, on the way to the airport. The choice is small but wide: a finished apartment community, a new high-rise project and a villa community that is launching soon.',
+    place: /Rajendra ?[Nn]agar|Bandlaguda/,
+    types: ['apartments', 'villas'],
   },
 
   /* ---------- sizes ---------- */

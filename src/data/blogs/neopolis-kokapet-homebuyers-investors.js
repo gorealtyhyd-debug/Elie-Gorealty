@@ -7,6 +7,12 @@ const blog = {
   date: '2026-01-20',
   img: '/assets/img/gorealty-hyderabad-luxury-high-rise-community-at-dusk.webp',
   alt: 'High-rise residential community at dusk',
+  links: [
+    ['Apartments in Neopolis', '/hyderabad/apartments-in-neopolis'],
+    ['Apartments in Kokapet', '/hyderabad/apartments-in-kokapet'],
+    ['New launches in Kokapet', '/hyderabad/new-launch-projects-in-kokapet'],
+    ['Prestige Beverly Hills', '/projects/prestige-beverly-hills'],
+  ],
   body: `
 <p>In Hyderabad’s rapidly evolving real estate landscape, Neopolis has positioned itself as one of the most closely watched micro-markets. Located within the Kokapet zone, this carefully planned district is drawing sustained interest from discerning homebuyers and long-term investors alike. Its rise is not accidental; it is the result of deliberate planning, strategic location, and strong market fundamentals.</p>
 <p>Below are the key reasons Neopolis is fast becoming one of Hyderabad’s most desirable residential and investment destinations.</p>

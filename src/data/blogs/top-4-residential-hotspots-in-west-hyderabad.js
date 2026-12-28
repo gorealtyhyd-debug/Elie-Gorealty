@@ -7,6 +7,12 @@ const blog = {
   date: '2026-01-20',
   img: '/assets/video/gorealty-hyderabad-city-skyline-at-sunset.webp',
   alt: 'City skyline at sunset',
+  links: [
+    ['Apartments in Kokapet', '/hyderabad/apartments-in-kokapet'],
+    ['Apartments in Tellapur', '/hyderabad/apartments-in-tellapur'],
+    ['Apartments in Narsingi and Manchirevula', '/hyderabad/apartments-in-narsingi'],
+    ['Projects in West Hyderabad', '/hyderabad/new-projects-in-west-hyderabad'],
+  ],
   body: `
 <p>Hyderabad has steadily emerged as one of India’s most resilient and high-performing real estate markets. Unlike several metropolitan regions that struggled with unsold housing stock, Hyderabad witnessed consistent residential demand after 2014, driven by strong IT growth, infrastructure expansion, and policy stability.</p>
 <p>West Hyderabad, in particular, has become the epicentre of residential development. Backed by world-class connectivity, proximity to major IT corridors, and superior social infrastructure, this region continues to attract homebuyers, professionals, and long-term investors.</p>

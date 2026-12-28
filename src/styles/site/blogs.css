@@ -39,6 +39,7 @@
 .bl-body th{font-weight:500;color:var(--ink)}
 .bl-body tr:last-child td{border-bottom:0}
 .bl-note{max-width:720px;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;line-height:1.6;color:var(--ink-mid)}
+.bl-links{max-width:calc(720px + 2*var(--gx));padding-top:28px}
 .bl-more{border-top:1px solid var(--line);margin-top:clamp(64px,7vw,104px)}
 .bl-more h2{margin-bottom:36px;font-family:var(--display);font-weight:300;font-size:clamp(34px,4.2vw,60px);line-height:1.04}
 .bl-more h2 em{font-style:italic}
