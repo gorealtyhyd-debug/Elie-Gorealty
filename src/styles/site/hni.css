@@ -711,6 +711,9 @@
 }
 .hn-ask > .tw {
   max-width: 340px;
+  background: none;
+  box-shadow: 0 0 0 1px var(--ln);
+  font-size: inherit;
 }
 .hn-ask > div:not(.tw) {
   display: flex;

@@ -14,7 +14,7 @@ import {
   savedMeeting,
 } from '@/lib/booking';
 import { sendLead } from '@/lib/leads';
-import { INDIA, cityOf, clock, longDate, minutesInIndia, visitorZone, weekday } from '@/lib/webinar';
+import { INDIA, cityOf, clock, dateInIndia, longDate, minutesInIndia, visitorZone, weekday } from '@/lib/webinar';
 import Picture from '@/components/ui/Picture';
 import FormSelect from '@/components/forms/FormSelect';
 import { Flag } from '@/components/forms/PhoneField';
@@ -53,7 +53,7 @@ export default function PrivateBooking() {
   const [problem, setProblem] = useState(null);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(null); // { link, ics, start }: start only when an earlier meeting is shown again
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState(''); // 'yes', or 'no' when the browser refuses
 
   const load = async () => {
     const at = visit.current;
@@ -81,7 +81,7 @@ export default function PrivateBooking() {
     setProblem(null);
     setSending(false);
     setDone(kept);
-    setCopied(false);
+    setCopied('');
     if (!kept) load();
   };
 
@@ -121,6 +121,15 @@ export default function PrivateBooking() {
     ref.current.scrollTop = 0;
     thanks.current?.focus({ preventScroll: true });
   }, [done]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(done.link);
+      setCopied('yes');
+    } catch {
+      setCopied('no');
+    }
+  };
 
   const times = days?.find((d) => d.date === date)?.times || [];
   /* null when the time on the wheel is taken or too soon */
@@ -223,11 +232,28 @@ export default function PrivateBooking() {
         {done ? (
           <div className="eqp-done" ref={thanks} tabIndex={-1} role="status">
             <p className="pvb-ok">Your meeting is booked</p>
-            <p className="eqp-dh">
-              {longDate(slot, INDIA)}, <i>{clock(slot, INDIA)}</i>
-            </p>
+            <div className="pvb-day">
+              <MonthCalendar days={[{ date: dateInIndia(slot), times: [slot] }]} date={dateInIndia(slot)} />
+              <div className="pvb-add">
+                <p>Add it to your calendar</p>
+                {[
+                  ['google', 'Google Calendar'],
+                  ['outlook', 'Outlook'],
+                  ['iphone', 'iPhone'],
+                ].map(([to, label]) => (
+                  <a key={to} href={links[to]} target="_blank" rel="noopener">
+                    <Icon d="M6.5 5h11a3 3 0 0 1 3 3v9.5a3 3 0 0 1-3 3h-11a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3ZM3.5 10h17M8 2.8v4M16 2.8v4M12 12.7v5M9.5 15.2h5" />
+                    {label}
+                  </a>
+                ))}
+              </div>
+            </div>
             <p className="pvb-sub">
-              India time{zone && `, which is ${when(slot, zone)} in ${cityOf(zone)}`}.{' '}
+              {zone && (
+                <span>
+                  That is {when(slot, zone)} in {cityOf(zone)}.
+                </span>
+              )}
               {address ? (
                 <>
                   The invite is on its way to <b>{address}</b>.
@@ -238,53 +264,41 @@ export default function PrivateBooking() {
                 </>
               )}
             </p>
-            <div className="pvb-link">
-              <span>
-                <small>{platformName} link</small>
-                <a href={done.link} target="_blank" rel="noopener">
-                  {done.link.replace(/^https:\/\//, '')}
-                </a>
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  navigator.clipboard?.writeText(done.link).then(
-                    () => setCopied(true),
-                    () => {}
-                  )
-                }
-              >
-                {copied ? 'Copied' : 'Copy'}
+            <div className="pvb-bar pvb-final">
+              <Picture sizes="(max-width:1000px) 100vw, 700px" src={booking.photo} />
+              <p className="eqp-dh">
+                {longDate(slot, INDIA)}, <span>{clock(slot, INDIA)}</span>
+                <small>
+                  {booking.minutes} minutes on {platformName}, India time
+                </small>
+              </p>
+              <button type="button" className="eqp-btn" onClick={copy}>
+                <Icon d="M11.5 8.5h6a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3ZM15.5 8.5v-2a3 3 0 0 0-3-3h-6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h2" />
+                <span aria-live="polite">{copied === 'yes' ? 'Copied' : 'Copy link'}</span>
               </button>
             </div>
-            <p className="pvb-lb">Add it to your calendar</p>
-            <div className="pvb-cals">
-              <a href={links.google} target="_blank" rel="noopener">
-                Google
-              </a>
-              <a href={links.outlook} target="_blank" rel="noopener">
-                Outlook
-              </a>
-              <a href={links.iphone} target="_blank" rel="noopener">
-                iPhone
-              </a>
-            </div>
+            {copied === 'no' && (
+              <p className="pvb-sub" role="alert">
+                Your browser did not let us copy it. Please save this link:{' '}
+                <a href={done.link} target="_blank" rel="noopener">
+                  {done.link}
+                </a>
+              </p>
+            )}
             <div className="pvb-back">
-              <button type="button" className="eqp-btn" onClick={() => setOpen(false)}>
+              <button type="button" onClick={() => setOpen(false)}>
                 Back to the site
               </button>
-              {done.start && (
-                <button
-                  type="button"
-                  className="pvb-again"
-                  onClick={() => {
-                    saveMeeting(null);
-                    start();
-                  }}
-                >
-                  Book another time
-                </button>
-              )}
+              <button
+                type="button"
+                className="pvb-again"
+                onClick={() => {
+                  saveMeeting(null);
+                  start();
+                }}
+              >
+                Book another time
+              </button>
             </div>
           </div>
         ) : (
@@ -434,6 +448,15 @@ export default function PrivateBooking() {
         )}
       </div>
     </dialog>
+  );
+}
+
+/** A line icon on a 24 grid. */
+function Icon({ d }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d={d} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
