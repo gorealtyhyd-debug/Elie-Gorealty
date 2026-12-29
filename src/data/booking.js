@@ -1,6 +1,7 @@
 /* The private meeting form on HNI Connect. To close some hours, put an event in the GoRealty Google Calendar. */
 export const booking = {
   /** Length of a meeting; the Google script (apps-script/private-meeting) has the same number */
+  photo: '/assets/img/gorealty-hyderabad-hni-glass-residence-at-dusk.webp', // behind the date once it is booked
   minutes: 30,
   /** Any day (0 Sunday ... 6 Saturday), at any time, day or night, in steps of 15 minutes, India time */
   days: [0, 1, 2, 3, 4, 5, 6],

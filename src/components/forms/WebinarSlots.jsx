@@ -10,7 +10,7 @@ const pad = (n) => String(n).padStart(2, '0');
 const monthName = (m) =>
   new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', month: 'long', year: 'numeric' });
 
-/** One month at a time, with the open days to choose from: [{ date, times: [Date] }]. */
+/** One month at a time, with the open days to choose from: [{ date, times: [Date] }]. Without onDate it only shows. */
 export function MonthCalendar({ days, date, onDate }) {
   const months = [...new Set(days.map((d) => d.date.slice(0, 7)))];
   const [month, setMonth] = useState(date?.slice(0, 7) || months[0]);
@@ -24,17 +24,26 @@ export function MonthCalendar({ days, date, onDate }) {
     <div className="eqp-cal">
       <div className="eqp-mh">
         <b aria-live="polite">{monthName(month)}</b>
-        <button type="button" aria-label="Previous month" disabled={at <= 0} onClick={() => setMonth(months[at - 1])}>
-          <Arrow d="m15 5-7 7 7 7" />
-        </button>
-        <button
-          type="button"
-          aria-label="Next month"
-          disabled={at >= months.length - 1}
-          onClick={() => setMonth(months[at + 1])}
-        >
-          <Arrow d="m9 5 7 7-7 7" />
-        </button>
+        {onDate && (
+          <>
+            <button
+              type="button"
+              aria-label="Previous month"
+              disabled={at <= 0}
+              onClick={() => setMonth(months[at - 1])}
+            >
+              <Arrow d="m15 5-7 7 7 7" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next month"
+              disabled={at >= months.length - 1}
+              onClick={() => setMonth(months[at + 1])}
+            >
+              <Arrow d="m9 5 7 7-7 7" />
+            </button>
+          </>
+        )}
       </div>
       <div className="eqp-mg">
         {DAYS.map((d) => (
@@ -46,7 +55,7 @@ export function MonthCalendar({ days, date, onDate }) {
           const key = `${month}-${pad(i + 1)}`;
           const day = days.find((d) => d.date === key);
           const style = i ? undefined : { gridColumnStart: blanks + 1 };
-          return day ? (
+          return day && onDate ? (
             <button
               key={key}
               type="button"
@@ -58,7 +67,7 @@ export function MonthCalendar({ days, date, onDate }) {
               {i + 1}
             </button>
           ) : (
-            <span key={key} style={style}>
+            <span key={key} style={style} className={day ? 'on' : undefined}>
               {i + 1}
             </span>
           );
