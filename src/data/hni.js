@@ -4,12 +4,15 @@ export const hniTitle = 'Elite HNI & Ultra HNI Private Advisory Access';
 
 export const photos = {
   hero: '/assets/img/gorealty-hyderabad-hni-grand-staircase-by-candlelight.webp',
-  talk: '/assets/img/gorealty-hyderabad-investor-discussing-a-goal.webp',
+  paper: '/assets/img/gorealty-hyderabad-hni-ivory-paper.webp',
+  pen: '/assets/img/gorealty-hyderabad-hni-fountain-pen-nib.webp',
   sale: '/assets/img/gorealty-hyderabad-hni-glass-residence-at-dusk.webp',
   acquire: '/assets/img/gorealty-hyderabad-property-advisory-living-room-with-a-view.webp',
   library: '/assets/img/gorealty-hyderabad-hni-meeting-library.webp',
   owners: '/assets/img/gorealty-hyderabad-nri-parents-in-their-home-town.webp',
   buyers: '/assets/img/gorealty-hyderabad-hni-couple-looking-for-a-home.webp',
+  door: '/assets/img/gorealty-hyderabad-hni-navy-door.webp',
+  knocker: '/assets/img/gorealty-hyderabad-hni-gold-door-knocker.webp',
   end: '/assets/img/gorealty-hyderabad-hni-stone-villa-with-pool-at-dusk.webp',
 };
 
@@ -50,41 +53,30 @@ export const services = [
   },
 ];
 
-/* `at` is the part of the picture to keep in view. */
 export const promises = [
   {
     title: 'No unsolicited calls',
     text: 'We contact you only after you request a call or choose an appointment.',
-    img: '/assets/img/gorealty-hyderabad-hni-gold-watch-face.webp',
   },
   {
     title: 'No unnecessary follow-ups',
     text: 'We respect your time and how you prefer to communicate.',
-    img: '/assets/img/gorealty-hyderabad-hni-silver-tea-service.webp',
-    at: '50% 40%',
   },
   {
     title: 'Confidential enquiries',
     text: 'Your details and requirements are handled in strict confidence.',
-    img: '/assets/img/gorealty-hyderabad-nri-power-of-attorney-letter.webp',
   },
   {
     title: 'Controlled exposure',
     text: 'Your property is never advertised publicly without your authorisation.',
-    img: '/assets/img/gorealty-hyderabad-hni-private-villa-entrance-at-night.webp',
-    at: '50% 60%',
   },
   {
     title: 'Personal attention',
     text: 'One dedicated advisory representative handles your enquiry.',
-    img: '/assets/img/gorealty-hyderabad-hni-dedicated-advisor.webp',
-    at: '64% 25%',
   },
   {
     title: 'Private consultations',
     text: 'Your requirements are discussed in a discreet, appointment-only setting.',
-    img: '/assets/img/gorealty-hyderabad-hni-private-consultation-room.webp',
-    at: '50% 55%',
   },
 ];
 
