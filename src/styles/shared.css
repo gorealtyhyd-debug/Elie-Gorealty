@@ -190,6 +190,43 @@ html.eqp-lock{overflow:hidden}
   .eqp-form{gap:22px}
   .eqp-btn{justify-self:stretch;justify-content:center}
 }
+/* private meeting form (HNI Connect): the Enquire now popup with a calendar beside the times */
+.pvb .eqp-grid{grid-template:'intro form' auto/minmax(0,.72fr) minmax(0,1.28fr)}
+.pvb .eqp-vt{font-size:clamp(40px,4.4vw,64px);margin-top:18px}
+.pvb .eqp-vt i{white-space:normal}
+.pvb .eqp-done:focus{outline:none}
+.pvb .eqp-form{gap:22px}
+.pvb .eqp-slots{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:center}
+.pvb .eqp-tz.one :is(.eqp-tzh,.eqp-tl label){grid-template-columns:1fr 18px}
+.pvb .eqp-sg{grid-area:auto}
+.pvb-on.zoom::before{transform:translateX(100%)}
+.pvb-older{display:inline-block;margin-top:26px;color:#15233d;font:400 15px/1.5 'Jost','Jost Extra',sans-serif;text-underline-offset:5px;text-decoration-color:#c9a877}
+.pvb-older:hover{color:#8a6d3f}
+.pvb-wait{display:grid;place-items:center;min-height:270px;color:#5b6476;text-align:center}
+.pvb-wait a{color:#15233d}
+.pvb-end{display:flex;align-items:center;gap:24px}
+.pvb-end .eqp-btn{flex:none;padding:17px 36px}
+.pvb-end .eqp-note{margin:0;font-size:13.5px}
+.pvb .eqp-done .eqp-dh{font-variant-numeric:lining-nums}
+.pvb-sub{margin-top:16px;font:300 16px/1.6 'Jost','Jost Extra',sans-serif;color:#5b6476;overflow-wrap:anywhere}
+.pvb-sub b{font-weight:500;color:#15233d}
+.pvb-link{display:flex;align-items:center;gap:16px;margin-top:26px;padding:16px 22px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px #c9a877,0 20px 40px -28px rgba(21,35,61,.5)}
+.pvb-link span{flex:1;min-width:0}
+.pvb-link small,.pvb-lb{display:block;font:500 13px/1.3 'Jost','Jost Extra',sans-serif;color:#5b6476}
+.pvb-link a{display:block;margin-top:3px;color:#15233d;font:500 17px/1.35 'Jost','Jost Extra',sans-serif;overflow-wrap:anywhere;text-underline-offset:4px}
+.pvb-link button{flex:none;min-height:44px;padding:0 18px;border:1px solid rgba(21,35,61,.22);border-radius:99px;background:none;color:#15233d;font:500 14px 'Jost','Jost Extra',sans-serif;cursor:pointer}
+.pvb-lb{margin-top:26px;font-size:15px}
+.pvb-cals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.pvb-cals a{display:grid;place-items:center;min-height:52px;border-radius:14px;border:1px solid rgba(226,200,150,.95);background:linear-gradient(135deg,#efddb4,#d8ba85 50%,#ead5a8);color:#15233d;font:500 15.5px 'Jost','Jost Extra',sans-serif;text-decoration:none}
+.pvb-cals a:hover,.pvb-link button:hover{border-color:#a98b5d}
+.pvb :is(a,button):focus-visible{outline:2px solid #a98b5d;outline-offset:3px}
+@media (max-width:860px){
+  .pvb .eqp-grid{grid-template:'intro' auto 'form' auto/minmax(0,1fr)}
+  .pvb .eqp-vt{font-size:40px;margin-top:10px}
+  .pvb .eqp-slots{grid-template-columns:minmax(0,1fr);gap:16px}
+  .pvb-older{margin-top:16px}
+  .pvb-end{display:grid;gap:14px}
+}
 @media (prefers-reduced-motion:reduce){.eqp[open],.eqs[open]{animation:none}.eqp-sg::before,.eqp-vd img{transition:none}}
 
 /* Phone and tablet fixes: single-column grids use minmax(0,1fr) so a long word, e-mail address or size label
