@@ -113,33 +113,30 @@ export default function HniContent() {
       </section>
 
       <section className="hn hn-promise dark" id="privacy" data-dark>
-        <div className="hn-row">
+        <Img className="hn-bg" src={photos.door} alt="" loading="lazy" sizes="100vw" />
+        <div className="hn-door" aria-hidden="true">
+          <Img src={photos.knocker} alt="" loading="lazy" sizes="(max-width: 760px) 300px, 36vw" />
+        </div>
+        <div className="hn-vow">
           <div>
             <p className="hn-lb">The privacy promise</p>
             <h2>
               {'Your privacy is not a feature. '}
               <em>It is our operating principle.</em>
             </h2>
+            <p className="hn-sb">
+              A conversation only when you choose. We understand that sharing your contact details is a matter of trust.
+            </p>
           </div>
-          <p className="hn-sb">
-            A conversation only when you choose. We understand that sharing your contact details is a matter of trust.
-          </p>
+          <ul>
+            {promises.map((p) => (
+              <li key={p.title}>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="hn-six">
-          {promises.map((p) => (
-            <li key={p.title}>
-              <Img
-                src={p.img}
-                alt=""
-                loading="lazy"
-                sizes="(max-width: 760px) 100vw, 33vw"
-                style={{ objectPosition: p.at }}
-              />
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section className="hn hn-how cream" id="how-we-connect">
