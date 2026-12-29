@@ -1,6 +1,6 @@
 import { site } from '@/data/site';
 import { booking } from '@/data/booking';
-import { openDays } from '@/lib/webinar';
+import { minutesInIndia, openDays } from '@/lib/webinar';
 
 const LENGTH = booking.minutes * 60 * 1000;
 
@@ -39,14 +39,18 @@ export const savedMeeting = () => {
   }
 };
 
-/** The days and times of the older form, without the taken ones. */
+/** The days and times of data/booking.js, without the taken ones. */
 export const freeDays = (taken) =>
-  openDays()
+  openDays(new Date(), booking)
     .map((d) => ({
       ...d,
       times: d.times.filter((t) => !taken.some(([from, to]) => t.getTime() < to && t.getTime() + LENGTH > from)),
     }))
     .filter((d) => d.times.length);
+
+/** The free time closest to `minutes` after midnight on a day with free times. */
+export const nearestTime = (times, minutes) =>
+  times.reduce((a, b) => (Math.abs(minutesInIndia(b) - minutes) < Math.abs(minutesInIndia(a) - minutes) ? b : a));
 
 /**
  * Creates the meeting (`email` may be empty on Zoom): { ok, link, ics } (ics: its id for the calendar file)

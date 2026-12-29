@@ -642,15 +642,17 @@
   opacity: 0.35;
   cursor: default;
 }
-.hn-ask + :is(.hn-ask, .hn-other),
-.hn-other + .hn-ask {
+.hn-ask + .hn-ask {
   margin-top: 14px;
 }
 .hn-ask > p {
   margin-bottom: 8px;
   font-size: 15px;
 }
-.hn-ask > div {
+.hn-ask > .tw {
+  max-width: 340px;
+}
+.hn-ask > div:not(.tw) {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
