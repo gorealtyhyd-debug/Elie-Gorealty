@@ -10,8 +10,22 @@ const pad = (n) => String(n).padStart(2, '0');
 const monthName = (m) =>
   new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', month: 'long', year: 'numeric' });
 
-/** Month calendar with the open webinar days, and the times on the chosen day in India and in the visitor's city. */
-export default function WebinarSlots({ days, date, onDate, slot, onSlot, country, zone, onZone, bad }) {
+/**
+ * Month calendar with the open days, and the times on the chosen day in India and in the visitor's city.
+ * `noun` is what is booked: "webinar", or "meeting" on HNI Connect.
+ */
+export default function WebinarSlots({
+  days,
+  date,
+  onDate,
+  slot,
+  onSlot,
+  country,
+  zone,
+  onZone,
+  bad,
+  noun = 'webinar',
+}) {
   const months = [...new Set(days.map((d) => d.date.slice(0, 7)))];
   const [month, setMonth] = useState(date?.slice(0, 7) || months[0]);
   const at = months.indexOf(month);
@@ -70,8 +84,14 @@ export default function WebinarSlots({ days, date, onDate, slot, onSlot, country
       <div className={`eqp-tz${zone ? '' : ' one'}`}>
         <div className="eqp-tzh">
           <span>
-            <Flag c={byIso('IN')} />
-            India
+            {noun === 'meeting' && !zone ? (
+              'India time'
+            ) : (
+              <>
+                <Flag c={byIso('IN')} />
+                India
+              </>
+            )}
           </span>
           {zone && (
             <span>
@@ -94,7 +114,7 @@ export default function WebinarSlots({ days, date, onDate, slot, onSlot, country
             </span>
           )}
         </div>
-        <div role="radiogroup" aria-label="Webinar time" className="eqp-tl">
+        <div role="radiogroup" aria-label={`${noun[0].toUpperCase()}${noun.slice(1)} time`} className="eqp-tl">
           {times.map((t) => (
             <label key={t.getTime()}>
               <input
@@ -117,7 +137,7 @@ export default function WebinarSlots({ days, date, onDate, slot, onSlot, country
             </label>
           ))}
         </div>
-        {bad && <span className="eqp-err">Please choose a webinar time.</span>}
+        {bad && <span className="eqp-err">Please choose a {noun} time.</span>}
       </div>
     </div>
   );
