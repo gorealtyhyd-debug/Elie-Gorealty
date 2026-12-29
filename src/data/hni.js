@@ -4,7 +4,8 @@ export const hniTitle = 'Elite HNI & Ultra HNI Private Advisory Access';
 
 export const photos = {
   hero: '/assets/img/gorealty-hyderabad-hni-grand-staircase-by-candlelight.webp',
-  talk: '/assets/img/gorealty-hyderabad-investor-discussing-a-goal.webp',
+  paper: '/assets/img/gorealty-hyderabad-hni-ivory-paper.webp',
+  pen: '/assets/img/gorealty-hyderabad-hni-fountain-pen-nib.webp',
   sale: '/assets/img/gorealty-hyderabad-hni-glass-residence-at-dusk.webp',
   acquire: '/assets/img/gorealty-hyderabad-property-advisory-living-room-with-a-view.webp',
   library: '/assets/img/gorealty-hyderabad-hni-meeting-library.webp',

@@ -67,25 +67,33 @@ export default function HniContent() {
       </section>
 
       <section className="hn hn-why cream" id="our-approach">
-        <div className="hn-hd">
-          <p className="hn-lb">Our philosophy</p>
-          <h2>
-            {'Discretion is '}
-            <em>our priority.</em>
-          </h2>
-        </div>
-        <div className="hn-orbit">
-          <Ring src={photos.talk} at="50% 40%" />
-          {principles.map(([t, p]) => (
-            <div key={t}>
-              <h3>{t}</h3>
-              <p>{p}</p>
+        <Img className="hn-bg" src={photos.paper} alt="" loading="lazy" sizes="100vw" />
+        <div className="hn-page">
+          <div className="hn-written">
+            <div className="hn-pen" aria-hidden="true">
+              <Img src={photos.pen} alt="" loading="lazy" sizes="(max-width: 1100px) min(100vw, 640px), 62vw" />
             </div>
-          ))}
+            <p className="hn-lb">Our philosophy</p>
+            <h2>
+              {'Discretion is '}
+              <em>our priority.</em>
+            </h2>
+            <ul>
+              {principles.map(([t, p]) => (
+                <li key={t}>
+                  <h3>{t}</h3>
+                  <p>{p}</p>
+                </li>
+              ))}
+            </ul>
+            <svg viewBox="0 0 160 60" aria-hidden="true">
+              <path d="M0 42C12 50 22 54 36 51 66 44 76 16 60 10 44 6 36 36 60 48 90 62 130 45 160 45" />
+            </svg>
+          </div>
+          <a className="hn-btn" href={TO.time}>
+            Private consultation
+          </a>
         </div>
-        <a className="hn-btn" href={TO.time}>
-          Private consultation
-        </a>
       </section>
 
       <section className="hn hn-two cream" id="private-services">
