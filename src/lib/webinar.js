@@ -26,6 +26,9 @@ export function openDays(now = new Date(), plan = webinar) {
   return out;
 }
 
+/** '2027-01-09', the day in India */
+export const dateInIndia = (d) => new Date(d.getTime() + IST).toISOString().slice(0, 10);
+
 /** Minutes after midnight in India */
 export const minutesInIndia = (d) => ((d.getTime() + IST) % DAY) / 60000;
 
