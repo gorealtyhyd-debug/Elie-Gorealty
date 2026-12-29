@@ -5,6 +5,7 @@
  * GET              -> { ok, busy: [[start, end], ...] }   times already taken, in milliseconds
  * GET ?ics=<id>    -> a calendar file for that booking (the iPhone button)
  * POST { id, email, start, platform: 'meet' | 'zoom' } -> { ok, link, ics } or { ok: false, error }
+ * `email` may be empty on Zoom: then no invite is sent. Google Meet needs it, because only invited guests can join.
  *
  * This file is public. The Zoom keys live only in Project Settings > Script properties:
  * ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET.
@@ -14,6 +15,7 @@ const TITLE = 'Private meeting with GoRealty';
 const MAX_DAYS = 220; // the site's calendar is open for 6 months
 const PER_GMAIL = 3; // bookings one Gmail can make in 6 hours
 const PER_HOUR = 20; // bookings from everyone together in an hour
+const PER_HOUR_UNNAMED = 8; // of those, bookings without a Gmail
 const CALENDAR = 'primary';
 const MIN = 60 * 1000;
 
@@ -41,12 +43,12 @@ function doPost(e) {
   const id = String(ask.id || '');
   const start = Number(ask.start);
   const valid =
-    /^[a-z0-9](?:[a-z0-9.+_-]{0,62}[a-z0-9])?@gmail\.com$/.test(email) &&
+    (!email || /^[a-z0-9](?:[a-z0-9.+_-]{0,62}[a-z0-9])?@gmail\.com$/.test(email)) &&
     /^[a-z0-9-]{16,40}$/i.test(id) &&
     start % (15 * MIN) === 0 &&
     start > Date.now() + 60 * MIN &&
     start < Date.now() + MAX_DAYS * 24 * 60 * MIN &&
-    (ask.platform === 'meet' || ask.platform === 'zoom');
+    (ask.platform === 'zoom' || (ask.platform === 'meet' && email));
   if (!valid) return json_({ ok: false, error: 'invalid' });
 
   // One booking at a time, so two visitors can never get the same slot.
@@ -59,14 +61,15 @@ function doPost(e) {
     if (made && made.length) return json_(answer_(made[0]));
 
     const cache = CacheService.getScriptCache();
-    const mine = Number(cache.get('m:' + email) || 0);
     const hour = 'h:' + Math.floor(Date.now() / (60 * MIN));
+    const who = email ? 'm:' + email : 'none:' + hour;
+    const mine = Number(cache.get(who) || 0);
     const all = Number(cache.get(hour) || 0);
-    if (mine >= PER_GMAIL || all >= PER_HOUR) return json_({ ok: false, error: 'limit' });
+    if (mine >= (email ? PER_GMAIL : PER_HOUR_UNNAMED) || all >= PER_HOUR) return json_({ ok: false, error: 'limit' });
     if (busy_(start, start + MINUTES * MIN).length) return json_({ ok: false, error: 'taken' });
 
     booking = create_(id, email, start, ask.platform);
-    cache.put('m:' + email, String(mine + 1), 6 * 60 * 60);
+    cache.put(who, String(mine + 1), 6 * 60 * 60);
     cache.put(hour, String(all + 1), 60 * 60);
   } catch (err) {
     console.error(err);
@@ -78,13 +81,13 @@ function doPost(e) {
   return json_(answer_(booking));
 }
 
-/** Creates the meeting link and the calendar event; Google then emails the invite to the visitor. */
+/** Creates the meeting link and the calendar event; Google then emails the invite, when there is a Gmail. */
 function create_(id, email, start, platform) {
   const event = {
     summary: TITLE,
     start: { dateTime: new Date(start).toISOString(), timeZone: 'Asia/Kolkata' },
     end: { dateTime: new Date(start + MINUTES * MIN).toISOString(), timeZone: 'Asia/Kolkata' },
-    attendees: [{ email: email }],
+    attendees: email ? [{ email: email }] : [],
     guestsCanInviteOthers: false,
     extendedProperties: { private: { bookingId: id, platform: platform } },
   };
@@ -98,7 +101,7 @@ function create_(id, email, start, platform) {
       createRequest: { requestId: id, conferenceSolutionKey: { type: 'hangoutsMeet' } },
     };
   }
-  let made = Calendar.Events.insert(event, CALENDAR, { conferenceDataVersion: 1, sendUpdates: 'all' });
+  let made = Calendar.Events.insert(event, CALENDAR, { conferenceDataVersion: 1, sendUpdates: email ? 'all' : 'none' });
   // Google usually returns the Meet link at once; when it is still being made, look again.
   for (let i = 0; i < 6 && !link_(made); i++) {
     Utilities.sleep(500);
@@ -173,19 +176,20 @@ function busy_(from, to) {
 /** The email in the GoRealty inbox. A booking still counts when it cannot be sent (100 emails a day on free Gmail). */
 function tellGoRealty_(event, email, start, platform) {
   try {
-    MailApp.sendEmail({
+    const mail = {
       to: event.organizer.email,
-      replyTo: email,
       subject: 'New private meeting: ' + Utilities.formatDate(new Date(start), 'Asia/Kolkata', 'EEE d MMM, h:mm a'),
       body: [
         'Booked on the HNI Connect page.',
         '',
-        'Guest: ' + email,
+        'Guest: ' + (email || 'chose not to share an email address'),
         'Time: ' + Utilities.formatDate(new Date(start), 'Asia/Kolkata', 'EEEE d MMMM yyyy, h:mm a') + ' India time',
         'Where: ' + (platform === 'zoom' ? 'Zoom' : 'Google Meet'),
         'Link: ' + link_(event),
       ].join('\n'),
-    });
+    };
+    if (email) mail.replyTo = email;
+    MailApp.sendEmail(mail);
   } catch (err) {
     console.error(err);
   }
@@ -232,7 +236,7 @@ function json_(data) {
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Run once from the editor: Google asks for the permissions, and the log says whether Zoom is connected. */
+/** Run once from the editor: Google asks for the permissions, and the log says what is connected. */
 function setUp() {
   busy_(Date.now(), Date.now() + MIN);
   MailApp.getRemainingDailyQuota();

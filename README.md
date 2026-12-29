@@ -42,10 +42,11 @@ by itself when auto-tagging is on.
 
 ## Private meetings (HNI Connect)
 
-Enquire now on HNI Connect opens its own form (`src/components/forms/PrivateBooking.jsx`): a Gmail address, a free time
-and Google Meet or Zoom. A Google script in the GoRealty account creates the meeting and sends the invite; the lead goes
-to Privyr with the meeting link. Setup: `apps-script/private-meeting/README.md`. Until `bookingUrl` in `src/data/site.js`
-is filled in, the page keeps the older form.
+Enquire now on HNI Connect opens its own form (`src/components/forms/PrivateBooking.jsx`): a free time and Google Meet
+or Zoom. The Gmail address is needed for Google Meet and optional on Zoom. A Google script in the GoRealty account
+creates the meeting and sends the invite; the lead goes to Privyr with the meeting link. Setup:
+`apps-script/private-meeting/README.md`. Until `bookingUrl` in `src/data/site.js` is filled in, the page keeps the older
+form.
 
 ## Deploy on Hostinger
 

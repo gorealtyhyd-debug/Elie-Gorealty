@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { site } from '@/data/site';
 import { booking } from '@/data/booking';
 import { countryOfZone } from '@/data/countries';
-import { bookMeeting, calendarLinks, freeDays, gmailOk, takenTimes } from '@/lib/booking';
+import { bookMeeting, busyTimes, calendarLinks, freeDays, gmailOk, saveMeeting, savedMeeting } from '@/lib/booking';
 import { sendLead } from '@/lib/leads';
 import { INDIA, cityOf, clock, longDate, visitorZone } from '@/lib/webinar';
 import Picture from '@/components/ui/Picture';
@@ -17,8 +17,9 @@ const PROBLEMS = {
 const when = (slot, zone) => `${longDate(slot, zone)}, ${clock(slot, zone)}`;
 
 /**
- * Enquire now on HNI Connect: books a private meeting with only a Gmail address. The Google script
- * (apps-script/private-meeting) creates the Google Meet or Zoom link and emails the invite; the lead goes to Privyr.
+ * Enquire now on HNI Connect: books a private meeting. The Google script (apps-script/private-meeting)
+ * creates the Google Meet or Zoom link; the lead goes to Privyr. Google Meet needs a Gmail; on Zoom it is optional:
+ * without one the visitor stays anonymous and gets the link on this page only (shown again when the form is reopened).
  * It takes over the page's #enquire links, so it has to come before EnquiryPopup in SiteChrome. The link marked
  * data-older is left to EnquiryPopup: the older form, for visitors who want to share their name and number.
  */
@@ -34,19 +35,40 @@ export default function PrivateBooking() {
   const [date, setDate] = useState(null);
   const [slot, setSlot] = useState(null);
   const [zone, setZone] = useState('');
-  const [platform, setPlatform] = useState(booking.platforms[0][0]);
+  const [platform, setPlatform] = useState('zoom');
   const [bad, setBad] = useState(null);
   const [problem, setProblem] = useState(null);
   const [sending, setSending] = useState(false);
-  const [done, setDone] = useState(null); // { link, ics }
+  const [done, setDone] = useState(null); // { link, ics, start }: start only when an earlier meeting is shown again
   const [copied, setCopied] = useState(false);
 
   const load = async () => {
     const at = visit.current;
-    const free = freeDays(await takenTimes());
+    const busy = await busyTimes();
     if (at !== visit.current) return;
+    const free = freeDays(busy);
     setDays(free);
     setDate((d) => (free.some((x) => x.date === d) ? d : free[0]?.date));
+  };
+
+  const start = () => {
+    const z = visitorZone();
+    const kept = savedMeeting();
+    visit.current += 1;
+    request.current = null;
+    reported.current = false;
+    setZone(z && countryOfZone(z) && countryOfZone(z).iso !== 'IN' ? z : '');
+    setEmail('');
+    setDays(null);
+    setDate(null);
+    setSlot(kept ? new Date(kept.start) : null);
+    setPlatform(kept ? kept.platform : 'zoom');
+    setBad(null);
+    setProblem(null);
+    setSending(false);
+    setDone(kept);
+    setCopied(false);
+    if (!kept) load();
   };
 
   useEffect(() => {
@@ -56,26 +78,12 @@ export default function PrivateBooking() {
       if (!a) return;
       if (a.dataset.older !== undefined) return setOpen(false);
       e.preventDefault();
-      const z = visitorZone();
-      visit.current += 1;
-      request.current = null;
-      reported.current = false;
-      setZone(z && countryOfZone(z) && countryOfZone(z).iso !== 'IN' ? z : '');
-      setEmail('');
-      setDays(null);
-      setDate(null);
-      setSlot(null);
-      setPlatform(booking.platforms[0][0]);
-      setBad(null);
-      setProblem(null);
-      setSending(false);
-      setDone(null);
-      setCopied(false);
+      start();
       setOpen(true);
-      load();
     };
     addEventListener('click', onClick, true);
     return () => removeEventListener('click', onClick, true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- start() only uses refs and state setters
   }, []);
 
   /* show and hide the dialog, and pause smooth scrolling behind it */
@@ -100,20 +108,22 @@ export default function PrivateBooking() {
     thanks.current?.focus({ preventScroll: true });
   }, [done]);
 
+  const address = email.trim().toLowerCase();
   const platformName = booking.platforms.find(([v]) => v === platform)[1];
-  const tellCrm = (address, meeting) =>
+  const tellCrm = (meeting) =>
     sendLead(
       {
-        name: `Private guest (${address})`,
+        name: address ? `Private guest (${address})` : 'Private guest',
         phone: '',
         email: address,
         interest: 'Private meeting',
         message: meeting
           ? `Booked a private ${platformName} meeting for ${when(slot, INDIA)} India time.`
-          : `Tried to book a private ${platformName} meeting for ${when(slot, INDIA)} India time, but no link came back. Please check the calendar and write to them.`,
+          : `Tried to book a private ${platformName} meeting for ${when(slot, INDIA)} India time, but no link came back. Please check the calendar${address ? ' and write to them' : ''}.`,
         form: 'HNI Connect: private meeting',
       },
       {
+        'Contact Shared': address ? 'Gmail only' : 'None: the guest chose to stay private',
         'Meeting Time (India)': when(slot, INDIA),
         'Meeting Time (Visitor)': zone ? `${when(slot, zone)} in ${cityOf(zone)}` : null,
         'Meeting Platform': platformName,
@@ -126,8 +136,7 @@ export default function PrivateBooking() {
     e.preventDefault();
     if (sending) return;
     const f = e.currentTarget;
-    const address = email.trim().toLowerCase();
-    if (!gmailOk(address)) {
+    if (address ? !gmailOk(address) : platform === 'meet') {
       setBad('email');
       f.querySelector('#pvb-email').focus();
       return;
@@ -145,10 +154,12 @@ export default function PrivateBooking() {
     setSending(true);
     const r = await bookMeeting({ id: request.current.id, email: address, start: slot, platform });
     /* the lead is sent even when the visitor has closed the form by now */
-    if (r.ok) tellCrm(address, r);
-    else if (!PROBLEMS[r.error] && !reported.current) {
+    if (r.ok) {
+      tellCrm(r);
+      if (!address) saveMeeting({ start: slot.getTime(), platform, link: r.link, ics: r.ics });
+    } else if (!PROBLEMS[r.error] && !reported.current) {
       reported.current = true;
-      tellCrm(address, null);
+      tellCrm(null);
     }
     if (at !== visit.current) return;
     setSending(false);
@@ -160,42 +171,49 @@ export default function PrivateBooking() {
     }
   };
 
-  const links = done && calendarLinks({ start: slot, ...done });
+  const links = done && calendarLinks({ ...done, start: slot });
   const close = (e) => e.target === ref.current && setOpen(false);
 
   return (
     <dialog ref={ref} className="eqp pvb" aria-labelledby="pvb-title" onClose={close} data-lenis-prevent>
       <div className="eqp-top">
-        <Picture sizes="200px" className="eqp-logo" src={site.logo.navy} alt="GoRealty" />
+        <Picture sizes="200px" className="eqp-logo" src={site.logo.white} alt="GoRealty" />
         <button type="button" className="eqp-x" onClick={() => setOpen(false)}>
           Close <span aria-hidden="true">×</span>
         </button>
       </div>
       <div className="eqp-grid">
         <div className="eqp-intro">
-          <p className="eqp-eye">By appointment</p>
           <h2 className="eqp-vt" id="pvb-title" tabIndex={-1}>
-            Book a <i>private meeting.</i>
+            Real answers. <i>No enquiry form.</i>
           </h2>
           <p className="eqp-lead">
-            {booking.minutes} minutes on Google Meet or Zoom. No name or phone number needed, only a Gmail address for
-            your invite.
+            Meet your dedicated expert advisor for {booking.minutes} minutes. If you prefer, stay anonymous on Zoom
+            until you feel confident.
           </p>
           {!done && (
             <a className="pvb-older" href="#enquire" data-older="">
-              Prefer to share your number and details? <span aria-hidden="true">→</span>
+              Prefer to share your number and details?
             </a>
           )}
         </div>
         {done ? (
           <div className="eqp-done" ref={thanks} tabIndex={-1} role="status">
-            <p className="eqp-eye">Your meeting is booked</p>
+            <p className="pvb-ok">Your meeting is booked</p>
             <p className="eqp-dh">
               {longDate(slot, INDIA)}, <i>{clock(slot, INDIA)}</i>
             </p>
             <p className="pvb-sub">
-              India time{zone && `, which is ${when(slot, zone)} in ${cityOf(zone)}`}. The invite is on its way to{' '}
-              <b>{email.trim().toLowerCase()}</b>.
+              India time{zone && `, which is ${when(slot, zone)} in ${cityOf(zone)}`}.{' '}
+              {address ? (
+                <>
+                  The invite is on its way to <b>{address}</b>.
+                </>
+              ) : (
+                <>
+                  <b>Please save your link now.</b> We have no email address to send it to.
+                </>
+              )}
             </p>
             <div className="pvb-link">
               <span>
@@ -228,14 +246,28 @@ export default function PrivateBooking() {
                 iPhone
               </a>
             </div>
-            <button type="button" className="eqp-btn" onClick={() => setOpen(false)}>
-              Back to the site
-            </button>
+            <div className="pvb-back">
+              <button type="button" className="eqp-btn" onClick={() => setOpen(false)}>
+                Back to the site
+              </button>
+              {done.start && (
+                <button
+                  type="button"
+                  className="pvb-again"
+                  onClick={() => {
+                    saveMeeting(null);
+                    start();
+                  }}
+                >
+                  Book another time
+                </button>
+              )}
+            </div>
           </div>
         ) : (
           <form className="eqp-form" onSubmit={submit} noValidate>
             <div className={`eqp-f${bad === 'email' ? ' bad' : ''}`}>
-              <label htmlFor="pvb-email">Your Gmail</label>
+              <label htmlFor="pvb-email">Your Gmail (optional on Zoom)</label>
               <input
                 id="pvb-email"
                 name="email"
@@ -245,6 +277,7 @@ export default function PrivateBooking() {
                 placeholder="yourname@gmail.com"
                 maxLength={80}
                 value={email}
+                required={platform === 'meet'}
                 aria-describedby={bad === 'email' ? 'pvb-email-err' : undefined}
                 aria-invalid={bad === 'email'}
                 onChange={(e) => {
@@ -254,7 +287,9 @@ export default function PrivateBooking() {
               />
               {bad === 'email' && (
                 <span className="eqp-err" id="pvb-email-err">
-                  Please enter a Gmail address, such as yourname@gmail.com.
+                  {address
+                    ? 'Please enter a Gmail address, such as yourname@gmail.com.'
+                    : 'Google Meet needs your Gmail. To stay anonymous, choose Zoom.'}
                 </span>
               )}
             </div>
@@ -292,8 +327,32 @@ export default function PrivateBooking() {
               <legend>Where should we meet?</legend>
               {booking.platforms.map(([v, label]) => (
                 <label key={v}>
-                  <input type="radio" name="pvb-on" checked={platform === v} onChange={() => setPlatform(v)} />
-                  <span>{label}</span>
+                  <input
+                    type="radio"
+                    name="pvb-on"
+                    checked={platform === v}
+                    onChange={() => {
+                      setPlatform(v);
+                      if (!address) setBad((b) => (b === 'email' ? null : b));
+                    }}
+                  />
+                  <span>
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5.5 7h7A2.5 2.5 0 0 1 15 9.5v5a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 3 14.5v-5A2.5 2.5 0 0 1 5.5 7ZM15 12l6-4v8z"
+                        strokeWidth="1.5"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    {label}
+                  </span>
                 </label>
               ))}
             </fieldset>
@@ -307,11 +366,16 @@ export default function PrivateBooking() {
                 )}
               </p>
             )}
-            <div className="pvb-end">
+            <div className="pvb-bar">
+              <p>
+                {slot ? when(slot, INDIA) : 'Choose a day and time'}
+                <small>
+                  {booking.minutes} minutes on {platformName}
+                </small>
+              </p>
               <button className="eqp-btn" type="submit" aria-disabled={sending || !days?.length}>
                 {sending ? 'Creating your link…' : 'Book my meeting'}
               </button>
-              <p className="eqp-note">We use your Gmail for the invite and to write to you about this meeting.</p>
             </div>
           </form>
         )}

@@ -84,8 +84,14 @@ export default function WebinarSlots({
       <div className={`eqp-tz${zone ? '' : ' one'}`}>
         <div className="eqp-tzh">
           <span>
-            <Flag c={byIso('IN')} />
-            India
+            {noun === 'meeting' && !zone ? (
+              'India time'
+            ) : (
+              <>
+                <Flag c={byIso('IN')} />
+                India
+              </>
+            )}
           </span>
           {zone && (
             <span>

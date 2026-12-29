@@ -12,14 +12,32 @@ const call = async (options, ms) => {
   return r.json();
 };
 
-/** Times already taken, [[start, end]] in milliseconds; empty when they cannot be read (booking checks again). */
-export async function takenTimes() {
+/** The times already taken, [[start, end]] in milliseconds. When they cannot be read nothing counts as taken (booking checks again). */
+export async function busyTimes() {
   try {
     return (await call({}, 15000)).busy || [];
   } catch {
     return [];
   }
 }
+
+const KEY = 'gr-private-meeting';
+
+/** A meeting booked without a Gmail exists only on this page, so the tab keeps it in case the form is closed too early. */
+export const saveMeeting = (m) => {
+  try {
+    if (m) sessionStorage.setItem(KEY, JSON.stringify(m));
+    else sessionStorage.removeItem(KEY);
+  } catch {}
+};
+export const savedMeeting = () => {
+  try {
+    const m = JSON.parse(sessionStorage.getItem(KEY));
+    return m && m.start + LENGTH > Date.now() ? m : null;
+  } catch {
+    return null;
+  }
+};
 
 /** The days and times of the older form, without the taken ones. */
 export const freeDays = (taken) =>
@@ -31,7 +49,8 @@ export const freeDays = (taken) =>
     .filter((d) => d.times.length);
 
 /**
- * Creates the meeting: { ok, link, ics } (ics: its id for the calendar file) or { ok: false, error: taken | limit | invalid | failed }.
+ * Creates the meeting (`email` may be empty on Zoom): { ok, link, ics } (ics: its id for the calendar file)
+ * or { ok: false, error: taken | limit | invalid | failed }.
  * Sent as plain text, because the Google script cannot answer the browser's extra check for JSON requests.
  */
 export async function bookMeeting({ id, email, start, platform }) {
