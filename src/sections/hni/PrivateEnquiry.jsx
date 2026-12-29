@@ -1,9 +1,10 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Picture from '@/components/ui/Picture';
-import { consent, enquiries, modes, OTHER_TIME, photos, slots } from '@/data/hni';
+import { consent, enquiries, modes, photos } from '@/data/hni';
 import { site } from '@/data/site';
 import { sendLead } from '@/lib/leads';
+import TimeWheel, { timeText } from '@/components/forms/TimeWheel';
 import DayPicker, { dayLabel } from './DayPicker';
 
 const KINDS = ['sale', 'acquire'];
@@ -45,7 +46,7 @@ const same = (list) => list.map((x) => [x, x]);
 
 /**
  * The two private enquiries (owner, buyer) and the appointment. The enquiry only collects the property details; nothing
- * is sent until the visitor has chosen a time, left a number and given consent. It then goes to the CRM (Privyr), and,
+ * is sent until the visitor has chosen a time and given consent. Name and phone are not asked, and the email is optional. It then goes to the CRM (Privyr), and,
  * unlike the other forms of the site, does not open WhatsApp.
  */
 export default function PrivateEnquiry() {
@@ -53,8 +54,7 @@ export default function PrivateEnquiry() {
   const [open, setOpen] = useState(false); // false: the choice between the two; true: the form of `kind`
   const [details, setDetails] = useState({ sale: {}, acquire: {} });
   const [day, setDay] = useState(null);
-  const [slot, setSlot] = useState(null);
-  const [otherTime, setOtherTime] = useState('');
+  const [minutes, setMinutes] = useState(11 * 60); // after midnight, India time
   const [mode, setMode] = useState(modes[0]);
   const [missing, setMissing] = useState([]);
   const [status, setStatus] = useState('idle'); // idle, sending, failed, sent
@@ -94,19 +94,16 @@ export default function PrivateEnquiry() {
 
   const e = kind && enquiries[kind];
   const given = kind ? e.fields.map((f) => [f.label, details[kind][f.label]?.trim()]).filter(([, v]) => v) : [];
-  const time = slot === OTHER_TIME ? otherTime.trim() : slot;
+  const time = timeText(minutes);
 
   const submit = async (ev) => {
     ev.preventDefault();
     if (status === 'sending') return;
     const f = ev.currentTarget.elements;
-    const digits = f.phone.value.replace(/\D/g, '').length;
+    const email = f.email.value.trim();
     const need = [
       !day && 'a date',
-      !time && 'a time',
       !kind && 'a sale or an acquisition',
-      !f.name.value.trim() && 'your name',
-      (digits < 8 || digits > 15) && 'a valid phone number',
       !f.email.validity.valid && 'a valid email',
       !f.consent.checked && 'your consent',
     ].filter(Boolean);
@@ -115,9 +112,9 @@ export default function PrivateEnquiry() {
     setStatus('sending');
     const ok = await sendLead(
       {
-        name: f.name.value.trim(),
-        phone: f.phone.value,
-        email: f.email.value.trim(),
+        name: email ? `Private client (${email})` : 'Private client',
+        phone: '',
+        email,
         interest: e.short,
         form: `HNI Connect: ${e.short.toLowerCase()}`,
       },
@@ -126,6 +123,7 @@ export default function PrivateEnquiry() {
         'Preferred Date': dayLabel(day),
         'Preferred Time (IST)': time,
         'Preferred Interaction': mode,
+        'Contact Shared': email ? 'Email only' : 'None: the client chose to stay private',
         'Contact Consent': 'Only about this enquiry, in the chosen window. No marketing.',
       }
     );
@@ -249,31 +247,15 @@ export default function PrivateEnquiry() {
                   value={kind}
                   onChange={setKind}
                 />
-                <Pills label="Preferred time (India)" options={same(slots)} value={slot} onChange={setSlot} />
-                {slot === OTHER_TIME && (
-                  <input
-                    className="hn-other"
-                    type="text"
-                    aria-label="The time that suits you"
-                    placeholder="For example, 8 PM"
-                    maxLength={80}
-                    value={otherTime}
-                    onChange={(ev) => setOtherTime(ev.target.value)}
-                  />
-                )}
+                <div className="hn-ask">
+                  <p>Preferred time (India)</p>
+                  <TimeWheel value={minutes} onChange={setMinutes} label="Preferred time, India" />
+                </div>
                 <Pills label="How we speak" options={same(modes)} value={mode} onChange={setMode} />
               </div>
               <div>
                 {given.length > 0 && <p className="hn-sum">{given.map(([, v]) => v).join(', ')}</p>}
                 <div className="hn-fields">
-                  <label>
-                    Name
-                    <input name="name" type="text" autoComplete="name" placeholder="Your name" maxLength={120} />
-                  </label>
-                  <label>
-                    Phone number
-                    <input name="phone" type="tel" autoComplete="tel" placeholder="+91" maxLength={24} />
-                  </label>
                   <label className="wide">
                     Email (optional)
                     <input name="email" type="email" autoComplete="email" maxLength={160} />

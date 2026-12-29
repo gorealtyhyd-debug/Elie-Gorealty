@@ -7,9 +7,9 @@ export const INDIA = 'Asia/Kolkata';
 
 const at = (date, time) => new Date(Date.parse(`${date}T${time}:00Z`) - IST);
 
-/** The webinar times still open for booking: [{ date, times: [Date] }], soonest first. */
-export function openDays(now = new Date()) {
-  const { days, times, special, monthsAhead, noticeHours } = webinar;
+/** The times still open for booking: [{ date, times: [Date] }], soonest first. `plan`: the webinar, or the private meetings. */
+export function openDays(now = new Date(), plan = webinar) {
+  const { days, times, special, monthsAhead, noticeHours } = plan;
   const today = Date.parse(new Date(now.getTime() + IST).toISOString().slice(0, 10));
   const from = now.getTime() + noticeHours * 3600 * 1000;
   const t = new Date(today);
@@ -25,6 +25,9 @@ export function openDays(now = new Date()) {
   }
   return out;
 }
+
+/** Minutes after midnight in India */
+export const minutesInIndia = (d) => ((d.getTime() + IST) % DAY) / 60000;
 
 /** '7:00 pm' in that time zone */
 export const clock = (d, timeZone) =>

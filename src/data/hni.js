@@ -176,8 +176,6 @@ export const enquiries = {
   },
 };
 
-export const OTHER_TIME = 'Another time';
-export const slots = ['10 AM – 12 PM', '12 PM – 2 PM', '2 PM – 4 PM', '4 PM – 6 PM', OTHER_TIME];
 export const modes = ['Phone consultation', 'In-person meeting', 'Video consultation'];
 
 export const consent =

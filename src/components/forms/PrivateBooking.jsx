@@ -3,17 +3,30 @@ import { useEffect, useRef, useState } from 'react';
 import { site } from '@/data/site';
 import { booking } from '@/data/booking';
 import { countryOfZone } from '@/data/countries';
-import { bookMeeting, busyTimes, calendarLinks, freeDays, gmailOk, saveMeeting, savedMeeting } from '@/lib/booking';
+import {
+  bookMeeting,
+  busyTimes,
+  calendarLinks,
+  freeDays,
+  gmailOk,
+  nearestTime,
+  saveMeeting,
+  savedMeeting,
+} from '@/lib/booking';
 import { sendLead } from '@/lib/leads';
-import { INDIA, cityOf, clock, longDate, visitorZone } from '@/lib/webinar';
+import { INDIA, cityOf, clock, longDate, minutesInIndia, visitorZone, weekday } from '@/lib/webinar';
 import Picture from '@/components/ui/Picture';
-import WebinarSlots from '@/components/forms/WebinarSlots';
+import FormSelect from '@/components/forms/FormSelect';
+import { Flag } from '@/components/forms/PhoneField';
+import TimeWheel from '@/components/forms/TimeWheel';
+import { MonthCalendar } from '@/components/forms/WebinarSlots';
 
 const PROBLEMS = {
   taken: 'Someone has just booked that time. Please choose another one.',
   limit: 'Too many meetings were booked just now. Please try again later.',
   invalid: 'Please check your Gmail address and the time, then try again.',
 };
+const FIRST = minutesOf(booking.first);
 const when = (slot, zone) => `${longDate(slot, zone)}, ${clock(slot, zone)}`;
 
 /**
@@ -33,7 +46,7 @@ export default function PrivateBooking() {
   const [email, setEmail] = useState('');
   const [days, setDays] = useState(null); // null while the free times load
   const [date, setDate] = useState(null);
-  const [slot, setSlot] = useState(null);
+  const [time, setTime] = useState(null); // what the wheel shows, in minutes after midnight in India
   const [zone, setZone] = useState('');
   const [platform, setPlatform] = useState('zoom');
   const [bad, setBad] = useState(null);
@@ -49,6 +62,7 @@ export default function PrivateBooking() {
     const free = freeDays(busy);
     setDays(free);
     setDate((d) => (free.some((x) => x.date === d) ? d : free[0]?.date));
+    setTime((t) => t ?? (free.length ? minutesInIndia(nearestTime(free[0].times, FIRST)) : FIRST));
   };
 
   const start = () => {
@@ -61,7 +75,7 @@ export default function PrivateBooking() {
     setEmail('');
     setDays(null);
     setDate(null);
-    setSlot(kept ? new Date(kept.start) : null);
+    setTime(null);
     setPlatform(kept ? kept.platform : 'zoom');
     setBad(null);
     setProblem(null);
@@ -108,6 +122,16 @@ export default function PrivateBooking() {
     thanks.current?.focus({ preventScroll: true });
   }, [done]);
 
+  const times = days?.find((d) => d.date === date)?.times || [];
+  /* null when the time on the wheel is taken or too soon */
+  const slot = done?.start ? new Date(done.start) : times.find((t) => minutesInIndia(t) === time) || null;
+  const near = !slot && times.length > 0 && nearestTime(times, time);
+  const pickTime = (t) => {
+    setTime(t);
+    setProblem(null);
+  };
+  const place = zone && countryOfZone(zone);
+
   const address = email.trim().toLowerCase();
   const platformName = booking.platforms.find(([v]) => v === platform)[1];
   const tellCrm = (meeting) =>
@@ -142,8 +166,7 @@ export default function PrivateBooking() {
       return;
     }
     if (!slot) {
-      setBad('slot');
-      (f.querySelector('[name=slot]') || f.querySelector('.eqp-mg button'))?.focus();
+      f.querySelector('.pvb-near button')?.focus();
       return;
     }
     const key = [address, slot.getTime(), platform].join();
@@ -166,7 +189,7 @@ export default function PrivateBooking() {
     if (r.ok) return setDone(r);
     setProblem(PROBLEMS[r.error] ? r.error : 'failed');
     if (r.error === 'taken') {
-      setSlot(null);
+      setDays(null);
       load();
     }
   };
@@ -298,26 +321,56 @@ export default function PrivateBooking() {
                 Finding free times…
               </p>
             ) : days.length ? (
-              <WebinarSlots
-                days={days}
-                date={date}
-                onDate={(d) => {
-                  if (d === date) return;
-                  setDate(d);
-                  setSlot(null);
-                }}
-                slot={slot}
-                onSlot={(t) => {
-                  setSlot(t);
-                  setProblem(null);
-                  setBad((b) => (b === 'slot' ? null : b));
-                }}
-                country={zone ? countryOfZone(zone) : null}
-                zone={zone}
-                onZone={setZone}
-                bad={bad === 'slot'}
-                noun="meeting"
-              />
+              <div className="eqp-slots">
+                <MonthCalendar
+                  days={days}
+                  date={date}
+                  onDate={(d) => {
+                    setDate(d);
+                    setProblem(null);
+                  }}
+                />
+                <div className={`pvb-time${zone ? ' two' : ''}`}>
+                  <p>India time</p>
+                  <TimeWheel value={time} onChange={pickTime} label="Meeting time, India" />
+                  {zone && (
+                    <div className="pvb-there">
+                      <Flag c={place} />
+                      {place.zones.length > 1 ? (
+                        <FormSelect
+                          id="pvb-city"
+                          label="Your city"
+                          value={zone}
+                          onChange={setZone}
+                          options={[...new Set([...place.zones, zone])].map((z) => ({
+                            value: z,
+                            label: cityOf(z),
+                            side: slot && clock(slot, z),
+                          }))}
+                        />
+                      ) : (
+                        cityOf(zone)
+                      )}
+                      {slot && (
+                        <b>
+                          {clock(slot, zone)}
+                          {weekday(slot, zone) !== weekday(slot, INDIA) && ` ${weekday(slot, zone)}`}
+                        </b>
+                      )}
+                    </div>
+                  )}
+                  <div className="pvb-near" role="status">
+                    {near && (
+                      <>
+                        This time is not free.{' '}
+                        <button type="button" onClick={() => pickTime(minutesInIndia(near))}>
+                          Choose {clock(near, INDIA)}
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
             ) : (
               <p className="pvb-wait">
                 Every time is taken at the moment. Please call <a href={`tel:${site.phone}`}>{site.phoneLabel}</a>.
@@ -368,7 +421,7 @@ export default function PrivateBooking() {
             )}
             <div className="pvb-bar">
               <p>
-                {slot ? when(slot, INDIA) : 'Choose a day and time'}
+                {slot ? when(slot, INDIA) : 'Choose a free time'}
                 <small>
                   {booking.minutes} minutes on {platformName}
                 </small>
@@ -382,6 +435,12 @@ export default function PrivateBooking() {
       </div>
     </dialog>
   );
+}
+
+/** '11:00' as minutes after midnight */
+function minutesOf(text) {
+  const [h, m] = text.split(':').map(Number);
+  return h * 60 + m;
 }
 
 /** A new id for a booking request. */
