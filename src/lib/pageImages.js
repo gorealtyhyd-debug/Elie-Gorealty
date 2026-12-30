@@ -63,7 +63,7 @@ const STATIC_PAGES = {
   '/investor-desk': ['src/sections/investor-desk/InvestorContent.jsx', 'src/data/investorDesk.js'],
   '/elite-hni-ultrahni-private-client-advisory': ['src/data/hni.js'],
   '/nri-connect': ['src/sections/nri/NriContent.jsx', 'src/data/nri.js'],
-  '/about': ['src/sections/about/AboutContent.jsx'],
+  '/about': ['src/sections/about/AboutContent.jsx', 'src/data/about.js'],
   '/faqs': ['src/app/(site)/faqs/page.jsx', 'src/data/faqs.js'],
   '/blogs': ['src/sections/blogs/BlogsContent.jsx'],
   '/projects/eka-one': ['src/app/(site)/projects/eka-one/page.jsx'],
