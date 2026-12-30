@@ -1,9 +1,9 @@
 import Img from '@/components/ui/Img';
 import { hniTitle, photos, principles, promises, services, steps } from '@/data/hni';
 import ConsultationRooms from './ConsultationRooms';
-import PrivateEnquiry from './PrivateEnquiry';
+import PrivateMeeting from './PrivateMeeting';
 
-/* The buttons link to anchors that PrivateEnquiry listens to: it opens the right form, then scrolls to it. */
+/* The buttons link to anchors that PrivateMeeting listens to: it fills in the choice, then scrolls to itself. */
 const TO = { sale: '#private-sale', acquire: '#private-acquisition', time: '#appointment', meet: '#private-meeting' };
 
 const Ring = ({ src, at, sizes = '400px' }) => (
@@ -173,7 +173,7 @@ export default function HniContent() {
 
       <ConsultationRooms meeting={TO.meet} />
 
-      <PrivateEnquiry />
+      <PrivateMeeting />
 
       <section className="hn hn-end dark" id="our-position" data-dark>
         <Img

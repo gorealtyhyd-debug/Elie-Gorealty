@@ -1,4 +1,4 @@
-/* HNI Connect page: every word and picture on it, apart from the two forms' behaviour. */
+/* HNI Connect page: every word and picture on it, apart from the booking section's own. */
 export const hniPath = '/elite-hni-ultrahni-private-client-advisory';
 export const hniTitle = 'Elite HNI & Ultra HNI Private Advisory Access';
 
@@ -8,9 +8,8 @@ export const photos = {
   pen: '/assets/img/gorealty-hyderabad-hni-fountain-pen-nib.webp',
   sale: '/assets/img/gorealty-hyderabad-hni-glass-residence-at-dusk.webp',
   acquire: '/assets/img/gorealty-hyderabad-property-advisory-living-room-with-a-view.webp',
+  note: '/assets/img/gorealty-hyderabad-hni-handwritten-private-note.webp',
   library: '/assets/img/gorealty-hyderabad-hni-meeting-library.webp',
-  owners: '/assets/img/gorealty-hyderabad-nri-parents-in-their-home-town.webp',
-  buyers: '/assets/img/gorealty-hyderabad-hni-couple-looking-for-a-home.webp',
   door: '/assets/img/gorealty-hyderabad-hni-navy-door.webp',
   knocker: '/assets/img/gorealty-hyderabad-hni-gold-door-knocker.webp',
   end: '/assets/img/gorealty-hyderabad-hni-stone-villa-with-pool-at-dusk.webp',
@@ -84,7 +83,7 @@ export const steps = [
   {
     title: 'Share your interest',
     text: 'Tell us whether you are considering a sale or exploring a property to own.',
-    img: '/assets/img/gorealty-hyderabad-hni-handwritten-private-note.webp',
+    img: photos.note,
   },
   {
     title: 'Choose your time',
@@ -145,7 +144,8 @@ export const enquiries = {
       { label: 'Property type', options: types },
       { label: 'Approximate built-up area', hint: '6,500 sq. ft.' },
       { label: 'Expected selling price', options: prices },
-      { label: 'Preferred selling timeline', options: timelines, wide: true },
+      { label: 'Preferred selling timeline', options: timelines },
+      { label: 'Anything we should know', hint: 'Viewings, timing, privacy' },
     ],
   },
   acquire: {
@@ -165,8 +165,6 @@ export const enquiries = {
     ],
   },
 };
-
-export const modes = ['Phone consultation', 'In-person meeting', 'Video consultation'];
 
 export const consent =
   'I authorise the advisory team to contact me regarding this specific enquiry during my selected appointment window. I understand that my contact information and enquiry details will be treated confidentially and will not be used for unsolicited marketing communications.';

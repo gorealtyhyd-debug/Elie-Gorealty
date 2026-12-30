@@ -14,7 +14,7 @@ export const site = {
   email: '', // no public email for now; set one here to show it again
   // Every website form sends its lead here (Privyr generic webhook), from the visitor's browser.
   leadWebhook: 'https://www.privyr.com/api/v1/incoming-leads/0vZfjMQw/bKY9JFdX',
-  // The Google script that creates private meetings on HNI Connect (apps-script/private-meeting). Empty: the older form opens there.
+  // The Google script that creates private meetings on HNI Connect (apps-script/private-meeting). The booking section needs it.
   bookingUrl:
     process.env.NEXT_PUBLIC_BOOKING_URL ||
     'https://script.google.com/macros/s/AKfycbwmi7LwTxZ3GR_xih8SKrhhJy-VcPtpeqbE1A0cgSsQsSx8cX3ECctbZwwU2JoBIgYh5w/exec',

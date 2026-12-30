@@ -173,8 +173,9 @@ export async function sendLead({ name, phone, email = '', interest, message, for
   const body = JSON.stringify({
     name,
     display_name: name,
-    email,
-    phone: normalisePhone(phone),
+    /* both are optional in Privyr: left out when there is none */
+    email: email || undefined,
+    phone: normalisePhone(phone) || undefined,
     other_fields: fields,
   });
   try {
@@ -182,6 +183,7 @@ export async function sendLead({ name, phone, email = '', interest, message, for
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body,
+      keepalive: true, // still arrives when the visitor closes the page straight away
       signal: AbortSignal.timeout?.(20000),
     });
     return r.ok;

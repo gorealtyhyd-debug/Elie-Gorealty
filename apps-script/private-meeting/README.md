@@ -24,8 +24,8 @@ public.
 
 ## 3. Website
 
-Put the `/exec` address in `bookingUrl` in `src/data/site.js`, or in `NEXT_PUBLIC_BOOKING_URL` to try it first. While
-it is empty, Enquire now on HNI Connect opens the older form.
+Put the `/exec` address in `bookingUrl` in `src/data/site.js`, or in `NEXT_PUBLIC_BOOKING_URL` to try it first. The
+booking section of HNI Connect cannot book without it.
 
 After changing `Code.gs`: **Deploy > Manage deployments > Edit > New version**, so the address stays the same.
 

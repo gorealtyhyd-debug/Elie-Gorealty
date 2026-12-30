@@ -23,7 +23,7 @@ export async function busyTimes() {
 
 const KEY = 'gr-private-meeting';
 
-/** A meeting booked without a Gmail exists only on this page, so the tab keeps it in case the form is closed too early. */
+/** A meeting booked without a Gmail exists only on this page, so the tab keeps it in case the page is loaded again. */
 export const saveMeeting = (m) => {
   try {
     if (m) sessionStorage.setItem(KEY, JSON.stringify(m));
