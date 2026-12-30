@@ -26,7 +26,7 @@ const SOURCES = {
   ],
   '/investor-desk': ['src/app/(site)/investor-desk', 'src/sections/investor-desk', 'src/data/investorDesk.js'],
   '/elite-hni-ultrahni-private-client-advisory': ['src/app/(site)/elite-hni-ultrahni-private-client-advisory', 'src/sections/hni', 'src/data/hni.js'],
-  '/about': ['src/app/(site)/about', 'src/sections/about'],
+  '/about': ['src/app/(site)/about', 'src/sections/about', 'src/data/about.js'],
   '/faqs': ['src/app/(site)/faqs', 'src/data/faqs.js'],
   '/blogs': ['src/app/(site)/blogs/page.jsx', 'src/sections/blogs', 'src/data/blogs'],
   '/projects/eka-one': ['src/app/(site)/projects/eka-one'],

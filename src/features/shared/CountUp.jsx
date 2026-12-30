@@ -13,10 +13,12 @@ export default function CountUp({ selector = '[data-num]' }) {
           io.unobserve(e.target);
           const b = e.target;
           const to = +b.dataset.num;
+          const comma = b.textContent.includes(',');
           const t0 = performance.now();
           const f = (t) => {
             const k = Math.min(1, (t - t0) / 1600);
-            b.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + '+';
+            const n = Math.round(to * (1 - Math.pow(1 - k, 3)));
+            b.textContent = (comma ? n.toLocaleString('en-IN') : n) + '+';
             if (k < 1) raf = requestAnimationFrame(f);
           };
           b.textContent = '0+';
