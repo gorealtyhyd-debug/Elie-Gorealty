@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import Img from '@/components/ui/Img';
 import AboutMotion from './AboutMotion';
 import {
@@ -40,10 +39,6 @@ function Hero() {
         <Img src={heroImage} alt="" fetchPriority="high" />
       </div>
       <div className="ahero-c">
-        <nav className="crumb" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          {' · About'}
-        </nav>
         <h1>
           {'Four promises, '}
           <em>kept every time.</em>
