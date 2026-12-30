@@ -35,7 +35,15 @@ export function Flag({ c }) {
 }
 
 /** Phone number with a searchable list of country codes in front. A pasted +971... number picks its own country. */
-export default function PhoneField({ value, onChange, country, onCountry, bad }) {
+export default function PhoneField({
+  id = 'eqp-phone', // another id when the page has two of these fields
+  label = 'Phone / WhatsApp',
+  value,
+  onChange,
+  country,
+  onCountry,
+  bad,
+}) {
   const [open, setOpen] = useState(false);
   const [up, setUp] = useState(false);
   const [query, setQuery] = useState('');
@@ -106,7 +114,7 @@ export default function PhoneField({ value, onChange, country, onCountry, bad })
 
   return (
     <div className={`eqp-f${bad ? ' bad' : ''}`}>
-      <label htmlFor="eqp-phone">Phone / WhatsApp</label>
+      <label htmlFor={id}>{label}</label>
       <div className="eqp-ph" ref={box}>
         <button
           type="button"
@@ -122,7 +130,7 @@ export default function PhoneField({ value, onChange, country, onCountry, bad })
           </svg>
         </button>
         <input
-          id="eqp-phone"
+          id={id}
           name="phone"
           type="tel"
           ref={input}
@@ -131,7 +139,7 @@ export default function PhoneField({ value, onChange, country, onCountry, bad })
           value={value}
           onChange={(e) => type(e.target.value)}
           aria-invalid={bad || undefined}
-          aria-describedby={bad ? 'eqp-phone-err' : undefined}
+          aria-describedby={bad ? `${id}-err` : undefined}
         />
         {open && (
           <div className={`eqp-cl${up ? ' up' : ''}`}>
@@ -141,8 +149,8 @@ export default function PhoneField({ value, onChange, country, onCountry, bad })
               role="combobox"
               aria-label="Search country or code"
               aria-expanded="true"
-              aria-controls="eqp-cl"
-              aria-activedescendant={found[active] ? `eqp-c-${found[active].iso}` : undefined}
+              aria-controls={`${id}-list`}
+              aria-activedescendant={found[active] ? `${id}-${found[active].iso}` : undefined}
               autoComplete="off"
               placeholder="Search country or code"
               value={query}
@@ -152,11 +160,11 @@ export default function PhoneField({ value, onChange, country, onCountry, bad })
               }}
               onKeyDown={keys}
             />
-            <ul id="eqp-cl" role="listbox" aria-label="Country code" ref={list}>
+            <ul id={`${id}-list`} role="listbox" aria-label="Country code" ref={list}>
               {found.map((c, i) => (
                 <li
                   key={c.iso}
-                  id={`eqp-c-${c.iso}`}
+                  id={`${id}-${c.iso}`}
                   role="option"
                   aria-selected={c === country}
                   className={i === active ? 'on' : undefined}
@@ -173,7 +181,7 @@ export default function PhoneField({ value, onChange, country, onCountry, bad })
         )}
       </div>
       {bad && (
-        <span className="eqp-err" id="eqp-phone-err">
+        <span className="eqp-err" id={`${id}-err`}>
           {phoneHint(country)}
         </span>
       )}

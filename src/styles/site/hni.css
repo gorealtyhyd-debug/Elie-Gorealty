@@ -820,6 +820,44 @@
 .hn-three .hn-fields {
   margin: 0 0 16px;
 }
+.hn-tel {
+  margin-bottom: 14px;
+}
+.hn-tel .eqp-f {
+  gap: 0;
+}
+.hn-tel .eqp-f label {
+  color: var(--mu);
+  font: 400 14px/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.hn-tel .eqp-ph {
+  border-color: color-mix(in srgb, var(--tx) 45%, transparent);
+}
+.hn .hn-tel .eqp-ph > input {
+  flex: 1;
+  border: 0;
+}
+.hn .hn-tel .eqp-ph > input:focus-visible {
+  outline: none;
+}
+.hn-tel .eqp-ph:has(> input:focus-visible) {
+  border-color: var(--ink);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.hn .hn-tel .eqp-cl input {
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: rgba(21, 35, 61, 0.05);
+  font-size: 16px;
+}
+.hn-tel .eqp-err {
+  margin-top: 6px;
+  color: #b3201a;
+  font-size: 14px;
+}
 .hn-ok {
   display: grid;
   grid-template-columns: 22px 1fr;
