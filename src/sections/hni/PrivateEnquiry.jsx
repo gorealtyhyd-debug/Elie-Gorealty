@@ -2,12 +2,16 @@
 import { useEffect, useRef, useState } from 'react';
 import Picture from '@/components/ui/Picture';
 import { consent, enquiries, modes, photos } from '@/data/hni';
+import { country as byIso, countryOfZone } from '@/data/countries';
 import { site } from '@/data/site';
 import { sendLead } from '@/lib/leads';
+import { visitorZone } from '@/lib/webinar';
+import PhoneField, { nationalNumber, phoneOk } from '@/components/forms/PhoneField';
 import TimeWheel, { timeText } from '@/components/forms/TimeWheel';
 import DayPicker, { dayLabel } from './DayPicker';
 
 const KINDS = ['sale', 'acquire'];
+const NUMBER = 'a valid mobile number';
 /* What each link on the page opens. "to" is the section it scrolls to. */
 const LINKS = {
   '#private-sale': { to: 'private-enquiry', kind: 'sale' },
@@ -46,8 +50,8 @@ const same = (list) => list.map((x) => [x, x]);
 
 /**
  * The two private enquiries (owner, buyer) and the appointment. The enquiry only collects the property details; nothing
- * is sent until the visitor has chosen a time and given consent. Name and phone are not asked, and the email is optional. It then goes to the CRM (Privyr), and,
- * unlike the other forms of the site, does not open WhatsApp.
+ * is sent until the visitor has chosen a time and given consent. The name is not asked and the email is optional; the mobile number is asked, and required, only for a phone
+ * consultation. It then goes to the CRM (Privyr), and, unlike the other forms of the site, does not open WhatsApp.
  */
 export default function PrivateEnquiry() {
   const [kind, setKind] = useState(null);
@@ -56,6 +60,8 @@ export default function PrivateEnquiry() {
   const [day, setDay] = useState(null);
   const [minutes, setMinutes] = useState(11 * 60); // after midnight, India time
   const [mode, setMode] = useState(modes[0]);
+  const [phone, setPhone] = useState('');
+  const [country, setCountry] = useState(byIso('IN'));
   const [missing, setMissing] = useState([]);
   const [status, setStatus] = useState('idle'); // idle, sending, failed, sent
   const heading = useRef(null);
@@ -85,6 +91,12 @@ export default function PrivateEnquiry() {
     return () => removeEventListener('click', onClick);
   }, []);
 
+  /* visitors abroad start with their own country code */
+  useEffect(() => {
+    const own = countryOfZone(visitorZone());
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the time zone is only known in the browser
+    if (own) setCountry(own);
+  }, []);
   useEffect(() => {
     if (open) heading.current?.focus({ preventScroll: true });
   }, [open, kind]);
@@ -95,6 +107,8 @@ export default function PrivateEnquiry() {
   const e = kind && enquiries[kind];
   const given = kind ? e.fields.map((f) => [f.label, details[kind][f.label]?.trim()]).filter(([, v]) => v) : [];
   const time = timeText(minutes);
+  const byPhone = mode === modes[0];
+  const badPhone = byPhone && missing.includes(NUMBER);
 
   const submit = async (ev) => {
     ev.preventDefault();
@@ -104,16 +118,19 @@ export default function PrivateEnquiry() {
     const need = [
       !day && 'a date',
       !kind && 'a sale or an acquisition',
+      byPhone && !phoneOk(phone, country) && NUMBER,
       !f.email.validity.valid && 'a valid email',
       !f.consent.checked && 'your consent',
     ].filter(Boolean);
     setMissing(need);
+    if (need[0] === NUMBER) f.phone.focus();
     if (need.length) return;
+    const number = byPhone ? `+${country.dial} ${nationalNumber(phone, country)}` : '';
     setStatus('sending');
     const ok = await sendLead(
       {
-        name: email ? `Private client (${email})` : 'Private client',
-        phone: '',
+        name: number || email ? `Private client (${number || email})` : 'Private client',
+        phone: number,
         email,
         interest: e.short,
         form: `HNI Connect: ${e.short.toLowerCase()}`,
@@ -123,7 +140,10 @@ export default function PrivateEnquiry() {
         'Preferred Date': dayLabel(day),
         'Preferred Time (IST)': time,
         'Preferred Interaction': mode,
-        'Contact Shared': email ? 'Email only' : 'None: the client chose to stay private',
+        'Phone Country': number && country.name,
+        'Contact Shared':
+          [number && 'Mobile number', email && 'Email'].filter(Boolean).join(' and ') ||
+          'None: the client chose to stay private',
         'Contact Consent': 'Only about this enquiry, in the chosen window. No marketing.',
       }
     );
@@ -224,6 +244,7 @@ export default function PrivateEnquiry() {
               {dayLabel(day)}, {time}
               <br />
               {mode}
+              {byPhone && `, +${country.dial} ${nationalNumber(phone, country)}`}
             </p>
           </div>
         ) : (
@@ -255,6 +276,22 @@ export default function PrivateEnquiry() {
               </div>
               <div>
                 {given.length > 0 && <p className="hn-sum">{given.map(([, v]) => v).join(', ')}</p>}
+                {byPhone && (
+                  <div className="hn-tel">
+                    <PhoneField
+                      id="hn-phone"
+                      label="Mobile number (required for a phone consultation)"
+                      value={phone}
+                      onChange={(v) => {
+                        setPhone(v);
+                        setMissing((m) => m.filter((x) => x !== NUMBER));
+                      }}
+                      country={country}
+                      onCountry={setCountry}
+                      bad={badPhone}
+                    />
+                  </div>
+                )}
                 <div className="hn-fields">
                   <label className="wide">
                     Email (optional)
