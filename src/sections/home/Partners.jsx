@@ -38,7 +38,7 @@ export default function Partners() {
               <span>Elite projects</span>
             </div>
             <div>
-              <b>100+</b>
+              <b>150+</b>
               <span>Projects promoted</span>
             </div>
           </div>
