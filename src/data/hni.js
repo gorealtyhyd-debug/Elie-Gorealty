@@ -83,25 +83,23 @@ export const promises = [
 export const steps = [
   {
     title: 'Share your interest',
-    text: 'Tell us whether you are considering a sale or exploring an acquisition.',
-    img: '/assets/img/gorealty-hyderabad-hni-pen-and-notebook.webp',
-    at: '60% 60%',
+    text: 'Tell us whether you are considering a sale or exploring a property to own.',
+    img: '/assets/img/gorealty-hyderabad-hni-handwritten-private-note.webp',
   },
   {
     title: 'Choose your time',
     text: 'Select a date and time for a private conversation, or ask to meet in person.',
-    img: '/assets/img/gorealty-hyderabad-hni-gold-watch-face.webp',
+    img: '/assets/img/gorealty-hyderabad-hni-veranda-chairs-by-the-pool.webp',
   },
   {
     title: 'We connect',
-    text: 'Our representative contacts you only within the window you authorised.',
-    img: '/assets/img/gorealty-hyderabad-investor-discussing-a-goal.webp',
-    at: '50% 40%',
+    text: 'Our expert property advisor contacts you only within the window you authorised.',
+    img: '/assets/img/gorealty-hyderabad-hni-phone-face-down-beside-tea.webp',
   },
   {
     title: 'A personal advisory',
     text: 'We understand your objectives and shape our approach around them.',
-    img: '/assets/img/gorealty-hyderabad-investor-handshake-on-a-purchase.webp',
+    img: '/assets/img/gorealty-hyderabad-hni-private-advisory-conversation-at-dusk.webp',
   },
 ];
 

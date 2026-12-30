@@ -158,12 +158,14 @@ export default function HniContent() {
             You decide when and how we connect. The process is simple, private and respectful of your schedule.
           </p>
         </div>
-        <ol className="hn-line">
+        <ol className="hn-moments">
           {steps.map((s) => (
             <li key={s.title}>
-              <Ring src={s.img} at={s.at} sizes="220px" />
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
+              <Img src={s.img} alt="" loading="lazy" sizes="(max-width: 760px) 100vw, (max-width: 940px) 50vw, 25vw" />
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
             </li>
           ))}
         </ol>
