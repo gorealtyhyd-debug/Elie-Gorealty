@@ -50,7 +50,7 @@ const same = (list) => list.map((x) => [x, x]);
 
 /**
  * The two private enquiries (owner, buyer) and the appointment. The enquiry only collects the property details; nothing
- * is sent until the visitor has chosen a time and given consent. The name is not asked and the email is optional; the mobile number is asked, and required, only for a phone
+ * is sent until the visitor has chosen a time and given consent. The name is not asked and the email is optional; the mobile number is required, except for a video
  * consultation. It then goes to the CRM (Privyr), and, unlike the other forms of the site, does not open WhatsApp.
  */
 export default function PrivateEnquiry() {
@@ -107,8 +107,13 @@ export default function PrivateEnquiry() {
   const e = kind && enquiries[kind];
   const given = kind ? e.fields.map((f) => [f.label, details[kind][f.label]?.trim()]).filter(([, v]) => v) : [];
   const time = timeText(minutes);
-  const byPhone = mode === modes[0];
-  const badPhone = byPhone && missing.includes(NUMBER);
+  const needPhone = mode !== modes[2];
+  const number = phone.trim() && `+${country.dial} ${nationalNumber(phone, country)}`;
+
+  const pickMode = (m) => {
+    setMode(m);
+    setMissing((x) => x.filter((y) => y !== NUMBER)); // it may be optional now
+  };
 
   const submit = async (ev) => {
     ev.preventDefault();
@@ -118,14 +123,13 @@ export default function PrivateEnquiry() {
     const need = [
       !day && 'a date',
       !kind && 'a sale or an acquisition',
-      byPhone && !phoneOk(phone, country) && NUMBER,
+      (needPhone || number) && !phoneOk(phone, country) && NUMBER,
       !f.email.validity.valid && 'a valid email',
       !f.consent.checked && 'your consent',
     ].filter(Boolean);
     setMissing(need);
     if (need[0] === NUMBER) f.phone.focus();
     if (need.length) return;
-    const number = byPhone ? `+${country.dial} ${nationalNumber(phone, country)}` : '';
     setStatus('sending');
     const ok = await sendLead(
       {
@@ -244,7 +248,7 @@ export default function PrivateEnquiry() {
               {dayLabel(day)}, {time}
               <br />
               {mode}
-              {byPhone && `, +${country.dial} ${nationalNumber(phone, country)}`}
+              {number && `, ${number}`}
             </p>
           </div>
         ) : (
@@ -272,26 +276,24 @@ export default function PrivateEnquiry() {
                   <p>Preferred time (India)</p>
                   <TimeWheel value={minutes} onChange={setMinutes} label="Preferred time, India" />
                 </div>
-                <Pills label="How we speak" options={same(modes)} value={mode} onChange={setMode} />
+                <Pills label="How we speak" options={same(modes)} value={mode} onChange={pickMode} />
               </div>
               <div>
                 {given.length > 0 && <p className="hn-sum">{given.map(([, v]) => v).join(', ')}</p>}
-                {byPhone && (
-                  <div className="hn-tel">
-                    <PhoneField
-                      id="hn-phone"
-                      label="Mobile number (required for a phone consultation)"
-                      value={phone}
-                      onChange={(v) => {
-                        setPhone(v);
-                        setMissing((m) => m.filter((x) => x !== NUMBER));
-                      }}
-                      country={country}
-                      onCountry={setCountry}
-                      bad={badPhone}
-                    />
-                  </div>
-                )}
+                <div className="hn-tel">
+                  <PhoneField
+                    id="hn-phone"
+                    label={`Mobile number (${needPhone ? 'required' : 'optional'})`}
+                    value={phone}
+                    onChange={(v) => {
+                      setPhone(v);
+                      setMissing((m) => m.filter((x) => x !== NUMBER));
+                    }}
+                    country={country}
+                    onCountry={setCountry}
+                    bad={missing.includes(NUMBER)}
+                  />
+                </div>
                 <div className="hn-fields">
                   <label className="wide">
                     Email (optional)
