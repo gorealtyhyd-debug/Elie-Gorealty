@@ -11,8 +11,6 @@ import {
   freeDays,
   gmailOk,
   nearestTime,
-  saveMeeting,
-  savedMeeting,
 } from '@/lib/booking';
 import { sendLead } from '@/lib/leads';
 import { INDIA, cityOf, clock, dateInIndia, longDate, minutesInIndia, visitorZone, weekday } from '@/lib/webinar';
@@ -55,11 +53,10 @@ function scrollHere() {
 
 /**
  * The booking section of HNI Connect. Every Enquire now on this page leads here instead of opening the popup.
- * The visitor picks a time, and may add what they are selling or looking for, a name, a number and a Gmail: all optional.
+ * The visitor picks a time, and may add what they are selling or looking for, a name and a number.
+ * The Gmail is required: the invite with the meeting link goes to it.
  * The Google script (apps-script/private-meeting) creates the Zoom or Google Meet link first; the lead then goes to the
- * CRM (Privyr) with that link and the time. Zoom is chosen at the start because it works without any contact detail.
- * Google Meet only lets invited guests in, so choosing it asks for a Gmail. Without a Gmail nobody can send the link, so
- * it is shown here and kept until the tab is closed.
+ * CRM (Privyr) with that link and the time. Zoom is chosen at the start; Google Meet is the other choice.
  */
 export default function PrivateMeeting() {
   const section = useRef(null);
@@ -114,15 +111,13 @@ export default function PrivateMeeting() {
     return () => removeEventListener('click', onClick, true);
   }, []);
 
-  /* the visitor's own country and time zone, and the meeting they booked earlier without a Gmail */
+  /* the visitor's own country and time zone */
   useEffect(() => {
     const z = visitorZone();
     const own = z && countryOfZone(z);
     /* eslint-disable react-hooks/set-state-in-effect -- only known in the browser */
     if (own) setCountry(own);
     if (own && own.iso !== 'IN') setZone(z);
-    const kept = savedMeeting();
-    if (kept) setDone(kept);
     /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
 
@@ -187,18 +182,17 @@ export default function PrivateMeeting() {
   const tellCrm = async (meeting) => {
     const at = when(slot, INDIA);
     const on = platformLabel(platform);
-    const shared = [name.trim() && 'Name', number && 'Mobile number', address && 'Gmail'].filter(Boolean).join(', ');
+    const shared = [name.trim() && 'Name', number && 'Mobile number', 'Gmail'].filter(Boolean).join(', ');
     const contact = number || address;
     const lead = [
       {
-        /* guests who share nothing are told apart by their meeting time */
-        name: name.trim() || `Private guest (${contact || at})`,
+        name: name.trim() || `Private guest (${contact})`,
         phone: number,
         email: address,
         interest: panel ? panel.short : 'Private meeting',
         message: meeting
           ? `Private meeting on ${on} booked for ${at} India time. Join: ${meeting.link}`
-          : `Tried to book a private meeting on ${on} for ${at} India time, but no link came back. Please check the calendar${contact ? ' and contact them' : ''}.`,
+          : `Tried to book a private meeting on ${on} for ${at} India time, but no link came back. Please check the calendar and contact them.`,
         form: 'HNI Connect: private meeting',
       },
       {
@@ -210,7 +204,7 @@ export default function PrivateMeeting() {
         ...(panel && Object.fromEntries(panel.fields.map((f) => [f.label, details[kind][f.label]?.trim()]))),
         'Wants To Meet In Person': inPerson ? 'Yes' : null,
         'Phone Country': number && country.name,
-        'Contact Shared': shared || 'None: the guest chose to stay private',
+        'Contact Shared': shared,
         'Contact Consent': number && 'Only about this enquiry, around the chosen time. No marketing.',
       },
     ];
@@ -224,7 +218,7 @@ export default function PrivateMeeting() {
     if (sending) return;
     const f = e.currentTarget;
     const wrong = {
-      email: address ? !gmailOk(address) : platform === 'meet',
+      email: !gmailOk(address),
       phone: number && !phoneOk(phone, country),
       consent: number && !agreed,
     };
@@ -248,7 +242,6 @@ export default function PrivateMeeting() {
     setSending(false);
     if (booked) {
       const meeting = { start: slot.getTime(), platform, link: r.link, ics: r.ics, address };
-      if (!address) saveMeeting(meeting);
       setDone(meeting);
       setTimeout(() => {
         scrollHere();
@@ -269,7 +262,6 @@ export default function PrivateMeeting() {
   };
 
   const again = () => {
-    saveMeeting(null);
     request.current = null;
     reported.current = false;
     setDone(null);
@@ -290,8 +282,8 @@ export default function PrivateMeeting() {
           <em>No enquiry form.</em>
         </h2>
         <p className="hn-sb">
-          Meet your dedicated expert advisor for {booking.minutes} minutes. If you prefer not to share your details,
-          connect with us on Zoom until you feel confident.
+          Meet your dedicated expert advisor for {booking.minutes} minutes. Your Gmail is all we need
+          to send the invite. Your name and number are up to you.
         </p>
       </div>
       <div className="pvb hn-meet">
@@ -444,11 +436,7 @@ export default function PrivateMeeting() {
                         type="radio"
                         name="hn-on"
                         checked={platform === v}
-                        onChange={() => {
-                          setPlatform(v);
-                          /* say at once that Google Meet needs the Gmail */
-                          if (!address) setBad(v === 'meet' ? 'email' : null);
-                        }}
+                        onChange={() => setPlatform(v)}
                       />
                       <span>{label}</span>
                     </label>
@@ -457,10 +445,10 @@ export default function PrivateMeeting() {
               </div>
               <div className="hn-c3">
                 <div className="hn-you">
-                  <h3>Your details, all optional</h3>
+                  <h3>Your details</h3>
                   <div className="hn-fields">
                     <label className="wide">
-                      Name
+                      Name (optional)
                       <input
                         name="name"
                         autoComplete="name"
@@ -473,7 +461,7 @@ export default function PrivateMeeting() {
                   <div className="hn-tel">
                     <PhoneField
                       id="hn-phone"
-                      label="Mobile number"
+                      label="Mobile number (optional)"
                       value={phone}
                       onChange={(v) => {
                         setPhone(v);
@@ -509,11 +497,12 @@ export default function PrivateMeeting() {
                   )}
                   <div className="hn-fields">
                     <label className="wide">
-                      Gmail
+                      Gmail (required)
                       <input
                         id="hn-email"
                         name="email"
                         type="email"
+                        required
                         autoComplete="email"
                         placeholder="yourname@gmail.com"
                         maxLength={80}
@@ -529,10 +518,10 @@ export default function PrivateMeeting() {
                   </div>
                   <p id="hn-email-note" aria-live="polite" className={bad === 'email' ? 'eqp-err' : 'hn-hint'}>
                     {bad !== 'email'
-                      ? 'With a Gmail we send you the invite. Without one, your link appears only here, so please save it.'
+                      ? 'We send your invite and meeting link to this address.'
                       : address
-                        ? 'Please enter a Gmail address, such as yourname@gmail.com, or leave it empty on Zoom.'
-                        : 'Google Meet needs your Gmail to let you in. To share nothing, choose Zoom.'}
+                        ? 'Please enter a Gmail address, such as yourname@gmail.com.'
+                        : 'Please enter your Gmail address so we can send your invite.'}
                   </p>
                 </div>
                 {problem && (
@@ -595,15 +584,7 @@ function Booked({ done, zone, copied, copy, again, lost, thanks }) {
             That is {when(slot, zone)} in {cityOf(zone)}.
           </span>
         )}
-        {done.address ? (
-          <>
-            The invite is on its way to <b>{done.address}</b>.
-          </>
-        ) : (
-          <>
-            <b>Please save your link now.</b> Without a Gmail we cannot send it to you.
-          </>
-        )}
+        The invite is on its way to <b>{done.address}</b>.
         <a className="hn-link" href={done.link} target="_blank" rel="noopener">
           {done.link}
         </a>

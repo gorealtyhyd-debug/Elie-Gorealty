@@ -21,24 +21,6 @@ export async function busyTimes() {
   }
 }
 
-const KEY = 'gr-private-meeting';
-
-/** A meeting booked without a Gmail exists only on this page, so the tab keeps it in case the page is loaded again. */
-export const saveMeeting = (m) => {
-  try {
-    if (m) sessionStorage.setItem(KEY, JSON.stringify(m));
-    else sessionStorage.removeItem(KEY);
-  } catch {}
-};
-export const savedMeeting = () => {
-  try {
-    const m = JSON.parse(sessionStorage.getItem(KEY));
-    return m && m.start + LENGTH > Date.now() ? m : null;
-  } catch {
-    return null;
-  }
-};
-
 /** The days and times of data/booking.js, without the taken ones. */
 export const freeDays = (taken) =>
   openDays(new Date(), booking)
@@ -53,7 +35,7 @@ export const nearestTime = (times, minutes) =>
   times.reduce((a, b) => (Math.abs(minutesInIndia(b) - minutes) < Math.abs(minutesInIndia(a) - minutes) ? b : a));
 
 /**
- * Creates the meeting (`email` may be empty on Zoom): { ok, link, ics } (ics: its id for the calendar file)
+ * Creates the meeting: { ok, link, ics } (ics: its id for the calendar file)
  * or { ok: false, error: taken | limit | invalid | failed }.
  * Sent as plain text, because the Google script cannot answer the browser's extra check for JSON requests.
  */

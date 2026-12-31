@@ -3,7 +3,9 @@ export const hniPath = '/elite-hni-ultrahni-private-client-advisory';
 export const hniTitle = 'Elite HNI & Ultra HNI Private Advisory Access';
 
 export const photos = {
-  hero: '/assets/img/gorealty-hyderabad-hni-grand-staircase-by-candlelight.webp',
+  hero: '/assets/img/gorealty-hyderabad-luxury-courtyard-villa-with-pool.webp',
+  /* the same photograph in navy, laid over its sides */
+  heroNavy: '/assets/img/gorealty-hyderabad-hni-courtyard-villa-in-navy-light.webp',
   paper: '/assets/img/gorealty-hyderabad-hni-ivory-paper.webp',
   pen: '/assets/img/gorealty-hyderabad-hni-fountain-pen-nib.webp',
   sale: '/assets/img/gorealty-hyderabad-hni-glass-residence-at-dusk.webp',
@@ -16,9 +18,15 @@ export const photos = {
 };
 
 export const principles = [
-  ['Private conversations', 'Every engagement begins with understanding your requirements, on your terms.'],
-  ['Curated opportunities', 'A few carefully chosen introductions, never a catalogue.'],
-  ['Personal attention', 'One relationship that understands your preferences from the first meeting to the last.'],
+  ['Preserve and grow wealth', 'Focused on wealth preservation, capital appreciation and long-term portfolio growth.'],
+  [
+    'Private and pre-launch access',
+    'Access to private listings, pre-launch releases and invitation-only opportunities.',
+  ],
+  [
+    'Buy and sell with insight',
+    'Buying and selling luxury residential assets, supported by market intelligence and valuation expertise.',
+  ],
 ];
 
 export const services = [

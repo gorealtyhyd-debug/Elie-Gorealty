@@ -12,6 +12,20 @@ const Ring = ({ src, at, sizes = '400px' }) => (
   </div>
 );
 
+/* Keeps words such as pre-launch on one line, with the straight hyphen of the text font: the heading font's is slanted. */
+const hyphens = (text) =>
+  text.split(/(\w+-\w+)/).map((w, i) =>
+    i % 2 ? (
+      <span className="hn-hy" key={i}>
+        {w.split('-')[0]}
+        <i>-</i>
+        {w.split('-')[1]}
+      </span>
+    ) : (
+      w
+    )
+  );
+
 const HOUSES = { sale: [photos.sale, '55% 50%'], acquire: [photos.acquire, '70% 50%'] };
 const House = ({ kind }) => <Ring src={HOUSES[kind][0]} at={HOUSES[kind][1]} sizes="300px" />;
 
@@ -41,19 +55,21 @@ export default function HniContent() {
         <Img
           className="hn-bg"
           src={photos.hero}
-          alt="Grand staircase at night with candles lit"
+          alt="Courtyard villa with an emerald pool at dusk"
           sizes="100vw"
           fetchPriority="high"
         />
+        <Img className="hn-bg hn-navy" src={photos.heroNavy} alt="" sizes="100vw" />
         <div className="hn-hd">
           <p className="hn-lb">{hniTitle}</p>
           <h1>
-            {'Luxury homes in Hyderabad, '}
-            <em>bought and sold privately.</em>
+            {'Luxury residential advisory '}
+            <em>for HNIs and UHNIs.</em>
           </h1>
           <p className="hn-sb">
-            Our private advisory helps HNI and ultra HNI families buy and sell luxury villas, penthouses and apartments of
-            ₹5 crore and above, through market intelligence, carefully matched introductions and complete discretion.
+            Our luxury real estate advisory in Hyderabad guides HNIs, UHNIs, family offices, NRIs and global investors to
+            exclusive villas, penthouses and residences through market intelligence, private introductions and complete
+            discretion.
           </p>
           <div className="hn-acts">
             <a className="hn-btn" href={TO.sale}>
@@ -74,16 +90,16 @@ export default function HniContent() {
             <div className="hn-pen" aria-hidden="true">
               <Img src={photos.pen} alt="" loading="lazy" sizes="(max-width: 1100px) min(100vw, 640px), 62vw" />
             </div>
-            <p className="hn-lb">Our philosophy</p>
+            <p className="hn-lb">Luxury real estate advisory</p>
             <h2>
-              {'Discretion is '}
-              <em>our priority.</em>
+              {'Advisory focused on '}
+              <em>your wealth.</em>
             </h2>
             <ul>
               {principles.map(([t, p]) => (
                 <li key={t}>
-                  <h3>{t}</h3>
-                  <p>{p}</p>
+                  <h3>{hyphens(t)}</h3>
+                  <p>{hyphens(p)}</p>
                 </li>
               ))}
             </ul>

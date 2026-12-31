@@ -1,8 +1,8 @@
 # Private meeting booking (HNI Connect)
 
 `Code.gs` runs in the GoRealty Google account and creates the Google Meet or Zoom meeting, the calendar event, the Gmail
-invite and the email to our inbox. A visitor on Zoom may leave the Gmail empty: they then get the link on the page only.
-Google Meet needs the Gmail. The website only calls the script. Never put the Zoom keys in this repository: it is
+invite and the email to our inbox. The website asks every visitor for a Gmail; the
+script itself still accepts a Zoom booking without one. The website only calls the script. Never put the Zoom keys in this repository: it is
 public.
 
 ## 1. Google (signed in as the account that owns the meetings)

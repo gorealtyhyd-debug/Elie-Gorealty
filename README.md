@@ -43,8 +43,8 @@ by itself when auto-tagging is on.
 ## Private meetings (HNI Connect)
 
 Every Enquire now on HNI Connect leads to the booking section of the page (`src/sections/hni/PrivateMeeting.jsx`), not to
-the popup: any free time, day or night (`src/data/booking.js`). Zoom is chosen at the start; Google Meet is the other choice. To close some hours, put an event in the GoRealty Google Calendar. Name, number, Gmail and property
-details are all optional; only Google Meet needs a Gmail. A Google script in the GoRealty account
+the popup: any free time, day or night (`src/data/booking.js`). Zoom is chosen at the start; Google Meet is the other choice. To close some hours, put an event in the GoRealty Google Calendar. The Gmail is required, because the
+invite goes to it; name, number and property details are optional. A Google script in the GoRealty account
 creates the meeting and sends the invite; the lead goes to Privyr with the meeting link. Setup:
 `apps-script/private-meeting/README.md`. The section needs `bookingUrl` in
 `src/data/site.js`.
