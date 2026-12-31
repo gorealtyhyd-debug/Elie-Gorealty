@@ -319,3 +319,5 @@ html,body{overflow-x:clip}
 @media print{.cbar{display:none}}
 /* each dropdown opens under its own button, not under the middle of the menu */
 .dd{position:relative}
+/* from one menu straight to the other: no fade, so the two are never seen together */
+.dd.swap .dd-panel{transition:none!important}

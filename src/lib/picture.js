@@ -3,6 +3,7 @@
  *   <name>.avif / <name>.webp       full size, at most 2000 px wide
  *   <name>-480w.* / <name>-960w.*   smaller copies for phones and tablets (always there)
  *   <name>-1440w.*                  for laptops, only for pictures wider than 1440 px
+ *   <name>-ultra-hd.*               pictures kept up to 3840 px wide; they also have a -1920w copy
  * Pages refer to a picture by its full-size WebP; these helpers list the rest so the browser picks the
  * smallest file that is sharp enough, in AVIF where it can show it and WebP otherwise.
  */
@@ -17,7 +18,9 @@ export const isResponsive = (src) => typeof src === 'string' && /^\/assets\/.+\.
  */
 export function srcSet(src, format = 'webp', fullWidth) {
   const base = src.replace(/\.webp$/, '');
-  const steps = fullWidth ? WIDTHS.filter((w) => w < fullWidth) : [480, 960];
+  const ultra = base.endsWith('-ultra-hd');
+  const widths = ultra ? [...WIDTHS, 1920] : WIDTHS;
+  const steps = fullWidth ? widths.filter((w) => w < fullWidth) : [480, 960];
   return [...steps.map((w) => `${base}-${w}w.${format} ${w}w`), `${base}.${format} ${fullWidth || 2000}w`].join(', ');
 }
 

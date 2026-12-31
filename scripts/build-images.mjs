@@ -10,6 +10,7 @@
  *   public/assets/...             what this script writes, next to where the page asks for it:
  *                                 <name>.avif and <name>.webp (full size, at most 2000 px wide) and
  *                                 <name>-480w and -960w (always) and -1440w (for larger pictures) in both formats.
+ *                                 A name ending in -ultra-hd keeps up to 3840 px and also gets -1920w.
  *   src/data/image-sizes.json     width and height of every picture (for the image sitemap and the page code).
  *
  * Pages refer to a picture by its full-size WebP (/assets/.../<name>.webp); the <Picture> component adds the
@@ -32,6 +33,10 @@ const CACHE = path.join(SRC, '.image-cache.json');
 
 export const WIDTHS = [480, 960, 1440];
 export const MAX = 2000;
+/** A picture whose name ends in -ultra-hd is kept up to 3840 px wide, with one more copy at 1920 px. */
+const ultra = (base) => /-ultra-hd$/.test(base);
+const maxFor = (base) => (ultra(base) ? 3840 : MAX);
+const widthsFor = (base) => (ultra(base) ? [...WIDTHS, 1920] : WIDTHS);
 const ALWAYS = 960;
 const RASTER = /\.(jpe?g|png|webp)$/i;
 
@@ -53,7 +58,7 @@ function quality(base) {
 
 const outputs = (base, full = 0) => [
   ...['avif', 'webp'].map((f) => `${base}.${f}`),
-  ...WIDTHS.filter((w) => w <= ALWAYS || w < full).flatMap((w) => ['avif', 'webp'].map((f) => `${base}-${w}w.${f}`)),
+  ...widthsFor(base).filter((w) => w <= ALWAYS || w < full).flatMap((w) => ['avif', 'webp'].map((f) => `${base}-${w}w.${f}`)),
 ];
 
 async function build(srcFile, base, q) {
@@ -61,13 +66,13 @@ async function build(srcFile, base, q) {
   const meta = await img.metadata();
   const srcW = meta.autoOrient?.width || meta.width;
   const srcH = meta.autoOrient?.height || meta.height;
-  const full = Math.min(srcW, MAX);
+  const full = Math.min(srcW, maxFor(base));
   const fullH = Math.round((srcH * full) / srcW);
   const abs = (p) => path.join(OUT, p);
   await mkdir(path.dirname(abs(base)), { recursive: true });
   for (const fmt of ['avif', 'webp']) {
     await img.clone().resize({ width: full, withoutEnlargement: true })[fmt](q[fmt]).toFile(abs(`${base}.${fmt}`));
-    for (const w of WIDTHS) {
+    for (const w of widthsFor(base)) {
       if (w < full) await img.clone().resize({ width: w })[fmt](q[fmt]).toFile(abs(`${base}-${w}w.${fmt}`));
       // The phone and tablet sizes always exist (a smaller picture is copied at its own size), so code in the
       // browser can list them without knowing each picture's size. The 1440 copy is made only when it is smaller.

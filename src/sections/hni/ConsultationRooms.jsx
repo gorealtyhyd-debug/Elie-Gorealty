@@ -1,24 +1,11 @@
-'use client';
-import { useState } from 'react';
-import Picture from '@/components/ui/Picture';
+import Img from '@/components/ui/Img';
 import { rooms } from '@/data/hni';
 
-/** Private consultation rooms. Laptops: point to a room, or press it, and it fills the section. Phones: three framed pictures. */
+/** Private consultation rooms: the message and the three rooms as tiles with leaf-shaped corners. */
 export default function ConsultationRooms({ meeting }) {
-  const [on, setOn] = useState(0);
   return (
-    <section className="hn hn-room dark" id="consultation-rooms" data-dark>
-      {rooms.map((r, i) => (
-        <Picture
-          key={r.title}
-          className={`hn-bg${on === i ? ' on' : ''}`}
-          src={r.img}
-          alt=""
-          loading="lazy"
-          sizes="100vw"
-        />
-      ))}
-      <div className="hn-hd">
+    <section className="hn hn-room cream" id="consultation-rooms">
+      <div className="hn-hd hn-leaf">
         <p className="hn-lb">Private consultation rooms</p>
         <h2>
           {'Important decisions deserve '}
@@ -31,35 +18,15 @@ export default function ConsultationRooms({ meeting }) {
           Request a meeting
         </a>
       </div>
-      <div className="hn-pick">
-        {rooms.map((r, i) => (
-          <button
-            key={r.title}
-            type="button"
-            aria-pressed={on === i}
-            onClick={() => setOn(i)}
-            onFocus={() => setOn(i)}
-            onPointerEnter={(e) => e.pointerType === 'mouse' && setOn(i)}
-          >
-            <Picture src={r.img} alt="" loading="lazy" sizes="100px" style={{ objectPosition: r.at }} />
-            <span>
-              <b>{r.title}</b>
-              {r.text}
-            </span>
-          </button>
-        ))}
-      </div>
-      <ul className="hn-walls">
-        {rooms.map((r) => (
-          <li key={r.title}>
-            <div className="hn-frame">
-              <Picture src={r.img} alt="" loading="lazy" sizes="100vw" style={{ objectPosition: r.at }} />
-            </div>
+      {rooms.map((r) => (
+        <figure key={r.key} className={`hn-leaf ${r.key}`}>
+          <Img src={r.img} alt={r.alt} loading="lazy" sizes="(max-width: 760px) 135vw, 60vw" />
+          <figcaption>
             <h3>{r.title}</h3>
             <p>{r.text}</p>
-          </li>
-        ))}
-      </ul>
+          </figcaption>
+        </figure>
+      ))}
     </section>
   );
 }

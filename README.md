@@ -87,6 +87,7 @@ public/
 
 The originals live in `media-src/` (same folders as `public/`). `npm run images` turns each one into responsive
 AVIF and WebP files in `public/`: the full size (up to 2000 px) plus 480, 960 and (for large pictures) 1440 px copies.
+A name ending in `-ultra-hd` keeps up to 3840 px and also gets a 1920 px copy.
 Pictures that have not changed are skipped, so it is quick to re-run. Pages always point at the full-size `.webp`;
 the `<Img>` / `<Picture>` components (`src/components/ui`) add the AVIF and the smaller sizes, so phones download
 small files and modern browsers get AVIF.

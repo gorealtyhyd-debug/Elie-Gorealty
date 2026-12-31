@@ -186,7 +186,7 @@ ul{list-style:none}
 .lhero .media{overflow:hidden}
 /* a photo in place of the film is darkened, so the small words over it stay easy to read */
 .lhero .media.still img{filter:brightness(.68)}
-@media (max-width:760px){.lhero .media.still img{object-position:45% 50%}}
+@media (max-width:760px){.lhero .media.still img{object-position:40% 50%}}
 .hmenu{position:absolute;left:0;top:calc(100% + 12px);z-index:5;min-width:250px;padding:8px;border-radius:18px;white-space:nowrap;background:rgba(12,22,40,.985);border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 60px -28px rgba(0,0,0,.7);text-align:left;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .4s var(--ease),visibility 0s .25s;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(201,168,119,.7) transparent}
 .hsel.open .hmenu{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .4s var(--ease)}
 .hsel.up .hmenu{top:auto;bottom:calc(100% + 12px)}

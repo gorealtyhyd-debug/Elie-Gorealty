@@ -110,24 +110,28 @@ export const steps = [
   },
 ];
 
+/* the GoRealty office; `key` places the tile and keeps the wall sign in view (site/hni.css) */
 export const rooms = [
   {
-    title: 'The library',
-    text: 'For quiet thought',
-    img: '/assets/img/gorealty-hyderabad-hni-meeting-library.webp',
-    at: '30% 50%',
+    key: 'boardroom',
+    title: 'The boardroom',
+    text: 'For your family and advisers',
+    img: '/assets/img/gorealty-hyderabad-hni-consultation-boardroom-ultra-hd.webp',
+    alt: 'GoRealty boardroom in Hyderabad with a long table for eight and the GoRealty sign on the wall',
   },
   {
-    title: 'The round table',
-    text: 'For a family',
-    img: '/assets/img/gorealty-hyderabad-hni-meeting-round-table.webp',
-    at: '50% 60%',
+    key: 'meeting-room',
+    title: 'The meeting room',
+    text: 'For a private conversation',
+    img: '/assets/img/gorealty-hyderabad-hni-consultation-meeting-room-ultra-hd.webp',
+    alt: 'GoRealty private meeting room in Hyderabad with a table for four, a screen and the GoRealty sign',
   },
   {
+    key: 'lounge',
     title: 'The lounge',
-    text: 'For an unhurried hour',
-    img: '/assets/img/gorealty-hyderabad-hni-meeting-lounge.webp',
-    at: '50% 60%',
+    text: 'For an unhurried first meeting',
+    img: '/assets/img/gorealty-hyderabad-hni-consultation-lounge-ultra-hd.webp',
+    alt: 'GoRealty lounge and reception in Hyderabad with red sofas and the GoRealty sign',
   },
 ];
 

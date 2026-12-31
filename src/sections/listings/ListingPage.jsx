@@ -11,7 +11,7 @@ import ShortlistBand from './ShortlistBand';
 /** Copy for the two listing pages. */
 export const LISTING_COPY = {
   apartments: {
-    photo: '/assets/img/gorealty-hyderabad-luxury-white-balcony-apartments.webp',
+    photo: '/assets/projects/msn-one/gallery/msn-one-apartments-neopolis-the-sky-park-on-top-of-the-towers.webp',
     crumb: 'Apartments',
     h1: (
       <>
