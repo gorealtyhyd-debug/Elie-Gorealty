@@ -128,7 +128,7 @@ export const projectMenu = [
   },
   {
     label: 'Commercial',
-    href: '#enquire',
+    href: '/commercial-property-advisory',
     img: '/assets/img/gorealty-hyderabad-luxury-glass-high-rise-towers-at-night.webp',
     icon: 'office',
   },

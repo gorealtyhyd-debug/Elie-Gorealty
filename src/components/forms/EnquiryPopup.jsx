@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { site } from '@/data/site';
-import { interests, nriInterest } from '@/data/home';
+import { commercialInterest, interests, nriInterest } from '@/data/home';
 import { country as byIso, countryOfZone } from '@/data/countries';
 import { whatsapp } from '@/lib/whatsapp';
 import { sendLead } from '@/lib/leads';
@@ -229,7 +229,7 @@ export default function EnquiryPopup() {
             <h2 className="eqp-h" id="eqp-title">
               Let&rsquo;s
               <br />
-              <i>talk</i> homes.
+              <i>talk</i> {project === commercialInterest ? 'offices' : 'homes'}.
             </h2>
             <p className="eqp-lead">
               Call <a href={`tel:${site.phone}`}>{site.phoneLabel}</a> or leave your details and we&rsquo;ll call you

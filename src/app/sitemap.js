@@ -25,6 +25,11 @@ const SOURCES = {
     'src/data/propertyAdvisory.js',
   ],
   '/investor-desk': ['src/app/(site)/investor-desk', 'src/sections/investor-desk', 'src/data/investorDesk.js'],
+  '/commercial-property-advisory': [
+    'src/app/(site)/commercial-property-advisory',
+    'src/sections/commercial',
+    'src/data/commercial.js',
+  ],
   '/elite-hni-ultrahni-private-client-advisory': ['src/app/(site)/elite-hni-ultrahni-private-client-advisory', 'src/sections/hni', 'src/data/hni.js'],
   '/about': ['src/app/(site)/about', 'src/sections/about', 'src/data/about.js'],
   '/faqs': ['src/app/(site)/faqs', 'src/data/faqs.js'],

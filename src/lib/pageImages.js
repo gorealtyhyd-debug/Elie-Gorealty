@@ -61,6 +61,7 @@ const STATIC_PAGES = {
   '/services': ['src/sections/services/ServicesContent.jsx'],
   '/property-advisory': ['src/sections/property-advisory/AdvisoryContent.jsx', 'src/data/propertyAdvisory.js'],
   '/investor-desk': ['src/sections/investor-desk/InvestorContent.jsx', 'src/data/investorDesk.js'],
+  '/commercial-property-advisory': ['src/data/commercial.js'],
   '/elite-hni-ultrahni-private-client-advisory': ['src/data/hni.js'],
   '/nri-connect': ['src/sections/nri/NriContent.jsx', 'src/data/nri.js'],
   '/about': ['src/sections/about/AboutContent.jsx', 'src/data/about.js'],

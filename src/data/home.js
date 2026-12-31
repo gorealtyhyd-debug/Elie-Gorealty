@@ -402,6 +402,9 @@ export const phases = [
 /** The choice that opens the Enquire now popup on "I'm an NRI" (used by the buttons on the NRI Connect page). */
 export const nriInterest = 'Investing from abroad (NRI)';
 
+/** The choice the popup opens with from the Commercial page, so the lead is easy to recognise in the CRM. */
+export const commercialInterest = 'Commercial office advisory';
+
 export const interests = [
   'Any premium project',
   'Prestige Clairemont',
