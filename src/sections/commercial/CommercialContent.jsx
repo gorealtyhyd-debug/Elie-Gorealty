@@ -75,6 +75,12 @@ function Hero() {
 function WhatWeDo() {
   return (
     <section className="cm-do w pad">
+      <div className="hc">
+        <h2>
+          {'What we do '}
+          <em>We advise. You decide.</em>
+        </h2>
+      </div>
       <ul>
         {promises.map((p, i) => (
           <li key={p.title}>
@@ -87,22 +93,15 @@ function WhatWeDo() {
               />
             </figure>
             <div className="b">
-              {i === 0 && (
-                <>
-                  <span className="k">What we do</span>
-                  <h2>
-                    {'We advise. '}
-                    <em>You decide.</em>
-                  </h2>
-                  <p className="big">
-                    An office shapes what you spend, who you can hire and how easily you grow. We help businesses weigh
-                    those choices with clear numbers and plain advice, from HITEC City to the Financial District and
-                    Kokapet.
-                  </p>
-                </>
-              )}
               <h3>{p.title}</h3>
               <p>{p.text}</p>
+              {i === 0 && (
+                <p className="big">
+                  An office shapes what you spend, who you can hire and how easily you grow. We help businesses weigh
+                  those choices with clear numbers and plain advice, from HITEC City to the Financial District and
+                  Kokapet.
+                </p>
+              )}
             </div>
           </li>
         ))}
