@@ -137,35 +137,30 @@ export const projectMenu = [
 export const serviceMenu = [
   {
     label: 'Property Advisory',
-    note: 'Buy a home to live in',
     href: '/property-advisory',
     img: '/assets/img/gorealty-hyderabad-property-advisory-couple-planning-a-home.webp',
     icon: 'home',
   },
   {
     label: 'Investor Desk',
-    note: 'Buy a property that earns',
     href: '/investor-desk',
     img: '/assets/img/gorealty-hyderabad-investor-meeting-above-new-york.webp',
     icon: 'calc',
   },
   {
     label: 'NRI Connect',
-    note: 'Buy a home from abroad',
     href: '/nri-connect',
     img: '/assets/img/gorealty-hyderabad-nri-couple-on-a-live-video-tour.webp',
     icon: 'globe',
   },
   {
     label: 'HNI Connect',
-    note: 'For homes above ₹5 crore',
     href: '/elite-hni-ultrahni-private-client-advisory',
     img: '/assets/img/gorealty-hyderabad-hni-glass-residence-at-dusk.webp',
     icon: 'briefcase',
   },
   {
     label: 'All services',
-    note: 'Everything we help with',
     href: '/services',
     img: '/assets/img/gorealty-hyderabad-luxury-residential-towers-at-dusk.webp',
     icon: 'services',

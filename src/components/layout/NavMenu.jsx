@@ -58,12 +58,8 @@ export default function NavMenu({ item, home, on, href }) {
       <div className="dd-panel">
         {menus[item.menu].map((p) => (
           <Link key={p.label} className="dd-row" href={home && p.home ? p.home : p.href} onClick={() => setOpen(false)}>
-            <Picture sizes="128px" src={p.img} alt="" loading="lazy" />
-            <b>
-              {p.label}
-              {p.note && <small>{p.note}</small>}
-            </b>
-            <i aria-hidden="true">→</i>
+            <Picture sizes="72px" src={p.img} alt="" loading="lazy" />
+            <b>{p.label}</b>
           </Link>
         ))}
       </div>

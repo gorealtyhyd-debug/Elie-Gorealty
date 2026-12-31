@@ -1205,16 +1205,16 @@
   }
 }
 
-/* closing */
+/* closing: only as tall as its words, with the same space above and below, over the top half of the photo */
 .hn-end {
-  align-content: end;
-  padding-bottom: 54px;
+  min-height: 0;
+  padding-block: 54px;
 }
 .hn-end .hn-bg {
-  object-position: 50% 55%;
+  object-position: 50% 0;
 }
 .hn-end::before {
-  background: linear-gradient(rgba(9, 16, 30, 0.1), rgba(9, 16, 30, 0.3) 35%, rgba(9, 16, 30, 0.95) 82%);
+  background: linear-gradient(rgba(9, 16, 30, 0.42), rgba(9, 16, 30, 0.6) 50%, rgba(9, 16, 30, 0.88));
 }
 .hn-end h2 {
   font-size: clamp(48px, min(6vw, calc(var(--fh) * 0.12)), 90px);
@@ -1446,10 +1446,7 @@
     padding: 24px 18px;
   }
   .hn-end {
-    padding: 310px 20px 60px;
-  }
-  .hn-end::before {
-    background: linear-gradient(rgba(9, 16, 30, 0.1), rgba(9, 16, 30, 0.3) 35%, rgba(9, 16, 30, 0.95) 70%);
+    padding: 54px 20px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

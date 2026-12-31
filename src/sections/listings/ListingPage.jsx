@@ -11,7 +11,7 @@ import ShortlistBand from './ShortlistBand';
 /** Copy for the two listing pages. */
 export const LISTING_COPY = {
   apartments: {
-    film: 'towers',
+    photo: '/assets/img/gorealty-hyderabad-luxury-high-rise-community-at-dusk.webp',
     crumb: 'Apartments',
     h1: (
       <>
@@ -32,15 +32,15 @@ export const LISTING_COPY = {
   },
 };
 
-/** Apartments or Villas: film hero with the search, the project cards and a call to action. */
+/** Apartments or Villas: photo or film hero with the search, the project cards and a call to action. */
 export default function ListingPage({ type }) {
   const c = LISTING_COPY[type];
   return (
     <PageShell variant="listing" active="projects">
       <ListingExplorer type={type}>
-        <div className="media" aria-hidden="true">
-          <Img src={poster(c.film)} alt="" fetchPriority="high" />
-          <Film film={c.film} />
+        <div className={c.photo ? 'media still' : 'media'} aria-hidden="true">
+          <Img src={c.photo || poster(c.film)} alt="" sizes="100vw" fetchPriority="high" />
+          {c.film && <Film film={c.film} />}
         </div>
         <nav className="crumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link> · <Link href="/#projects">Projects</Link> · <b>{c.crumb}</b>

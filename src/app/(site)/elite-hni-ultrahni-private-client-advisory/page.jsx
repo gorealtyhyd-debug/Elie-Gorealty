@@ -7,7 +7,7 @@ import HniContent from '@/sections/hni/HniContent';
 export const metadata = pageMeta({
   title: hniTitle,
   description:
-    'A private real estate advisory in Hyderabad for owners and buyers of exceptional residences, typically ₹5 crore and above. By appointment only.',
+    'Private advisory for HNI and ultra HNI families buying or selling luxury villas, penthouses and apartments of ₹5 crore and above in Hyderabad. By appointment only.',
   path: hniPath,
   keywords: [
     'HNI real estate advisory Hyderabad',

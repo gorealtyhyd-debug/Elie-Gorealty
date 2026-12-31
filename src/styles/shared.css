@@ -317,5 +317,5 @@ html,body{overflow-x:clip}
  .gft{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 }
 @media print{.cbar{display:none}}
-/* the line under a dropdown entry (Services) */
-.dd-row b small{display:block;margin-top:3px;font-family:var(--sans);font-weight:400;font-size:14px;line-height:1.35;color:var(--ink-mid)}
+/* each dropdown opens under its own button, not under the middle of the menu */
+.dd{position:relative}

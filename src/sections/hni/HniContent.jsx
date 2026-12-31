@@ -48,11 +48,12 @@ export default function HniContent() {
         <div className="hn-hd">
           <p className="hn-lb">{hniTitle}</p>
           <h1>
-            {'Exceptional properties. '}
-            <em>Exceptional discretion.</em>
+            {'Luxury homes in Hyderabad, '}
+            <em>bought and sold privately.</em>
           </h1>
           <p className="hn-sb">
-            A more private way to buy and sell extraordinary real estate, typically valued at ₹5 crore and above.
+            Our private advisory helps HNI and ultra HNI families buy and sell luxury villas, penthouses and apartments of
+            ₹5 crore and above, through market intelligence, carefully matched introductions and complete discretion.
           </p>
           <div className="hn-acts">
             <a className="hn-btn" href={TO.sale}>
@@ -120,6 +121,30 @@ export default function HniContent() {
         </div>
       </section>
 
+      <section className="hn hn-how cream" id="how-we-connect">
+        <div className="hn-hd">
+          <p className="hn-lb">How we connect</p>
+          <h2>
+            {'Not every conversation '}
+            <em>starts with a phone call.</em>
+          </h2>
+          <p className="hn-sb">
+            You decide when and how we connect. The process is simple, private and respectful of your schedule.
+          </p>
+        </div>
+        <ol className="hn-moments">
+          {steps.map((s) => (
+            <li key={s.title}>
+              <Img src={s.img} alt="" loading="lazy" sizes="(max-width: 760px) 100vw, (max-width: 940px) 50vw, 25vw" />
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="hn hn-promise dark" id="privacy" data-dark>
         <Img className="hn-bg" src={photos.door} alt="" loading="lazy" sizes="100vw" />
         <div className="hn-door" aria-hidden="true">
@@ -147,30 +172,6 @@ export default function HniContent() {
         </div>
       </section>
 
-      <section className="hn hn-how cream" id="how-we-connect">
-        <div className="hn-hd">
-          <p className="hn-lb">How we connect</p>
-          <h2>
-            {'Not every conversation '}
-            <em>starts with a phone call.</em>
-          </h2>
-          <p className="hn-sb">
-            You decide when and how we connect. The process is simple, private and respectful of your schedule.
-          </p>
-        </div>
-        <ol className="hn-moments">
-          {steps.map((s) => (
-            <li key={s.title}>
-              <Img src={s.img} alt="" loading="lazy" sizes="(max-width: 760px) 100vw, (max-width: 940px) 50vw, 25vw" />
-              <div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       <ConsultationRooms meeting={TO.meet} />
 
       <PrivateMeeting />
@@ -181,7 +182,7 @@ export default function HniContent() {
           src={photos.end}
           alt="Stone villa with a pool at dusk, its lights on"
           loading="lazy"
-          sizes="(max-width: 760px) 270vw, 100vw"
+          sizes="(max-width: 760px) 200vw, 100vw"
         />
         <div className="hn-hd">
           <p className="hn-lb">Our position</p>

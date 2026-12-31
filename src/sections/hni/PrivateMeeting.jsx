@@ -290,8 +290,8 @@ export default function PrivateMeeting() {
           <em>No enquiry form.</em>
         </h2>
         <p className="hn-sb">
-          Meet your dedicated expert advisor for {booking.minutes} minutes. If you prefer, stay anonymous on Zoom until
-          you feel confident.
+          Meet your dedicated expert advisor for {booking.minutes} minutes. If you prefer not to share your details,
+          connect with us on Zoom until you feel confident.
         </p>
       </div>
       <div className="pvb hn-meet">

@@ -131,9 +131,9 @@ export const team = [
   { name: 'Sunitha Rayudu', role: 'Expert Advisor', image: '/assets/img/gorealty-hyderabad-team-sunitha-rayudu.webp' },
   { name: 'S Pavan Kumar', role: 'IT & Operations', image: '/assets/img/gorealty-hyderabad-team-s-pavan-kumar.webp' },
   {
-    name: 'Pranay Gundaveni',
+    name: 'Pranay Chidraveni',
     role: 'IT & Operations',
-    image: '/assets/img/gorealty-hyderabad-team-pranay-gundaveni.webp',
+    image: '/assets/img/gorealty-hyderabad-team-pranay-chidraveni.webp',
   },
 ];
 
