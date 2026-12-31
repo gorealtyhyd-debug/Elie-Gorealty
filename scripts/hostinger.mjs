@@ -5,8 +5,10 @@
  *   - forwards the old site's addresses (src/data/redirects.mjs) with permanent 301 redirects,
  *   - sends http and bare-domain visits to https://www.<domain> (from NEXT_PUBLIC_SITE_URL),
  *   - shows 404.html for missing pages, and sets caching and compression.
+ * On Windows it also gives Next's preload files the names the browser asks for.
  */
-import { existsSync, renameSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
+import { existsSync, readdirSync, renameSync, rmSync, writeFileSync, copyFileSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
 import { redirects } from '../src/data/redirects.mjs';
 
 const OUT = 'out';
@@ -20,6 +22,17 @@ renameSync(OUT, DIST);
 // Next writes the not-found page as _not-found.html; Apache looks for 404.html
 if (!existsSync(`${DIST}/404.html`) && existsSync(`${DIST}/_not-found.html`))
   copyFileSync(`${DIST}/_not-found.html`, `${DIST}/404.html`);
+
+// The browser asks for about/__next.!X.about.__PAGE__.txt. A build made on Windows saves it as
+// about/__next.!X/about/__PAGE__.txt, so copy each one to the dotted name.
+for (const e of readdirSync(DIST, { recursive: true, withFileTypes: true })) {
+  if (!e.isFile() || !e.name.endsWith('.txt')) continue;
+  const file = join(e.parentPath, e.name);
+  const parts = relative(DIST, file).split(sep);
+  const at = parts.findIndex((p) => p.startsWith('__next.'));
+  if (at < 0 || at === parts.length - 1) continue;
+  copyFileSync(file, join(DIST, ...parts.slice(0, at), parts.slice(at).join('.')));
+}
 
 const host = (() => {
   try {
