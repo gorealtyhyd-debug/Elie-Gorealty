@@ -73,7 +73,14 @@ export default function FormSelect({ id, label, value, options, onChange, classN
         </svg>
       </button>
       {open && (
-        <ul id={`${id}-list`} role="listbox" aria-label={label} ref={list} className={`eqp-dl${up ? ' up' : ''}`}>
+        <ul
+          id={`${id}-list`}
+          role="listbox"
+          aria-label={label}
+          ref={list}
+          className={`eqp-dl${up ? ' up' : ''}`}
+          data-lenis-prevent
+        >
           {options.map((o, i) => (
             <li
               key={o.value}

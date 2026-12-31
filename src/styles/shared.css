@@ -65,7 +65,7 @@ html.eqp-lock{overflow:hidden}
 .eqp-ph>input{flex:1;min-width:0;border:0}
 .eqp-cc{display:flex;align-items:center;gap:7px;flex:none;border-radius:99px;padding:7px 11px 7px 7px;color:#15233d;font:400 15px/1 'Jost','Jost Extra',sans-serif;cursor:pointer;background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.4) 45%,rgba(255,255,255,.64));border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(21,35,61,.06),0 20px 40px -26px rgba(21,35,61,.5);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
 .eqp-cc:focus-visible,.eqp-mh button:focus-visible,.eqp-mg button:focus-visible,.eqp-vd button:focus-visible{outline:2px solid #a98b5d;outline-offset:2px}
-.eqp-flag{flex:none;display:block;width:20px;height:20px;border-radius:50%;background:url(/assets/brand/flags.webp) 0 0/320px 320px;box-shadow:0 0 0 1px rgba(21,35,61,.12)}
+.eqp-flag{flex:none;display:block;width:20px;height:20px;border-radius:50%;background:url(/assets/brand/country-flags.webp) 0 0/320px 320px;box-shadow:0 0 0 1px rgba(21,35,61,.12)}
 .eqp-cl{position:absolute;z-index:5;left:0;top:calc(100% + 8px);width:min(320px,100%);min-width:min(290px,100%);padding:8px;border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(21,35,61,.07),0 26px 50px -22px rgba(21,35,61,.55)}
 .eqp-cl.up{top:auto;bottom:calc(100% + 8px)}
 .eqp-cl input{padding:9px 12px;font-size:16px;border:0;border-radius:12px;background:rgba(21,35,61,.05)}
@@ -215,8 +215,6 @@ html.eqp-lock{overflow:hidden}
 .pvb-time.two .tw{height:214px}
 .pvb-there{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 4px 0}
 .pvb-there b{margin-left:auto;font-weight:500;white-space:nowrap}
-.pvb-near:not(:empty){padding:8px 4px 0;color:#c01f19}
-.pvb-near button{padding:0;border:0;background:none;color:#15233d;font:500 15px/1.4 'Jost','Jost Extra',sans-serif;text-decoration:underline;text-decoration-color:#c9a877;text-underline-offset:5px;cursor:pointer}
 /* the time wheel: three columns that scroll and stop on a row. Same letters as the calendar beside it, and the chosen row looks like the chosen day */
 .tw{position:relative;display:grid;grid-template-columns:repeat(3,1fr);height:210px;padding:0 10px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(21,35,61,.09);overflow:hidden;font:400 16px/42px 'Jost','Jost Extra',sans-serif;color:#15233d}
 .tw{font-variant-numeric:lining-nums}

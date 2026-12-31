@@ -181,6 +181,9 @@
   background: var(--brass-lt);
   color: var(--ink);
 }
+.hn-hd > .hn-btn {
+  margin-top: 34px;
+}
 .hn-btn:disabled {
   opacity: 0.6;
   cursor: default;
@@ -968,6 +971,11 @@
 .hn.hn-when em {
   color: #85602b;
 }
+/* an open list may hang over the next section */
+.hn-when:has(.eqp-cl, .eqp-dl) {
+  z-index: 2;
+  overflow: visible;
+}
 .hn-meet {
   width: 100%;
   max-width: 1440px;
@@ -1030,6 +1038,7 @@
   position: relative;
   height: clamp(300px, 37vw, 560px);
   overflow: hidden;
+  background: #e9dcc4;
 }
 .hn-ph img {
   position: absolute;
@@ -1039,9 +1048,9 @@
   object-fit: cover;
   clip-path: inset(0);
   transition:
-    clip-path 1.4s var(--ease),
-    opacity 1s,
-    transform 1.6s var(--ease);
+    clip-path 0.7s var(--ease),
+    opacity 0.45s,
+    transform 0.9s var(--ease);
 }
 /* on the pictures, not their box: a closed box counts as out of view, so it would never be told to open */
 .hn-ph.shut img {

@@ -35,6 +35,16 @@ export const nearestTime = (times, minutes) =>
   times.reduce((a, b) => (Math.abs(minutesInIndia(b) - minutes) < Math.abs(minutesInIndia(a) - minutes) ? b : a));
 
 /**
+ * The meeting for the day and time chosen: that time on that day, or on the next day it can still be booked
+ * (a time that has passed today is tomorrow's). So every time on the wheel can be chosen.
+ */
+export function meetingAt(days, date, minutes) {
+  const on = (d) => d.times.find((t) => minutesInIndia(t) === minutes);
+  const day = days.find((d) => d.date >= date && on(d)) || days.find(on);
+  return day ? on(day) : null;
+}
+
+/**
  * Creates the meeting: { ok, link, ics } (ics: its id for the calendar file)
  * or { ok: false, error: taken | limit | invalid | failed }.
  * Sent as plain text, because the Google script cannot answer the browser's extra check for JSON requests.

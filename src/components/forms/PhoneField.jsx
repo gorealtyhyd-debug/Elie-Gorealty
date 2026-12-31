@@ -46,9 +46,11 @@ export default function PhoneField({
 }) {
   const [open, setOpen] = useState(false);
   const [up, setUp] = useState(false);
+  const [maxH, setMaxH] = useState(240);
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(0);
   const box = useRef(null);
+  const panel = useRef(null);
   const list = useRef(null);
   const search = useRef(null);
   const input = useRef(null);
@@ -74,13 +76,33 @@ export default function PhoneField({
     return () => document.removeEventListener('pointerdown', away);
   }, [open]);
 
+  /* anywhere on the open list the wheel moves the countries, never the page behind */
+  useEffect(() => {
+    if (!open) return;
+    const el = panel.current;
+    const wheel = (e) => {
+      if (e.ctrlKey) return; // zooming
+      e.preventDefault();
+      e.stopPropagation();
+      list.current.scrollTop += e.deltaY * (e.deltaMode === 1 ? 20 : 1);
+    };
+    el.addEventListener('wheel', wheel, { passive: false });
+    return () => el.removeEventListener('wheel', wheel);
+  }, [open]);
+
   useEffect(() => {
     if (open) list.current?.children[active]?.scrollIntoView({ block: 'nearest' });
   }, [open, active]);
 
   const toggle = () => {
     const r = box.current.getBoundingClientRect();
-    setUp(innerHeight - r.bottom < 330 && r.top > 330);
+    /* the room between the header and the phone contact bar; the popup covers both */
+    const page = !box.current.closest('dialog');
+    const below = innerHeight - r.bottom - ((page && document.querySelector('.cbar')?.offsetHeight) || 0) - 20;
+    const above = r.top - (page ? 90 : 20);
+    const goUp = below < 310 && above > below;
+    setUp(goUp);
+    setMaxH(Math.max(132, Math.min(240, (goUp ? above : below) - 70)));
     setQuery('');
     setActive(countries.indexOf(country));
     setOpen(!open);
@@ -142,7 +164,7 @@ export default function PhoneField({
           aria-describedby={bad ? `${id}-err` : undefined}
         />
         {open && (
-          <div className={`eqp-cl${up ? ' up' : ''}`}>
+          <div className={`eqp-cl${up ? ' up' : ''}`} data-lenis-prevent ref={panel}>
             <input
               ref={search}
               type="text"
@@ -160,7 +182,7 @@ export default function PhoneField({
               }}
               onKeyDown={keys}
             />
-            <ul id={`${id}-list`} role="listbox" aria-label="Country code" ref={list}>
+            <ul id={`${id}-list`} role="listbox" aria-label="Country code" ref={list} style={{ maxHeight: maxH }}>
               {found.map((c, i) => (
                 <li
                   key={c.iso}

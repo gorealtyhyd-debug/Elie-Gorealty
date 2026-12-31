@@ -15,6 +15,12 @@ export function MonthCalendar({ days, date, onDate }) {
   const months = [...new Set(days.map((d) => d.date.slice(0, 7)))];
   const [month, setMonth] = useState(date?.slice(0, 7) || months[0]);
   const at = months.indexOf(month);
+  /* a new date from outside, such as the time wheel moving on to tomorrow, brings its month */
+  const [last, setLast] = useState(date);
+  if (date !== last) {
+    setLast(date);
+    if (date) setMonth(date.slice(0, 7));
+  }
 
   const [y, m] = month.split('-').map(Number);
   const blanks = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;

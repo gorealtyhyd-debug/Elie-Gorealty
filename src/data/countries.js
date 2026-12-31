@@ -3,7 +3,7 @@
  * Each row: ISO code, name, dialling code, shortest and longest mobile number (without the code), the digit people
  * put in front when dialling at home (dropped with the country code), and its time zones, main one first.
  * The first 12 are where most enquiries come from; the rest are in alphabetical order. The row number is also the
- * position of the flag in /assets/brand/flags.webp (16 per line), so keep the order when changing a row.
+ * position of the flag in /assets/brand/country-flags.webp (16 per line), so keep the order when changing a row.
  */
 // prettier-ignore
 const rows = [

@@ -10,6 +10,7 @@ import {
   calendarLinks,
   freeDays,
   gmailOk,
+  meetingAt,
   nearestTime,
 } from '@/lib/booking';
 import { sendLead } from '@/lib/leads';
@@ -84,6 +85,19 @@ export default function PrivateMeeting() {
   const [lost, setLost] = useState(false); // the meeting is booked, but the CRM did not take the details
   const [copied, setCopied] = useState(''); // 'yes', or 'no' when the browser refuses
 
+  /* the pictures here are fetched as soon as the page itself has loaded, so they are ready before the visitor arrives */
+  const [early, setEarly] = useState(false);
+  useEffect(() => {
+    const go = () => setEarly(true);
+    if (document.readyState === 'complete') {
+      const t = setTimeout(go, 0);
+      return () => clearTimeout(t);
+    }
+    addEventListener('load', go, { once: true });
+    return () => removeEventListener('load', go);
+  }, []);
+  const loading = early ? 'eager' : 'lazy';
+
   const load = useCallback(async () => {
     const free = freeDays(await busyTimes());
     setDays(free);
@@ -131,7 +145,7 @@ export default function PrivateMeeting() {
           io.unobserve(e.target);
           e.target.classList.remove('shut');
         }),
-      { threshold: 0.15 }
+      { rootMargin: '0px 0px 10% 0px' } // just before it shows
     );
     form.current?.querySelectorAll('.hn-ph, .hn-cs').forEach((el) => {
       if (el.getBoundingClientRect().top < innerHeight) return;
@@ -164,10 +178,8 @@ export default function PrivateMeeting() {
     }
   };
 
-  const times = days?.find((d) => d.date === date)?.times || [];
-  /* null when the time on the wheel is taken or too soon */
-  const slot = times.find((t) => minutesInIndia(t) === time) || null;
-  const near = !slot && times.length > 0 && nearestTime(times, time);
+  /* null only while the times load, or when nothing at all is open */
+  const slot = days ? meetingAt(days, date, time) : null;
   const place = zone && countryOfZone(zone);
   const panel = kind && enquiries[kind];
   const address = email.trim().toLowerCase();
@@ -175,6 +187,13 @@ export default function PrivateMeeting() {
   const fix = (field) => setBad((b) => (b === field ? null : b));
   const pickTime = (t) => {
     setTime(t);
+    setProblem(null);
+  };
+  /* the day chosen always stays: a time that is over on it moves to the closest one */
+  const pickDate = (d) => {
+    const { times } = days.find((x) => x.date === d);
+    if (!times.some((t) => minutesInIndia(t) === time)) setTime(minutesInIndia(nearestTime(times, time)));
+    setDate(d);
     setProblem(null);
   };
 
@@ -228,10 +247,7 @@ export default function PrivateMeeting() {
       f.querySelector(`#hn-${first}`).focus();
       return;
     }
-    if (!slot) {
-      f.querySelector('.pvb-near button')?.focus();
-      return;
-    }
+    if (!slot) return;
     const key = [address, slot.getTime(), platform].join();
     if (request.current?.key !== key) request.current = { key, id: newId() };
     setBad(null);
@@ -275,7 +291,7 @@ export default function PrivateMeeting() {
 
   return (
     <section className="hn hn-when" id="appointment" ref={section}>
-      <Picture className="hn-bg" src={photos.paper} alt="" loading="lazy" sizes="(max-width: 760px) 300vw, 100vw" />
+      <Picture className="hn-bg" src={photos.paper} alt="" loading={loading} sizes="(max-width: 760px) 300vw, 100vw" />
       <div className="hn-hd">
         <h2>
           {'Real answers. '}
@@ -345,14 +361,14 @@ export default function PrivateMeeting() {
               </div>
               {/* the letter, until a choice brings its own photograph */}
               <div className="hn-ph" aria-hidden="true">
-                <Picture src={photos.note} alt="" loading="lazy" sizes={HALF} />
+                <Picture src={photos.note} alt="" loading={loading} sizes={HALF} />
                 {KINDS.map((k) => (
                   <Picture
                     key={k}
                     className={kind === k ? 'on' : undefined}
                     src={enquiries[k].img}
                     alt=""
-                    loading="lazy"
+                    loading={loading}
                     sizes={HALF}
                   />
                 ))}
@@ -370,11 +386,8 @@ export default function PrivateMeeting() {
               {days?.length ? (
                 <MonthCalendar
                   days={days}
-                  date={date}
-                  onDate={(d) => {
-                    setDate(d);
-                    setProblem(null);
-                  }}
+                  date={slot ? dateInIndia(slot) : date}
+                  onDate={pickDate}
                 />
               ) : days ? (
                 <p className="pvb-wait">
@@ -416,16 +429,6 @@ export default function PrivateMeeting() {
                         )}
                       </div>
                     )}
-                    <div className="pvb-near" role="status">
-                      {near && (
-                        <>
-                          This time is not free.{' '}
-                          <button type="button" onClick={() => pickTime(minutesInIndia(near))}>
-                            Choose {clock(near, INDIA)}
-                          </button>
-                        </>
-                      )}
-                    </div>
                   </div>
                 )}
                 <fieldset className={`eqp-sg pvb-on ${platform}`}>
@@ -536,7 +539,7 @@ export default function PrivateMeeting() {
                 )}
                 <div className="pvb-bar">
                   <p>
-                    {slot ? when(slot, INDIA) : 'Choose a free time'}
+                    {slot ? when(slot, INDIA) : 'Choose a time'}
                     <small>
                       {booking.minutes} minutes on {platformLabel(platform)}, India time
                     </small>

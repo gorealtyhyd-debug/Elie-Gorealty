@@ -13,8 +13,8 @@ export const booking = {
   special: {},
   /** Dates can be booked until the end of the month this many months from now */
   monthsAhead: 6,
-  /** A time can be picked until this many hours before it starts */
-  noticeHours: 6,
+  /** A time can be picked until this many hours before it starts; the Google script needs more than one hour */
+  noticeHours: 1.25,
   /** The time the wheel shows first */
   first: '11:00',
   title: 'Private meeting with GoRealty',
