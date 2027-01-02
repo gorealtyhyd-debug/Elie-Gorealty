@@ -65,6 +65,7 @@ const STATIC_PAGES = {
   '/elite-hni-ultrahni-private-client-advisory': ['src/data/hni.js'],
   '/nri-connect': ['src/sections/nri/NriContent.jsx', 'src/data/nri.js'],
   '/about': ['src/sections/about/AboutContent.jsx', 'src/data/about.js'],
+  '/contact-us': ['src/sections/contact/ContactContent.jsx'],
   '/faqs': ['src/app/(site)/faqs/page.jsx', 'src/data/faqs.js'],
   '/blogs': ['src/sections/blogs/BlogsContent.jsx'],
   '/projects/eka-one': ['src/app/(site)/projects/eka-one/page.jsx'],

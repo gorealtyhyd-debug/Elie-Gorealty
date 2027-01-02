@@ -71,6 +71,7 @@ const mainPages = () => `## Main pages
 - [HNI Connect](${absolute('/elite-hni-ultrahni-private-client-advisory')}): private advisory for owners and buyers of homes typically above ₹5 crore, by appointment only
 - [NRI Connect](${absolute('/nri-connect')}): end-to-end help for buyers living abroad: video tours, documentation, Power of Attorney and webinars
 - [About GoRealty](${absolute('/about')}): the team and its four promises
+- [Contact Us](${absolute('/contact-us')}): phone numbers, email, WhatsApp, a call back form and the offices in Hyderabad, Bangalore and the USA
 - [FAQs](${absolute('/faqs')}): buying, selling, RERA, legal, loans, taxes and GST, NRI investment, Vastu
 - [Property in Hyderabad](${absolute('/hyderabad')}): every list below, by area, size, budget and builder
 - [Blogs](${absolute('/blogs')}): articles on buying property in Hyderabad

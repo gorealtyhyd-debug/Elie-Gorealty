@@ -89,17 +89,18 @@ export const seo = {
 };
 
 /* Main menu. `id` marks the active item; `home` hrefs are used on the home page itself (in-page anchors). `menu` names
-   the dropdown in `menus` below. */
+   the dropdown in `menus` below, and `ids` the pages inside it that mark the item too. */
 export const nav = [
   { id: 'home', label: 'Home', href: '/', home: '#top' },
   { id: 'projects', label: 'Projects', href: '/apartments', home: '#projects', menu: 'projects' },
   { id: 'services', label: 'Services', href: '/services', menu: 'services' },
-  { id: 'faqs', label: 'FAQs', href: '/faqs' },
-  { id: 'about', label: 'About', href: '/about' },
-  { id: 'blogs', label: 'Blogs', href: '/blogs' },
   { id: 'hni', label: 'HNI Connect', href: '/elite-hni-ultrahni-private-client-advisory', icon: 'briefcase' },
   { id: 'nri', label: 'NRI Connect', href: '/nri-connect', icon: 'globe' },
+  { id: 'more', label: 'More', menu: 'more', ids: ['faqs', 'blogs', 'about', 'contact'] },
 ];
+
+/** Is this menu item the page being shown, or the dropdown that holds it? */
+export const isActive = (item, active) => item.id === active || Boolean(item.ids?.includes(active));
 
 export const projectMenu = [
   {
@@ -167,8 +168,35 @@ export const serviceMenu = [
   },
 ];
 
+export const moreMenu = [
+  {
+    label: 'FAQs',
+    href: '/faqs',
+    img: '/assets/img/gorealty-hyderabad-commercial-advisor-talking.webp',
+    icon: 'faq',
+  },
+  {
+    label: 'Blogs',
+    href: '/blogs',
+    img: '/assets/img/gorealty-hyderabad-commercial-business-newspaper.webp',
+    icon: 'blog',
+  },
+  {
+    label: 'About Us',
+    href: '/about',
+    img: '/assets/img/gorealty-hyderabad-hni-consultation-boardroom-ultra-hd.webp',
+    icon: 'about',
+  },
+  {
+    label: 'Contact Us',
+    href: '/contact-us',
+    img: '/assets/img/gorealty-hyderabad-hni-consultation-lounge-ultra-hd.webp',
+    icon: 'phone',
+  },
+];
+
 /* The dropdowns of the header and the phone menu. */
-export const menus = { projects: projectMenu, services: serviceMenu };
+export const menus = { projects: projectMenu, services: serviceMenu, more: moreMenu };
 
 export const footerLinks = [
   {

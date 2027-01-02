@@ -2,18 +2,16 @@
 import Link from 'next/link';
 import { Fragment, useEffect, useState } from 'react';
 import Icon from '@/components/ui/Icon';
-import { menus, nav, site } from '@/data/site';
+import { isActive, menus, nav, site } from '@/data/site';
 import Picture from '@/components/ui/Picture';
 
 const ROWS = [
   { id: 'home', label: 'Home', href: '/', home: '#top', icon: 'home' },
   { id: 'projects', label: 'Projects', icon: 'grid', menu: 'projects' },
   { id: 'services', label: 'Services', icon: 'services', menu: 'services' },
-  { id: 'faqs', label: 'FAQs', href: '/faqs', icon: 'faq' },
-  { id: 'about', label: 'About us', href: '/about', icon: 'about' },
-  { id: 'blogs', label: 'Blogs', href: '/blogs', icon: 'blog' },
   nav.find((n) => n.id === 'hni'),
   nav.find((n) => n.id === 'nri'),
+  { ...nav.find((n) => n.id === 'more'), icon: 'more' },
 ];
 
 /** Full-screen menu for phones and tablets. */
@@ -29,7 +27,7 @@ export default function MobileMenu({ open, onClose, home = false, active }) {
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, [open, onClose]);
-  /* Projects and Services are closed each time the menu opens */
+  /* the groups (Projects, Services, More) are closed each time the menu opens */
   const [wasOpen, setWasOpen] = useState(open);
   if (open !== wasOpen) {
     setWasOpen(open);
@@ -54,7 +52,7 @@ export default function MobileMenu({ open, onClose, home = false, active }) {
           r.menu ? (
             <Fragment key={r.id}>
               <button
-                className={`mn-row mn-pj${active === r.id ? ' on' : ''}`}
+                className={`mn-row mn-pj${isActive(r, active) ? ' on' : ''}`}
                 type="button"
                 aria-expanded={subs === r.id}
                 aria-controls={`mnSubs-${r.id}`}
