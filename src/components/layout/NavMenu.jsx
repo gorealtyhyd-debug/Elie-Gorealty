@@ -7,11 +7,12 @@ import { menus } from '@/data/site';
 /* The menu that is open now, as its function that closes it at once: only one is ever open. */
 let closeCurrent = null;
 
-/** A main menu item with a dropdown (Projects, Services). Opens on hover, click or focus; closes on Escape or a click outside.
+/** A main menu item with a dropdown (Projects, Services, More). Opens on hover, click or focus; closes on Escape or a click outside.
  * Going from one menu straight to another swaps them at once, with no fade (class "swap"). */
 export default function NavMenu({ item, home, on, href }) {
   const ref = useRef(null);
   const timer = useRef(0);
+  const hovered = useRef(false); // opened by hovering: the first click then keeps it open
   const [open, setOpen] = useState(false);
   const [swap, setSwap] = useState(false);
   const closeNow = useCallback(() => {
@@ -54,8 +55,16 @@ export default function NavMenu({ item, home, on, href }) {
   const hover = (v) => {
     if (!matchMedia('(hover: hover)').matches) return;
     clearTimeout(timer.current);
-    if (v) show();
+    if (v) {
+      if (!open) hovered.current = true;
+      show();
+    }
     else timer.current = setTimeout(hide, 120);
+  };
+  const click = () => {
+    if (open && !hovered.current) return hide();
+    hovered.current = false;
+    show();
   };
   const label = (
     <>
@@ -77,7 +86,7 @@ export default function NavMenu({ item, home, on, href }) {
           {label}
         </a>
       ) : (
-        <button type="button" {...button} onClick={() => (open ? hide() : show())}>
+        <button type="button" {...button} onClick={click}>
           {label}
         </button>
       )}

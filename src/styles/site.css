@@ -24,6 +24,7 @@
 @import './site/commercial.css' layer(components);
 @import './site/hni.css' layer(components);
 @import './site/blogs.css' layer(components);
+@import './site/contact.css' layer(components);
 @import './site/footer.css' layer(components);
 @import './shared.css' layer(components);
 
