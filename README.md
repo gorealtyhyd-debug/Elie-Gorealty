@@ -81,6 +81,7 @@ public/
   assets/projects/<project>/   gallery/, floor-plans/, master-plan/, walkthrough/
   assets/builders/             builder logos
   walkthrough/                 the 3D walkthrough engine (loaded only when someone opens it)
+                               home3d-villa.js + villa-kit/ build the villa interiors; licences in villa-kit/CREDITS.txt
 ```
 
 ## Pictures (AVIF + WebP, SEO names)
