@@ -104,6 +104,11 @@ import p_vaishnaoi_southwoods from './vaishnaoi-southwoods';
 import p_siaa_by_hallmark_yula from './siaa-by-hallmark-yula';
 import p_globus_vantara from './globus-vantara';
 import p_eloria_by_myra from './eloria-by-myra';
+import p_subishi_breeze from './subishi-breeze';
+import p_subishi_serenity from './subishi-serenity';
+import p_subishi_sierra from './subishi-sierra';
+import p_subishi_forest_edge from './subishi-forest-edge';
+import p_subishi_nirvana from './subishi-nirvana';
 
 export const projects = [
   p_alekhya_rise,
@@ -210,6 +215,11 @@ export const projects = [
   p_siaa_by_hallmark_yula,
   p_globus_vantara,
   p_eloria_by_myra,
+  p_subishi_breeze,
+  p_subishi_serenity,
+  p_subishi_sierra,
+  p_subishi_forest_edge,
+  p_subishi_nirvana,
 ];
 
 /* Every project gets a location section with a live map (see lib/projectLocation). */

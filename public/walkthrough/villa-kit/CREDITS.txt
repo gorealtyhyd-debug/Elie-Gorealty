@@ -1,0 +1,16 @@
+Villa walkthrough kit: sources and licences
+
+Furniture, lamps, mirrors, vases, cushions and wall art
+  Amazon Berkeley Objects (ABO) dataset, (c) Amazon.com.
+  Credit: Amazon.com for the models; the ABO dataset authors (Collins et al., CVPR 2022) for the dataset.
+  Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  Dataset: https://amazon-berkeley-objects.s3.amazonaws.com/index.html
+  Copied from https://huggingface.co/datasets/codepawl/abo-glb
+  Changes: simplified to fewer triangles, textures resized and in some cases recoloured,
+  repacked into villa-kit.bin.
+
+Wood floor and veneer textures
+  Poly Haven, https://polyhaven.com, CC0.
+
+Marble textures
+  Made for this site.
