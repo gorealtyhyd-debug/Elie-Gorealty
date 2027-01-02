@@ -25,8 +25,8 @@ export default function ContactContent() {
       <section className="ct-hero" data-dark="">
         <div className="bg">
           <Img
-            src="/assets/img/gorealty-hyderabad-investor-advisors-on-a-call.webp"
-            alt=""
+            src="/assets/img/gorealty-hyderabad-hni-consultation-lounge-ultra-hd.webp"
+            alt="The GoRealty office lounge in Nanakramguda, with the GoRealty logo on the wall"
             fetchPriority="high"
             sizes="100vw"
           />
@@ -39,11 +39,11 @@ export default function ContactContent() {
             {' · Contact Us'}
           </nav>
           <h1>
-            {'Contact us. '}
-            <em>Let’s talk homes.</em>
+            {'Come in, '}
+            <em>sit with us.</em>
           </h1>
           <p className="lead">
-            Call, message or visit us. An advisor will answer your questions and help you plan a site visit.
+            This is our office in Nanakramguda. Call first, or come by, and we will plan your site visit together.
           </p>
           <div className="acts">
             <a className="btn" href="#call-back">
