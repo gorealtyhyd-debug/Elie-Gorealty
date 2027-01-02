@@ -34,6 +34,7 @@ const PATHS = {
   play: ['M8 5l11 7-11 7z'],
   photos: ['M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4'],
   plans: ['M4 4h16v16H4zM4 11h7V4M11 20v-5M15 11h5M15 11v4'],
+  clock: ['M12 7v5l3.5 2'],
 };
 const EXTRA = {
   grid: (
@@ -46,6 +47,14 @@ const EXTRA = {
   ),
   briefcase: <rect x="3.5" y="7.5" width="17" height="12" rx="2" />,
   globe: <circle cx="12" cy="12" r="8.6" />,
+  clock: <circle cx="12" cy="12" r="8.5" />,
+  more: (
+    <>
+      <circle cx="5.5" cy="12" r="1.2" />
+      <circle cx="12" cy="12" r="1.2" />
+      <circle cx="18.5" cy="12" r="1.2" />
+    </>
+  ),
   faq: <circle cx="12" cy="12" r="8.5" />,
   about: <circle cx="12" cy="8" r="3.6" />,
   launch: <circle cx="12" cy="10" r="1.6" />,

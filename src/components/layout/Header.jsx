@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { nav, site } from '@/data/site';
+import { isActive, nav, site } from '@/data/site';
 import NavMenu from './NavMenu';
 import Icon from '@/components/ui/Icon';
 import Picture from '@/components/ui/Picture';
@@ -64,7 +64,7 @@ export default function Header({ home = false, active, onOpenMenu }) {
     });
     return () => io.disconnect();
   }, [home]);
-  const isOn = (item) => (home ? item.home === '#' + inView : active === item.id);
+  const isOn = (item) => (home ? Boolean(item.home) && item.home === '#' + inView : isActive(item, active));
 
   return (
     <header className={home ? 'hdr' : 'hdr lt'} id="hdr" ref={ref}>
