@@ -88,4 +88,9 @@ export const planLoaders = {
   'elegant-celosia': () => import('./elegant-celosia'),
   'preston-amari': () => import('./preston-amari'),
   'aditi-urban-ville': () => import('./aditi-urban-ville'),
+  'subishi-breeze': () => import('./subishi-breeze'),
+  'subishi-serenity': () => import('./subishi-serenity'),
+  'subishi-sierra': () => import('./subishi-sierra'),
+  'subishi-forest-edge': () => import('./subishi-forest-edge'),
+  'subishi-nirvana': () => import('./subishi-nirvana'),
 };
