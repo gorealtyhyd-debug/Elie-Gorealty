@@ -22,8 +22,18 @@ const ways = [
 export default function ContactContent() {
   return (
     <div className="ct">
-      <section className="ct-hero w">
-        <div className="tx">
+      <section className="ct-hero" data-dark="">
+        <div className="bg">
+          <Img
+            src="/assets/img/gorealty-hyderabad-investor-advisors-on-a-call.webp"
+            alt=""
+            fetchPriority="high"
+            sizes="100vw"
+          />
+        </div>
+        <i className="tint" />
+        <i className="shade" />
+        <div className="w">
           <nav className="crumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             {' · Contact Us'}
@@ -44,14 +54,6 @@ export default function ContactContent() {
             </a>
           </div>
         </div>
-        <figure>
-          <Img
-            src="/assets/img/gorealty-hyderabad-hni-consultation-lounge-ultra-hd.webp"
-            alt="The GoRealty office lounge, with the GoRealty logo on the wall"
-            fetchPriority="high"
-            sizes="(max-width: 900px) 100vw, 52vw"
-          />
-        </figure>
       </section>
 
       <section className="w" aria-label="Ways to reach us">

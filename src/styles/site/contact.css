@@ -11,21 +11,24 @@
 .ct p{color:var(--ink-mid);text-wrap:pretty}
 .ct svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 
-/* hero: words beside our office */
-.ct-hero{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:clamp(30px,5vw,84px);padding-top:clamp(104px,14svh,132px)}
-.ct-hero .crumb{font-size:14px;color:var(--ink-mid)}
+/* hero: a photograph with the same navy grading as the Commercial page, words on the left */
+.ct-hero{--gold:#E6CB97;position:relative;isolation:isolate;display:flex;align-items:center;min-height:min(92svh,860px);overflow:hidden;background:var(--ink-deep);color:var(--paper)}
+.ct-hero .bg{position:absolute;inset:0;z-index:-3}
+.ct-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ct-hero .tint{position:absolute;inset:0;z-index:-2;background:#1B3566;mix-blend-mode:color;-webkit-mask-image:linear-gradient(90deg,#000 40%,rgba(0,0,0,.45));mask-image:linear-gradient(90deg,#000 40%,rgba(0,0,0,.45))}
+.ct-hero .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(12,22,40,.92),rgba(12,22,40,.74) 34%,rgba(12,22,40,.14) 66%,rgba(12,22,40,.3)),linear-gradient(rgba(12,22,40,.5),transparent 24% 70%,rgba(12,22,40,.55))}
+.ct-hero .w{padding-block:clamp(104px,15svh,140px) clamp(40px,7svh,72px)}
+.ct-hero .crumb{font-size:14px;color:rgba(251,248,242,.9)}
 .ct-hero .crumb a:hover{color:var(--gold)}
-.ct-hero h1{margin-top:14px;font-size:clamp(46px,min(6.2vw,12svh),100px);line-height:.96}
-.ct-hero .lead{max-width:36ch;margin-top:clamp(14px,2.6svh,26px);font-size:clamp(18px,1.4vw,20px)}
+.ct-hero h1{margin-top:14px;font-size:clamp(46px,min(7vw,13.4svh),112px);line-height:.95}
+.ct .ct-hero .lead{max-width:36ch;margin-top:clamp(14px,2.6svh,26px);font-size:clamp(18px,1.5vw,21px);color:rgba(251,248,242,.94)}
 .ct-hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:clamp(20px,3.6svh,36px)}
-.ct-hero .btn{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:99px;background:var(--ink);color:var(--paper);letter-spacing:.03em;white-space:nowrap;transition:background .3s}
-.ct-hero .btn:hover{background:#26385c}
+.ct-hero .btn{display:inline-flex;align-items:center;height:52px;padding:0 28px;border-radius:99px;background:var(--paper);color:var(--ink);letter-spacing:.03em;white-space:nowrap;transition:background .3s}
+.ct-hero .btn:hover{background:#fff}
 .ct-hero .tel{padding-bottom:2px;border-bottom:1px solid currentColor;white-space:nowrap}
-.ct-hero figure{height:clamp(380px,64svh,620px);border-radius:clamp(90px,12vw,190px) 14px clamp(90px,12vw,190px) 14px;overflow:hidden}
-.ct-hero img{width:100%;height:100%;object-fit:cover}
 
 /* call, WhatsApp, email, hours */
-.ct-ways{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 28px;margin-top:clamp(28px,5svh,56px);padding:clamp(18px,2.6svh,28px) 0;border-block:1px solid var(--line)}
+.ct-ways{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:10px 28px;padding:clamp(18px,3.4svh,34px) 0;border-bottom:1px solid var(--line)}
 .ct-ways a,.ct-ways div{display:flex;align-items:center;gap:14px;min-height:48px}
 .ct-ways svg.i{color:var(--gold)}
 .ct-ways small{display:block;font-size:14px;line-height:1.3;color:var(--ink-mid)}
@@ -65,8 +68,10 @@
 
 @media (max-width:1100px){.ct-ways{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:900px){
-  .ct-hero,.ct-call,.ct-og{grid-template-columns:minmax(0,1fr)}
-  .ct-hero figure{height:clamp(260px,40svh,420px);border-radius:80px 14px 80px 14px}
+  .ct-call,.ct-og{grid-template-columns:minmax(0,1fr)}
+  .ct-hero{align-items:flex-end;min-height:min(86svh,760px)}
+  .ct-hero .tint{-webkit-mask-image:none;mask-image:none;opacity:.7}
+  .ct-hero .shade{background:linear-gradient(rgba(12,22,40,.5),rgba(12,22,40,.12) 26%,rgba(12,22,40,.8) 62%,rgba(12,22,40,.94))}
   .ct-map{order:0;position:static;height:clamp(280px,44svh,400px);border-radius:14px 60px 14px 14px;scroll-margin-top:84px}
 }
 @media (max-width:560px){
